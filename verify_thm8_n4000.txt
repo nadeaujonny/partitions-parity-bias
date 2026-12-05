@@ -1,0 +1,5 @@
+Lemma1 (Andrews GF) ok: True  Lemma2 (Gauss) ok: True
+Lemma3 offsets ok: True True  first even s,t: [0, 2, 8, 18, 32, 50] [0, 3, 5, 14, 18, 33]  odd: [0, 4, 12, 24, 40, 60] [0, 1, 7, 10, 22, 27]
+Lemma4 small M ok: True  r26=1.2441, r26^5<=r26^2+r26+1: True  LC holds 26..N: True
+p^od_eu<=po: odd n all: True  even n>=30: True  fails at [4, 8, 12, 16, 20, 24, 28]
+po<=p^ou_ed all n: True  (8) fails only at [1, 4]

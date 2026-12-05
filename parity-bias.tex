@@ -1,0 +1,523 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\qeo}{q^{eu}_{od}}
+\newcommand{\qoe}{q^{ou}_{ed}}
+\newcommand{\Qeo}{Q^{eu}_{od}}
+\newcommand{\Qoe}{Q^{ou}_{ed}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+
+\title[Inequalities for partitions with parts separated by parity]{Proofs of several conjectured inequalities for partitions with parts separated by parity}
+\author{Jonathan Nadeau}
+\address{Torrance, California, USA}
+\email{nadeau.jonny@gmail.com}
+\date{December 5, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We give independent proofs of three of the four statements conjectured by Alanazi, Kalita, Mahanta and Saikia in their recent paper on partitions with parts separated by parity. Let $\qeo(n)$ count the partitions of $n$ with no part equal to $1$ in which the even parts are unrestricted, the odd parts are distinct, and every even part is larger than every odd part, and let $\qoe(n)$ count those in which the odd parts are unrestricted, the even parts are distinct, and every odd part is larger than every even part (partitions with parts of a single parity included). They proved $\qoe(n)>\qeo(n)$ for all odd $n>7$ and conjectured the reverse inequality for all even $n>6$. We prove this by an explicit injection; in fact $\qeo(n)>\qoe(n)$ for every even $n\ge4$ except $n=6$. We also prove both parts of their Conjecture~10.3, which give the exact ranges of validity of two inequalities with constants $5$ and $2$; here the proof combines elementary bounds, the log-concavity of the partition function and of the distinct partition function, and a finite computation. Finally, we give elementary proofs, valid for all $n\ge5$, of the two inequalities $p^{od}_{eu}(n)<p^{ou}_{ed}(n)$ and $p^{ou}_{eu}(n)<p^{ed}_{ou}(n)$ from the chain of Bringmann, Craig and Nazaroglu, which were previously known only for sufficiently large $n$ and for which Ballantine and Welch asked for combinatorial proofs. Both proofs compare sums of partition numbers indexed by squares or triangular numbers; apart from Gauss's identity for triangular numbers, a lattice point count and two inequalities between values of $p(n)$, every step is an explicit injection. We also determine, by the method of Bringmann, Craig and Nazaroglu, the precise asymptotic behaviour of the two ratios that Alanazi et al.\ showed tend to infinity: they grow like $n^{3/4}$, and like $n^{3/4}$ or $n^{5/4}$ according to the parity of $n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Andrews \cite{And19} introduced partitions with parts separated by parity, in which all parts of one parity are smaller than all parts of the other parity. In the notation of \cite{AKMS}, which we follow, $Q^{wz}_{yx}(n)$ is the set of partitions of $n$ with no part equal to $1$ in which the parts of type $wz$ lie above the parts of type $yx$; here $e$ and $o$ stand for even and odd, and $u$ and $d$ for unrestricted and distinct. We use the convention of Ballantine and Welch \cite{BW25}, called Convention (BW) in \cite{AKMS}: partitions all of whose parts have one parity are included. Thus
+\begin{itemize}
+\item $\Qoe(n)$ is the set of partitions of $n$ into parts $\ge 2$ whose even parts are distinct and whose odd parts are all larger than all even parts;
+\item $\Qeo(n)$ is the set of partitions of $n$ into parts $\ge 2$ whose odd parts are distinct and whose even parts are all larger than all odd parts.
+\end{itemize}
+Write $\qoe(n)=|\Qoe(n)|$ and $\qeo(n)=|\Qeo(n)|$. In \cite[Theorem~1.12]{AKMS} it is proved that $\qoe(n)>\qeo(n)$ for all odd $n>7$, and the following is conjectured.
+
+\medskip
+\noindent\textbf{Conjecture} (\cite[Conjecture~10.1, first part]{AKMS}). \emph{In Convention (BW), $\qeo(n)>\qoe(n)$ for all even $n>6$.}
+\medskip
+
+\begin{theorem}\label{thm:main}
+For every even $n\ge 2$ we have $\qeo(n)\ge \qoe(n)$, with equality if and only if $n\in\{2,6\}$. In particular the conjecture above holds.
+\end{theorem}
+
+The proof is an explicit injection $\Qoe(2m)\to\Qeo(2m)$ whose image misses the partition $(2,2,\dots,2)$ when $m\ge 2$, $m\ne 3$. Section~\ref{sec:model} replaces both families by simpler sets of pairs (partition, integer), and Section~\ref{sec:inj} constructs the injection.
+
+Our second result is \cite[Conjecture~10.3]{AKMS}. It involves two more families from \cite{AKMS}. First, $Q^{od}_{eu}(n)$ is the set of partitions of $n$ into parts $\ge2$ whose odd parts are distinct and all larger than all even parts, and $q^{od}_{eu}(n)$ is its size; this family is the same in both conventions of \cite{AKMS}. In Convention (A) the set $\Qeo(n)$ is restricted to partitions with at least one odd part; we write $q^{eu,(A)}_{od}(n)$ for the number of these. Second, with parts equal to $1$ allowed and in Convention (BW), $p^{ed}_{ou}(n)$ counts the partitions of $n$ whose even parts are distinct and all larger than all odd parts, and $p^{ou}_{ed}(n)$ counts the partitions of $n$ whose even parts are distinct and whose odd parts are all larger than all even parts.
+
+\begin{theorem}\label{thm:103}
+\textup{(i)} For every even $n\ge2$, $q^{od}_{eu}(n)>5\,q^{eu,(A)}_{od}(n)$.
+
+\textup{(ii)} $p^{ed}_{ou}(n)>2\,p^{ou}_{ed}(n)$ holds for $n=23$ and for every $n\ge25$, and fails for all other $n\ge1$.
+\end{theorem}
+
+This is \cite[Conjecture~10.3]{AKMS}. It was shown in \cite{AKMS} that both inequalities hold for all sufficiently large $n$, by an argument that is not effective. Section~\ref{sec:103} gives an effective argument: elementary bounds reduce each inequality to an inequality between a few values of the partition function $p$ or of the distinct partition function $q$; these follow for large $n$ from the log-concavity theorems of DeSalvo and Pak \cite{DP} and of Dong and Ji \cite{DJ}, and the remaining cases are checked by computer. Section~\ref{sec:rem} contains remarks, including the computer checks.
+
+The second sentence of \cite[Conjecture~10.1]{AKMS} (the inequality $\qoe(n)>\qeo(n)$ for odd $n>15$ in Convention (A)) is the only one of the four conjectured statements not addressed here; see Remark~\ref{rem:open}.
+
+Our third result concerns the chain of inequalities found by Bringmann, Craig and Nazaroglu \cite{BCN} for the eight unrestricted families $p^{wz}_{yx}(n)$ (parts equal to $1$ allowed, Convention (BW)). Their asymptotic formulas imply $p^{od}_{eu}(n)<p^{ou}_{ed}(n)$ for all sufficiently large $n$. Ballantine and Welch \cite{BW25} asked for a combinatorial proof, and \cite[(1.8)]{AKMS} lists this inequality among the open problems. Here $p^{od}_{eu}(n)$ counts the partitions of $n$ whose odd parts are distinct and larger than all even parts, and $p^{ou}_{ed}(n)$ those whose even parts are distinct and smaller than all odd parts.
+
+\begin{theorem}\label{thm:bw}
+Let $q(n)$ be the number of partitions of $n$ into odd parts. Then $p^{od}_{eu}(n)\le q(n)$ for every odd $n\ge1$ and every even $n\ge30$. Consequently $p^{od}_{eu}(n)<p^{ou}_{ed}(n)$ for all $n\ge5$.
+\end{theorem}
+
+The proof (Section~\ref{sec:bw}) compares a formula of Andrews for $p^{od}_{eu}(n)$ as a sum of values $p((n-k^2)/2)$ over squares $k^2$ with Gauss's formula for $q(n)$ as a sum of values $p((n-T_k)/2)$ over triangular numbers $T_k$. Apart from Gauss's identity and one inequality between four values of $p$, every step is an explicit injection.
+
+The same method handles the last open inequality of the chain.
+
+\begin{theorem}\label{thm:bw9}
+For every odd $n\ge1$ and every even $n\ge18$,
+\[
+p^{ou}_{eu}(n)\le\sum_{j\ge0}q\bigl(n-j(j+1)\bigr)\le p^{ed}_{ou}(n).
+\]
+Consequently $p^{ou}_{eu}(n)<p^{ed}_{ou}(n)$ for all $n\ge5$.
+\end{theorem}
+
+Here $p^{ou}_{eu}(n)$ counts the partitions of $n$ whose odd parts are larger than all even parts, and $p^{ed}_{ou}(n)$ those whose even parts are distinct and larger than all odd parts. The middle sum is a good lower bound: its ratio to $p^{ed}_{ou}(n)$ is $0.88$, $0.92$ and $0.94$ at $n=100$, $1000$ and $4000$. Together with \cite{BW25}, \cite{FX} and Theorem~\ref{thm:bw}, all inequalities in the chain of \cite{BCN} are now proved for explicit ranges of $n$.
+
+Finally, we answer the question at the end of \cite[Remark~10.6]{AKMS}, which asks for the precise asymptotic behaviour of the two ratios in \cite[Proposition~10.5]{AKMS} using the methods of \cite{BCN}. Write $X_n=e^{\pi\sqrt{n/3}}$.
+
+\begin{theorem}\label{thm:asym}
+In Convention (A), as $n\to\infty$,
+\[
+p^{ou,(A)}_{ed}(n)\sim\frac{\pi X_n}{8\cdot3^{3/4}\,n^{5/4}},\qquad
+\frac{p^{ed,(A)}_{ou}(n)}{p^{ou,(A)}_{ed}(n)}\sim\frac{\sqrt2\,3^{3/4}}{\pi}\,n^{3/4},
+\]
+and
+\[
+q^{eu,(A)}_{od}(n)\sim
+\begin{cases}\dfrac{\pi X_n}{6\,n^{3/2}}, & n\text{ odd},\\[2ex] \dfrac{\pi^2X_n}{3\sqrt3\,n^{2}}, & n\text{ even},\end{cases}
+\qquad
+\frac{q^{od}_{eu}(n)}{q^{eu,(A)}_{od}(n)}\sim
+\begin{cases}\dfrac{3^{3/4}}{2\sqrt2\,\pi}\,n^{3/4}, & n\text{ odd},\\[2ex] \dfrac{3^{5/4}}{4\sqrt2\,\pi^{2}}\,n^{5/4}, & n\text{ even}.\end{cases}
+\]
+\end{theorem}
+
+So the first ratio grows like $n^{3/4}$, and the second like $n^{3/4}$ or $n^{5/4}$ depending on the parity of $n$. Convergence is slow: at $n=10^4$ the first ratio is $1057.4$ against $1026.1$ from the formula, and the second is $7972.8$ against $7071.8$ (and $259.8$ against $256.6$ at $n=10^4+1$). The proof (Section~\ref{sec:asym}) uses Ingham's Tauberian theorem in the form of \cite{BJSM,BCN}, the generating functions of \cite{BCN}, and the expansion of Ramanujan's function $\sigma(q)$ at $q=\pm1$ to a few more terms than in \cite{BCN}.
+
+\subsection*{Independent work}
+This note was written on 3--4 December 2026. After it was finished we learned that proofs of all four statements of \cite[Conjectures~10.1 and~10.3]{AKMS} had been announced on 1--2 December 2026 in the public issue trackers of automated theorem-proving projects, with Lean formalizations reported: the even case of Conjecture~10.1 by a comparison of generating functions \cite{T1}, the odd case \cite{T2}, and the two parts of Conjecture~10.3 \cite{T3,J}. We have not examined those proofs. So Theorems~\ref{thm:main} and~\ref{thm:103} are not claimed as first proofs. The work here was done independently and the arguments are different: Theorem~\ref{thm:main} is proved by an explicit injection, and Theorem~\ref{thm:103} by short bounds in terms of $p(n)$ and $q(n)$ that can be read and checked by hand apart from a finite computation. We are not aware of earlier proofs of Theorems~\ref{thm:bw} and~\ref{thm:bw9} valid for all $n$. The second ratio in Theorem~\ref{thm:asym}, together with a second-order term, was also obtained on 3 December 2026 in the same kind of public project \cite{S}, by a direct saddle-point method rather than the method of \cite{BCN}; \cite{S} also gives the asymptotic number of partitions into odd parts $\ge3$, which has the same main term as $p^{ou,(A)}_{ed}(n)$, so the first ratio follows from that work as well. We learned of this after our proof was written.
+
+\section{A model for both families}\label{sec:model}
+
+Partitions are written $\mu=(\mu_1\ge\mu_2\ge\dots\ge\mu_\ell)$ with positive parts; $\ell(\mu)=\ell$ is the number of parts and $|\mu|$ the sum. For a partition $\mu$ let
+\[
+\tau(\mu)=\max\{\,j\in\{0,\dots,\ell\} : \mu_{\ell-j+1}>\mu_{\ell-j+2}>\dots>\mu_\ell\,\}
+\]
+be the length of the longest strictly decreasing run at the end of $\mu$. So $\tau(\emptyset)=0$, $\tau(\mu)\ge 1$ if $\mu\ne\emptyset$, and $\tau(\mu)=\ell(\mu)$ exactly when the parts of $\mu$ are distinct; we then call $\mu$ \emph{strict}. If $\mu$ is not strict then $1\le\tau(\mu)\le\ell-1$ and
+\begin{equation}\label{eq:rep}
+\mu_{\ell-\tau}=\mu_{\ell-\tau+1},\qquad \tau=\tau(\mu).
+\end{equation}
+
+\begin{definition}
+For an integer $m\ge 0$ let
+\begin{align*}
+\cS(m)&=\{(\mu,r) : r\ge 0,\ |\mu|+r=m,\ 2r\le \ell(\mu),\ \ell(\mu)-2r\le\tau(\mu)\},\\
+\cT(m)&=\{(\kappa,t) : t\ge 0,\ |\kappa|+t=m,\ 2t\le \ell(\kappa),\ \min(2t+1,\ell(\kappa))\le\tau(\kappa)\}.
+\end{align*}
+\end{definition}
+
+In words: $(\mu,r)\in\cS(m)$ when the parts of $\mu$ after the first $2r$ are strictly decreasing, and $(\kappa,t)\in\cT(m)$ when the last $2t$ parts of $\kappa$ are strictly decreasing and, if there is a part before them, it is strictly larger than the first of them. For $t=0$ the last condition is empty, so $(\kappa,0)\in\cT(m)$ for every partition $\kappa$ of $m$.
+
+\begin{lemma}\label{lem:model}
+For every $m\ge 1$, $\qoe(2m)=|\cS(m)|$ and $\qeo(2m)=|\cT(m)|$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda\in\Qoe(2m)$ have odd parts $2a_1+1\ge\dots\ge 2a_k+1$ and even parts $2b_1>\dots>2b_s$. Since no part equals $1$, all $a_i\ge 1$ and all $b_i\ge 1$; since $2m$ is even, $k=2r$ is even. The condition that every odd part exceeds every even part reads $2a_{2r}+1>2b_1$, that is, $a_{2r}\ge b_1$. Hence $\mu=(a_1,\dots,a_{2r},b_1,\dots,b_s)$ is a partition whose parts after the first $2r$ are strictly decreasing, and $2m=2|\mu|+2r$. So $(\mu,r)\in\cS(m)$. Conversely, given $(\mu,r)\in\cS(m)$, the partition with odd parts $2\mu_i+1$ for $i\le 2r$ and even parts $2\mu_i$ for $i>2r$ lies in $\Qoe(2m)$. The two maps are inverse to each other.
+
+Let $\lambda\in\Qeo(2m)$ have even parts $2c_1\ge\dots\ge 2c_j$ and odd parts $2d_1+1>\dots>2d_k+1$ with all $c_i,d_i\ge 1$; again $k=2t$ is even. Every even part exceeds every odd part exactly when $c_j>d_1$. Hence $\kappa=(c_1,\dots,c_j,d_1,\dots,d_{2t})$ is a partition whose last $2t$ parts strictly decrease, with $\kappa_j>\kappa_{j+1}$ if $j\ge1$ and $t\ge1$; that is, $\tau(\kappa)\ge\min(2t+1,\ell(\kappa))$. Also $2m=2|\kappa|+2t$. So $(\kappa,t)\in\cT(m)$, and the inverse map sends $(\kappa,t)$ to the partition with even parts $2\kappa_i$ for $i\le\ell(\kappa)-2t$ and odd parts $2\kappa_i+1$ for $i>\ell(\kappa)-2t$.
+\end{proof}
+
+Under these bijections the partition $(2,2,\dots,2)$ of $2m$ corresponds to $((1^m),0)\in\cT(m)$.
+
+\section{The injection}\label{sec:inj}
+
+For a pair $(\mu,r)\in\cS(m)$ write $\ell=\ell(\mu)$, $\tau=\tau(\mu)$ and $h=\ell-\tau$. Thus $h=0$ when $\mu$ is strict, and otherwise $h\ge1$ is the position of the last repetition, $\mu_h=\mu_{h+1}$, by \eqref{eq:rep}. The conditions defining $\cS(m)$ give
+\begin{equation}\label{eq:range}
+\frac h2\ \le\ r\ \le\ \fl{\frac{\ell}{2}} .
+\end{equation}
+
+\begin{definition}\label{def:phi}
+Define $\Phi(\mu,r)$ for $(\mu,r)\in\cS(m)$ by the following five cases.
+\begin{itemize}
+\item[\textbf{(I)}] $h=0$: \quad $\Phi(\mu,r)=(\mu,r)$.
+\item[\textbf{(II)}] $h=1$ and $r<\fl{\ell/2}$: \quad $\Phi(\mu,r)=(\mu,r)$.
+\item[\textbf{(III)}] $h=1$ and $r=\fl{\ell/2}$: \quad $\Phi(\mu,r)=\bigl((\mu_1,\dots,\mu_\ell,1^{r}),\,0\bigr)$.
+\item[\textbf{(IV)}] $h\ge2$, and it is not the case that $\ell$ and $\tau$ are both even and $r=\ell/2$:
+\[
+\Phi(\mu,r)=\bigl((\mu_1+y,\mu_2,\dots,\mu_\ell),\ r-y\bigr),\qquad y=\cl{h/2}.
+\]
+\item[\textbf{(V)}] $h\ge2$, $\ell$ and $\tau$ both even, and $r=\ell/2$:
+\[
+\Phi(\mu,r)=\bigl((\mu_2,\mu_2,\mu_3,\dots,\mu_\ell,1^{\,\mu_1-\mu_2+r}),\ 0\bigr).
+\]
+\end{itemize}
+Here $1^{j}$ denotes $j$ parts equal to $1$.
+\end{definition}
+
+\begin{lemma}\label{lem:wd}
+$\Phi$ maps $\cS(m)$ into $\cT(m)$.
+\end{lemma}
+
+\begin{proof}
+In every case the output $(\kappa,t)$ has $t\ge0$ and $|\kappa|+t=|\mu|+r=m$; this is clear in cases (I)--(III), in case (IV) because $r\ge y$ by \eqref{eq:range}, and in case (V) because $\mu_2+(\mu_1-\mu_2+r)=\mu_1+r$. In cases (III) and (V) we have $t=0$ and $\kappa$ is a partition of $m$, so $(\kappa,0)\in\cT(m)$.
+
+\emph{Case (I).} $\tau(\mu)=\ell\ge\min(2r+1,\ell)$.
+
+\emph{Case (II).} Here $\tau=\ell-1$ and $r\le\fl{\ell/2}-1$, so $2r+1\le \ell-1=\tau$.
+
+\emph{Case (IV).} Put $\kappa=(\mu_1+y,\mu_2,\dots,\mu_\ell)$. Since $h\ge2$, the parts in positions $h,h+1,\dots,\ell$ are unchanged, so $\kappa_h=\kappa_{h+1}>\kappa_{h+2}>\dots>\kappa_\ell$ and $\tau(\kappa)=\tau$, $\ell(\kappa)=\ell$. We must show $2t+1\le\tau$ for $t=r-y$. By \eqref{eq:range}, $t\le\fl{\ell/2}-\cl{(\ell-\tau)/2}$, and
+\[
+\fl{\frac{\ell}{2}}-\cl{\frac{\ell-\tau}{2}}=
+\begin{cases}
+\tau/2 & \ell \text{ even},\ \tau \text{ even},\\
+(\tau-1)/2 & \ell \text{ even},\ \tau \text{ odd},\\
+(\tau-1)/2 & \ell \text{ odd},\ \tau \text{ odd},\\
+(\tau-2)/2 & \ell \text{ odd},\ \tau \text{ even}.
+\end{cases}
+\]
+In the last three cases $2t+1\le\tau$. In the first case $t\le\tau/2$ with equality only if $r=\ell/2$, which is excluded in case (IV); so $t\le\tau/2-1$ and again $2t+1\le\tau$.
+\end{proof}
+
+For a partition $\kappa$ let $\kappa^{\flat}$ be the partition obtained by deleting all parts equal to $1$, and let $n_1(\kappa)$ be the number of parts of $\kappa$ equal to $1$.
+
+\begin{lemma}\label{lem:inj}
+$\Phi$ is injective on $\cS(m)$.
+\end{lemma}
+
+\begin{proof}
+Let $(\kappa,t)=\Phi(\mu,r)$. We first record properties of $(\kappa,t)$ in each case.
+\begin{itemize}
+\item[(I)] $\kappa$ is strict.
+\item[(II)] $\kappa$ is not strict, $\kappa_1=\kappa_2$ (because $h=1$), and $t=r\ge1$ by \eqref{eq:range}.
+\item[(III)] $\kappa$ is not strict, $\kappa_1=\kappa_2$, and $t=0$.
+\item[(IV)] $\kappa$ is not strict and $\kappa_1-\kappa_2\ge y\ge1$.
+\item[(V)] $\kappa$ is not strict, $\kappa_1=\kappa_2$, and $t=0$.
+\end{itemize}
+Hence images from case (I) are disjoint from all others; images from case (IV) are disjoint from those of (II), (III), (V); and images from case (II) are disjoint from those of (III) and (V). It remains to show that $\Phi$ is injective on each case separately and that the images of cases (III) and (V) are disjoint.
+
+\emph{Cases (I) and (II).} $\Phi$ is the identity.
+
+\emph{Case (IV).} As shown in the proof of Lemma~\ref{lem:wd}, $\ell(\kappa)=\ell$ and $\tau(\kappa)=\tau$. So $h$ and $y=\cl{h/2}$ are determined by $\kappa$, and then $\mu=(\kappa_1-y,\kappa_2,\dots,\kappa_\ell)$ and $r=t+y$.
+
+\emph{Case (III).} Here $\mu=(c,c,\mu_3,\dots,\mu_\ell)$ with $c>\mu_3>\dots>\mu_\ell$, and $\ell\ge2$, $r=\fl{\ell/2}\ge1$. If $c=1$ then $\mu=(1,1)$, $\kappa=(1,1,1)$ and $\kappa^\flat=\emptyset$. If $c\ge2$, let $\beta=1$ if $\mu_\ell=1$ and $\beta=0$ otherwise. Then
+\begin{equation}\label{eq:III}
+\kappa^\flat=(c,c,\mu_3,\dots,\mu_{\ell-\beta}),\qquad n_1(\kappa)=\fl{\ell/2}+\beta ,
+\end{equation}
+so $(\kappa^\flat_2,\kappa^\flat_3,\dots)$ is strictly decreasing. Put $g=\ell(\kappa^\flat)=\ell-\beta$. If $\beta=0$ then $n_1(\kappa)=\fl{g/2}$, and if $\beta=1$ then $n_1(\kappa)=\fl{(g+1)/2}+1>\fl{g/2}$. So $\beta$ is determined by $\kappa$, and $\mu$ is $\kappa^\flat$ with $\beta$ parts equal to $1$ appended. Since $\kappa^\flat=\emptyset$ only for $\mu=(1,1)$, $\Phi$ is injective on case (III).
+
+\emph{Case (V).} Here $\tau\ge2$, so $\mu_{\ell-1}>\mu_\ell\ge1$ and $\mu_i\ge2$ for all $i\le\ell-1$. Let $\beta=1$ if $\mu_\ell=1$ and $\beta=0$ otherwise. Then
+\begin{equation}\label{eq:V}
+\kappa^\flat=(\mu_2,\mu_2,\mu_3,\dots,\mu_{\ell-\beta}),\qquad n_1(\kappa)=\mu_1-\mu_2+\frac{\ell}{2}+\beta .
+\end{equation}
+Since $\ell$ is even and $\ell(\kappa^\flat)=\ell-\beta$, the number $\beta$ is the parity of $\ell(\kappa^\flat)$. So $\kappa$ determines $\beta$, then $\ell$, then $(\mu_2,\dots,\mu_\ell)$, then $\mu_1=\mu_2+n_1(\kappa)-\ell/2-\beta$, and $r=\ell/2$. Thus $\Phi$ is injective on case (V).
+
+\emph{Cases (III) and (V) have disjoint images.} In case (V) we have $2\le h$ and $h+1=\ell-\tau+1\le\ell-1$, so the equal parts $\mu_h=\mu_{h+1}$ both occur among $\mu_2,\dots,\mu_{\ell-1}$, and they are $\ge2$. By \eqref{eq:V} the sequence $(\kappa^\flat_2,\kappa^\flat_3,\dots)=(\mu_2,\dots,\mu_{\ell-\beta})$ is therefore not strictly decreasing, and $\kappa^\flat\ne\emptyset$. In case (III) either $\kappa^\flat=\emptyset$ or $(\kappa^\flat_2,\kappa^\flat_3,\dots)$ is strictly decreasing by \eqref{eq:III}.
+\end{proof}
+
+\begin{lemma}\label{lem:miss}
+Let $m\ge2$, $m\ne3$. Then $((1^m),0)\in\cT(m)$ is not in the image of $\Phi$. More generally, if $\kappa$ is a partition of $m$ with $\kappa_1=\kappa_2$ and all parts $\ge2$, then $(\kappa,0)$ is not in the image of $\Phi$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa=(1^m)$ with $m\ge2$. It is not strict, $t=0$ and $\kappa_1=\kappa_2$, so by the list in the proof of Lemma~\ref{lem:inj} the pair $(\kappa,0)$ could only come from case (III) or (V). In case (V), $\kappa^\flat\ne\emptyset$. In case (III), $\kappa^\flat=\emptyset$ only for $\kappa=(1,1,1)$. Since $(1^m)^\flat=\emptyset$, this forces $m=3$.
+
+If $\kappa_1=\kappa_2$ and all parts are $\ge2$, then again only cases (III) and (V) are possible. But in both of these cases $\kappa$ contains at least $r\ge1$ parts equal to $1$ by construction, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n=2m$. By Lemmas~\ref{lem:model}, \ref{lem:wd} and \ref{lem:inj}, $\qoe(2m)=|\cS(m)|\le|\cT(m)|=\qeo(2m)$, and by Lemma~\ref{lem:miss} the inequality is strict for $m\ge2$, $m\ne3$. For $n=2$ both sets are $\{(2)\}$. For $n=6$, $\Qoe(6)=\{(6),(4,2),(3,3)\}$ and $\Qeo(6)=\{(6),(4,2),(2,2,2)\}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:103}}\label{sec:103}
+
+Let $p(n)$ be the number of partitions of $n$ and $q(n)$ the number of partitions of $n$ into distinct parts; by Euler's theorem $q(n)$ is also the number of partitions of $n$ into odd parts. Put $p(n)=q(n)=0$ for $n<0$. Both sequences are nondecreasing. We use two known theorems.
+\begin{itemize}
+\item[(LC1)] \cite{DP} $p(n)^2\ge p(n-1)p(n+1)$ for all $n\ge26$. Hence $p(n)/p(n-1)$ is nonincreasing for $n\ge26$.
+\item[(LC2)] \cite{DJ} $q(n)^2\ge q(n-1)q(n+1)$ for all $n\ge33$. Hence $q(n)/q(n-1)$ is nonincreasing for $n\ge33$.
+\end{itemize}
+By exact computation,
+\begin{equation}\label{eq:ratios}
+\frac{p(2500)}{p(2499)}=1.02557\ldots<1.0256,\qquad \frac{q(1000)}{q(999)}=1.02833\ldots<1.0284 .
+\end{equation}
+
+\subsection{Part (i)}
+
+\begin{lemma}\label{lem:A}
+For every $m\ge1$, \ $q^{eu,(A)}_{od}(2m)\le p(m-1)+p(m-2)-p(m-5)-p(m-6)$.
+\end{lemma}
+
+\begin{proof}
+Under the bijection of Lemma~\ref{lem:model}, the partitions in $\Qeo(2m)$ with at least one odd part correspond to the pairs $(\kappa,t)\in\cT(m)$ with $t\ge1$. For such a pair, $\ell(\kappa)\ge2$ and the last $\min(3,\ell(\kappa))$ parts of $\kappa$ are strictly decreasing. Hence $\kappa$ has at most one part equal to $1$ and at most one part equal to $2$: two parts equal to $1$ would be the last two parts, and two parts equal to $2$ would be adjacent and among the last three parts. By inclusion--exclusion the number of partitions of $j$ with at most one part $1$ and at most one part $2$ is $p(j)-p(j-2)-p(j-4)+p(j-6)$. Since $\kappa$ is a partition of $m-t$ with $1\le t\le m$,
+\[
+q^{eu,(A)}_{od}(2m)\le\sum_{j=0}^{m-1}\bigl(p(j)-p(j-2)-p(j-4)+p(j-6)\bigr)=p(m-1)+p(m-2)-p(m-5)-p(m-6).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:103}\textup{(i)}]
+Every partition of $2m$ into even parts lies in $Q^{od}_{eu}(2m)$, so $q^{od}_{eu}(2m)\ge p(m)$. Let $m\ge2505$ and $\rho=p(2500)/p(2499)$. By (LC1), $p(i)/p(i-1)\le\rho$ for all $i\ge2500$, so $p(m-5)\ge\rho^{-4}p(m-1)$ and $p(m-6)\ge\rho^{-4}p(m-2)$. By Lemma~\ref{lem:A} and \eqref{eq:ratios},
+\begin{align*}
+5\,q^{eu,(A)}_{od}(2m)&\le5(1-\rho^{-4})\bigl(p(m-1)+p(m-2)\bigr)\le10\,(1-1.0256^{-4})\,p(m-1)\\
+&<0.962\,p(m-1)<p(m)\le q^{od}_{eu}(2m).
+\end{align*}
+For $m\le2504$, that is, for even $n\le5008$, the inequality was verified by exact computation (Remark~\ref{rem:check}).
+\end{proof}
+
+\subsection{Part (ii)}
+
+\begin{lemma}\label{lem:C}
+For every $n\ge0$, \ $p^{ed}_{ou}(n)\ge\sum_{j\ge0}q\bigl(n-j(j+1)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Fix $j\ge0$ and let $\pi$ be a partition of $n-j(j+1)$ into odd parts. Append $j$ parts equal to $1$ and write the parts of the result as $x_1\ge x_2\ge\cdots$; there are at least $j$ of them. For $1\le i\le j$ replace $x_i$ by $e_i=x_i+2(j-i)+1$. The $e_i$ are even, $e_i-e_{i+1}=x_i-x_{i+1}+2\ge2$, and $e_j=x_j+1$ exceeds $x_{j+1}$ and all later parts. The total has increased by $j+\sum_{i=1}^{j}(2(j-i)+1)=j+j^2$. So we obtain a partition of $n$ counted by $p^{ed}_{ou}(n)$ with exactly $j$ even parts. The construction can be undone (subtract $2(j-i)+1$ from the $i$-th largest even part and delete $j$ parts equal to $1$), so it is injective, and outputs for different $j$ are different. There are $q(n-j(j+1))$ choices of $\pi$.
+\end{proof}
+
+\begin{lemma}\label{lem:D}
+For every $n\ge1$, \ $p^{ou}_{ed}(n)\le q(n+1)+q(n)-q(n-1)+q(n-3)$.
+\end{lemma}
+
+\begin{proof}
+The partitions counted by $p^{ou}_{ed}(n)$ with no even part are the $q(n)$ partitions of $n$ into odd parts. Let $s\ge1$ and let $\lambda$ be counted by $p^{ou}_{ed}(n)$ with even parts $e_1>\dots>e_s$. Every odd part of $\lambda$ exceeds $e_1$, hence is at least $e_1+1\ge3$. Replace $e_i$ by $y_i=e_i-2(s-i)+1$ for $1\le i\le s$. Since $e_i-e_{i+1}\ge2$, we have $y_1\ge y_2\ge\dots\ge y_s=e_s+1\ge3$, and $y_1\le e_1+1$ is at most every odd part of $\lambda$. So the result is a partition of $n+s-s(s-1)=n-s(s-2)$ into odd parts $\ge3$ whose $s$ smallest parts are $y_1,\dots,y_s$; hence $\lambda$ can be recovered from it and $s$. The number of partitions of $N$ into odd parts $\ge3$ is $q(N)-q(N-1)$ (delete a part $1$). Therefore the number of $\lambda$ with exactly $s$ even parts is at most $q(N_s)-q(N_s-1)$ with $N_s=n-s(s-2)$. Here $N_1=n+1$, $N_2=n$, and $N_3>N_4>\cdots$ are distinct integers $\le n-3$, so
+\[
+\sum_{s\ge3}\bigl(q(N_s)-q(N_s-1)\bigr)\le\sum_{N\le n-3}\bigl(q(N)-q(N-1)\bigr)=q(n-3).
+\]
+Adding up, $p^{ou}_{ed}(n)\le q(n)+\bigl(q(n+1)-q(n)\bigr)+\bigl(q(n)-q(n-1)\bigr)+q(n-3)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:103}\textup{(ii)}]
+Let $n\ge1042$ and $\rho=q(1000)/q(999)$. By (LC2), $q(i)/q(i-1)\le\rho$ for all $i\ge1000$. Hence $q(n-k)\ge\rho^{-k}q(n)$ for $0\le k\le42$, $q(n+1)\le\rho\,q(n)$ and $q(n-1)\ge\rho^{-1}q(n)$; also $q(n-3)\le q(n)$. By Lemmas~\ref{lem:C} and \ref{lem:D},
+\[
+p^{ed}_{ou}(n)\ge q(n)\sum_{j=0}^{6}\rho^{-j(j+1)},\qquad 2\,p^{ou}_{ed}(n)\le2\,q(n)\bigl(\rho+2-\rho^{-1}\bigr).
+\]
+The first factor decreases and the second increases with $\rho$, and by \eqref{eq:ratios} $\rho<1.0284$. Since $\sum_{j=0}^{6}1.0284^{-j(j+1)}>4.81$ and $2(1.0284+2-1.0284^{-1})<4.12$, we get $p^{ed}_{ou}(n)>2\,p^{ou}_{ed}(n)$. For $n\le1041$ the values were computed exactly (Remark~\ref{rem:check}): the inequality holds for $n=23$ and $25\le n\le1041$ and fails for $1\le n\le22$ and $n=24$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:bw}}\label{sec:bw}
+
+As in Section~\ref{sec:103}, $p(n)$ is the partition function, $q(n)$ is the number of partitions of $n$ into odd parts (equivalently, into distinct parts), $p(n)=0$ for $n<0$, and $T_k=k(k+1)/2$.
+
+\begin{lemma}[Andrews {\cite[(3.1)]{And18}}]\label{lem:andrews}
+For every $n\ge0$, \ $p^{od}_{eu}(n)=\sum_{k\ge0,\ k\equiv n\ (2)}p\bigl((n-k^2)/2\bigr)$.
+\end{lemma}
+
+\begin{proof}
+We give the bijection behind the formula. Let $\lambda$ have odd parts $2a_1+1>\dots>2a_k+1$ and even parts $2b_1\ge\dots\ge2b_l$, all smaller than the odd parts, so $a_k\ge b_1$. Put $a_i'=a_i-(k-i)$. Then $a_1'\ge\dots\ge a_k'=a_k\ge b_1\ge\dots\ge b_l\ge1$, so $(a_1',\dots,a_k',b_1,\dots,b_l)$ with its zero entries removed is a partition $\rho$ of $(n-k)/2-T_{k-1}=(n-k^2)/2$. Conversely, given $k$ and $\rho$, the first $k$ entries of $\rho$ (padded with zeros) are $a'$ and the remaining entries are $b$.
+\end{proof}
+
+\begin{lemma}[Gauss]\label{lem:gauss}
+For every $n\ge0$, \ $q(n)=\sum_{k\ge0,\ T_k\equiv n\ (2)}p\bigl((n-T_k)/2\bigr)$.
+\end{lemma}
+
+\begin{proof}
+This is the coefficient of $x^n$ in Gauss's identity $\sum_{k\ge0}x^{T_k}=(x^2;x^2)_\infty/(x;x^2)_\infty$, divided by $(x^2;x^2)_\infty$. Gauss's identity is classical; Pak \cite[5.5.1--5.5.3]{Pak} indicates an involutive proof, obtained by modifying an involution going back to Andrews. We do not know a direct bijection of the form needed here.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+For every $M\ge13$, \ $p(M)+p(M-6)\le p(M-1)+p(M-3)$.
+\end{lemma}
+
+\begin{proof}
+For $13\le M\le30$ this is checked directly. Let $M\ge31$, put $r_j=p(j)/p(j-1)$ and $y=r_{M-3}$. By (LC1), $r_{M-5}\ge r_{M-4}\ge y\ge r_{M-2}\ge r_{M-1}\ge r_M>1$. Dividing the claim by $p(M-6)$, it reads $r_{M-5}r_{M-4}r_{M-3}r_{M-2}r_{M-1}(r_M-1)\le x-1$ with $x=r_{M-5}r_{M-4}r_{M-3}\ge y^3$. The left side is at most $x\,y^2(y-1)$ and the right side is at least $x(1-y^{-3})$, so it suffices that $y^2(y-1)\le(y^3-1)/y^3$, that is, $y^5\le y^2+y+1$. Since $1<y\le r_{26}=2436/1958<1.25$, we have $y^5\le1.25^3y^2<2y^2\le y^2+y+1$, the last step because $y^2\le y+1$ for $y\le1.6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bw}]
+Let $n$ be odd, $n=2m+1$. The terms of Lemma~\ref{lem:andrews} are $p(m-s_i)$ with $s_i=2i(i+1)$, $i\ge0$ (from $k=2i+1$). The values $k$ with $T_k$ odd are $k\equiv1,2\pmod 4$; listed in increasing order they give the terms $p(m-t_i)$ of Lemma~\ref{lem:gauss} with $t_{2r}=4r^2+3r$ and $t_{2r+1}=4r^2+5r+1$. Since $s_{2r}=8r^2+4r\ge t_{2r}$ and $s_{2r+1}=8r^2+12r+4\ge t_{2r+1}$, and $p$ is nondecreasing (add a part $1$), we get $p(m-s_i)\le p(m-t_i)$ for every $i$, and summing gives $p^{od}_{eu}(n)\le q(n)$.
+
+Let $n=2m$ be even. Now the terms of Lemma~\ref{lem:andrews} are $p(m-s_i)$ with $s_i=2i^2$, and those of Lemma~\ref{lem:gauss} are $p(m-t_i)$ with $t_{2r}=4r^2+r$, $t_{2r+1}=4r^2+7r+3$ (from $k\equiv0,3\pmod4$). We have $s_{2r}=8r^2\ge t_{2r}$ for all $r$ and $s_{2r+1}=8r^2+8r+2\ge t_{2r+1}$ for $r\ge1$; the only exception is $s_1=2<t_1=3$. So, for $m\ge15$,
+\[
+p^{od}_{eu}(2m)-q(2m)\le p(m-2)+p(m-8)-p(m-3)-p(m-5)\le0
+\]
+by Lemma~\ref{lem:four} with $M=m-2\ge13$.
+
+Finally, every partition into odd parts is counted by $p^{ou}_{ed}(n)$, and so is $(n)$ when $n$ is even and $(n-2,2)$ when $n\ge5$ is odd. Hence $p^{od}_{eu}(n)\le q(n)<p^{ou}_{ed}(n)$ for odd $n\ge5$ and even $n\ge30$. For even $6\le n\le28$ the inequality $p^{od}_{eu}(n)<p^{ou}_{ed}(n)$ was checked directly; it fails only for $n=1$ and $n=4$.
+\end{proof}
+
+By the asymptotic formulas of \cite{BCN}, $q(n)/p^{od}_{eu}(n)\to\sqrt2$ and $p^{ou}_{ed}(n)/q(n)\to1$. The inequality $p^{od}_{eu}(n)\le q(n)$ fails exactly for $n\in\{4,8,12,\dots,28\}$ (checked for $n\le 4000$).
+
+\section{Proof of Theorem~\ref{thm:bw9}}\label{sec:bw9}
+
+The first inequality in Theorem~\ref{thm:bw9} uses three facts.
+
+\begin{lemma}[Andrews {\cite[(2.1)]{And18}}]\label{lem:oueu}
+For every $n\ge0$, \ $p^{ou}_{eu}(n)=\sum_{s=0}^{\lfloor n/2\rfloor}p(s)$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda$ have $k$ odd parts $2a_1+1\ge\dots\ge2a_k+1$ and even parts $2b_1\ge\dots\ge2b_l$, with $a_k\ge b_1$. Then $(a_1,\dots,a_k,b_1,\dots,b_l)$ with zeros removed is a partition of $(n-k)/2$, and conversely the first $k$ entries (padded with zeros) give the odd parts and the rest the even parts. Summing over $k\equiv n\pmod2$ gives the formula.
+\end{proof}
+
+By Lemma~\ref{lem:gauss}, $\sum_{j\ge0}q(n-j(j+1))=\sum_{a,b\ge0}p\bigl((n-T_a-2T_b)/2\bigr)$, the sum over pairs with $T_a+2T_b\equiv n\pmod2$. Write $n=2m+e$ with $e\in\{0,1\}$ and list the numbers $(T_a+2T_b-e)/2$ for such pairs, with multiplicity, as $t_0\le t_1\le\cdots$. By Lemma~\ref{lem:oueu} the left side of Theorem~\ref{thm:bw9} is $\sum_{s=0}^{m}p(m-s)$.
+
+\begin{lemma}\label{lem:lattice}
+For $e\in\{0,1\}$ and every $J\ge0$, the number of pairs $(a,b)$ with $T_a+2T_b\equiv e\pmod 2$ and $T_a+2T_b\le 2J+e$ is at least $J+1$, except for $e=0$, $J=2$. Consequently $t_j\le j$ for all $j$, except $t_2=3$ when $e=0$.
+\end{lemma}
+
+\begin{proof}
+Put $X=2J+e$. For $X\le8000$ the claim was checked by computer. Let $X>8000$. Since $2T_b$ is even, the parity condition is $T_a\equiv e$, and $T_a$ is odd exactly when $a\equiv1,2\pmod4$; so among any four consecutive values of $a$ two satisfy it. For fixed $b$ with $2T_b\le X$, let $A$ be the largest $a$ with $T_a\le X-2T_b$. Then $A\ge\sqrt{2(X-2T_b)}-2$, and at least $2\lfloor(A+1)/4\rfloor\ge\frac12\sqrt{2(X-2T_b)}-2$ admissible values of $a$ occur. The function $f(x)=\sqrt{2X-2x(x+1)}$ is decreasing on $[0,x^*]$, where $x^*+\frac12=R:=\sqrt{X+\frac14}$, and the number of $b$ is at most $R+\frac12$. Hence the number of pairs is at least
+\[
+\frac12\int_0^{x^*}f(x)\,dx-2R-1=\frac{\sqrt2}{2}\int_{1/2}^{R}\sqrt{R^2-u^2}\,du-2R-1\ge\frac{\sqrt2}{2}\Bigl(\frac{\pi R^2}{4}-\frac R2\Bigr)-2R-1 .
+\]
+Since $\pi\sqrt2/8>0.5553$ and $\sqrt2/4+2<2.36$, this is at least $0.5553\,X-2.36\sqrt{X+1}-1$, and $0.0553\,X-2.36\sqrt{X+1}-2>0$ for $X>8000$. So the count exceeds $X/2+1\ge J+1$.
+\end{proof}
+
+\begin{lemma}\label{lem:four2}
+For every $M\ge52$, \ $p(M)+p(M-6)\le p(M-1)+p(M-4)$.
+\end{lemma}
+
+\begin{proof}
+For $52\le M\le60$ this is checked directly. Let $M\ge61$ and $r_j=p(j)/p(j-1)$, so by (LC1) the $r_j$ decrease for $j\ge26$. Put $y=r_{M-4}$ and $x=r_{M-5}r_{M-4}\ge y^2$. Dividing by $p(M-6)$, the claim reads $r_{M-5}\cdots r_{M-1}(r_M-1)\le x-1$. The left side is at most $x\,y^3(y-1)$ and the right side is at least $x(1-y^{-2})$, so it suffices that $y^5\le y+1$. The function $y^5-y-1$ is increasing for $y\ge1$ and negative at $y=1.1659$ (since $1.1659^5<2.155$), and $1<y\le r_{57}=p(57)/p(56)<1.1659$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bw9}]
+The second inequality is Lemma~\ref{lem:C}. For the first, pair the term $p(m-s)$ with $p(m-t_s)$ for $0\le s\le m$; the remaining terms $p(m-t_j)$, $j>m$, are nonnegative. If $n$ is odd, $t_s\le s$ for all $s$ by Lemma~\ref{lem:lattice}, and $p$ is nondecreasing, so each pair contributes $p(m-s)-p(m-t_s)\le0$. If $n$ is even, $t_s\le s$ for $s\ne2$ and $t_2=3$, and $t_8=6$ (the offsets up to $6$ are $0,1,3,3,4,5,6,6,6$). Hence for $m\ge8$
+\[
+\sum_{s=0}^{m}p(m-s)-\sum_{j\ge0}p(m-t_j)\le p(m-2)-p(m-3)+p(m-8)-p(m-6),
+\]
+which is $\le0$ by Lemma~\ref{lem:four2} with $M=m-2$, for $m\ge54$. For even $n<108$ the first inequality was checked directly; it fails exactly for $n\in\{4,8,10,14,16\}$.
+
+For strictness: if $n\ge7$ is odd, the pair $s=2$ has $t_2=1$ and $p(m-1)>p(m-2)$ since $m\ge3$; if $n\ge108$ is even, the pair $s=7$ has $t_7=6$ and $p(m-6)>p(m-7)$. For the remaining $n\le107$ the inequality $p^{ou}_{eu}(n)<p^{ed}_{ou}(n)$ was checked directly; it fails only for $n\in\{1,2,4\}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:asym}}\label{sec:asym}
+
+We follow \cite{BCN} and use its notation: $q=e^{-z}$ and $R_\Delta=\{x+iy:x>0,\ |y|\le\Delta x\}$; all asymptotic statements in $z$ are as $z\to0$ in $R_\Delta$, for every fixed $\Delta\ge0$. We use \cite[Proposition~2.1]{BCN}, which is Ingham's Tauberian theorem in the corrected form of \cite{BJSM}: \emph{if $B(q)=\sum b(n)q^n$ has non-negative, weakly increasing coefficients, $B(e^{-t})\sim\lambda t^\beta e^{\gamma/t}$ as $t\to0^+$, and $B(e^{-z})\ll|z|^\beta e^{\gamma/|z|}$ in each $R_\Delta$, then $b(n)\sim\lambda\gamma^{\beta/2+1/4}(2\sqrt\pi)^{-1}n^{-\beta/2-3/4}e^{2\sqrt{\gamma n}}$.}
+
+For a power series $A(q)=\sum a(n)q^n$ put $A_0(q)=\sum_m a(2m)q^m$ and $A_1(q)=\sum_m a(2m+1)q^m$, so that $A_0(q^2)=\frac12(A(q)+A(-q))$ and $qA_1(q^2)=\frac12(A(q)-A(-q))$.
+
+\begin{lemma}\label{lem:plus2}
+If $a(n)$ is $p^{ou,(A)}_{ed}(n)$ or $q^{eu,(A)}_{od}(n)$, then $a(n)\le a(n+2)$ for all $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+As in \cite[Lemma~3.1]{BCN}, adding $2$ to the largest part is injective and keeps the partition in the family: it does not change the parity of that part, it keeps it the largest part (so distinct parts stay distinct), it creates no part $1$, and it keeps at least one part of the lower class.
+\end{proof}
+
+Let $S(q)=\sum_{n\ge0}(1-(-1)^nq^n)(-1)^{n(3n-1)/2}q^{n(3n-1)/2}$ be the sum in the formula for $p^{ou}_{ed}$ in \cite[Section~4.4]{BCN}, and let $\sigma(q)=\sum_{n\ge0}q^{n(n+1)/2}/(-q;q)_n$.
+
+\begin{lemma}\label{lem:sigma}
+As $z\to0$ in $R_\Delta$,
+\begin{align*}
+S(e^{-z})&=-1-2z+O(z^2),\\
+\sigma(e^{-z})&=2-2z+5z^2-\tfrac{55}{3}z^3+O(z^4),\\
+\sigma(-e^{-z})&=-2-6z-29z^2+O(z^3).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+In \cite[Section~4.4]{BCN}, $-S(q)$ is written as $q^{-1/24}$ times a signed sum of eight series $\sum_{m\ge0}g((m+\alpha)\sqrt z)$ with $g(x)=e^{-24x^2}$, and Euler--Maclaurin summation \cite[Proposition~2.4]{BCN} with $N=1$ gives $-S(e^{-z})\to1$; taking $N=3$ instead gives the first expansion. For $\sigma$ we use the Hecke-type formula of Andrews, Dyson and Hickerson \cite{ADH},
+$\sigma(q)=\sum_{n\ge0}\sum_{|j|\le n}(-1)^{n+j}(1-q^{2n+1})q^{n(3n+1)/2-j^2}$.
+As in the proof of \cite[Lemma~2.7]{BCN}, which gives the leading term of the third expansion, splitting $n$ and $j$ into residue classes modulo $4$ writes $\sigma(\pm e^{-z})$ as $e^{z/24}$ times a finite signed sum of double series $\sum_{m\in\mathbb N_0^2}F((m+a)\sqrt z)$, with $F(x)=e^{-24x_1^2-48x_1x_2-8x_2^2}$ and shifts $a_1\in\frac14\mathbb Z+\{\frac1{24},\frac5{24}\}$, $a_2\in\frac14\mathbb Z$, and of single series in $g$. The quadratic form has positive coefficients, so $F$ and its derivatives have sufficient decay on $D_\theta\times D_\theta$ for $\theta<\pi/4$, and the two-dimensional Euler--Maclaurin formula \cite[Proposition~2.5]{BCN} applies with $\sqrt z$ in place of $z$. It gives an expansion of $\sigma(\pm e^{-z})$ in powers of $\sqrt z$, uniform in $R_\Delta$, whose coefficients are finite sums of Bernoulli polynomials at the shifts times derivatives of $F$ and $g$ at $0$ and one-dimensional integrals of such derivatives. We evaluated these sums exactly by computer algebra: the terms in $z^{-1}$, $z^{-1/2}$ and all half-integral powers cancel, and the remaining coefficients are those displayed. As a check, the three expansions agree with direct evaluation of $S$ and $\sigma$ (to $400$ digits) at $z=0.01$, $0.002$, $0.01+0.007i$ and $0.002-0.0015i$, with errors of the size of the first omitted term.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asym}, first part]
+In Convention (A) one removes from $P^{ou}_{ed}(n)$ exactly the partitions into odd parts. Hence, by the formula for $\sum p^{ou}_{ed}(n)q^n$ in \cite[Section~4.4]{BCN},
+\[
+A(q):=\sum_{n\ge0}p^{ou,(A)}_{ed}(n)q^n=\frac{(q;-q)_\infty-1-S(q)}{2(q;q^2)_\infty}.
+\]
+By \cite[(2.3)]{BCN}, $(q;-q)_\infty$ is exponentially small in $R_\Delta$, so Lemma~\ref{lem:sigma} and \cite[(4.2)]{BCN} give $A(e^{-z})=(z+O(z^2))e^{\pi^2/(12z)}/\sqrt2\,(1+o(1))$. On the other side, $A(-q)=((-q;q)_\infty-1-S(-q))/(2(-q;q^2)_\infty)$ with $(-q;q)_\infty=1/(q;q^2)_\infty$, $1/(-q;q^2)_\infty\ll|e^{-\pi^2/(24z)}|$ by \cite[(4.3)]{BCN}, and $|S(-q)|\le2\sum_n e^{-xn(3n-1)/2}\ll|z|^{-1/2}$; so $A(-e^{-z})\ll|z|^{-1/2}e^{\pi^2/(24|z|)}$, which is negligible. With $u=2z$ we get $A_0(e^{-u})\sim\frac{u}{4\sqrt2}e^{\pi^2/(6u)}$ and $A_1(e^{-u})\sim\frac{u}{4\sqrt2}e^{\pi^2/(6u)}$ as $u\to0$ in $R_\Delta$, and the same estimates give the bound required in Ingham's theorem, since $|e^{\pi^2/(12z)}|\le e^{\pi^2/(6|u|)}$. By Lemma~\ref{lem:plus2} the coefficients are weakly increasing, and Ingham's theorem with $\lambda=1/(4\sqrt2)$, $\beta=1$, $\gamma=\pi^2/6$ gives the formula for $p^{ou,(A)}_{ed}(n)$ for $n$ even and odd. The ratio follows because $p^{ed,(A)}_{ou}(n)\sim X_n/(4\sqrt2\,n^{1/2})$, as shown in the proof of \cite[Proposition~10.5]{AKMS} from \cite[(1.7)]{BCN}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asym}, second part]
+Deleting a part $1$ is a bijection from the partitions in $P^{eu}_{od}(n)$ that contain $1$ onto $Q^{eu,(BW)}_{od}(n-1)$, and Convention (A) removes from $Q^{eu,(BW)}_{od}(n)$ the partitions into even parts. With the formula for $\sum p^{eu}_{od}(n)q^n$ in \cite[Section~4.3]{BCN} this gives
+\[
+Q(q):=\sum_{n\ge0}q^{eu,(A)}_{od}(n)q^n=\frac{2-\sigma(-q)+(-q;-q)_\infty}{2(1+q)(q^2;q^2)_\infty}-\frac{1}{(q^2;q^2)_\infty}=\frac{H(q)}{(q^2;q^2)_\infty},
+\]
+where
+\[
+H(q)=\frac{-\sigma(-q)-2q+(-q;-q)_\infty}{2(1+q)},
+\]
+which we also checked for $n\le120$. Both $(q;q)_\infty$ and $(-q;-q)_\infty$ are exponentially small in $R_\Delta$ \cite[Lemma~2.2, Section~4.3]{BCN}, and $H(-q)=(-\sigma(q)+2q+(q;q)_\infty)/(2(1-q))$. Lemma~\ref{lem:sigma} therefore gives
+\[
+H(e^{-z})=2z+8z^2+O(z^3),\qquad H(-e^{-z})=-2z+8z^2+O(z^3);
+\]
+for the second, the numerator is $-4z^2+18z^3+O(z^4)$ and $2(1-q)=2z-z^2+O(z^3)$. Since $(q^2;q^2)_\infty$ is even in $q$, $Q_0(q^2)=\frac{H(q)+H(-q)}{2(q^2;q^2)_\infty}$ and $qQ_1(q^2)=\frac{H(q)-H(-q)}{2(q^2;q^2)_\infty}$, and $1/(q^2;q^2)_\infty\sim\sqrt{z/\pi}\,e^{\pi^2/(12z)}$ \cite[(4.1)]{BCN}. With $u=2z$,
+\[
+Q_0(e^{-u})\sim\sqrt{\tfrac2\pi}\,u^{5/2}e^{\pi^2/(6u)},\qquad Q_1(e^{-u})\sim\tfrac1{\sqrt{2\pi}}\,u^{3/2}e^{\pi^2/(6u)},
+\]
+uniformly in $R_\Delta$, which also gives the required bounds. By Lemma~\ref{lem:plus2} and Ingham's theorem (with $\gamma=\pi^2/6$ and $(\lambda,\beta)=(\sqrt{2/\pi},5/2)$, respectively $(1/\sqrt{2\pi},3/2)$) we obtain the formulas for $q^{eu,(A)}_{od}(n)$. Finally, a partition in $P^{od}_{eu}(n)$ containing a part $1$ has no even parts, so $p^{od}_{eu}(n)-q^{od}_{eu}(n)$ is at most the number of partitions of $n$ into distinct odd parts, which is $O(e^{\pi\sqrt{n/6}})$. Hence $q^{od}_{eu}(n)\sim p^{od}_{eu}(n)\sim X_n/(4\sqrt2\,3^{1/4}n^{3/4})$ by \cite[(1.2)]{BCN}, and the ratios follow.
+\end{proof}
+
+\begin{remark}
+The constants in Theorem~\ref{thm:asym} agree with least-squares fits to the exact values for $10^4\le n\le4\cdot10^4$, to four or five digits. The slow convergence of the first ratio comes from $p^{ed,(A)}_{ou}(n)$, whose relative error term is of order $n^{-1/4}$ (it comes from the term $f(-q)$ in \cite[Section~4.7]{BCN}); a fit gives $p^{ed,(A)}_{ou}(n)\,4\sqrt2\,n^{1/2}/X_n\approx1+0.54\,n^{-1/4}$.
+\end{remark}
+
+\section{Remarks}\label{sec:rem}
+
+\begin{remark}[The map on partitions]
+Translated through Lemma~\ref{lem:model}, cases (I) and (II) keep the halved sequence $\mu$ and move the boundary between the two parities: the last $2r$ entries become the odd parts $2\mu_i+1$ and the others the even parts $2\mu_i$. In case (IV) the first entry of the halved sequence is first increased by $\cl{h/2}$, and the boundary moves in the same way. Cases (III) and (V) produce partitions into even parts with at least one part equal to $2$. Table~\ref{tab:12} lists the map for $n=12$. Examples of the two remaining cases are $(7,7,4,2)\mapsto(6,6,5,3)$ (case (II), $n=20$) and $(5,5,5,3)\mapsto(4,4,4,2,2,2)$ (case (V), $n=18$).
+\end{remark}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llclll}
+\toprule
+$\lambda\in\Qoe(12)$ & $(\mu,r)$ & case & $(\kappa,t)$ & image in $\Qeo(12)$\\
+\midrule
+$(12)$ & $((6),0)$ & I & $((6),0)$ & $(12)$\\
+$(10,2)$ & $((5,1),0)$ & I & $((5,1),0)$ & $(10,2)$\\
+$(9,3)$ & $((4,1),1)$ & I & $((4,1),1)$ & $(9,3)$\\
+$(8,4)$ & $((4,2),0)$ & I & $((4,2),0)$ & $(8,4)$\\
+$(7,5)$ & $((3,2),1)$ & I & $((3,2),1)$ & $(7,5)$\\
+$(7,3,2)$ & $((3,1,1),1)$ & IV & $((4,1,1),0)$ & $(8,2,2)$\\
+$(6,4,2)$ & $((3,2,1),0)$ & I & $((3,2,1),0)$ & $(6,4,2)$\\
+$(5,5,2)$ & $((2,2,1),1)$ & III & $((2,2,1,1),0)$ & $(4,4,2,2)$\\
+$(3,3,3,3)$ & $((1,1,1,1),2)$ & IV & $((3,1,1,1),0)$ & $(6,2,2,2)$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The injection for $n=12$. Here $\qoe(12)=9$ and $\qeo(12)=13$; the four partitions not in the image are $(6,6)$, $(4,4,4)$, $(4,2,2,2,2)$ and $(2,2,2,2,2,2)$.}\label{tab:12}
+\end{table}
+
+\begin{remark}[Size of the difference]
+By Lemma~\ref{lem:miss}, for $m\ge 4$ the difference $\qeo(2m)-\qoe(2m)$ is at least $1+N(m)$, where $N(m)$ is the number of partitions of $m$ into parts $\ge2$ whose largest part is repeated. Removing one unit from the largest part is a bijection from the partitions of $m$ into parts $\ge2$ whose largest part is not repeated onto the partitions of $m-1$ into parts $\ge2$ (for $m\ge3$), so $N(m)=p(m)-2p(m-1)+p(m-2)$, where $p$ is the partition function. This is unbounded: for any $c\ge2$, $N(m)$ is at least the number of partitions of $m-2c$ into parts of size between $2$ and $c$. The true difference is larger; for $n=12,20,40,60$ it is $4,17,311,3070$.
+\end{remark}
+
+\begin{remark}[Computer checks]\label{rem:check}
+\emph{Theorem~\ref{thm:main}.} The map $\Phi$ of Definition~\ref{def:phi} was implemented and checked exhaustively for all $m\le46$ (even $n\le92$; $|\cS(46)|=50932$): every output lies in $\cT(m)$, no two inputs have the same output, and $((1^m),0)$ is missed for $m\ne 0,1,3$. Independently of the model, for even $n\le52$ the sets $\Qoe(n)$ and $\Qeo(n)$ were generated directly from their definitions by filtering all partitions of $n$, and the induced map $\Qoe(n)\to\Qeo(n)$ was checked to be injective. This check is not needed for the proof.
+
+\emph{Theorem~\ref{thm:103}.} The proof uses exact values of $q^{od}_{eu}(n)$ and $q^{eu,(A)}_{od}(n)$ for even $n\le5008$, of $p^{ed}_{ou}(n)$ and $p^{ou}_{ed}(n)$ for $n\le1041$, and of the two ratios in \eqref{eq:ratios}. All four counting sequences were computed for $n\le10^4$ in exact integer arithmetic by a recurrence that adds part sizes one at a time in decreasing order, keeping track of whether a part of the lower class has been used. The program was validated against a direct enumeration of all partitions for $n\le34$, and its values agree with those listed in \cite{AKMS}. For $n\le10^4$ we also checked the bounds of Lemmas~\ref{lem:A}, \ref{lem:C} and \ref{lem:D} and the inequalities (LC1) and (LC2). \emph{Theorem~\ref{thm:bw}.} Lemmas~\ref{lem:andrews} and~\ref{lem:gauss}, the formulas for $s_i$ and $t_i$, Lemma~\ref{lem:four} for $13\le M\le30$, and the inequalities $p^{od}_{eu}(n)\le q(n)\le p^{ou}_{ed}(n)$ were checked for $n\le4000$, with $p^{od}_{eu}$ and $p^{ou}_{ed}$ computed by the same recurrence. \emph{Theorem~\ref{thm:bw9}.} Lemmas~\ref{lem:oueu} and~\ref{lem:C}, both inequalities of the theorem, Lemma~\ref{lem:lattice} for $X\le8000$ and Lemma~\ref{lem:four2} for $52\le M\le4000$ were checked by computer. \emph{Theorem~\ref{thm:asym}.} The generating function identities in Section~\ref{sec:asym} were checked against the exact counts for $n\le120$, the expansions of Lemma~\ref{lem:sigma} were computed with SymPy and checked numerically as stated there, and the asymptotic formulas were compared with exact values up to $n=4\cdot10^4$. The code is available at \url{https://github.com/nadeaujonny/partitions-parity-bias}.
+\end{remark}
+
+\begin{remark}[The remaining statement]\label{rem:open}
+The second sentence of \cite[Conjecture~10.1]{AKMS} asserts that in Convention (A), $\qoe(n)>\qeo(n)$ for all odd $n>15$. We confirmed it for odd $n\le10^4$. The ratio of the two sides grows slowly (about $1.2$ at $n=17$, $1.4$ at $n=101$, $1.6$ at $n=201$), and the inequality fails at $n=15$, so neither a simple injection nor bounds as crude as those of Section~\ref{sec:103} seem to suffice. A proof by generating functions has been announced in \cite{T2}.
+\end{remark}
+
+\begin{remark}[Structure behind the construction]
+For a non-strict partition $\mu$ with $\ell$ parts, the admissible $r$ in $\cS$ are $\cl{h/2}\le r\le\fl{\ell/2}$ and the admissible $t$ in $\cT$ are $0\le t\le\fl{(\tau-1)/2}$. These two intervals have the same number of elements unless $\ell$ and $\tau$ are both even, when the first has one more. Case (IV) matches the two intervals in order, paying for the shift by enlarging the first part; this uses precisely the targets $(\kappa,t)$ with $\kappa_1-\kappa_2\ge\cl{h(\kappa)/2}$. The leftover inputs, cases (III) and (V), are sent to targets with $\kappa_1=\kappa_2$.
+\end{remark}
+
+\subsection*{Use of AI}
+The injection, the bounds, the proofs and the verification code in this note were produced with Claude (Anthropic), working at the author's direction. The author takes responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{AKMS} A.~M.~Alanazi, G.~Kalita, P.~J.~Mahanta and M.~P.~Saikia, \emph{Inequalities and parity biases involving partitions with parts separated by parity}, preprint, arXiv:2611.38934 (2026).
+\bibitem{And18} G.~E.~Andrews, \emph{Integer partitions with even parts below odd parts and the mock theta functions}, Ann. Comb. \textbf{22} (2018), 433--445.
+\bibitem{And19} G.~E.~Andrews, \emph{Partitions with parts separated by parity}, Ann. Comb. \textbf{23} (2019), 241--248.
+\bibitem{BW25} C.~Ballantine and A.~Welch, \emph{Combinatorial proofs of inequalities involving the number of partitions with parts separated by parity}, Ramanujan J. \textbf{67} (2025), Paper No.~59.
+\bibitem{DP} S.~DeSalvo and I.~Pak, \emph{Log-concavity of the partition function}, Ramanujan J. \textbf{38} (2015), 61--73.
+\bibitem{DJ} J.~J.~W.~Dong and K.~Q.~Ji, \emph{Higher order Tur\'an inequalities for the distinct partition function}, preprint, arXiv:2303.05243 (2023).
+\bibitem{ADH} G.~E.~Andrews, F.~J.~Dyson and D.~Hickerson, \emph{Partitions and indefinite quadratic forms}, Invent. Math. \textbf{91} (1988), 391--407.
+\bibitem{BJSM} K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{On a Tauberian theorem of Ingham and Euler--Maclaurin summation}, Ramanujan J. \textbf{61} (2023), 55--86.
+\bibitem{S} \texttt{FlareZ123/sniper}, directory \texttt{problems/nonunitary-partition-parity-bias}, files \texttt{odd-factor-and-asymptotic-agent3.md}, \texttt{quantitative-conj103-review-agent26.md} and \texttt{independent-b-and-asymptotic-agent37.md}, GitHub, 3 December 2026.
+\bibitem{BCN} K.~Bringmann, W.~Craig and C.~Nazaroglu, \emph{On the asymptotic behavior for partitions separated by parity}, Electron. J. Combin. \textbf{32} (2025), no.~1, Paper No.~1.2.
+\bibitem{Pak} I.~Pak, \emph{Partition bijections, a survey}, Ramanujan J. \textbf{12} (2006), 5--75.
+\bibitem{FX} Y.~Fan and E.~X.~W.~Xia, \emph{A combinatorial proof of an inequality on some partitions separated by parity}, Discrete Math. \textbf{349} (2026), Paper No.~115281.
+\bibitem{J} \texttt{vexpaer/justsomepaper}, manuscript and code for the second part of \cite[Conjecture~10.3]{AKMS}, GitHub commit \texttt{d77fbcd}, 1 December 2026.
+\bibitem{T1} \texttt{the-omega-institute/trureturing}, issue \#37991, \emph{Alanazi et al.\ Conjecture~10.1, even Convention BW clause}, GitHub, opened 1 December 2026.
+\bibitem{T2} \texttt{the-omega-institute/trureturing}, issue \#38035, \emph{Alanazi et al.\ Conjecture~10.1, odd Convention A clause}, GitHub, opened 1 December 2026.
+\bibitem{T3} \texttt{the-omega-institute/trureturing}, issue \#38039, \emph{Alanazi et al.\ Conjecture~10.3, even Convention A factor-five bound}, GitHub, opened 2 December 2026.
+\end{thebibliography}
+
+\end{document}

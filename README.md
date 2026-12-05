@@ -1,0 +1,27 @@
+# Inequalities and asymptotics for partitions with parts separated by parity
+
+Note: `parity-bias.pdf` (14 pages), source `parity-bias.tex`. Responds to Alanazi, Kalita, Mahanta and Saikia, arXiv:2611.38934.
+
+Results
+1. Thm 1.1 (Conj. 10.1, first part): in Convention (BW), q^eu_od(n) > q^ou_ed(n) for every even n >= 4 except n = 6. Explicit injection.
+2. Thm 1.2 (Conj. 10.3, both parts): q^od_eu(n) > 5 q^eu_od(n) for even n >= 2 (Convention A); p^ed_ou(n) > 2 p^ou_ed(n) exactly for n = 23 and n >= 25 (BW).
+3. Thm 1.3: p^od_eu(n) < p^ou_ed(n) for all n >= 5 (inequality (8) of the BCN chain; Ballantine-Welch asked for a combinatorial proof).
+4. Thm 1.4: p^ou_eu(n) < p^ed_ou(n) for all n >= 5 (inequality (9) of the chain).
+5. Thm 1.5 (Remark 10.6 of the paper): precise asymptotics of the two Convention (A) ratios of their Prop. 10.5:
+   p^ed_ou / p^ou_ed ~ (sqrt2 3^(3/4)/pi) n^(3/4);  q^od_eu / q^eu_od ~ (3^(3/4)/(2 sqrt2 pi)) n^(3/4) (n odd), (3^(5/4)/(4 sqrt2 pi^2)) n^(5/4) (n even).
+   Proof: Ingham's Tauberian theorem (BCN / Bringmann-Jennings-Shaffer-Mahlburg) + expansions of Ramanujan's sigma(q) at q = +-1.
+
+Priority: Thms 1.1-1.2 and the second ratio of Thm 1.5 were also obtained (earlier or at about the same time) in public GitHub
+AI-pipeline projects; see "Independent work" in the note. Thms 1.3-1.4 not found elsewhere as of 2026-12-04.
+
+Files
+- `phi.py`, `orig_check.py`, `verify_m46.txt`: the injection of Thm 1.1 and its checks.
+- `c103.py`: exact counts by recurrence (all families), brute-force validation, Thm 1.2 bounds. Log `verify_c103_n10000.txt`.
+- `conj.py`: confirms the conjectured statements for n <= 10000.
+- `thm8.py`, `thm9.py`: Thms 1.3, 1.4 (logs `verify_thm8_n4000.txt`, `verify_thm9_n4000.txt`); `audit_brute.py`: independent recount.
+- Thm 1.5: `S_em.py`, `sigma_em.py` (exact Euler-Maclaurin expansions of S and sigma, SymPy; log `verify_asym_expansions.txt`),
+  `sig_check.py` (400-digit check of sigma(-e^-z)), `gf_check_qeuA.py` (generating function identity, n <= 120),
+  `asym_fit.py`, `fit_ed.py` (fits up to n = 40000), `ratios_check.py` (log `verify_asym_ratios.txt`).
+
+Status (2026-12-05): posted; written and checked by computer (plus one self-audit of Thms 1.3-1.4), not yet refereed. Corrections welcome as issues.
+The proofs and code were produced with Claude (Anthropic) at Jonny Nadeau's direction.
