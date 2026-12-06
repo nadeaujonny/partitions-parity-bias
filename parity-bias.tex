@@ -24,7 +24,7 @@
 \author{Jonathan Nadeau}
 \address{Torrance, California, USA}
 \email{nadeau.jonny@gmail.com}
-\date{December 5, 2026}
+\date{December 5, 2026; revised December 6, 2026}
 
 \begin{document}
 
@@ -71,7 +71,7 @@ Our third result concerns the chain of inequalities found by Bringmann, Craig an
 Let $q(n)$ be the number of partitions of $n$ into odd parts. Then $p^{od}_{eu}(n)\le q(n)$ for every odd $n\ge1$ and every even $n\ge30$. Consequently $p^{od}_{eu}(n)<p^{ou}_{ed}(n)$ for all $n\ge5$.
 \end{theorem}
 
-The proof (Section~\ref{sec:bw}) compares a formula of Andrews for $p^{od}_{eu}(n)$ as a sum of values $p((n-k^2)/2)$ over squares $k^2$ with Gauss's formula for $q(n)$ as a sum of values $p((n-T_k)/2)$ over triangular numbers $T_k$. Apart from Gauss's identity and one inequality between four values of $p$, every step is an explicit injection.
+The proof (Section~\ref{sec:bw}) compares a formula of Andrews for $p^{od}_{eu}(n)$ as a sum of values $p((n-k^2)/2)$ over squares $k^2$ with Gauss's formula for $q(n)$ as a sum of values $p((n-T_k)/2)$ over triangular numbers $T_k$. Gauss's identity has a bijective proof (Vandervelde \cite{V} for balanced partitions, completed by Fu and Tang \cite{FT}; see Lemma~\ref{lem:gauss}), so apart from one inequality between four values of $p$ every step is an explicit bijection or injection.
 
 The same method handles the last open inequality of the chain.
 
@@ -321,7 +321,7 @@ For every $n\ge0$, \ $q(n)=\sum_{k\ge0,\ T_k\equiv n\ (2)}p\bigl((n-T_k)/2\bigr)
 \end{lemma}
 
 \begin{proof}
-This is the coefficient of $x^n$ in Gauss's identity $\sum_{k\ge0}x^{T_k}=(x^2;x^2)_\infty/(x;x^2)_\infty$, divided by $(x^2;x^2)_\infty$. Gauss's identity is classical; Pak \cite[5.5.1--5.5.3]{Pak} indicates an involutive proof, obtained by modifying an involution going back to Andrews. We do not know a direct bijection of the form needed here.
+This is the coefficient of $x^n$ in Gauss's identity $\sum_{k\ge0}x^{T_k}=(x^2;x^2)_\infty/(x;x^2)_\infty$, divided by $(x^2;x^2)_\infty$. Gauss's identity is classical; Pak \cite[5.5.1--5.5.3]{Pak} indicates an involutive proof, obtained by modifying an involution going back to Andrews. A direct bijection of exactly the form needed here is also known. Vandervelde \cite{V} showed that the partitions of $n$ into distinct parts are equinumerous with the partitions of $n$ into even parts together with exactly one triangular part, and gave a bijection for the partitions of BG-rank (his ``characteristic'') $0$. Fu and Tang \cite[Lemma~3.1, Theorems~2.5 and~3.5]{FT} extended it to every BG-rank $j\in\mathbb Z$: reading the shifted diagram of a strict partition by columns and splitting off a staircase gives an explicit bijection between the strict partitions of $n$ with BG-rank $j$ and the partitions of $(n-j(2j-1))/2$. As $j$ runs over $\mathbb Z$, $j(2j-1)$ runs over the triangular numbers $T_k$, $k\ge0$, once each, which gives the lemma with $q(n)$ counting strict partitions; Glaisher's bijection then passes to partitions into odd parts. We implemented the composite map and checked that it is a bijection for $n\le60$ (Remark~\ref{rem:check}).
 \end{proof}
 
 \begin{lemma}\label{lem:four}
@@ -487,7 +487,7 @@ By Lemma~\ref{lem:miss}, for $m\ge 4$ the difference $\qeo(2m)-\qoe(2m)$ is at l
 \begin{remark}[Computer checks]\label{rem:check}
 \emph{Theorem~\ref{thm:main}.} The map $\Phi$ of Definition~\ref{def:phi} was implemented and checked exhaustively for all $m\le46$ (even $n\le92$; $|\cS(46)|=50932$): every output lies in $\cT(m)$, no two inputs have the same output, and $((1^m),0)$ is missed for $m\ne 0,1,3$. Independently of the model, for even $n\le52$ the sets $\Qoe(n)$ and $\Qeo(n)$ were generated directly from their definitions by filtering all partitions of $n$, and the induced map $\Qoe(n)\to\Qeo(n)$ was checked to be injective. This check is not needed for the proof.
 
-\emph{Theorem~\ref{thm:103}.} The proof uses exact values of $q^{od}_{eu}(n)$ and $q^{eu,(A)}_{od}(n)$ for even $n\le5008$, of $p^{ed}_{ou}(n)$ and $p^{ou}_{ed}(n)$ for $n\le1041$, and of the two ratios in \eqref{eq:ratios}. All four counting sequences were computed for $n\le10^4$ in exact integer arithmetic by a recurrence that adds part sizes one at a time in decreasing order, keeping track of whether a part of the lower class has been used. The program was validated against a direct enumeration of all partitions for $n\le34$, and its values agree with those listed in \cite{AKMS}. For $n\le10^4$ we also checked the bounds of Lemmas~\ref{lem:A}, \ref{lem:C} and \ref{lem:D} and the inequalities (LC1) and (LC2). \emph{Theorem~\ref{thm:bw}.} Lemmas~\ref{lem:andrews} and~\ref{lem:gauss}, the formulas for $s_i$ and $t_i$, Lemma~\ref{lem:four} for $13\le M\le30$, and the inequalities $p^{od}_{eu}(n)\le q(n)\le p^{ou}_{ed}(n)$ were checked for $n\le4000$, with $p^{od}_{eu}$ and $p^{ou}_{ed}$ computed by the same recurrence. \emph{Theorem~\ref{thm:bw9}.} Lemmas~\ref{lem:oueu} and~\ref{lem:C}, both inequalities of the theorem, Lemma~\ref{lem:lattice} for $X\le8000$ and Lemma~\ref{lem:four2} for $52\le M\le4000$ were checked by computer. \emph{Theorem~\ref{thm:asym}.} The generating function identities in Section~\ref{sec:asym} were checked against the exact counts for $n\le120$, the expansions of Lemma~\ref{lem:sigma} were computed with SymPy and checked numerically as stated there, and the asymptotic formulas were compared with exact values up to $n=4\cdot10^4$. The code is available at \url{https://github.com/nadeaujonny/partitions-parity-bias}.
+\emph{Theorem~\ref{thm:103}.} The proof uses exact values of $q^{od}_{eu}(n)$ and $q^{eu,(A)}_{od}(n)$ for even $n\le5008$, of $p^{ed}_{ou}(n)$ and $p^{ou}_{ed}(n)$ for $n\le1041$, and of the two ratios in \eqref{eq:ratios}. All four counting sequences were computed for $n\le10^4$ in exact integer arithmetic by a recurrence that adds part sizes one at a time in decreasing order, keeping track of whether a part of the lower class has been used. The program was validated against a direct enumeration of all partitions for $n\le34$, and its values agree with those listed in \cite{AKMS}. For $n\le10^4$ we also checked the bounds of Lemmas~\ref{lem:A}, \ref{lem:C} and \ref{lem:D} and the inequalities (LC1) and (LC2). \emph{Theorem~\ref{thm:bw}.} The Vandervelde--Fu--Tang bijection behind Lemma~\ref{lem:gauss} was implemented and checked to be a bijection onto the pairs $(k,\mu)$ with $T_k+2|\mu|=n$ for all $n\le60$ (\texttt{ft\_bijection.py}). Lemmas~\ref{lem:andrews} and~\ref{lem:gauss}, the formulas for $s_i$ and $t_i$, Lemma~\ref{lem:four} for $13\le M\le30$, and the inequalities $p^{od}_{eu}(n)\le q(n)\le p^{ou}_{ed}(n)$ were checked for $n\le4000$, with $p^{od}_{eu}$ and $p^{ou}_{ed}$ computed by the same recurrence. \emph{Theorem~\ref{thm:bw9}.} Lemmas~\ref{lem:oueu} and~\ref{lem:C}, both inequalities of the theorem, Lemma~\ref{lem:lattice} for $X\le8000$ and Lemma~\ref{lem:four2} for $52\le M\le4000$ were checked by computer. \emph{Theorem~\ref{thm:asym}.} The generating function identities in Section~\ref{sec:asym} were checked against the exact counts for $n\le120$, the expansions of Lemma~\ref{lem:sigma} were computed with SymPy and checked numerically as stated there, and the asymptotic formulas were compared with exact values up to $n=4\cdot10^4$. The code is available at \url{https://github.com/nadeaujonny/partitions-parity-bias}.
 \end{remark}
 
 \begin{remark}[The remaining statement]\label{rem:open}
@@ -513,6 +513,8 @@ The injection, the bounds, the proofs and the verification code in this note wer
 \bibitem{S} \texttt{FlareZ123/sniper}, directory \texttt{problems/nonunitary-partition-parity-bias}, files \texttt{odd-factor-and-asymptotic-agent3.md}, \texttt{quantitative-conj103-review-agent26.md} and \texttt{independent-b-and-asymptotic-agent37.md}, GitHub, 3 December 2026.
 \bibitem{BCN} K.~Bringmann, W.~Craig and C.~Nazaroglu, \emph{On the asymptotic behavior for partitions separated by parity}, Electron. J. Combin. \textbf{32} (2025), no.~1, Paper No.~1.2.
 \bibitem{Pak} I.~Pak, \emph{Partition bijections, a survey}, Ramanujan J. \textbf{12} (2006), 5--75.
+\bibitem{V} S.~Vandervelde, \emph{Balanced partitions}, Ramanujan J. \textbf{23} (2010), 297--306.
+\bibitem{FT} S.~Fu and D.~Tang, \emph{On certain unimodal sequences and strict partitions}, preprint, arXiv:1803.06806 (2018).
 \bibitem{FX} Y.~Fan and E.~X.~W.~Xia, \emph{A combinatorial proof of an inequality on some partitions separated by parity}, Discrete Math. \textbf{349} (2026), Paper No.~115281.
 \bibitem{J} \texttt{vexpaer/justsomepaper}, manuscript and code for the second part of \cite[Conjecture~10.3]{AKMS}, GitHub commit \texttt{d77fbcd}, 1 December 2026.
 \bibitem{T1} \texttt{the-omega-institute/trureturing}, issue \#37991, \emph{Alanazi et al.\ Conjecture~10.1, even Convention BW clause}, GitHub, opened 1 December 2026.

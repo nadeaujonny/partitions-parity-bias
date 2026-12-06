@@ -19,9 +19,12 @@ Files
 - `c103.py`: exact counts by recurrence (all families), brute-force validation, Thm 1.2 bounds. Log `verify_c103_n10000.txt`.
 - `conj.py`: confirms the conjectured statements for n <= 10000.
 - `thm8.py`, `thm9.py`: Thms 1.3, 1.4 (logs `verify_thm8_n4000.txt`, `verify_thm9_n4000.txt`); `audit_brute.py`: independent recount.
+- `ft_bijection.py`: the Vandervelde / Fu-Tang bijection behind Gauss's identity q(n) = sum_k p((n - T_k)/2) (Lemma 5.2), checked to be a bijection for n <= 60 (log `verify_n60.txt`).
 - Thm 1.5: `S_em.py`, `sigma_em.py` (exact Euler-Maclaurin expansions of S and sigma, SymPy; log `verify_asym_expansions.txt`),
   `sig_check.py` (400-digit check of sigma(-e^-z)), `gf_check_qeuA.py` (generating function identity, n <= 120),
   `asym_fit.py`, `fit_ed.py` (fits up to n = 40000), `ratios_check.py` (log `verify_asym_ratios.txt`).
 
 Status (2026-12-05): posted; written and checked by computer (plus one self-audit of Thms 1.3-1.4), not yet refereed. Corrections welcome as issues.
 The proofs and code were produced with Claude (Anthropic) at Jonny Nadeau's direction.
+
+Revision 2026-12-06: Lemma 5.2 (Gauss's identity) now cites the known direct bijection (S. Vandervelde, Ramanujan J. 23 (2010); S. Fu and D. Tang, arXiv:1803.06806), which the first version said we did not know. With it, the proofs of Theorems 1.3 and 1.4 are combinatorial apart from one inequality between four values of p and, for 1.4, a lattice-point count. The map is implemented in `ft_bijection.py`.

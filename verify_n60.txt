@@ -1,0 +1,2 @@
+60 10880 ok
+bijection verified for all n <= 60
