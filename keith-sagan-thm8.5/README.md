@@ -54,6 +54,8 @@ So a bijection Θ for (k, m−1) extends to (k, m) via Θ(wH) = H·Θ(w), and wh
 
 (the sizes agree automatically). For k = 1, path reversal (read backwards, swap U and D) does this. For k ≥ 2 it covers 65–85% of the paths (checked for n ≤ 15), so the reduced problem is still open.
 
+**5d. A path model for the near-hook shapes.** Read an SYT of shape (a, b, 1^t) as a word: row 1 → U, row 2 → D, column-1 cells below row 2 → H. This is a bijection onto words with a U's, b D's and t H's in which U's never fall behind D's and no H comes before the first D (the cell (3,1) must exceed (2,1)). Checked for a ≤ 7, t ≤ 6. So the target of Theorem 8.5 is {Motzkin paths with k U-steps and no H before the first D} ⊔ {the same with k+1 U-steps and m−2 H's}, and the source is {μ ≡ μ_min}. Both are conditions on prefixes, which may be a better setting for the missing bijection than tails. (The two sets overlap in only about half their elements, so the identity map doesn't come close.)
+
 **6. Obstruction for k ≥ 3.** The target set depends on δ only through the length of its last descent, but the source set doesn't. For k = 3 no assignment of Dyck words to last-descent classes makes the sizes match (exhaustive check, m = 3..6); for example, every source class already has more elements than the target class for UUUDDD. So for k ≥ 3, Θ must split the paths with a given Dyck word across several target Dyck words. Nor can Θ keep the gap vector up to reversal, as it does for k = 2: for k = 3, 4, 5 the number of Dyck words δ with (δ, g) in the source differs from the number of δ′ with (δ′, reverse of g) in the target for many g. The same holds with the U/H word of the reversed path fixed.
 
 ## What did not work (so it isn't tried again)
