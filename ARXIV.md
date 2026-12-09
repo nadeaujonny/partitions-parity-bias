@@ -13,7 +13,7 @@ This is ready for Jonny to submit if he decides to. Nothing has been submitted.
 - **Authors:** Jonathan Nadeau
 - **Primary category:** math.CO. Optional cross-list: math.NT.
 - **MSC classes:** 05A17, 05A19, 05A20, 11P81
-- **Comments:** 17 pages, 1 table. The proofs and verification code were produced with Claude (Anthropic) at the author's direction (see "Use of AI"). Code: https://github.com/nadeaujonny/partitions-parity-bias
+- **Comments:** 18 pages, 2 tables. The proofs and verification code were produced with Claude (Anthropic) at the author's direction (see "Use of AI"). Code: https://github.com/nadeaujonny/partitions-parity-bias
 - **Abstract:** plain text, under the 1,920-character limit. Paste it as is:
 
 ```

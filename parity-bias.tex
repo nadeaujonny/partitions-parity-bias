@@ -576,6 +576,26 @@ For $B_2(n)$ and $(n)$, the images of (B1) have $(s,t)=(3,1)$ and those of (B2) 
 For $n=23$ the partition $(7,5,5,4,2)$ satisfies Lemma~\ref{lem:nonimage}(iii) and is not an image of $\Psi$. Only $B_4(23)$ produces images with five parts, and $B_4(23)$ corresponds to $\sigma\in\{(2),(1,1)\}$, both handled by (R0). Hence $\qeo(n)<q^{ou,(A)}_{ed}(n)$ for all odd $n\ge17$.
 \end{proof}
 
+\begin{example}
+For $n=21$ the set $B(21)$ has seven elements. Their images under $\varphi$ consist of odd parts only, and $\Psi$ sends them to partitions with an even part outside $\varphi(\Qeo(21))$:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+$\lambda\in B(21)$ & $\varphi(\lambda)$ & rule & $\Psi(\lambda)$\\
+\midrule
+$(21)$ & $(21)$ & $(n)$, $n\equiv1\ (4)$ & $(11,10)$\\
+$(14,4,3)$ & $(15,3,3)$ & (B1) & $(13,3,3,2)$\\
+$(10,8,3)$ & $(11,7,3)$ & (B1) & $(7,5,5,4)$\\
+$(10,6,5)$ & $(11,5,5)$ & (B1) & $(9,5,5,2)$\\
+$(12,6,3)$ & $(13,5,3)$ & (B2) & $(9,6,4,2)$\\
+$(8,8,5)$ & $(9,7,5)$ & (B3) & $(9,8,4)$\\
+$(6,4,4,4,3)$ & $(7,5,3,3,3)$ & (R0), $c=2$ & $(7,3,3,3,3,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The partition $(11,8,2)$ is a mixed partition outside the image of the combined map, so $q^{ou,(A)}_{ed}(21)=20>17=\qeo(21)$.
+\end{example}
+
 \begin{remark}
 The rules were found from generating functions. With $Q=q^2$, the parametrizations above give $\sum_n|B_{2c}(n)|q^n=q^{8c+3}/(Q;Q)_{2c+1}$. The mixed partitions with $2c+2$ parts that Lemma~\ref{lem:nonimage}(ii) excludes from the image form $c+1$ shifted copies of the set $Y_c$ of partitions into parts at most $2c+2$ with no part $c+1$, one copy for each odd $t$. Since $(Q;Q)_{2c+1}^{-1}=(1+Q^{c+1})\sum_N|Y_c(N)|Q^N$, rule (R0) handles the first summand and rules (R1)--(R3) the second. For $c=1$ the copy with $t=1$ matches the case of even $y$ exactly. The map $\Psi$, and the injectivity of the combined map, were also checked by computer for all odd $17\le n\le121$ (\texttt{akms-10.1-odd/check\_all.py}).
 \end{remark}

@@ -1,6 +1,6 @@
 # Inequalities and asymptotics for partitions with parts separated by parity
 
-Note: `parity-bias.pdf` (17 pages), source `parity-bias.tex`. Responds to Alanazi, Kalita, Mahanta and Saikia, arXiv:2611.38934.
+Note: `parity-bias.pdf` (18 pages), source `parity-bias.tex`. Responds to Alanazi, Kalita, Mahanta and Saikia, arXiv:2611.38934.
 
 Results
 1. Thm 1.1 (Conj. 10.1, first part): in Convention (BW), q^eu_od(n) > q^ou_ed(n) for every even n >= 4 except n = 6. Explicit injection.
