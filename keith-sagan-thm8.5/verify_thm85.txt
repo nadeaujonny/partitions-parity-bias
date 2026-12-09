@@ -1,3 +1,4 @@
 checks 1-3 (all Motzkin paths, n <= 13): OK
 check 4 (hook-length formula, 439 pairs (n,k), n <= 40): OK
 check 5 (k = 1 bijection, m <= 15): OK
+check 6 (k = 2 bijection, 2 <= m <= 12): OK

@@ -1,6 +1,6 @@
 # Toward a bijective proof of Keith–Sagan Theorem 8.5 (work in progress)
 
-Status 2026-12-09: **partial results. The full bijection is still open.** Everything below is checked by `check_thm85.py` (log: `verify_thm85.txt`).
+Status 2026-12-09: **partial results (reduction; k ≤ 2; an obstruction for k ≥ 3). The full bijection is still open.** Everything below is checked by `check_thm85.py` (log: `verify_thm85.txt`).
 
 ## The problem
 
@@ -38,7 +38,11 @@ So Theorem 8.5 says: among Motzkin paths of length n with k up-steps, A of them 
 
 Then KS′ ∘ Θ ∘ KS⁻¹ is the bijection Keith and Sagan ask for. Checked: both sets have the same size for every n ≤ 13 and k.
 
-**5. The case k = 1.** Paths are H^a U H^b D H^c. The μ-class is a ≥ 1, and the map (a, b, c) ↦ (b, c, a), with the single exception (1, m−1, 0) ↦ (m, 0, 0), is a bijection onto the tail-type-A paths (checked for m ≤ 15).
+**5. Small k.** Keith and Sagan note that k = 1, 2 are not hard via conjugation of tableaux. In this path model they look like this. Write a path as its Dyck word δ plus its gap vector g = (g0, …, g_2k), where g_i is the number of H's after the i-th U/D step (g0 = before the first).
+- k = 1: paths are H^a U H^b D H^c. The μ-class is a ≥ 1, and (a, b, c) ↦ (b, c, a), with the single exception (1, m−1, 0) ↦ (m, 0, 0), is a bijection onto the tail-type-A paths (checked for m ≤ 15).
+- k = 2, m ≥ 2: Θ(δ, g) = (δ̄, reverse of g), where δ̄ is the other Dyck word (UUDD ↔ UDUD). *Proof:* here μ = max(0, 1 − g0, 2 − c), with c the number of H's before the second U, so μ is even iff c = 0, or (g0 ≥ 1 and c ≥ 2). For δ = UUDD, c = g0 + g1; for δ = UDUD, c = g0 + g1 + g2. The tail of δ̄ is gaps 3–4 (for UDUD) or 2–4 (for UUDD). After reversal these are exactly the gaps that make up c, and the tail-type-A condition (tail H-sum 0, or last gap ≥ 1 and tail sum ≥ 2) becomes the condition above. Θ is an involution on all paths, so it is a bijection. For m = 0, 1 the two sets are equal. (Checked for m ≤ 12.)
+
+**6. Obstruction for k ≥ 3.** The target set depends on δ only through the length of its last descent, but the source set doesn't. For k = 3 no assignment of Dyck words to last-descent classes makes the sizes match (exhaustive check, m = 3..6); for example, every source class already has more elements than the target class for UUUDDD. So for k ≥ 3, Θ must split the paths with a given Dyck word across several target Dyck words. Nor can Θ keep the gap vector up to reversal, as it does for k = 2: for k = 3, 4, 5 the number of Dyck words δ with (δ, g) in the source differs from the number of δ′ with (δ′, reverse of g) in the target for many g. The same holds with the U/H word of the reversed path fixed.
 
 ## What did not work (so it isn't tried again)
 

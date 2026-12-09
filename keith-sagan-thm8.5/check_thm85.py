@@ -13,6 +13,8 @@ Checks
     f^(k,k,1^m) + f^(k+1,k+1,1^(m-2)), and the other parity class is f^(k+1,k,1^(m-1)).
  5. k = 1: the gap rotation (a,b,c) -> (b,c,a), with the single exception (1,m-1,0) -> (m,0,0),
     is a bijection from the mu-class onto the tail-type-A class.
+ 6. k = 2, m >= 2: (Dyck word, gap vector) -> (other Dyck word, reversed gap vector) is a
+    bijection from the mu-class onto the tail-type-A class.
 """
 from math import factorial as F
 
@@ -152,6 +154,33 @@ def main():
         if len(set(img)) != len(img) or set(img) != R:
             ok5 = False; print('k=1 bijection fails, m =', m)
     print('check 5 (k = 1 bijection, m <= 15):', 'OK' if ok5 else 'FAIL')
+    # 6: k = 2, m >= 2: swap the Dyck word, reverse the gap vector
+    def decompose(w):
+        d, g = '', [0]
+        for c in w:
+            if c == 'H':
+                g[-1] += 1
+            else:
+                d += c; g.append(0)
+        return d, tuple(g)
+    def compose(d, g):
+        s = 'H' * g[0]
+        for i, c in enumerate(d):
+            s += c + 'H' * g[i + 1]
+        return s
+    other = {'UUDD': 'UDUD', 'UDUD': 'UUDD'}
+    ok6 = True
+    for m in range(2, 13):
+        P = [w for w in motzkin_paths(m + 4) if w.count('U') == 2]
+        L = [w for w in P if mu(w) % 2 == 0]
+        R = {w for w in P if tail_type(w) != 'B'}
+        img = []
+        for w in L:
+            d, g = decompose(w)
+            img.append(compose(other[d], g[::-1]))
+        if len(set(img)) != len(img) or set(img) != R:
+            ok6 = False; print('k=2 bijection fails, m =', m)
+    print('check 6 (k = 2 bijection, 2 <= m <= 12):', 'OK' if ok6 else 'FAIL')
 
 if __name__ == '__main__':
     main()
