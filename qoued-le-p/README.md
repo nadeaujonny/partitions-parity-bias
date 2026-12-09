@@ -5,7 +5,7 @@ AKMS (arXiv:2611.38934, Remark 10.2) observe for even n ≤ 400:
 1. q^{ou,(BW)}_{ed}(2m) ≤ p(m) for m ≥ 4.
 2. In Convention (A) there is no parity bias: q^{ou,(A)}_{ed}(n) > q^{eu,(A)}_{od}(n) for every even n.
 
-Neither is claimed anywhere we could find; we searched GitHub issues on 2026-12-09. An injective proof of (1) would also give a one-line proof of Theorem 1.1 of our note, since q^{eu}_{od}(2m) ≥ p(m)+1.
+**Both were already proved on 2026-12-03 in FlareZ123/sniper** (`problems/nonunitary-partition-parity-bias/`: `even-bw-marker-injection-agent49.md` proves (1) by marker injections with a finite repair; `short-all-order-review-agent7.md` §3 proves (2)). Our first search of GitHub issues missed them, because sniper keeps results as files, not issues. These notes are kept only as a record; nothing here is new. An injective proof of (1) would also give a one-line proof of Theorem 1.1 of our note, since q^{eu}_{od}(2m) ≥ p(m)+1.
 
 ## Status
 
