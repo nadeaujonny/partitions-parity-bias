@@ -101,4 +101,40 @@ These rules came from the generating functions: Bad₂ = q¹¹/((1−q²)(1−q�
 
 **Still open:** Bad_ℓ for ℓ ≥ 4 (ℓ even parts above one odd part), into Spare of length ℓ+1 or ℓ+2. Its generating function satisfies Bad₄ = q²(1+q⁶)·F3(5,1). Spare of length 5 or 6 consists mostly of F3(5,1) and the case-(c) family (3,2), whose non-image condition is u₂ = u₃ or u₃ = v₁ + 1. The peeling idea (apply ψ to (e_{ℓ−1}, e_ℓ, o) and convert the top evens to odd parts) puts the repeated odd part at the wrong position for F3 when ℓ ≥ 4.
 
+## General ℓ = 2c ≥ 4: conjugate-partition model and partial injection (`general.py`)
+
+**The model.** Write o = 2d + 1 and e_i = o + 1 + 2x_i for a Bad element (e₁, …, e_ℓ; o). Then
+
+  π = (x₁ + d − 1, …, x_ℓ + d − 1, d − 1)
+
+is a partition with at most ℓ + 1 entries, and n = 4ℓ + 3 + 2|π|. Let σ be the conjugate of π. So σ is any partition with parts ≤ 2c + 1.
+
+**Every Spare family of length ℓ + 2 is a shifted copy of one set.** Every mixed partition with s odd and t even parts (evens distinct and below the odds) corresponds to a partition ρ with s + t entries, as follows:
+
+- odd parts u_i = v₁ + 1 + 2(ρ_i − ρ_{s+1});
+- even parts v_j = 2(t − j + 1) + 2ρ_{s+j}.
+
+At length ℓ + 2, each of the families F3 (s > t), F1 (s = t) and F4 (s < t) is exactly the condition ρ_{c+1} = ρ_{c+2}. In conjugate form, ρ′ has parts ≤ 2c + 2 and no part c + 1. Call this set Y; its generating function is (1 − Q^{c+1})/(Q)_{2c+2}, where Q = q².
+
+So the Spare elements of length ℓ + 2 are the copies Q^{δ_r}·Y for r = 0, …, c, one for each t = 2r + 1. The shifts are
+
+  δ_r = −2r² + 2r + 4rc − c + 1.
+
+On the other side, Bad_ℓ = (1 − Q^{2c+2})/(Q)_{2c+2} = Y·(1 + Q^{c+1}).
+
+**Rules.** First turn σ into a pair (τ, f): replace each pair of parts c + 1 in σ by one part 2c + 2. If one part c + 1 is left over, set f = 1 and drop it; otherwise f = 0. Then τ ∈ Y, and |τ| = |σ| − f(c+1).
+
+- **Rule 0 (f = 0):** τ ∪ {c − 1} goes to copy r = 0, which is F3(ℓ+1, 1).
+- **Rule 1a (f = 1, τ has a part 2c):** τ minus one part 2c goes to copy r = 1.
+- **Rule 1b (f = 1, τ has no part 2c and no part c − 1):** τ ∪ {2c} goes to copy r = 0.
+- **Rule 1c (f = 1, τ has no part 2c but has a part c − 1):** OPEN. This is about 20% of Bad_ℓ.
+
+Rules 0, 1a and 1b map into Spare injectively for ℓ = 4 (n ≤ 61), ℓ = 6 (n ≤ 63) and ℓ = 8 (n ≤ 61).
+
+**Room left for rule 1c:**
+
+- the copies r ≥ 2;
+- the free part of copy 0: no part c − 1, and m_{2c} ≠ 1;
+- the length-(ℓ+1) families. Their shifts are δ = −2r² + 4rc + 2r − 3c − 1 for t = 2r, and their conditions in conjugate form are "no part c", "no part s", "no part c + 1", "no part s − 1", or, for s = 1, m₁ ≤ t/2.
+
 Work done with Claude (Anthropic), 2026-12-09.
