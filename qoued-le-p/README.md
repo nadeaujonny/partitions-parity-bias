@@ -47,3 +47,12 @@ So any injection has to trade between gap classes.
 - Lower bound: one even part 2 plus odd parts ≥ 3 gives q^{ou,(A)}_{ed}(2m) ≥ q(2m−2) − q(2m−3), which is of order m^{1/4}·d.
 - Checked for n ≤ 4000: the upper bound is valid, and the lower bound exceeds it for every even n ≥ 1612. The ratios to d are 2.47 and 1.82 at n = 1000, and 1.40 and 2.59 at n = 4000.
 - What is missing is an effective comparison of q-values (distinct partitions) with p-values for n > 4000, or a lower bound written purely in p-values.
+
+## Note on (2): the identity map
+
+In the μ/κ models, sending (κ, t) ↦ (μ, r) = (κ, t) maps most of Q^{eu,(A)}_{od}(2m) into Q^{ou,(A)}_{ed}(2m). It fails in two cases:
+
+- (a) κ is strict with exactly 2t parts. These can go to strict μ by adding t to the largest part.
+- (b) κ repeats a part beyond position 2t. The counts are 0, 1, 12 and 73 at m = 10, 16, 22, 28, against 4, 24, 95 and 293 elements where the identity works (`idmap.py`).
+
+Case (b) still needs a destination outside the identity's image.
