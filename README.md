@@ -1,6 +1,6 @@
 # Inequalities and asymptotics for partitions with parts separated by parity
 
-Note: `parity-bias.pdf` (14 pages), source `parity-bias.tex`. Responds to Alanazi, Kalita, Mahanta and Saikia, arXiv:2611.38934.
+Note: `parity-bias.pdf` (17 pages), source `parity-bias.tex`. Responds to Alanazi, Kalita, Mahanta and Saikia, arXiv:2611.38934.
 
 Results
 1. Thm 1.1 (Conj. 10.1, first part): in Convention (BW), q^eu_od(n) > q^ou_ed(n) for every even n >= 4 except n = 6. Explicit injection.
@@ -10,8 +10,9 @@ Results
 5. Thm 1.5 (Remark 10.6 of the paper): precise asymptotics of the two Convention (A) ratios of their Prop. 10.5:
    p^ed_ou / p^ou_ed ~ (sqrt2 3^(3/4)/pi) n^(3/4);  q^od_eu / q^eu_od ~ (3^(3/4)/(2 sqrt2 pi)) n^(3/4) (n odd), (3^(5/4)/(4 sqrt2 pi^2)) n^(5/4) (n even).
    Proof: Ingham's Tauberian theorem (BCN / Bringmann-Jennings-Shaffer-Mahlburg) + expansions of Ramanujan's sigma(q) at q = +-1.
+6. Thm 1.6 (Conj. 10.1, second part; added 2026-12-09): in Convention (A), q^ou,(A)_ed(n) > q^eu_od(n) for every odd n >= 17 (fails at n = 15). Explicit injection extending AKMS's map (Section 8).
 
-Priority: Thms 1.1-1.2 and the second ratio of Thm 1.5 were also obtained (earlier or at about the same time) in public GitHub
+Priority: Thms 1.1-1.2, the statement of Thm 1.6, and the second ratio of Thm 1.5 were also obtained (earlier or at about the same time) in public GitHub
 AI-pipeline projects; see "Independent work" in the note. Thms 1.3-1.4 not found elsewhere as of 2026-12-04.
 
 Files
@@ -35,4 +36,4 @@ Revision 2026-12-06: Lemma 5.2 (Gauss's identity) now cites the known direct bij
 
 Revision 2026-12-09: `four-term/` gives an explicit injection proving Lemma 5.3, p(M)+p(M−6) ≤ p(M−1)+p(M−3) for M ≥ 13 (now Remark 5.4 in the note). With it, the proof of Theorem 1.3 (inequality (1.2) of Fan–Xia) uses only explicit bijections and injections plus a finite check. Theorem 1.4 still uses the lattice count and Lemma 6.3.
 
-Work in progress (2026-12-09): `akms-10.1-odd/` reduces the remaining AKMS statement (Conjecture 10.1, odd n, Convention (A)) to an injection from an explicit small family into an explicitly classified one. Not a proof yet.
+Revision 2026-12-09 (afternoon): **Theorem 1.6 (new), the last of the four AKMS statements.** It proves Conjecture 10.1 for odd n in Convention (A), q^ou,(A)_ed(n) > q^eu_od(n) for all odd n ≥ 17, by an explicit injection. AKMS's own map φ fails only on an explicit set B(n). These partitions are sent injectively into partitions that are not images of φ, using a conjugate-partition model (Section 8). The injection is checked for every odd n ≤ 121 (`akms-10.1-odd/check_all.py`). AKMS (Remark 8.1) had noted that they could not do this case combinatorially. A generating-function proof had been announced in a public automated-proving tracker on 2026-12-01.

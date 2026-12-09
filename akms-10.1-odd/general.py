@@ -46,7 +46,14 @@ def psi_general(lam):
     if tau[c - 1] == 0:
         r = tau.copy(); r[2 * c] += 1
         return target(l + 1, 1, sorted(r.elements(), reverse=True)), '1b'
-    return None, '1c'
+    # rule 1c: tau has no part 2c and at least one part c-1.  Target: length l+1, (s,t) = (l-1, 2),
+    # conjugate with parts <= 2c+1 and no part 2c-1.  Moves: 2c+2 -> (2c, 2); 2c-1 -> (c+1, c-2) (c >= 3); add one part 2.
+    r = tau.copy()
+    a = r[2 * c + 2]; r[2 * c + 2] = 0; r[2 * c] += a; r[2] += a
+    if c >= 3:
+        b = r[2 * c - 1]; r[2 * c - 1] = 0; r[c + 1] += b; r[c - 2] += b
+    r[2] += 1
+    return target(l - 1, 2, sorted(r.elements(), reverse=True)), '1c'
 
 if __name__ == '__main__':
     N = int(sys.argv[1]); L = int(sys.argv[2])

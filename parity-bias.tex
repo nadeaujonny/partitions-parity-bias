@@ -29,7 +29,7 @@
 \begin{document}
 
 \begin{abstract}
-We give independent proofs of three of the four statements conjectured by Alanazi, Kalita, Mahanta and Saikia in their recent paper on partitions with parts separated by parity. Let $\qeo(n)$ count the partitions of $n$ with no part equal to $1$ in which the even parts are unrestricted, the odd parts are distinct, and every even part is larger than every odd part, and let $\qoe(n)$ count those in which the odd parts are unrestricted, the even parts are distinct, and every odd part is larger than every even part (partitions with parts of a single parity included). They proved $\qoe(n)>\qeo(n)$ for all odd $n>7$ and conjectured the reverse inequality for all even $n>6$. We prove this by an explicit injection; in fact $\qeo(n)>\qoe(n)$ for every even $n\ge4$ except $n=6$. We also prove both parts of their Conjecture~10.3, which give the exact ranges of validity of two inequalities with constants $5$ and $2$; here the proof combines elementary bounds, the log-concavity of the partition function and of the distinct partition function, and a finite computation. Finally, we give elementary proofs, valid for all $n\ge5$, of the two inequalities $p^{od}_{eu}(n)<p^{ou}_{ed}(n)$ and $p^{ou}_{eu}(n)<p^{ed}_{ou}(n)$ from the chain of Bringmann, Craig and Nazaroglu, which were previously known only for sufficiently large $n$ and for which Ballantine and Welch asked for combinatorial proofs. Both proofs compare sums of partition numbers indexed by squares or triangular numbers; the first proof is entirely by explicit bijections and injections (with the Vandervelde--Fu--Tang bijection for Gauss's identity), and the second uses in addition a lattice point count and one inequality between four values of $p(n)$. We also determine, by the method of Bringmann, Craig and Nazaroglu, the precise asymptotic behaviour of the two ratios that Alanazi et al.\ showed tend to infinity: they grow like $n^{3/4}$, and like $n^{3/4}$ or $n^{5/4}$ according to the parity of $n$.
+We give independent proofs of all four statements conjectured by Alanazi, Kalita, Mahanta and Saikia in their recent paper on partitions with parts separated by parity. Let $\qeo(n)$ count the partitions of $n$ with no part equal to $1$ in which the even parts are unrestricted, the odd parts are distinct, and every even part is larger than every odd part, and let $\qoe(n)$ count those in which the odd parts are unrestricted, the even parts are distinct, and every odd part is larger than every even part (partitions with parts of a single parity included). They proved $\qoe(n)>\qeo(n)$ for all odd $n>7$ and conjectured the reverse inequality for all even $n>6$. We prove this by an explicit injection; in fact $\qeo(n)>\qoe(n)$ for every even $n\ge4$ except $n=6$. They also conjectured that $\qoe(n)>\qeo(n)$ for all odd $n>15$ even when the partitions into odd parts are not counted in $\qoe(n)$; we prove this by modifying their injection on an explicit exceptional set. We also prove both parts of their Conjecture~10.3, which give the exact ranges of validity of two inequalities with constants $5$ and $2$; here the proof combines elementary bounds, the log-concavity of the partition function and of the distinct partition function, and a finite computation. Finally, we give elementary proofs, valid for all $n\ge5$, of the two inequalities $p^{od}_{eu}(n)<p^{ou}_{ed}(n)$ and $p^{ou}_{eu}(n)<p^{ed}_{ou}(n)$ from the chain of Bringmann, Craig and Nazaroglu, which were previously known only for sufficiently large $n$ and for which Ballantine and Welch asked for combinatorial proofs. Both proofs compare sums of partition numbers indexed by squares or triangular numbers; the first proof is entirely by explicit bijections and injections (with the Vandervelde--Fu--Tang bijection for Gauss's identity), and the second uses in addition a lattice point count and one inequality between four values of $p(n)$. We also determine, by the method of Bringmann, Craig and Nazaroglu, the precise asymptotic behaviour of the two ratios that Alanazi et al.\ showed tend to infinity: they grow like $n^{3/4}$, and like $n^{3/4}$ or $n^{5/4}$ according to the parity of $n$.
 \end{abstract}
 
 \maketitle
@@ -63,7 +63,7 @@ Our second result is \cite[Conjecture~10.3]{AKMS}. It involves two more families
 
 This is \cite[Conjecture~10.3]{AKMS}. It was shown in \cite{AKMS} that both inequalities hold for all sufficiently large $n$, by an argument that is not effective. Section~\ref{sec:103} gives an effective argument: elementary bounds reduce each inequality to an inequality between a few values of the partition function $p$ or of the distinct partition function $q$; these follow for large $n$ from the log-concavity theorems of DeSalvo and Pak \cite{DP} and of Dong and Ji \cite{DJ}, and the remaining cases are checked by computer. Section~\ref{sec:rem} contains remarks, including the computer checks.
 
-The second sentence of \cite[Conjecture~10.1]{AKMS} (the inequality $\qoe(n)>\qeo(n)$ for odd $n>15$ in Convention (A)) is the only one of the four conjectured statements not addressed here; see Remark~\ref{rem:open}.
+The second sentence of \cite[Conjecture~10.1]{AKMS}, for odd $n$ in Convention (A), is Theorem~\ref{thm:odd} below.
 
 Our third result concerns the chain of inequalities found by Bringmann, Craig and Nazaroglu \cite{BCN} for the eight unrestricted families $p^{wz}_{yx}(n)$ (parts equal to $1$ allowed, Convention (BW)). Their asymptotic formulas imply $p^{od}_{eu}(n)<p^{ou}_{ed}(n)$ for all sufficiently large $n$. Ballantine and Welch \cite{BW25} asked for a combinatorial proof, and \cite[(1.8)]{AKMS} lists this inequality among the open problems. Here $p^{od}_{eu}(n)$ counts the partitions of $n$ whose odd parts are distinct and larger than all even parts, and $p^{ou}_{ed}(n)$ those whose even parts are distinct and smaller than all odd parts.
 
@@ -105,8 +105,16 @@ q^{eu,(A)}_{od}(n)\sim
 
 So the first ratio grows like $n^{3/4}$, and the second like $n^{3/4}$ or $n^{5/4}$ depending on the parity of $n$. Convergence is slow: at $n=10^4$ the first ratio is $1057.4$ against $1026.1$ from the formula, and the second is $7972.8$ against $7071.8$ (and $259.8$ against $256.6$ at $n=10^4+1$). The proof (Section~\ref{sec:asym}) uses Ingham's Tauberian theorem in the form of \cite{BJSM,BCN}, the generating functions of \cite{BCN}, and the expansion of Ramanujan's function $\sigma(q)$ at $q=\pm1$ to a few more terms than in \cite{BCN}.
 
+The second sentence of \cite[Conjecture~10.1]{AKMS} concerns odd $n$ in Convention (A) of \cite{AKMS}, in which $\Qoe(n)$ is restricted to partitions with at least one even part. Write $Q^{ou,(A)}_{ed}(n)$ for this set and $q^{ou,(A)}_{ed}(n)$ for its size.
+
+\begin{theorem}\label{thm:odd}
+For every odd $n\ge17$, \ $q^{ou,(A)}_{ed}(n)>\qeo(n)$. (For $n=15$ the inequality fails: $q^{ou,(A)}_{ed}(15)=7<8=\qeo(15)$.)
+\end{theorem}
+
+Alanazi et al.\ prove $\qoe(n)>\qeo(n)$ for odd $n>7$ by an injection $\varphi$, and note that it does not give the Convention (A) statement because some images consist of odd parts only \cite[Remark~8.1]{AKMS}. We determine these exceptional partitions, characterize enough of the complement of the image of $\varphi$, and map the exceptional partitions injectively into it (Section~\ref{sec:odd}).
+
 \subsection*{Independent work}
-This note was written on 3--4 December 2026. After it was finished we learned that proofs of all four statements of \cite[Conjectures~10.1 and~10.3]{AKMS} had been announced on 1--2 December 2026 in the public issue trackers of automated theorem-proving projects, with Lean formalizations reported: the even case of Conjecture~10.1 by a comparison of generating functions \cite{T1}, the odd case \cite{T2}, and the two parts of Conjecture~10.3 \cite{T3,J}. We have not examined those proofs. So Theorems~\ref{thm:main} and~\ref{thm:103} are not claimed as first proofs. The work here was done independently and the arguments are different: Theorem~\ref{thm:main} is proved by an explicit injection, and Theorem~\ref{thm:103} by short bounds in terms of $p(n)$ and $q(n)$ that can be read and checked by hand apart from a finite computation. We are not aware of earlier proofs of Theorems~\ref{thm:bw} and~\ref{thm:bw9} valid for all $n$. The second ratio in Theorem~\ref{thm:asym}, together with a second-order term, was also obtained on 3 December 2026 in the same kind of public project \cite{S}, by a direct saddle-point method rather than the method of \cite{BCN}; \cite{S} also gives the asymptotic number of partitions into odd parts $\ge3$, which has the same main term as $p^{ou,(A)}_{ed}(n)$, so the first ratio follows from that work as well. We learned of this after our proof was written.
+This note was written on 3--4 December 2026. After it was finished we learned that proofs of all four statements of \cite[Conjectures~10.1 and~10.3]{AKMS} had been announced on 1--2 December 2026 in the public issue trackers of automated theorem-proving projects, with Lean formalizations reported: the even case of Conjecture~10.1 by a comparison of generating functions \cite{T1}, the odd case \cite{T2}, and the two parts of Conjecture~10.3 \cite{T3,J}. We have not examined those proofs. So Theorems~\ref{thm:main}, \ref{thm:103} and~\ref{thm:odd} are not claimed as first proofs. The work here was done independently and the arguments are different: Theorems~\ref{thm:main} and~\ref{thm:odd} are proved by explicit injections (Theorem~\ref{thm:odd} was added on 9 December 2026), and Theorem~\ref{thm:103} by short bounds in terms of $p(n)$ and $q(n)$ that can be read and checked by hand apart from a finite computation. We are not aware of earlier proofs of Theorems~\ref{thm:bw} and~\ref{thm:bw9} valid for all $n$. The second ratio in Theorem~\ref{thm:asym}, together with a second-order term, was also obtained on 3 December 2026 in the same kind of public project \cite{S}, by a direct saddle-point method rather than the method of \cite{BCN}; \cite{S} also gives the asymptotic number of partitions into odd parts $\ge3$, which has the same main term as $p^{ou,(A)}_{ed}(n)$, so the first ratio follows from that work as well. We learned of this after our proof was written.
 
 \section{A model for both families}\label{sec:model}
 
@@ -474,6 +482,104 @@ uniformly in $R_\Delta$, which also gives the required bounds. By Lemma~\ref{lem
 The constants in Theorem~\ref{thm:asym} agree with least-squares fits to the exact values for $10^4\le n\le4\cdot10^4$, to four or five digits. The slow convergence of the first ratio comes from $p^{ed,(A)}_{ou}(n)$, whose relative error term is of order $n^{-1/4}$ (it comes from the term $f(-q)$ in \cite[Section~4.7]{BCN}); a fit gives $p^{ed,(A)}_{ou}(n)\,4\sqrt2\,n^{1/2}/X_n\approx1+0.54\,n^{-1/4}$.
 \end{remark}
 
+\section{Proof of Theorem~\ref{thm:odd}}\label{sec:odd}
+
+Throughout this section $n$ is odd. For a partition $\mu\in\Qoe(n)$ we write $u_1\ge\dots\ge u_s$ for its odd parts and $v_1>\dots>v_t$ for its even parts; $s$ is odd. In Convention (A) we need $t\ge1$, and we call such $\mu$ \emph{mixed}. We use the injection $\varphi\colon\Qeo(n)\to\Qoe(n)$ of \cite[Section~8]{AKMS}, which proves $\qeo(n)\le\qoe(n)$ in Convention (BW); we recall it. Let $\lambda\in\Qeo(n)$ have odd parts $o_1>\dots>o_k$ (so $k$ is odd) and even parts $e_1\ge\dots\ge e_\ell$. For even numbers $e_1\ge\dots\ge e_a\ge4$ and odd numbers $o_1>\dots>o_b\ge3$ with $a+b$ even and $e_a>o_1$ if $b\ge1$, the pair $C(e;o)$ consists of the following odd and even numbers: if $a\ge b$ and $c=(a-b)/2$, the odd numbers $e_1+1,\dots,e_{a-c}+1,\ e_{a-c+1}-1,\dots,e_a-1$ and the even numbers $o_1-1,\dots,o_b-1$; if $a<b$ and $c=(b-a)/2$, the odd numbers $e_1+1,\dots,e_a+1$ and the even numbers $o_1+1,\dots,o_c+1,\ o_{c+1}-1,\dots,o_b-1$. Then
+\begin{itemize}
+\item[(a)] if $\ell=0$, $\varphi(\lambda)=(o_1+k-1,\,o_2-1,\dots,o_k-1)$;
+\item[(b)] if $\ell$ is odd, $\varphi(\lambda)$ consists of the numbers in $C(e_1,\dots,e_\ell;o_1,\dots,o_k)$;
+\item[(c)] if $\ell\ge2$ is even, $\varphi(\lambda)$ consists of $o_1$ and the numbers in $C(e_1,\dots,e_\ell;o_2,\dots,o_k)$.
+\end{itemize}
+In case (a), $(s,t)=(1,k-1)$ with $t$ even; in case (b), $(s,t)=(\ell,k)$ with $t$ odd; in case (c), $(s,t)=(\ell+1,k-1)$ with $s\ge3$ and $t$ even. So the case is determined by $(s,t)$, and in case (c) the part $o_1$ is the smallest odd part $u_s$ of $\varphi(\lambda)$ \cite[Section~8]{AKMS}.
+
+\begin{lemma}\label{lem:bad}
+$\varphi(\lambda)$ has no even part exactly when $\lambda$ lies in
+\[
+B(n)=\{(n)\}\ \cup\ \bigcup_{c\ge1}B_{2c}(n),
+\]
+where $B_{2c}(n)$ is the set of $\lambda\in\Qeo(n)$ with exactly one odd part and exactly $2c$ even parts.
+\end{lemma}
+
+\begin{proof}
+In case (a) the even parts are $o_2-1,\dots,o_k-1$, so there are none exactly when $k=1$, that is, $\lambda=(n)$. In case (b) there are $t=k\ge1$ even parts. In case (c) there are $t=k-1$ even parts, none exactly when $k=1$.
+\end{proof}
+
+So $\varphi$ maps $\Qeo(n)\setminus B(n)$ injectively into the set $Q^{ou,(A)}_{ed}(n)$ of mixed partitions in $\Qoe(n)$, and it remains to map $B(n)$ injectively into $Q^{ou,(A)}_{ed}(n)\setminus\varphi(\Qeo(n))$.
+
+\medskip\noindent\emph{Coordinates.} For mixed $\mu\in\Qoe(n)$ put $z_j=v_j/2-(t-j+1)$ for $1\le j\le t$ and $w_i=(u_i-v_1-1)/2$ for $1\le i\le s$. Then $z_1\ge\dots\ge z_t\ge0$ and $w_1\ge\dots\ge w_s\ge0$, and
+\[
+\rho(\mu)=(w_1+z_1,\dots,w_s+z_1,\ z_1,\dots,z_t)
+\]
+is a weakly decreasing sequence of $s+t$ non-negative integers with
+\begin{equation}\label{eq:rhosize}
+n=t(t+1)+s(2t+1)+2|\rho(\mu)|.
+\end{equation}
+Conversely, for odd $s\ge1$, $t\ge1$ and any weakly decreasing sequence $\rho$ of $s+t$ non-negative integers, the formulas can be inverted, and give a mixed partition $T_{s,t}(\rho)\in\Qoe(n)$ with $n$ as in \eqref{eq:rhosize}. We usually describe $\rho$ by its conjugate $\kappa=\rho'$, a partition with parts at most $s+t$, and write $T_{s,t}(\kappa')$. Note that $\rho_k=\rho_{k+1}$ if and only if $\kappa$ has no part equal to $k$.
+
+\begin{lemma}\label{lem:nonimage}
+Let $\mu\in\Qoe(n)$ be mixed with parameters $(s,t)$, let $\rho=\rho(\mu)$ and $L=s+t$. Then $\mu\notin\varphi(\Qeo(n))$ in each of the following cases:
+\begin{itemize}
+\item[(i)] $s=1$, $t$ is even and $u_1\le v_1+t+1$;
+\item[(ii)] $t$ is odd and $\rho_{L/2}=\rho_{L/2+1}$;
+\item[(iii)] $s\ge3$, $t\ge2$ is even, $s-1\ge t$ and $\rho_s=\rho_{s+1}$, that is, $u_s=v_1+1$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Such $\mu$ could only come from case (a), with $k=t+1\ge3$. Then $v_1=o_2-1$ and $u_1=o_1+t\ge o_2+2+t=v_1+t+3$.
+
+(ii) Such $\mu$ could only come from case (b), with $a=s$ and $b=t$. If $s\ge t$, let $c=(s-t)/2$; the odd parts of $\mu$ in decreasing order are $e_1+1,\dots,e_{s-c}+1,e_{s-c+1}-1,\dots,e_s-1$ and $v_1=o_1-1$. If $c\ge1$ then $u_{s-c}=e_{s-c}+1\ge e_{s-c+1}+1=u_{s-c+1}+2$, so $\rho_{s-c}>\rho_{s-c+1}$, and $s-c=L/2$. If $c=0$ then $u_s=e_s+1\ge o_1+2=v_1+3$, so $w_s\ge1$ and $\rho_s>\rho_{s+1}$, and $s=L/2$. If $s<t$, let $c=(t-s)/2$; then $v_c=o_c+1\ge o_{c+1}+3=v_{c+1}+4$, so $z_c>z_{c+1}$, that is $\rho_{s+c}>\rho_{s+c+1}$, and $s+c=L/2$.
+
+(iii) Such $\mu$ could only come from case (c) with $k=t+1\ge3$, $a=s-1\ge b=t$. Then $u_s=o_1$ and the even parts are $o_2-1,\dots,o_k-1$, so $v_1=o_2-1\le o_1-3=u_s-3$.
+\end{proof}
+
+\medskip\noindent\emph{Coordinates on $B_{2c}(n)$.} Let $\lambda\in B_{2c}(n)$ have odd part $o=2d+1$ and even parts $e_i=o+1+2x_i$ ($1\le i\le 2c$), so $d\ge1$ and $x_1\ge\dots\ge x_{2c}\ge0$. Let $\sigma$ be the conjugate of $\pi=(x_1+d-1,\dots,x_{2c}+d-1,d-1)$. Then $\lambda\mapsto\sigma$ is a bijection from $B_{2c}(n)$ onto the partitions of $(n-8c-3)/2$ with all parts at most $2c+1$.
+
+\medskip\noindent\emph{The map $\Psi$ on $B(n)$.} We define $\Psi(\lambda)$ as follows.
+
+\smallskip
+\noindent\emph{The partition $(n)$.} If $n\equiv1\pmod4$, $\Psi(n)=\bigl(\tfrac{n+1}2,\tfrac{n-1}2\bigr)$. If $n\equiv3\pmod8$, $\Psi(n)=\bigl(\tfrac{n-1}2,\tfrac{n-3}2,2\bigr)$. If $n\equiv7\pmod8$ and $n\ge23$, $\Psi(n)=\bigl(\tfrac{n-5}2,\tfrac{n-7}2,6\bigr)$.
+
+\smallskip
+\noindent\emph{$\lambda=(e_1,e_2,o)\in B_2(n)$.} Put $y=(e_2-o-1)/2$, $x=(e_1-e_2)/2$ and $w=y+o$.
+\begin{itemize}
+\item[(B1)] If $y$ is even: $\Psi(\lambda)=(w+2x,\,w,\,w,\,y+2)$.
+\item[(B2)] If $y$ is odd and $x\ge2$: $\Psi(\lambda)=(w+2x-1,\ w+2,\ w,\ y+1)$.
+\item[(B3)] If $y$ is odd and $x\le1$: $\Psi(\lambda)=(e_1+1,\,e_2,\,o-1)$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{$\lambda\in B_{2c}(n)$ with $c\ge2$.} Let $\sigma$ be as above and let $m$ be the number of parts of $\sigma$ equal to $c+1$. Let $\tau$ be obtained from $\sigma$ by replacing $\lfloor m/2\rfloor$ pairs of parts $c+1$ by parts $2c+2$ and deleting the remaining part $c+1$ if $m$ is odd, and let $f=m-2\lfloor m/2\rfloor$. So $\tau$ has all parts at most $2c+2$, no part $c+1$, and its parts $2c+2$ are exactly the merged pairs.
+\begin{itemize}
+\item[(R0)] If $f=0$: $\Psi(\lambda)=T_{2c+1,1}(\kappa')$ with $\kappa=\tau\cup\{c-1\}$.
+\item[(R1)] If $f=1$ and $\tau$ has a part $2c$: $\Psi(\lambda)=T_{2c-1,3}(\kappa')$ with $\kappa=\tau$ minus one part $2c$.
+\item[(R2)] If $f=1$ and $\tau$ has no part $2c$ and no part $c-1$: $\Psi(\lambda)=T_{2c+1,1}(\kappa')$ with $\kappa=\tau\cup\{2c\}$.
+\item[(R3)] If $f=1$, $\tau$ has no part $2c$ and has a part $c-1$: $\Psi(\lambda)=T_{2c-1,2}(\kappa')$, where $\kappa$ is obtained from $\tau$ by replacing every part $2c+2$ by the two parts $2c$ and $2$, then, if $c\ge3$, replacing every part $2c-1$ by the two parts $c+1$ and $c-2$, and finally adding one part $2$.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+\emph{Sizes.} By \eqref{eq:rhosize}, $T_{s,t}(\kappa')$ is a partition of $n$ exactly when $|\kappa|=(n-t(t+1)-s(2t+1))/2$, while $|\sigma|=(n-8c-3)/2$. For $(s,t)=(2c+1,1)$, $(2c-1,3)$ and $(2c-1,2)$ this asks for $|\kappa|=|\sigma|+c-1$, $|\sigma|-3c-1$ and $|\sigma|-c+1$ respectively. Now $|\tau|=|\sigma|-f(c+1)$, and the replacements in (R3) do not change the size, so $|\kappa|=|\tau|+c-1$ in (R0), $|\tau|-2c$ in (R1), $|\tau|+2c$ in (R2) and $|\tau|+2$ in (R3), as required. In (B1)--(B3) and for $(n)$ the sizes are checked directly. In each rule $\kappa$ has parts at most $s+t$: at most $2c+2$ in (R0)--(R2), and at most $2c+1$ in (R3), where the parts $2c+2$ have been split.
+
+\emph{Images avoid $\varphi(\Qeo(n))$.} Every image is mixed. In (R0)--(R2), $L=2c+2$, $t$ is odd and $\kappa$ has no part $c+1$ (the added parts $c-1$ and $2c$ differ from $c+1$ as $c\ge2$), so Lemma~\ref{lem:nonimage}(ii) applies with $L/2=c+1$. In (R3), $(s,t)=(2c-1,2)$ satisfies $s\ge3$ and $s-1\ge t$, and $\kappa$ has no part $s=2c-1$: for $c=2$ this part would be $c+1=3$, which $\tau$ does not have and the rule does not create; for $c\ge3$ the parts $2c-1$ are replaced and none of the created parts $2c$, $2$, $c+1$, $c-2$ equals $2c-1$. So Lemma~\ref{lem:nonimage}(iii) applies. For $B_2(n)$: in (B1), $(s,t)=(3,1)$ and $u_2=u_3=w$, so $\rho_2=\rho_3$ and (ii) applies; in (B2), $(s,t)=(1,3)$ and $v_1=v_2+2$, so $z_1=z_2$, $\rho_2=\rho_3$ and (ii) applies; in (B3), $(s,t)=(1,2)$ and $u_1=e_1+1\le e_2+3=v_1+3$ as $x\le1$, so (i) applies. For $(n)$: $\bigl(\frac{n+1}2,\frac{n-1}2\bigr)$ has $s=t=1$ and $u_1=v_1+1$, so (ii) applies; the other two images have $s=1$, $t=2$ and $u_1=v_1+1$, so (i) applies.
+
+\emph{Injectivity of $\Psi$.} Images of $B_{2c}(n)$ have $2c+1$ or $2c+2$ parts, so for $c\ge2$ they differ from each other and from the images of $B_2(n)$ and of $(n)$, which have at most four parts. For fixed $c\ge2$, the rule is determined by $(s,t)$ and, between (R0) and (R2), by whether $\kappa$ has a part $c-1$. Within each rule, $\lambda$ is recovered: in (R0)--(R2), $\tau$ is recovered from $\kappa$ and $f$, and $\sigma$ from $\tau$ and $f$ by splitting each part $2c+2$ into two parts $c+1$ and adding one part $c+1$ if $f=1$. In (R3), let $a$ be the number of parts $2c$ of $\kappa$ and, if $c\ge3$, $b$ the number of parts $c+1$. Since $\tau$ has neither part, and none of the other parts created by the rule equals $2c$ or $c+1$, these count the replaced parts $2c+2$ and $2c-1$. So $\tau$ is obtained by removing $a$ parts $2c$, $a$ parts $2$, $b$ parts $c+1$, $b$ parts $c-2$ and one part $2$, and adding $a$ parts $2c+2$ and $b$ parts $2c-1$.
+
+For $B_2(n)$ and $(n)$, the images of (B1) have $(s,t)=(3,1)$ and those of (B2) have $(s,t)=(1,3)$. Within each of these, $\lambda$ is determined by the image: in (B1), $w=u_2$, $y=v_1-2$, $o=w-y$ and $x=(u_1-w)/2$; in (B2), $y=v_3-1$, $w=v_2$, $o=w-y$ and $x=(u_1-w+1)/2$; then $e_2=o+1+2y$ and $e_1=e_2+2x$. The remaining images have $(s,t)=(1,2)$ or $(1,1)$. For an image $(u_1,v_1,v_2)$ with $(s,t)=(1,2)$, put $y'=(v_1-v_2-2)/2$. Then (B3) gives $y'=y$ odd, while the images of $(n)$ have $y'=(n-11)/4$ or $(n-23)/4$, which is even for $n\equiv3$, respectively $7\pmod 8$. Hence $\Psi$ is injective on $B(n)$ for every odd $n\ge17$. (For $n\equiv7\pmod8$ the definition of $\Psi(n)$ needs $n\ge23$, which holds as $n\ne15$.)
+
+\emph{Conclusion.} By Lemma~\ref{lem:bad}, the map equal to $\varphi$ on $\Qeo(n)\setminus B(n)$ and to $\Psi$ on $B(n)$ is an injection $\Qeo(n)\to Q^{ou,(A)}_{ed}(n)$. It is not surjective. Each of the following partitions lies in $Q^{ou,(A)}_{ed}(n)$, satisfies Lemma~\ref{lem:nonimage}(i), and is not an image of $\Psi$, because it has $y'$ even and differs from the images of $(n)$:
+\[
+\begin{aligned}
+&\bigl(\tfrac{n-3}2,\tfrac{n-5}2,4\bigr)\ \ (n\equiv1\bmod 8), &&\bigl(\tfrac{n-1}2,\tfrac{n-7}2,4\bigr)\ \ (n\equiv3\bmod 8),\\
+&\bigl(\tfrac{n+1}2,\tfrac{n-5}2,2\bigr)\ \ (n\equiv5\bmod 8), &&\bigl(\tfrac{n-5}2,\tfrac{n-11}2,8\bigr)\ \ (n\equiv7\bmod 8,\ n\ge31).
+\end{aligned}
+\]
+For $n=23$ the partition $(7,5,5,4,2)$ satisfies Lemma~\ref{lem:nonimage}(iii) and is not an image of $\Psi$. Only $B_4(23)$ produces images with five parts, and $B_4(23)$ corresponds to $\sigma\in\{(2),(1,1)\}$, both handled by (R0). Hence $\qeo(n)<q^{ou,(A)}_{ed}(n)$ for all odd $n\ge17$.
+\end{proof}
+
+\begin{remark}
+The rules were found from generating functions. With $Q=q^2$, the parametrizations above give $\sum_n|B_{2c}(n)|q^n=q^{8c+3}/(Q;Q)_{2c+1}$. The mixed partitions with $2c+2$ parts that Lemma~\ref{lem:nonimage}(ii) excludes from the image form $c+1$ shifted copies of the set $Y_c$ of partitions into parts at most $2c+2$ with no part $c+1$, one copy for each odd $t$. Since $(Q;Q)_{2c+1}^{-1}=(1+Q^{c+1})\sum_N|Y_c(N)|Q^N$, rule (R0) handles the first summand and rules (R1)--(R3) the second. For $c=1$ the copy with $t=1$ matches the case of even $y$ exactly. The map $\Psi$, and the injectivity of the combined map, were also checked by computer for all odd $17\le n\le121$ (\texttt{akms-10.1-odd/check\_all.py}).
+\end{remark}
+
 \section{Remarks}\label{sec:rem}
 
 \begin{remark}[The map on partitions]
@@ -508,11 +614,7 @@ By Lemma~\ref{lem:miss}, for $m\ge 4$ the difference $\qeo(2m)-\qoe(2m)$ is at l
 \begin{remark}[Computer checks]\label{rem:check}
 \emph{Theorem~\ref{thm:main}.} The map $\Phi$ of Definition~\ref{def:phi} was implemented and checked exhaustively for all $m\le46$ (even $n\le92$; $|\cS(46)|=50932$): every output lies in $\cT(m)$, no two inputs have the same output, and $((1^m),0)$ is missed for $m\ne 0,1,3$. Independently of the model, for even $n\le52$ the sets $\Qoe(n)$ and $\Qeo(n)$ were generated directly from their definitions by filtering all partitions of $n$, and the induced map $\Qoe(n)\to\Qeo(n)$ was checked to be injective. This check is not needed for the proof.
 
-\emph{Theorem~\ref{thm:103}.} The proof uses exact values of $q^{od}_{eu}(n)$ and $q^{eu,(A)}_{od}(n)$ for even $n\le5008$, of $p^{ed}_{ou}(n)$ and $p^{ou}_{ed}(n)$ for $n\le1041$, and of the two ratios in \eqref{eq:ratios}. All four counting sequences were computed for $n\le10^4$ in exact integer arithmetic by a recurrence that adds part sizes one at a time in decreasing order, keeping track of whether a part of the lower class has been used. The program was validated against a direct enumeration of all partitions for $n\le34$, and its values agree with those listed in \cite{AKMS}. For $n\le10^4$ we also checked the bounds of Lemmas~\ref{lem:A}, \ref{lem:C} and \ref{lem:D} and the inequalities (LC1) and (LC2). \emph{Theorem~\ref{thm:bw}.} The Vandervelde--Fu--Tang bijection behind Lemma~\ref{lem:gauss} was implemented and checked to be a bijection onto the pairs $(k,\mu)$ with $T_k+2|\mu|=n$ for all $n\le60$ (\texttt{ft\_bijection.py}). Lemmas~\ref{lem:andrews} and~\ref{lem:gauss}, the formulas for $s_i$ and $t_i$, Lemma~\ref{lem:four} for $13\le M\le30$, the injectivity of the map of Remark~\ref{rem:fourinj} for $13\le M\le60$, and the inequalities $p^{od}_{eu}(n)\le q(n)\le p^{ou}_{ed}(n)$ were checked for $n\le4000$, with $p^{od}_{eu}$ and $p^{ou}_{ed}$ computed by the same recurrence. \emph{Theorem~\ref{thm:bw9}.} Lemmas~\ref{lem:oueu} and~\ref{lem:C}, both inequalities of the theorem, Lemma~\ref{lem:lattice} for $X\le8000$ and Lemma~\ref{lem:four2} for $52\le M\le4000$ were checked by computer. \emph{Theorem~\ref{thm:asym}.} The generating function identities in Section~\ref{sec:asym} were checked against the exact counts for $n\le120$, the expansions of Lemma~\ref{lem:sigma} were computed with SymPy and checked numerically as stated there, and the asymptotic formulas were compared with exact values up to $n=4\cdot10^4$. The code is available at \url{https://github.com/nadeaujonny/partitions-parity-bias}.
-\end{remark}
-
-\begin{remark}[The remaining statement]\label{rem:open}
-The second sentence of \cite[Conjecture~10.1]{AKMS} asserts that in Convention (A), $\qoe(n)>\qeo(n)$ for all odd $n>15$. We confirmed it for odd $n\le10^4$. The ratio of the two sides grows slowly (about $1.2$ at $n=17$, $1.4$ at $n=101$, $1.6$ at $n=201$), and the inequality fails at $n=15$, so neither a simple injection nor bounds as crude as those of Section~\ref{sec:103} seem to suffice. A proof by generating functions has been announced in \cite{T2}.
+\emph{Theorem~\ref{thm:103}.} The proof uses exact values of $q^{od}_{eu}(n)$ and $q^{eu,(A)}_{od}(n)$ for even $n\le5008$, of $p^{ed}_{ou}(n)$ and $p^{ou}_{ed}(n)$ for $n\le1041$, and of the two ratios in \eqref{eq:ratios}. All four counting sequences were computed for $n\le10^4$ in exact integer arithmetic by a recurrence that adds part sizes one at a time in decreasing order, keeping track of whether a part of the lower class has been used. The program was validated against a direct enumeration of all partitions for $n\le34$, and its values agree with those listed in \cite{AKMS}. For $n\le10^4$ we also checked the bounds of Lemmas~\ref{lem:A}, \ref{lem:C} and \ref{lem:D} and the inequalities (LC1) and (LC2). \emph{Theorem~\ref{thm:bw}.} The Vandervelde--Fu--Tang bijection behind Lemma~\ref{lem:gauss} was implemented and checked to be a bijection onto the pairs $(k,\mu)$ with $T_k+2|\mu|=n$ for all $n\le60$ (\texttt{ft\_bijection.py}). Lemmas~\ref{lem:andrews} and~\ref{lem:gauss}, the formulas for $s_i$ and $t_i$, Lemma~\ref{lem:four} for $13\le M\le30$, the injectivity of the map of Remark~\ref{rem:fourinj} for $13\le M\le60$, and the inequalities $p^{od}_{eu}(n)\le q(n)\le p^{ou}_{ed}(n)$ were checked for $n\le4000$, with $p^{od}_{eu}$ and $p^{ou}_{ed}$ computed by the same recurrence. \emph{Theorem~\ref{thm:bw9}.} Lemmas~\ref{lem:oueu} and~\ref{lem:C}, both inequalities of the theorem, Lemma~\ref{lem:lattice} for $X\le8000$ and Lemma~\ref{lem:four2} for $52\le M\le4000$ were checked by computer. \emph{Theorem~\ref{thm:odd}.} The map $\varphi$ of \cite{AKMS}, Lemmas~\ref{lem:bad} and~\ref{lem:nonimage}, the map $\Psi$ and the combined injection were checked for all odd $17\le n\le121$ (\texttt{akms-10.1-odd/check\_all.py}), together with the partitions exhibited for strictness. \emph{Theorem~\ref{thm:asym}.} The generating function identities in Section~\ref{sec:asym} were checked against the exact counts for $n\le120$, the expansions of Lemma~\ref{lem:sigma} were computed with SymPy and checked numerically as stated there, and the asymptotic formulas were compared with exact values up to $n=4\cdot10^4$. The code is available at \url{https://github.com/nadeaujonny/partitions-parity-bias}.
 \end{remark}
 
 \begin{remark}[Structure behind the construction]

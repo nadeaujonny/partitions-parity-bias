@@ -1,6 +1,6 @@
 # Work in progress: toward a combinatorial proof of AKMS Conjecture 10.1 (odd case)
 
-**Status: open.** This folder records a reduction and the scripts behind it. It is not a proof.
+**Status (2026-12-09, 12:00 PT): DONE.** The injection below is complete. It is written up as Theorem 1.6 and Section 8 of the note `parity-bias.tex`. `check_all.py` checks the combined injection, and the partitions exhibited for strictness, for every odd 17 ≤ n ≤ 121; the log is `verify_all.txt`. The sections below record how the proof was found. Where an earlier section says "open", the later sections supersede it. Rule 1c of `general.py` is rule (R3) in the note.
 
 ## The statement
 
