@@ -17,6 +17,7 @@ Checks
     bijection from the mu-class onto the tail-type-A class.
  7. m <= 2, any k >= 2: the two sets coincide for m = 0, 1; for m = 2, identity on the overlap and
     "swap the last U with the last H" on the rest is a bijection.
+ 8. Peeling reduction for k <= m-1 (append H on the mu side, prepend H on the tail side).
 """
 from math import factorial as F
 
@@ -205,6 +206,25 @@ def main():
             if {w for w in Q if (mu(w) - max(0, k - mm)) % 2 == 0} != {w for w in Q if tail_type(w) != 'B'}:
                 ok7 = False; print('m =', mm, 'sets differ, k =', k)
     print('check 7 (m <= 2, 2 <= k <= 7):', 'OK' if ok7 else 'FAIL')
+    # 8: peeling (k <= m-1): wH in L(k,m) iff w in L(k,m-1); Hw in R(k,m) iff w in R(k,m-1);
+    #    and |L(k,m) ending in D| = |R(k,m) starting with U|
+    ok8 = True
+    Lm = lambda w, k, m: (mu(w) - max(0, k - m)) % 2 == 0
+    Rm = lambda w: tail_type(w) != 'B'
+    for n in range(4, 14):
+        for k in range(1, n // 2 + 1):
+            m = n - 2 * k
+            if m < k + 1:
+                continue
+            Pm1 = [w for w in motzkin_paths(n - 1) if w.count('U') == k]
+            if any(Lm(w + 'H', k, m) != Lm(w, k, m - 1) for w in Pm1):
+                ok8 = False
+            if any(Rm('H' + w) != Rm(w) for w in Pm1):
+                ok8 = False
+            P = [w for w in motzkin_paths(n) if w.count('U') == k]
+            if sum(1 for w in P if Lm(w, k, m) and w[-1] == 'D') != sum(1 for w in P if Rm(w) and w[0] == 'U'):
+                ok8 = False
+    print('check 8 (peeling reduction, n <= 13):', 'OK' if ok8 else 'FAIL')
 
 if __name__ == '__main__':
     main()

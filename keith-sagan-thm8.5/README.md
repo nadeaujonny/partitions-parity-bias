@@ -44,6 +44,16 @@ Then KS′ ∘ Θ ∘ KS⁻¹ is the bijection Keith and Sagan ask for. Checked:
 
 **5b. Few flat steps (any k).** For m = 0, 1 the two sets are equal. For m = 1 both say that the single H comes before the last U. For m = 2 and k ≥ 2: Θ is the identity on the overlap, and on the rest it swaps the last U with the last H. *Proof:* here μ_min = k − 2, and μ = k − 1 exactly when k − 1 U's come before the first H. A short case check gives: the source minus the target is the set of paths whose U/H word is U^k HH and that end in D; the target minus the source is the set of paths whose U/H word is U^(k−1) HH U. Swapping the last U with the second H maps the first set into the second. The U moves right over a stretch where the height is ≥ 1, because at least one D follows the second H, so the result is a Motzkin path. The inverse swaps the first H with the last U. (Checked for k ≤ 8.) For m = 3, the same swap pairs up most of the two difference sets exactly (e.g. U/H words UUHUUHH ↔ UUHUHHU, 70 = 70 at k = 4); the leftovers have equal sizes but need a second rule. This suggests a bijection built from transpositions, a lead for the general case.
 
+**5c. Peeling off flat steps (k ≤ m − 1).** Let L(k,m) be the μ-class and R(k,m) the tail-type-A class.
+- Appending H does not change μ, and μ_min = 0 for both m − 1 and m, so w ↦ wH is a bijection L(k,m−1) → L(k,m) ∩ {ends in H}.
+- Prepending H changes neither the tail nor the last letter, so w ↦ Hw is a bijection R(k,m−1) → R(k,m) ∩ {starts with H}.
+
+So a bijection Θ for (k, m−1) extends to (k, m) via Θ(wH) = H·Θ(w), and what remains is a bijection
+
+    L(k,m) ∩ {ends in D}  →  R(k,m) ∩ {starts with U}
+
+(the sizes agree automatically). For k = 1, path reversal (read backwards, swap U and D) does this. For k ≥ 2 it covers 65–85% of the paths (checked for n ≤ 15), so the reduced problem is still open.
+
 **6. Obstruction for k ≥ 3.** The target set depends on δ only through the length of its last descent, but the source set doesn't. For k = 3 no assignment of Dyck words to last-descent classes makes the sizes match (exhaustive check, m = 3..6); for example, every source class already has more elements than the target class for UUUDDD. So for k ≥ 3, Θ must split the paths with a given Dyck word across several target Dyck words. Nor can Θ keep the gap vector up to reversal, as it does for k = 2: for k = 3, 4, 5 the number of Dyck words δ with (δ, g) in the source differs from the number of δ′ with (δ′, reverse of g) in the target for many g. The same holds with the U/H word of the reversed path fixed.
 
 ## What did not work (so it isn't tried again)
