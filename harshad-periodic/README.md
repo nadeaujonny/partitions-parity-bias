@@ -72,8 +72,10 @@ The folder `other-bases/` does the same for bases 6, 12, 15, 21, 24 and 30. The 
 `tree.c` is a fast breadth-first enumeration of the trees T_b(1). It stores nodes as base-b digit
 arrays and tests each candidate multiplier with one carry pass. It reproduces every finite row of
 the paper's Table 1 exactly (heights, sizes and digit counts for b = 3, 4, 5, 6, 8, 9, 10, 12, 14,
-18; `table1_reproduction.txt`). Runs on the open bases (7, 11, 13, 15, 16, 17) are in progress and
-will be reported separately.
+18; `table1_reproduction.txt`). For the open bases, 45-minute runs pushed past the paper's level 502
+without finding an empty level: b = 17 reached level 801 (≥ 239,938 vertices, numbers up to 2468 digits;
+`run_b17.log`), and b = 7 reached level 676 (≥ 368,341 vertices, up to 2700 digits; `run_b7.log`).
+These bases stay open.
 
 ## Files
 
