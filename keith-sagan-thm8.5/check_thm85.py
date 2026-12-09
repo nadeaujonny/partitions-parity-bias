@@ -15,6 +15,8 @@ Checks
     is a bijection from the mu-class onto the tail-type-A class.
  6. k = 2, m >= 2: (Dyck word, gap vector) -> (other Dyck word, reversed gap vector) is a
     bijection from the mu-class onto the tail-type-A class.
+ 7. m <= 2, any k >= 2: the two sets coincide for m = 0, 1; for m = 2, identity on the overlap and
+    "swap the last U with the last H" on the rest is a bijection.
 """
 from math import factorial as F
 
@@ -181,6 +183,28 @@ def main():
         if len(set(img)) != len(img) or set(img) != R:
             ok6 = False; print('k=2 bijection fails, m =', m)
     print('check 6 (k = 2 bijection, 2 <= m <= 12):', 'OK' if ok6 else 'FAIL')
+    # 7: m = 2, k >= 2: identity on the overlap, else swap the last U with the last H
+    ok7 = True
+    for k in range(2, 8):
+        P = [w for w in motzkin_paths(2 * k + 2) if w.count('U') == k]
+        L = [w for w in P if (mu(w) - (k - 2)) % 2 == 0]
+        R = {w for w in P if tail_type(w) != 'B'}
+        img = []
+        for w in L:
+            if w in R:
+                img.append(w)
+            else:
+                s = list(w); i, j = w.rfind('U'), w.rfind('H')
+                s[i], s[j] = s[j], s[i]
+                img.append(''.join(s))
+        if len(set(img)) != len(img) or set(img) != R:
+            ok7 = False; print('m=2 bijection fails, k =', k)
+        # m = 0, 1: the sets coincide
+        for mm in (0, 1):
+            Q = [w for w in motzkin_paths(2 * k + mm) if w.count('U') == k]
+            if {w for w in Q if (mu(w) - max(0, k - mm)) % 2 == 0} != {w for w in Q if tail_type(w) != 'B'}:
+                ok7 = False; print('m =', mm, 'sets differ, k =', k)
+    print('check 7 (m <= 2, 2 <= k <= 7):', 'OK' if ok7 else 'FAIL')
 
 if __name__ == '__main__':
     main()
