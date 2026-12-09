@@ -97,7 +97,7 @@ The images of (n) use the F2 elements with an even "b′" parameter. The third t
 
 These rules came from the generating functions: Bad₂ = q¹¹/((1−q²)(1−q⁴)(1−q⁶)). The y even part equals F3(3,1) exactly, and the y odd, x ≥ 2 part equals F4(1,3) exactly.
 
-**Checked:** ψ maps into Spare injectively for every odd n ≤ 101, except at n = 15, where the conjecture fails. The log is `verify_pair1.txt`.
+**Checked:** ψ maps into Spare injectively for every odd n ≤ 91, except at n = 15, where the conjecture fails. The log is `verify_pair1.txt`.
 
 **Still open:** Bad_ℓ for ℓ ≥ 4 (ℓ even parts above one odd part), into Spare of length ℓ+1 or ℓ+2. Its generating function satisfies Bad₄ = q²(1+q⁶)·F3(5,1). Spare of length 5 or 6 consists mostly of F3(5,1) and the case-(c) family (3,2), whose non-image condition is u₂ = u₃ or u₃ = v₁ + 1. The peeling idea (apply ψ to (e_{ℓ−1}, e_ℓ, o) and convert the top evens to odd parts) puts the repeated odd part at the wrong position for F3 when ℓ ≥ 4.
 

@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796599658.48524 "parity-bias.tex" "parity-bias.pdf" "parity-bias" 1796599659.03602 0
-  "/etc/texmf/web2c/texmf.cnf" 1795172207 1229 7706eb4027717dda55cce69422de04e0 ""
+["pdflatex"] 1796841857.80926 "parity-bias.tex" "parity-bias.pdf" "parity-bias" 1796841858.19505 0
+  "/etc/texmf/web2c/texmf.cnf" 1796278798 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex9.tfm" 1246382020 996 a18840b13b499c08ac2de96a99eda4bc ""
@@ -105,11 +105,11 @@
   "/usr/share/texlive/texmf-dist/tex/latex/url/url.sty" 1388531844 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
-  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795172207 124420 19feb0458b8681cc7c600be8c493a0f9 ""
-  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795172207 6831002 9879c82672716631ba081dc2721aa397 ""
-  "parity-bias.aux" 1796599658.97695 5791 f117289e6fcaffe04380fc2a11cc7df5 "pdflatex"
-  "parity-bias.out" 1796599658.97695 1835 014770dcfb404e30ca9597ebdb661f87 "pdflatex"
-  "parity-bias.tex" 1796599653.10598 52291 cb41ea15c32aef095ffbbe4704062855 ""
+  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1796278798 124420 19feb0458b8681cc7c600be8c493a0f9 ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1796278798 6830973 ec96d20819b162b09b4bb0e04244a196 ""
+  "parity-bias.aux" 1796841858.13984 5886 132a637fb4cdee1d9e8fc577fbd46aae "pdflatex"
+  "parity-bias.out" 1796841858.13984 1835 014770dcfb404e30ca9597ebdb661f87 "pdflatex"
+  "parity-bias.tex" 1796841856.68947 55382 5e95edeff607b6ef7bfda2f3874f89fd ""
   (generated)
   "parity-bias.aux"
   "parity-bias.log"
