@@ -1,0 +1,1 @@
+overpartition checks ok: brute force n<=22, k<=4; k=1 products through q^200

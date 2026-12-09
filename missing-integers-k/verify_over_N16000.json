@@ -1,0 +1,65 @@
+{
+ "N": 16000,
+ "results": {
+  "1": {
+   "final_even": "Pe > Me > Mo > Po",
+   "last_deviation_even": 26,
+   "final_odd": "Pe > Me > Mo > Po",
+   "last_deviation_odd": 27,
+   "last_n_with_a_le_0": 26,
+   "last_n_with_b_le_0": 0,
+   "last_n_with_(-1)^n_b_le_0": 15999,
+   "last_n_with_absb_le_absa": 27
+  },
+  "2": {
+   "final_even": "Pe > Me > Mo > Po",
+   "last_deviation_even": 15804,
+   "final_odd": "Po > Mo > Me > Pe",
+   "last_deviation_odd": 15805,
+   "last_n_with_a_le_0": 15999,
+   "last_n_with_b_le_0": 15999,
+   "last_n_with_(-1)^n_b_le_0": 4,
+   "last_n_with_absb_le_absa": 87
+  },
+  "3": {
+   "final_even": "Pe > Mo > Me > Po",
+   "last_deviation_even": 15874,
+   "final_odd": "Pe > Mo > Me > Po",
+   "last_deviation_odd": 15873,
+   "last_n_with_a_le_0": 16000,
+   "last_n_with_b_le_0": 1,
+   "last_n_with_(-1)^n_b_le_0": 15999,
+   "last_n_with_absb_le_absa": 11
+  },
+  "4": {
+   "final_even": "Pe > Me > Mo > Po",
+   "last_deviation_even": 15916,
+   "final_odd": "Po > Me > Mo > Pe",
+   "last_deviation_odd": 15917,
+   "last_n_with_a_le_0": 15917,
+   "last_n_with_b_le_0": 15999,
+   "last_n_with_(-1)^n_b_le_0": 22,
+   "last_n_with_absb_le_absa": 271
+  },
+  "5": {
+   "final_even": "Pe > Mo > Me > Po",
+   "last_deviation_even": 15994,
+   "final_odd": "Pe > Mo > Me > Po",
+   "last_deviation_odd": 15993,
+   "last_n_with_a_le_0": 16000,
+   "last_n_with_b_le_0": 3,
+   "last_n_with_(-1)^n_b_le_0": 15999,
+   "last_n_with_absb_le_absa": 9
+  },
+  "6": {
+   "final_even": "Pe > Mo > Me > Po",
+   "last_deviation_even": 15780,
+   "final_odd": "Po > Mo > Me > Pe",
+   "last_deviation_odd": 15781,
+   "last_n_with_a_le_0": 16000,
+   "last_n_with_b_le_0": 15999,
+   "last_n_with_(-1)^n_b_le_0": 35,
+   "last_n_with_absb_le_absa": 481
+  }
+ }
+}

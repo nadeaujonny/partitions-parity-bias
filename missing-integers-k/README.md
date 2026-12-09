@@ -208,6 +208,55 @@ A numerical scan of |A_k(ζe^{−t})| over all ζ of order ≤ 2k finds no other
 Rigorous versions of 2–4 would need explicit circle-method bounds for the non-product series
 2T_k(−qᵏ) − T_k(−q). For k = 1 the corresponding bounds are those of Du–Singh, arXiv:2611.07908.
 
+## Overpartitions (the second question in Du–Singh §6)
+
+**Setting.**
+
+- An overpartition may overline the first occurrence of each part size. m_j is the *total*
+  multiplicity of the size j.
+- M̄_k counts the j ≤ L with m_j < k.
+- ψ_k counts the non-overlined parts with size in S_k, plus all overlined parts when k is even. Here
+  S_k = {j < k : j ≡ k mod 2} ∪ {j > k : j ≢ k mod 2}, as in Du–Singh (1.1).
+- ā_k(n) = M̄e − M̄o and b̄_k(n) = P̄e − P̄o.
+
+**Theorem 3 (generating functions; proved).**
+
+1. Σ ā_k qⁿ = 1 + Σ_{L≥1} ∏_{j<L} F̄(q^j) · (F̄(q^L) + 1), with F̄(x) = (4xᵏ − 1 − x)/(1 − x). The proof
+   is the same as for Theorem 1. A size j with total multiplicity m ≥ 1 has 2 overline choices.
+2. Σ b̄_k qⁿ = ∏_j (1 + w q^j)/(1 − z_j q^j), with w = (−1)^{k+1}, z_j = −1 for j ∈ S_k and z_j = +1
+   otherwise. Simplified:
+   - **k odd:** B̄_k = ∏_{even j<k} (1+q^j)/(1−q^j) · ∏_{odd j≥k} (1+q^j)/(1−q^j);
+   - **k even:** B̄_k(−q) = ∏_{even j<k} (1−q^j)/(1+q^j) · ∏_{odd j>k} (1+q^j)/(1−q^j).
+
+For k = 1 these are (−3q;q)_∞/(−q;q)_∞ (Bhoria–Eyyunni–Santra) and (−q;q²)_∞/(q;q²)_∞ (Du–Singh
+Theorem 1.6). Checks are in `check_over_small.py` and `verify_over_small.txt`: brute force over all
+overpartitions of n ≤ 22 for k ≤ 4, and the k = 1 products through q²⁰⁰.
+
+**Corollary (proved).**
+
+- **Odd k ≥ 3:** every factor (1+x)/(1−x) has positive coefficients. So **P̄e(k,n) > P̄o(k,n) for
+  every n ≥ 1, except odd n < k**, where the two are equal. Those are exactly the n that cannot be
+  written with parts 2, 4, …, k−1 and odd parts ≥ k.
+- **k = 2:** B̄₂(−q) = ∏_{odd j≥3} (1+q^j)/(1−q^j). So (−1)ⁿ b̄₂(n) > 0 for every n except 1, 2
+  and 4, where it is 0.
+
+**Even k ≥ 4 (computed, not proved):** (−1)ⁿ b̄_k(n) > 0 for 23 ≤ n ≤ 16000 (k = 4) and
+36 ≤ n ≤ 16000 (k = 6).
+
+**Exact data to n = 16000** (`compute_over.py`, `verify_over_N16000.json`):
+
+- k = 1 reproduces Du–Singh Theorem 1.7: P̄e > M̄e > M̄o > P̄o for n > 27.
+- For k = 2, …, 6, |b̄| > |ā| for every n beyond 87, 11, 271, 9 and 481 respectively. So P̄e and P̄o
+  are the extreme classes, with the parity pattern above.
+- **The middle pair never settles.** For every k = 2, …, 6 the sign of ā_k(n) is still changing near
+  n = 16000.
+  - In [14000, 16000], ā_k(n) > 0 for about half the n of each parity: 512/489, 498/497, 493/494 and
+    545/547 (even/odd) for k = 2, …, 5.
+  - The sign blocks are short, about 0.7–1.3 in √n. That points to complex dominant singularities
+    of Ā_k near q = 1, unlike the slow, parity-locked oscillation of the ordinary k = 5, 7 cases.
+  - Conjecture: for overpartitions and every k ≥ 2, M̄e − M̄o changes sign infinitely often. The
+    four classes then have no eventual order, though P̄e and P̄o are eventually extreme.
+
 ## Files
 
 - `compute.py`: exact a_k(n), b_k(n), and the ordering summary.
@@ -217,3 +266,5 @@ Rigorous versions of 2–4 would need explicit circle-method bounds for the non-
 - `heuristics.py`, `heuristics_output.txt`: exponents and the root-of-unity scan.
 - `oscillation_k5_k7.txt`: the sign-flip positions for k = 5 and 7.
 - `explore.py`: the first brute-force look (n ≤ 40).
+- `compute_over.py`, `verify_over_N16000.json`, `check_over_small.py`, `verify_over_small.txt`:
+  the overpartition case.

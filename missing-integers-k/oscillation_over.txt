@@ -1,0 +1,12 @@
+Overpartitions, sign of abar_k(n) (series from compute_over.py, N = 16000).
+Share of n in [14000,16000] with abar_k(n) > 0 (even n / odd n), and growth rates log|.|/sqrt(16000):
+k=1: 1001/1000  rate a 2.044  rate b 2.152   (abar_1 > 0 for n > 26)
+k=2:  512/489   rate a 1.781  rate b 2.109
+k=3:  498/497   rate a 1.611  rate b 2.146
+k=4:  493/494   rate a 1.594  rate b 2.037
+k=5:  545/547   rate a 1.534  rate b 2.144
+Majority sign over windows of 101 flips at sqrt(n) (first 20 flips from n = 500):
+k=2 raw: 27.7 30.8 32.1 33.3 34.8 35.9 38.6 39.9 41.4 43.7 45.1 45.3 47.6 49.1 49.3 50.7 52.1 54.3 55.6 57.0
+k=3 raw: 24.3 24.7 25.5 26.3 27.0 27.7 28.5 29.2 29.8 30.5 31.1 32.1 32.7 33.3 34.2 34.8 36.2 37.0 37.8 38.3
+k=4 raw: 24.3 25.1 25.9 27.0 27.7 28.5 29.5 30.2 31.8 32.7 33.3 34.2 35.1 35.9 36.7 37.5 38.3 39.4 40.1 40.9
+k=5 raw: 24.3 25.1 26.3 27.0 28.8 29.8 30.8 31.8 32.7 33.6 34.5 35.4 36.2 37.3 38.1 39.1 39.9 40.9 41.8 42.8

@@ -39,6 +39,9 @@ Also (2026-12-09): `missing-integers-k/` is a partial answer to the question in 
   - for k = 2 the order of the four classes switches at n = 8321;
   - for k = 3, 4 the order settles;
   - for odd k ≥ 5, Me − Mo keeps changing sign in blocks periodic in √n.
+- Overpartition version:
+  - proved: the generating functions, and the present-part bias for odd k and for k = 2;
+  - computed to n = 16000: the missing-integer pair never settles for any k = 2..6.
 
 Related work in progress (2026-12-09): `keith-sagan-thm8.5/`, partial results toward a bijective proof of Keith–Sagan Thm 8.5 (Hemmer–Straub–Westrem Thm 1.3). It reduces the problem to a bijection on Motzkin paths, gives path bijections for k ≤ 2 and for m ≤ 2 (any k), and shows why k ≥ 3 needs a map that splits Dyck-word classes.
 
