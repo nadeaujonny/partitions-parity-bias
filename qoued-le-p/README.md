@@ -45,4 +45,5 @@ So any injection has to trade between gap classes.
   q^{eu,(A)}_{od}(2m) ≤ Σ_{s=0}^{3} P₃(m−1−s) + ⌊(m−2)/2⌋ + 8(p(m−2) − p(m−4) − p(m−5) + p(m−7)),
   where P₃ counts partitions into parts ≥ 3. This is of order ε²p(m), with ε = π/√(6m), which is small compared with d.
 - Lower bound: one even part 2 plus odd parts ≥ 3 gives q^{ou,(A)}_{ed}(2m) ≥ q(2m−2) − q(2m−3), which is of order m^{1/4}·d.
-- What is missing is an effective comparison of q-values (distinct partitions) with p-values.
+- Checked for n ≤ 4000: the upper bound is valid, and the lower bound exceeds it for every even n ≥ 1612. The ratios to d are 2.47 and 1.82 at n = 1000, and 1.40 and 2.59 at n = 4000.
+- What is missing is an effective comparison of q-values (distinct partitions) with p-values for n > 4000, or a lower bound written purely in p-values.
