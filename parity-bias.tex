@@ -53,7 +53,7 @@ For every even $n\ge 2$ we have $\qeo(n)\ge \qoe(n)$, with equality if and only 
 
 The proof is an explicit injection $\Qoe(2m)\to\Qeo(2m)$ whose image misses the partition $(2,2,\dots,2)$ when $m\ge 2$, $m\ne 3$. Section~\ref{sec:model} replaces both families by simpler sets of pairs (partition, integer), and Section~\ref{sec:inj} constructs the injection.
 
-Our second result is \cite[Conjecture~10.3]{AKMS}. It involves two more families from \cite{AKMS}. First, $Q^{od}_{eu}(n)$ is the set of partitions of $n$ into parts $\ge2$ whose odd parts are distinct and all larger than all even parts, and $q^{od}_{eu}(n)$ is its size; this family is the same in both conventions of \cite{AKMS}. In Convention (A) the set $\Qeo(n)$ is restricted to partitions with at least one odd part; we write $q^{eu,(A)}_{od}(n)$ for the number of these. Second, with parts equal to $1$ allowed and in Convention (BW), $p^{ed}_{ou}(n)$ counts the partitions of $n$ whose even parts are distinct and all larger than all odd parts, and $p^{ou}_{ed}(n)$ counts the partitions of $n$ whose even parts are distinct and whose odd parts are all larger than all even parts.
+Our second result contains \cite[Conjecture~10.3]{AKMS}. It involves two more families from \cite{AKMS}. First, $Q^{od}_{eu}(n)$ is the set of partitions of $n$ into parts $\ge2$ whose odd parts are distinct and all larger than all even parts, and $q^{od}_{eu}(n)$ is its size; this family is the same in both conventions of \cite{AKMS}. In Convention (A) the set $\Qeo(n)$ is restricted to partitions with at least one odd part; we write $q^{eu,(A)}_{od}(n)$ for the number of these. Second, with parts equal to $1$ allowed and in Convention (BW), $p^{ed}_{ou}(n)$ counts the partitions of $n$ whose even parts are distinct and all larger than all odd parts, and $p^{ou}_{ed}(n)$ counts the partitions of $n$ whose even parts are distinct and whose odd parts are all larger than all even parts.
 
 \begin{theorem}\label{thm:103}
 \textup{(i)} For every even $n\ge2$, $q^{od}_{eu}(n)>5\,q^{eu,(A)}_{od}(n)$. For odd $n$ this inequality holds exactly when $n\ge61$.
@@ -295,8 +295,8 @@ q^{eu,(A)}_{od}(2m+1)&\le p(m)-p(m-2)+\sum_{j=0}^{m-1}\bigl(p(j)-p(j-2)-p(j-4)+p
 For the lower bound, add $1$ to one largest part of a partition of $2m$ into even parts. This gives a partition in $Q^{od}_{eu}(2m+1)$ with a single odd part, which lies above the even parts, and the original partition is recovered by subtracting $1$ from the odd part (as in the proof of \cite[Proposition~10.5]{AKMS}).
 \end{proof}
 
-Let $n=2m+1$ with $m\ge4005$, and put $\rho=p(4000)/p(3999)$. By exact computation, $\rho=1.02023\ldots<1.0203$. By (LC1), $p(i)/p(i-1)\le\rho$ for all $i\ge4000$. Hence $p(m-5)\ge\rho^{-5}p(m)$ and $p(m-6)\ge\rho^{-5}p(m-1)$, and Lemma~\ref{lem:Aodd} gives
-Let $n=2m+1$ with $m\ge4005$, and let $\rho=p(4000)/p(3999)$; by exact computation $\rho=1.02023\ldots<1.0203$. By (LC1), $p(i)/p(i-1)\le\rho$ for all $i\ge4000$, so $p(m-5)\ge\rho^{-5}p(m)$ and $p(m-6)\ge\rho^{-5}p(m-1)$. Lemma~\ref{lem:Aodd} gives
+\begin{proof}[Proof of Theorem~\ref{thm:103}\textup{(i)} for odd $n$]
+Let $n=2m+1$ with $m\ge4005$. Put $\rho=p(4000)/p(3999)$; exact computation gives $\rho=1.02023\ldots<1.0203$. By (LC1), $p(i)/p(i-1)\le\rho$ for all $i\ge4000$. Hence we have $p(m-5)\ge\rho^{-5}p(m)$ and $p(m-6)\ge\rho^{-5}p(m-1)$, and Lemma~\ref{lem:Aodd} gives
 \begin{align*}
 5\,q^{eu,(A)}_{od}(2m+1)&\le5(1-\rho^{-5})\bigl(p(m)+p(m-1)\bigr)\le10\,(1-1.0203^{-5})\,p(m)\\
 &<0.956\,p(m)<q^{od}_{eu}(2m+1).
@@ -630,7 +630,7 @@ Translated through Lemma~\ref{lem:model}, cases (I) and (II) keep the halved seq
 
 \begin{table}[h]
 \centering
-\begin{tabular}{llclll}
+\begin{tabular}{llcll}
 \toprule
 $\lambda\in\Qoe(12)$ & $(\mu,r)$ & case & $(\kappa,t)$ & image in $\Qeo(12)$\\
 \midrule
@@ -666,7 +666,7 @@ For a non-strict partition $\mu$ with $\ell$ parts, the admissible $r$ in $\cS$ 
 \subsection*{Use of AI}
 The injection, the bounds, the proofs and the verification code in this note were produced with Claude (Anthropic), working at the author's direction. The author takes responsibility for the content.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{AKMS} A.~M.~Alanazi, G.~Kalita, P.~J.~Mahanta and M.~P.~Saikia, \emph{Inequalities and parity biases involving partitions with parts separated by parity}, preprint, arXiv:2611.38934 (2026).
 \bibitem{And18} G.~E.~Andrews, \emph{Integer partitions with even parts below odd parts and the mock theta functions}, Ann. Comb. \textbf{22} (2018), 433--445.
 \bibitem{And19} G.~E.~Andrews, \emph{Partitions with parts separated by parity}, Ann. Comb. \textbf{23} (2019), 241--248.
