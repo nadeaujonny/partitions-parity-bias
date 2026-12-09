@@ -1,0 +1,8 @@
+closed form margin at NBIG=1e+17: 2455171273151.5 nats
+block 1 [12000, 13305] margin 1.1
+block 2 [13306, 14958] margin 1.0
+block 3 [14959, 17051] margin 1.0
+block 4 [17052, 19809] margin 1.1
+block 5 [19810, 23456] margin 1.1
+block 20 [90710208, 520879113] margin 1.0
+done: blocks 26 reached 219018089191536792 worst block margin 1.00 nats
