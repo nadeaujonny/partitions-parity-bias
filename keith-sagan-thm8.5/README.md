@@ -1,0 +1,51 @@
+# Toward a bijective proof of Keith–Sagan Theorem 8.5 (work in progress)
+
+Status 2026-12-09: **partial results. The full bijection is still open.** Everything below is checked by `check_thm85.py` (log: `verify_thm85.txt`).
+
+## The problem
+
+Keith and Sagan (arXiv:2607.03293, §8) ask for a bijective proof of their Theorem 8.5, which is Theorem 1.3 of Hemmer, Straub and Westrem (HSW, arXiv:2510.00301). HSW ask for one too. Write n = 2k + m. The sum of f^λ over λ = (λ1, k, λ3) ⊢ n with λ3 ≡ k (mod 2) equals
+
+    A = f^(k,k,1^m) + f^(k+1,k+1,1^(m-2)),
+
+and the other parity class sums to B = f^(k+1,k,1^(m-1)). The two roles swap when k > ⌈n/3⌉ and k ≢ n.
+
+Known so far: Amaral, Gil and Weiner (arXiv:2609.27096) give a bijection whose closing remark settles the case k ≡ n of the first identity (equal-parity tableaux with λ2 = k correspond to Riordan paths with k or k + 1 down-steps). We found no bijective proof of the remaining cases.
+
+## Results
+
+**1. Case-free statement.** Since λ3 ≤ min(k, m), the theorem reads: the λ3 ≡ min(k, m) (mod 2) class sums to A and the other class to B, with no case split. At k = m + 1, the one place where this differs from HSW's wording, A = B by HSW Prop. 2.4. Checked with the hook-length formula for n ≤ 40 here, and n ≤ 60 separately.
+
+**2. Third row as a prefix statistic.** Let KS be the Keith–Sagan map from Motzkin paths to standard Young tableaux with at most 3 rows. Write the up-steps' labels in row 1 and the down-steps' labels in row 2, then row-insert the labels of the flat (H) steps in increasing order. For a path w with k U-steps and m H-steps,
+
+    shape KS(w) = (m + μ, k, k − μ),   μ(w) = max over prefixes of (#U − #H).
+
+*Proof.* KS(w) is the insertion tableau of the word D-labels · U-labels · H-labels. By Schensted's theorem, λ1 is its longest increasing subsequence. Each block is increasing, so λ1 = max over p ≤ q of #D[1..p] + #U(p..q] + #H(q..n]. Here #D[1..p] + #U(p..q] = #U[1..q] − height(p), and heights are ≥ 0, so p = 0 is optimal. That gives λ1 = max_q (#U[1..q] + m − #H[1..q]) = m + μ. Keith–Sagan show λ2 = k. ∎
+
+So Theorem 8.5 says: among Motzkin paths of length n with k up-steps, A of them have μ ≡ max(0, k − m) (mod 2).
+
+**3. Reverse insertion and path tails.** Let KS′ be the same map with the H labels inserted in decreasing order. KS′(w) has one of the three shapes of the theorem, decided by the tail of w (the steps after its last U):
+
+- (k, k, 1^m) if the tail has no H;
+- (k+1, k+1, 1^(m−2)) if the tail has at least two H's and w ends with H;
+- (k+1, k, 1^(m−1)) otherwise.
+
+*Proof sketch.* By Greene's theorem, as in 2: an increasing subsequence uses at most one H label. λ1 = k + 1 exactly when some H follows the last U. λ1 + λ2 = 2k + 2 needs two disjoint increasing subsequences that together use every U and D label and two H labels; that forces one H after the last D and another after the last U. KS′ is injective: its recording tableau depends only on the final shape. By the Pieri rule for vertical strips, Σ f over the three shapes equals C(n, 2k)·C_k, the number of Motzkin paths with k up-steps. So KS′ is a bijection.
+
+**4. Reduction.** By 2 and 3, a bijective proof of Theorem 8.5 is the same as a bijection Θ on Motzkin paths with k up-steps that sends
+
+    {μ ≡ max(0, k − m) mod 2}  →  {tail of type A: no H after the last U, or ≥ 2 H's after it and w ends with H}.
+
+Then KS′ ∘ Θ ∘ KS⁻¹ is the bijection Keith and Sagan ask for. Checked: both sets have the same size for every n ≤ 13 and k.
+
+**5. The case k = 1.** Paths are H^a U H^b D H^c. The μ-class is a ≥ 1, and the map (a, b, c) ↦ (b, c, a), with the single exception (1, m−1, 0) ↦ (m, 0, 0), is a bijection onto the tail-type-A paths (checked for m ≤ 15).
+
+## What did not work (so it isn't tried again)
+
+- The identity does not hold for each underlying Dyck word separately (U/D word with the H's removed), nor for groupings by peaks, returns, or first and last runs.
+- Maps of the form (permute the Dyck words) × (rotate the H-gap vector) reach at most about 60–80% of the target for k = 2, 3.
+- Composing the Amaral–Gil–Weiner map with "delete the largest entry" does not help: where n+1 lands matches no simple feature of the path.
+
+## Credits
+
+Keith–Sagan (2607.03293), Hemmer–Straub–Westrem (2510.00301), Amaral–Gil–Weiner (2609.27096). The analysis and code were produced with Claude (Anthropic) at Jonny Nadeau's direction. Corrections and ideas are welcome as issues.
