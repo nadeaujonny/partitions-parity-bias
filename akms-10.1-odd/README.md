@@ -137,4 +137,18 @@ Rules 0, 1a and 1b map into Spare injectively for ℓ = 4 (n ≤ 61), ℓ = 6 (n
 - the free part of copy 0: no part c − 1, and m_{2c} ≠ 1;
 - the length-(ℓ+1) families. Their shifts are δ = −2r² + 4rc + 2r − 3c − 1 for t = 2r, and their conditions in conjugate form are "no part c", "no part s", "no part c + 1", "no part s − 1", or, for s = 1, m₁ ≤ t/2.
 
+## Self-audit (2026-12-09, 11:50 PT; not an independent review)
+
+- **Claim:** for every odd n ≥ 17, q^{ou,(A)}_{ed}(n) > q^{eu}_{od}(n), where q^{ou,(A)}_{ed} counts the partitions in Q^{ou}_{ed}(n) with at least one even part.
+- **External input:** the map φ of AKMS §8 is an injection Q^eu_od(n) → Q^ou_ed(n) (Convention BW). The proof also uses two facts about it: the case (a), (b) or (c) is determined by (s, t), and in case (c) the kept odd part o₁ is the smallest odd part of the image. All three were read in AKMS §8. Our description of φ in the note was compared with that text.
+- **Internal steps, each checked separately:**
+  - Lemma 8.1 (all-odd images exactly on B(n)), by enumeration within check_all.py.
+  - Lemma 8.2 (non-image conditions), checked directly against the image of φ for every odd n ≤ 61: 5,657 partitions meeting a condition, no violations.
+  - Size bookkeeping in each rule.
+  - Recovery of λ within each rule, with images of different rules disjoint.
+  - Strictness witnesses (parities and inequalities checked by hand).
+- **Implementation vs text:** Ψ was re-implemented directly from the LaTeX text, without reusing `general.py` or `pair1.py`. It agrees with the repo implementation on all 12,996 B(n) elements for odd 17 ≤ n ≤ 75.
+- **Exhaustive check:** the combined injection, on every element, for odd 17 ≤ n ≤ 121.
+- **Verdict:** proved as written, given the AKMS input. An independent review by someone else has not been done.
+
 Work done with Claude (Anthropic), 2026-12-09.
