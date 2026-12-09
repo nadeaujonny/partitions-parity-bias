@@ -61,4 +61,25 @@ For a partition μ, let τ be the length of the strict tail and h = ℓ(μ) − 
 - **N1<sub>j</sub>:** μ not strict, h ≥ 2j+2 and τ ≥ 2j+2;
 - **N2<sub>j</sub>:** μ strict with 2j+1 parts.
 
+## Finding: the difference splits by number of parts, in pairs (2i+1, 2i+2)
+
+Group the classes P_j, N1_j and N2_j by the number of parts ℓ of μ, summing over the levels j. The contribution of each length is negative for odd ℓ and positive for even ℓ.
+
+`pairgf.py` uses the closed form G(h,τ) = q^(T_τ + hτ)(1 − q^h)/(q)_(h+τ), which agrees with brute force. It shows that for every i ≥ 1, the combined contribution of the lengths 2i+1 and 2i+2 has nonnegative coefficients. This was checked for m ≤ 160 and ℓ ≤ 18.
+
+The lengths 1 and 2 contribute exactly −1 for odd m, coming from (m) against (m/2, m/2).
+
+The pair (3,4) is explicit (`pairsym.py`):
+
+  q^5 / ((1−q)^2 (1+q^2)(1+q+q^2)) = q^5(1+q) / ((1−q^3)(1−q^4)).
+
+Its coefficient vanishes at m = 7, which is exactly why the inequality fails at n = 15. In this pair the negative classes are:
+
+- the strict 3-part partitions of m−1;
+- the partitions (a, b, b, c) of m with a ≥ b > c.
+
+The positive class is the non-strict 4-part partitions of m−1.
+
+So a combinatorial proof would follow from two things: an injection for each pair (number of parts changes by at most one), and a surplus of 1 to cover the partition (m). For i ≥ 2, the non-strict partitions with exactly 2i+2 parts do not suffice alone (`qcheck.py`). The other positive classes P_j at lengths 2i+1 and 2i+2 are needed as well.
+
 Work done with Claude (Anthropic), 2026-12-09.
