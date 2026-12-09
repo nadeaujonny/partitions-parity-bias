@@ -33,6 +33,8 @@ Also (2026-12-09): `keith-sagan-9.3/`, which notes that Keith–Sagan's §9.2 qu
 
 Also (2026-12-09): `keith-double-partitions/` answers the open question at the end of Keith, arXiv:2612.09320 (double partitions with rough parts distinct vs odd): the sign change at n = 1126 is the last one (computer-assisted proof).
 
+Also (2026-12-09): `harshad-periodic/` determines the smallest starting value of a periodic (L = 2) Harshad sequence in base 10, left open between 1732 and 6145 digits in arXiv:2612.12178. It has exactly 1867 digits (computer-assisted: an exact digit dynamic program gives the lower bound, and the witness is checked with exact integers).
+
 Also (2026-12-09): `missing-integers-k/` is a partial answer to the question in Du–Singh, arXiv:2611.40580, §6 (missing and present integers, k ≥ 2).
 - Proved: the generating functions for every k, and the present-part parity alternation for every k ≥ 2 beyond n = 19.
 - Conjecture, from exact data to n = 20000 and a saddle-point heuristic:

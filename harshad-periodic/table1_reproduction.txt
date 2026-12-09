@@ -1,0 +1,10 @@
+FINITE b=3 a0=1 height 74 size 604 maxdigits_deepest 289
+FINITE b=4 a0=1 height 41 size 173 maxdigits_deepest 108
+FINITE b=5 a0=1 height 15 size 73 maxdigits_deepest 28
+FINITE b=6 a0=1 height 278 size 6592 maxdigits_deepest 998
+FINITE b=8 a0=1 height 32 size 286 maxdigits_deepest 64
+FINITE b=9 a0=1 height 180 size 10575 maxdigits_deepest 518
+FINITE b=10 a0=1 height 440 size 15095 maxdigits_deepest 1434
+FINITE b=12 a0=1 height 70 size 1398 maxdigits_deepest 154
+FINITE b=14 a0=1 height 34 size 376 maxdigits_deepest 64
+FINITE b=18 a0=1 height 27 size 549 maxdigits_deepest 44
