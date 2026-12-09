@@ -7,6 +7,7 @@ Results
 2. Thm 1.2 (Conj. 10.3, both parts): q^od_eu(n) > 5 q^eu_od(n) for even n >= 2 (Convention A), and for odd n exactly when n >= 61 (the range AKMS Remark 10.6 observed numerically; odd103.py; also proved earlier, on 12-03, by another method in FlareZ123/sniper); p^ed_ou(n) > 2 p^ou_ed(n) exactly for n = 23 and n >= 25 (BW).
 3. Thm 1.3: p^od_eu(n) < p^ou_ed(n) for all n >= 5 (inequality (8) of the BCN chain; Ballantine-Welch asked for a combinatorial proof).
 4. Thm 1.4: p^ou_eu(n) < p^ed_ou(n) for all n >= 5 (inequality (9) of the chain).
+   (Explicit injections for both 3 and 4 were also posted on 2026-12-03 in FlareZ123/sniper, problems/classical-parity-separated-combinatorial-inequalities; we learned this on 12-09.)
 5. Thm 1.5 (Remark 10.6 of the paper): precise asymptotics of the two Convention (A) ratios of their Prop. 10.5:
    p^ed_ou / p^ou_ed ~ (sqrt2 3^(3/4)/pi) n^(3/4);  q^od_eu / q^eu_od ~ (3^(3/4)/(2 sqrt2 pi)) n^(3/4) (n odd), (3^(5/4)/(4 sqrt2 pi^2)) n^(5/4) (n even).
    Proof: Ingham's Tauberian theorem (BCN / Bringmann-Jennings-Shaffer-Mahlburg) + expansions of Ramanujan's sigma(q) at q = +-1.
