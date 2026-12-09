@@ -82,4 +82,23 @@ The positive class is the non-strict 4-part partitions of m−1.
 
 So a combinatorial proof would follow from two things: an injection for each pair (number of parts changes by at most one), and a surplus of 1 to cover the partition (m). For i ≥ 2, the non-strict partitions with exactly 2i+2 parts do not suffice alone (`qcheck.py`). The other positive classes P_j at lengths 2i+1 and 2i+2 are needed as well.
 
+## Explicit injection for Bad elements with at most 3 parts (`pair1.py`)
+
+Here Bad₂ consists of the partitions (e₁, e₂, o) with e₁ ≥ e₂ > o and o odd. Put y = (e₂ − o − 1)/2 and x = (e₁ − e₂)/2. The map ψ is as follows.
+
+- **(n) with n ≡ 1 (mod 4):** ψ(n) = ((n+1)/2, (n−1)/2). This lies in F1.
+- **(n) with n ≡ 3 (mod 8):** ψ(n) = ((n−1)/2, (n−3)/2, 2).
+- **(n) with n ≡ 7 (mod 8) and n ≥ 23:** ψ(n) = ((n−5)/2, (n−7)/2, 6).
+- **(e₁, e₂, o) with y even:** let w = (e₂ + o − 1)/2 and v = y + 2. Then ψ = (w + 2x, w, w, v), which lies in F3 with (s, t) = (3, 1).
+- **(e₁, e₂, o) with y odd and x ≥ 2:** ψ = (y + o + 2x − 1; y + o + 2, y + o, y + 1), which lies in F4 with (s, t) = (1, 3).
+- **(e₁, e₂, o) with y odd and x ≤ 1:** ψ = (e₁ + 1, e₂, o − 1), which lies in F2 with (s, t) = (1, 2).
+
+The images of (n) use the F2 elements with an even "b′" parameter. The third type of (e₁, e₂, o) uses those with an odd one, so the two never collide.
+
+These rules came from the generating functions: Bad₂ = q¹¹/((1−q²)(1−q⁴)(1−q⁶)). The y even part equals F3(3,1) exactly, and the y odd, x ≥ 2 part equals F4(1,3) exactly.
+
+**Checked:** ψ maps into Spare injectively for every odd n ≤ 101, except at n = 15, where the conjecture fails. The log is `verify_pair1.txt`.
+
+**Still open:** Bad_ℓ for ℓ ≥ 4 (ℓ even parts above one odd part), into Spare of length ℓ+1 or ℓ+2. Its generating function satisfies Bad₄ = q²(1+q⁶)·F3(5,1). Spare of length 5 or 6 consists mostly of F3(5,1) and the case-(c) family (3,2), whose non-image condition is u₂ = u₃ or u₃ = v₁ + 1. The peeling idea (apply ψ to (e_{ℓ−1}, e_ℓ, o) and convert the top evens to odd parts) puts the repeated odd part at the wrong position for F3 when ℓ ≥ 4.
+
 Work done with Claude (Anthropic), 2026-12-09.
