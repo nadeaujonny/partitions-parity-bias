@@ -1,0 +1,5 @@
+check 1 (rho^- stays in D, size drops 2l-2 / 2l-1): OK (26863 partitions, n <= 70)
+check 2 (D(n) -> DO(n) bijection, by number of parts, n <= 70): OK
+check 3 (D(n) -> A(n) bijection, by number of parts, n <= 70): OK
+check 4 (reproduces Li-Yang Table 3.4, all 10 elements of P_nu(4,30)): OK
+example (Li-Yang Fig. 3.2): (10,8,5,4,3) -> (8, (1, 5, 7, 9)) and (8, 7, 6, 4, 2, 1, 1, 1)
