@@ -44,12 +44,17 @@ The proof is computer-assisted.
 - Then p(s) ≥ 2^{⌊√s⌋−1} ≥ 8n. (Proof: subsets of {2, …, ⌊√s⌋} plus ones give that many partitions.)
 - So O(n) ≥ 2^{⌊n/s⌋}. Comparing with the closed form in step 3 gives O(n) > D(n) at n = 10¹⁷, and the difference of the two normalized bounds increases from there on (since log n > 8).
 
-**Rigor note.** Steps 5 and 6 evaluate explicit bounds in double-precision floating point, with the safety margins above. They are not interval arithmetic. The margins are many orders of magnitude larger than the rounding error. Steps 1–2 are exact.
+**Rigor.**
+- Steps 1–2 are exact integer computations.
+- `certify.py` checks every block inequality of step 5, and the closed-form inequality of step 6 at n = 10¹⁷, in interval arithmetic (mpmath `iv`, 40 digits). It uses exact integers for p(k), the occupancies and n.
+- All 26 block inequalities hold with a certified gap of at least 1.000 nat. That is more than log 2, so the statement for pdp = 2D also follows.
+- `verify.py` is the faster floating-point version that chooses the blocks.
 
 ## Files
 
 - `exact.py N`: exact D, O for n ≤ N, sign pattern, monotonicity (output: `verify_exact.txt`).
 - `verify.py 12000 1e17`: block verification and the closed-form check (output: `verify_bounds.txt`).
+- `certify.py`: interval-arithmetic certification of the blocks and of the closed form (output: `verify_certify.txt`; needs `mpmath`).
 - `dp.py N`: quick version of the exact computation.
 
 Status: written 2026-12-09.

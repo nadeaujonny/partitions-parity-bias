@@ -1,0 +1,3 @@
+blocks: 26 last end 219018089191536791
+all 26 blocks certified with interval arithmetic; smallest certified gap 1.000 nats (> log 2 = 0.693: True)
+closed form at 1e17: lower(g) - upper(D bound) = 2.165e+12 > 0: True
