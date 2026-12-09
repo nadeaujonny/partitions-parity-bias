@@ -1,0 +1,163 @@
+{
+ "N": 20000,
+ "results": {
+  "2": {
+   "final_even": "Me > Pe > Po > Mo",
+   "last_deviation_even": 8320,
+   "final_odd": "Me > Po > Pe > Mo",
+   "last_deviation_odd": 8319,
+   "last_n_with_a_le_0": 32,
+   "last_n_with_absb_le_absa": 20000,
+   "last_n_with_(-1)^n_b_le_0": 0,
+   "ties_(a=0_or_b=0_or_|a|=|b|)": [
+    1,
+    2,
+    8,
+    10
+   ]
+  },
+  "3": {
+   "final_even": "Pe > Me > Mo > Po",
+   "last_deviation_even": 1946,
+   "final_odd": "Po > Me > Mo > Pe",
+   "last_deviation_odd": 2249,
+   "last_n_with_a_le_0": 790,
+   "last_n_with_absb_le_absa": 2249,
+   "last_n_with_(-1)^n_b_le_0": 19,
+   "ties_(a=0_or_b=0_or_|a|=|b|)": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    19,
+    31,
+    33,
+    117
+   ]
+  },
+  "4": {
+   "final_even": "Pe > Me > Mo > Po",
+   "last_deviation_even": 10672,
+   "final_odd": "Po > Me > Mo > Pe",
+   "last_deviation_odd": 10671,
+   "last_n_with_a_le_0": 10672,
+   "last_n_with_absb_le_absa": 10,
+   "last_n_with_(-1)^n_b_le_0": 2,
+   "ties_(a=0_or_b=0_or_|a|=|b|)": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    10
+   ]
+  },
+  "5": {
+   "final_even": "Pe > Me > Mo > Po",
+   "last_deviation_even": 18152,
+   "final_odd": "Po > Mo > Me > Pe",
+   "last_deviation_odd": 18145,
+   "last_n_with_a_le_0": 19999,
+   "last_n_with_absb_le_absa": 983,
+   "last_n_with_(-1)^n_b_le_0": 15,
+   "ties_(a=0_or_b=0_or_|a|=|b|)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    14,
+    15,
+    17,
+    21,
+    26,
+    28,
+    30,
+    58
+   ]
+  },
+  "6": {
+   "final_even": "Pe > Me > Mo > Po",
+   "last_deviation_even": 19984,
+   "final_odd": "Po > Me > Mo > Pe",
+   "last_deviation_odd": 19983,
+   "last_n_with_a_le_0": 19984,
+   "last_n_with_absb_le_absa": 8,
+   "last_n_with_(-1)^n_b_le_0": 2,
+   "ties_(a=0_or_b=0_or_|a|=|b|)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "7": {
+   "final_even": "Pe > Mo > Me > Po",
+   "last_deviation_even": 17394,
+   "final_odd": "Po > Me > Mo > Pe",
+   "last_deviation_odd": 17395,
+   "last_n_with_a_le_0": 20000,
+   "last_n_with_absb_le_absa": 1113,
+   "last_n_with_(-1)^n_b_le_0": 11,
+   "ties_(a=0_or_b=0_or_|a|=|b|)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    14,
+    18,
+    25,
+    27,
+    29
+   ]
+  },
+  "8": {
+   "final_even": "Pe > Me > Mo > Po",
+   "last_deviation_even": 19784,
+   "final_odd": "Po > Me > Mo > Pe",
+   "last_deviation_odd": 19783,
+   "last_n_with_a_le_0": 19784,
+   "last_n_with_absb_le_absa": 10,
+   "last_n_with_(-1)^n_b_le_0": 2,
+   "ties_(a=0_or_b=0_or_|a|=|b|)": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ }
+}

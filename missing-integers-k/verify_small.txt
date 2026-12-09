@@ -1,0 +1,3 @@
+check 1 ok: brute force n<=40, k=1..6
+check 2 ok: A_k = 2T_k(-q^k) - T_k(-q) through q^600, k=1..8
+check 3 ok: injection phi valid for odd k<=13, k+2<=n<70
