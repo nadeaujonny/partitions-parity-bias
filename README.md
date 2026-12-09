@@ -4,7 +4,7 @@ Note: `parity-bias.pdf` (18 pages), source `parity-bias.tex`. Responds to Alanaz
 
 Results
 1. Thm 1.1 (Conj. 10.1, first part): in Convention (BW), q^eu_od(n) > q^ou_ed(n) for every even n >= 4 except n = 6. Explicit injection.
-2. Thm 1.2 (Conj. 10.3, both parts): q^od_eu(n) > 5 q^eu_od(n) for even n >= 2 (Convention A); p^ed_ou(n) > 2 p^ou_ed(n) exactly for n = 23 and n >= 25 (BW).
+2. Thm 1.2 (Conj. 10.3, both parts): q^od_eu(n) > 5 q^eu_od(n) for even n >= 2 (Convention A), and for odd n exactly when n >= 61 (the range AKMS Remark 10.6 observed numerically; odd103.py); p^ed_ou(n) > 2 p^ou_ed(n) exactly for n = 23 and n >= 25 (BW).
 3. Thm 1.3: p^od_eu(n) < p^ou_ed(n) for all n >= 5 (inequality (8) of the BCN chain; Ballantine-Welch asked for a combinatorial proof).
 4. Thm 1.4: p^ou_eu(n) < p^ed_ou(n) for all n >= 5 (inequality (9) of the chain).
 5. Thm 1.5 (Remark 10.6 of the paper): precise asymptotics of the two Convention (A) ratios of their Prop. 10.5:
