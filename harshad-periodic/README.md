@@ -62,6 +62,11 @@ checks both digit sums, and checks the Harshad quotient relation along 8 steps o
 - So 1867 digits is the minimum over all L = 2 sequences in base 10. The authors' bounds were
   [1732, 6145].
 
+## Other bases
+
+The folder `other-bases/` does the same for bases 6, 12, 15, 21, 24 and 30. The least starts have
+19, 100, 1138, 121, 108 and 451 base-b digits. See `other-bases/README.md`.
+
 ## Also included
 
 `tree.c` is a fast breadth-first enumeration of the trees T_b(1). It stores nodes as base-b digit
