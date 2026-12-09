@@ -32,3 +32,5 @@ Also (2026-12-09): `keith-sagan-9.3/`, which notes that Keith–Sagan's §9.2 qu
 Related work in progress (2026-12-09): `keith-sagan-thm8.5/`, partial results toward a bijective proof of Keith–Sagan Thm 8.5 (Hemmer–Straub–Westrem Thm 1.3). It reduces the problem to a bijection on Motzkin paths, gives path bijections for k ≤ 2 and for m ≤ 2 (any k), and shows why k ≥ 3 needs a map that splits Dyck-word classes.
 
 Revision 2026-12-06: Lemma 5.2 (Gauss's identity) now cites the known direct bijection (S. Vandervelde, Ramanujan J. 23 (2010); S. Fu and D. Tang, arXiv:1803.06806), which the first version said we did not know. With it, the proofs of Theorems 1.3 and 1.4 are combinatorial apart from one inequality between four values of p and, for 1.4, a lattice-point count. The map is implemented in `ft_bijection.py`.
+
+Revision 2026-12-09: `four-term/` gives an explicit injection proving Lemma 5.3, p(M)+p(M−6) ≤ p(M−1)+p(M−3) for M ≥ 13 (now Remark 5.4 in the note). With it, the proof of Theorem 1.3 (inequality (1.2) of Fan–Xia) uses only explicit bijections and injections plus a finite check. Theorem 1.4 still uses the lattice count and Lemma 6.3.
