@@ -53,6 +53,29 @@ The only cyclotomic equivalences inside the family are k ↔ n − k, because 3^
 
    Altogether δ(1,b) ≤ 1 + 1 + 2 + 2 = 6. Conjecture B says the bound 6 is reached exactly when k is not one of the five special values.
 
+## Structure: what Conjecture A reduces to
+
+The proof of fact 2 gives more than a bound. Fix b ≠ 1 and split the solutions x ∉ {0, −1} by the signs (χ(x), χ(x+1)).
+
+**The pairing.** The involution x ↦ −1−x fixes the value b and swaps the two equal-sign classes (+,+) and (−,−). So
+
+δ(1,b) = 2·S(b) + M₊(b) + M₋(b), with S(b) ∈ {0,1} and M±(b) ∈ {0,2}.
+
+**What depends on k.**
+
+- Let B_S, B₊ and B₋ be the sets of b where S, M₊ and M₋ are nonzero. Their sizes do not depend on k: each counts x with prescribed quadratic characters, pushed through a bijection or a 2-to-1 map that does not change the count.
+- So the whole spectrum is determined by the overlaps |B_S ∩ B₊|, |B_S ∩ B₋|, |B₊ ∩ B₋| and the triple overlap (`overlap.c`, data in `overlaps.txt`, n ≤ 13).
+
+**What the data show.**
+
+- For the 4-uniform exponents (k = 1, (n±1)/2, n−1), **B₊ ∩ B₋ = ∅**, which is exactly what keeps them 4-uniform. For every other k ≥ 2, both B₊ ∩ B₋ and the triple overlap are nonempty.
+- For k = 0 the pattern is reversed: B_S meets neither B₊ nor B₋.
+- For k = 1 and Felke's k = (n+1)/2, the individual overlaps |B_S ∩ B₊| and |B_S ∩ B₋| **differ**, but their **sums agree**. At n = 9: 594 + 612 = 630 + 576 = 1206 = ω₄. So Conjecture A is equivalent to the single counting identity
+
+  |B_S ∩ (B₊ ∪ B₋)| for k = 1  =  |B_S ∩ (B₊ ∪ B₋)| for k = (n+1)/2,
+
+  together with Felke's theorem that his exponent is at most 4-uniform. The identity does not hold term by term, so it is not a direct bijection between the two cases. Each side is a point count on a curve built from x^{3ᵏ} + x and y^{3ᵏ+1}, which is where a character-sum proof would have to start.
+
 ## Walsh spectra (the paper also asks for these)
 
 `walsh.c` computes the Walsh spectrum W(a, b) = Σ_x ω^{Tr(b x^d − a x)} exactly, with ω = e^{2πi/3}.
