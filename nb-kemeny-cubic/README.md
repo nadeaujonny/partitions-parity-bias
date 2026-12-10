@@ -44,6 +44,8 @@ A search over periodic bridges ranked them by e·κ (values at ℓ = 400; the li
 | paper's 4-cycle chain | 11.95 → 12 |
 | powers of paths, ladders | ≥ 9.6 |
 
+A second, broader search tried 918 designs: periodic units of one or two joints, with asymmetric bundles of 1–3 paths of lengths 1–3, an optional triangle at each joint, and attachment by the natural edges or by a single pendant edge. Several designs come close to 6 at length 240 (5.92–5.95). At lengths 960 and 3,840 they converge to exactly 6 (Richardson extrapolation 5.99998–6.00000), for example "edge, then edge-plus-2-path, alternating". **Conjecture:** e·κ ≥ 6 for every periodic bridge, so 1/324 is the best constant obtainable from clique–bridge–clique constructions.
+
 So 1/324 is the best constant from this kind of construction among the bridges tried. The true leading constant of M_E(n) may still be larger; nothing here bounds it from above.
 
 ## Numbers
