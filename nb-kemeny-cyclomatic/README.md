@@ -63,7 +63,15 @@ For n = 7–12, where no four disjoint cycles fit, the exact maximizers are list
 
 **What this says about general c.** The cycle star is optimal only for c = 3 (where it is the only tree of cycles) and, for c = 4, in the window 13 ≤ n ≤ 33. For large n the c = 4 maximizer is a tree of four long cycles. In between, graphs with a triangle as a "spacer" at a branch vertex win.
 
-For c = 5 we enumerated all 1,076 kernels (exact canonical forms; the method reproduces the counts 15 and 111 for c = 3, 4). The largest leading constant is 85/12, attained by two kernels. In both, only four cycles grow, in H formation; the fifth cycle stays short, as a spacer at the middle. So for large n and c = 5, every maximizer presumably has a short cycle. A general-c answer would have to describe where the short cycles go, which we have not attempted.
+## General c: spaced dumbbells beat the cycle star
+
+Define the **spaced dumbbell** D_c: two "cherries" (a centre vertex with two pendant cycles) joined by a path whose c − 4 interior vertices each carry one short cycle (a triangle). Only the four cherry cycles grow with n; the triangles act as spacers. D₄ is the H-tree.
+
+- **Leading constants (exact, `nbk_general_c.py`).** For every 4 ≤ c ≤ 10, D_c has leading constant (the limit of 2mK/m²) at least **(6c + 55)/12**, which grows linearly in c. Every cycle star has 2(4 − 7/(2c) + 2/c²) < 8. So for 4 ≤ c ≤ 10 the spaced dumbbells beat every cycle star for all large n, by a margin that grows with c (1.3% at c = 4, 31% at c = 10).
+- **c = 5 (`nbk_c5_alpha.py`).** We enumerated all 1,076 kernels, with exact canonical forms; the method reproduces 15 and 111 for c = 3, 4. The largest leading constant is 85/12, tied between D₅ and a variant whose spacer is a short theta instead of a triangle.
+  - The tie breaks at second order: the exact constrained continuous maxima differ by m/3 − 63/4 in D₅'s favour. Integer maxima at n = 30 and 50 agree (D₅ ahead by about 1.2 in K).
+  - So for large n the c = 5 maximizer is presumably D₅ with balanced long cycles and a triangle spacer. The screening of the other kernels' leading constants is floating-point, with a margin of 0.015, and exact for the top four, so this is strong computer evidence, not yet a full proof.
+- **Conjecture.** For every c ≥ 4 and all sufficiently large n, the maximizers are spaced dumbbells D_c with triangle spacers and four balanced long cycles, and the maximum is ((6c + 55)/24 + o(1))·n. For moderate n other configurations win, as the complete c = 4 table shows.
 
 ## Proof
 
@@ -118,6 +126,8 @@ The proof is computer-assisted: steps 1, 3, 4 and the small cases use exact rati
 - `verify_output.txt`: its output.
 - `kernel_polynomials.txt`: Q_H and α_H for the 15 kernels.
 - `nbk_c4.py` and `c4_proof_output.txt`: the complete c = 4 computation (theorem above).
+- `nbk_c5_alpha.py` and `c5_alpha_output.txt`: all 1,076 kernels with c = 5 and their leading constants.
+- `nbk_general_c.py` and `general_c_output.txt`: spaced dumbbells vs cycle stars for c = 4..10, and the c = 5 second-order comparison.
 - `nbk_c4_star_vs_H.py` and `c4_output.txt`: the earlier star-vs-H comparison for n = 13..60 (superseded by `nbk_c4.py`).
 
 ## Status and credit
