@@ -37,7 +37,7 @@ Also (2026-12-09): `harshad-periodic/` determines the smallest starting value of
 
 Also (2026-12-10): `picf-nondegenerate/` answers the question at the end of Yoshizaki, arXiv:2612.09467 (periodic integer continued fractions of √m): yes, M_{1,ℓ} = M*_{1,ℓ} for every ℓ, so non-degenerate expansions exist whenever any (1, ℓ)-type expansion does. Short Farey-graph proof; the key step uses the involution x ↦ P(−x) of a Pell matrix P. Checked by computer in 20,130 cases.
 
-Also (2026-12-09): `overpartition-2adic/` gives data on Question 1 of arXiv:2612.14686 (overpartition parity bias mod powers of 2): the paper's mod-4 conjecture holds to n = 35, the period-8 pattern mod 32 holds to n = 27, and the proposed period-16 pattern mod 64 fails for n up to 19, the largest we can test (M̄(2¹⁹) ≡ 40, M̄(2³⁵) ≡ 8 mod 64).
+Also (2026-12-09): `overpartition-2adic/` gives data on Question 1 of arXiv:2612.14686 (overpartition parity bias mod powers of 2): the paper's mod-4 conjecture holds to n = 35, the period-8 pattern mod 32 holds to n = 27, and the proposed period-16 pattern mod 64 fails for n up to 20, the largest we can test (M̄(2²⁰) ≡ 6, M̄(2³⁶) ≡ 38 mod 64).
 
 Also (2026-12-09): `missing-integers-k/` is a partial answer to the question in Du–Singh, arXiv:2611.40580, §6 (missing and present integers, k ≥ 2).
 - Proved: the generating functions for every k, and the present-part parity alternation for every k ≥ 2 beyond n = 19.
