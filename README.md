@@ -76,3 +76,7 @@ Conjecture of arXiv:2612.15256 (x(x^2+1)^m + p^k is irreducible for primes p ≡
 ## local-antimagic-total-cycles/
 
 Problem from arXiv:2612.15117: the local antimagic total chromatic number of (disconnected) one-point unions of cycles. Exact CP-SAT computation, with every labeling re-checked, for 242 connected and 88 disconnected cases. In every case χ_lat equals the chromatic number (2 if all cycles are even, 3 otherwise). Conjecture: this holds for all of them, which would answer the problem. Evidence, not a proof.
+
+## nb-kemeny-cyclomatic/
+
+Open problem from arXiv:2612.12817 (Li–Sun–Yang): which graphs with minimum degree ≥ 2 and fixed cyclomatic number c ≥ 3 maximize the nonbacktracking Kemeny constant K_E^nb? Settled for c = 3: for every n ≥ 10 the unique maximizer is the balanced cycle star (three cycles of near-equal length, each joined by one edge to a centre vertex), with K = (55n² + 121n − 5 or −15)/(18(n+2)); exact maximizers for n = 5–9 too. Proof: on each of the 15 tricyclic kernels, 2m·K is an explicit quadratic polynomial in the path lengths; exact rational comparison of these polynomials, plus an exchange argument inside the star kernel. Computer-assisted, exact arithmetic. Conjecture for all c ≥ 3, n ≥ 3c + 1.
