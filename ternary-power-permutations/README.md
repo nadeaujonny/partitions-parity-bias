@@ -53,6 +53,19 @@ The only cyclotomic equivalences inside the family are k ↔ n − k, because 3^
 
    Altogether δ(1,b) ≤ 1 + 1 + 2 + 2 = 6. Conjecture B says the bound 6 is reached exactly when k is not one of the five special values.
 
+## Walsh spectra (the paper also asks for these)
+
+`walsh.c` computes the Walsh spectrum W(a, b) = Σ_x ω^{Tr(b x^d − a x)} exactly, with ω = e^{2πi/3}.
+
+- It works in Z[ω] and uses a ternary Hadamard transform. For a power permutation, the row b = 1 gives every row, via the substitution x → c x with b c^d = 1.
+- Every table satisfies Parseval (Σ|W|² = 3²ⁿ).
+- `walsh_spectra.txt` lists the full multisets of |W(a,1)|² for x^{(3ⁿ+7)/2} and for Felke's exponent, odd n = 3…13.
+
+Findings:
+
+- **The Walsh spectrum of x^{(3ⁿ+7)/2} is not few-valued.** The number of distinct |W| values grows with n: 4, 6, 14, 15, 47, 48 for n = 3…13. So a closed form like the one for the differential spectrum seems unlikely. max|W|² / 3ⁿ for n = 5…13 is 8.33, 6.26, 7.26, 9.88, 9.09.
+- **Felke's exponent has a different Walsh spectrum from x^{(3ⁿ+7)/2} for every n from 7 to 13.** They agree at n = 5. The extended Walsh spectrum is a CCZ invariant, so this independently confirms that the two maps are inequivalent. The exact match of their *differential* spectra (Conjecture A) is therefore not explained by a hidden equivalence.
+
 ## Method and checks
 
 `dspec.c` computes the full row δ(1,·) of x^d over GF(3ⁿ) for each requested k, using Zech logarithms over a primitive polynomial (`prim.txt`, found and certified by `prim.py`: x has order 3ⁿ−1). For a power map, the row a = 1 gives the whole spectrum. n = 17 takes about 70 s per exponent.
