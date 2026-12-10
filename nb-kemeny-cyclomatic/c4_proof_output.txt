@@ -1,0 +1,41 @@
+Step 1: 111 kernels; alpha(H) = 79/12 (unique max), alpha(star) = 13/2
+Step 2: exchange identities (connecting paths -> length 1)
+  star: every connecting path is reducible: {1: 0, 2: 0, 3: 0, 4: 0}
+  H: every connecting path is reducible: {1: 0, 2: 0, 3: 0, 5: 7, 6: 7}
+  closed forms for star and H agree with the exact integer maximum, n = 14..79
+Step 3: star vs H
+  star > H for 14 <= n <= 43; H > star for 44 <= n <= 2000 (exact) and for all n > 2000 (leading terms)
+Step 4a: continuous piecewise bounds, all other kernels, n = 13..600 exact, beyond analytically
+  every piece of every other kernel lies strictly below H for all n > 600
+  continuous bound not enough for kernel [(0, 0), (0, 1), (0, 2), (1, 1), (2, 3), (2, 4), (3, 3), (4, 4)] (alpha 533/81) at n = 34..523 (490 values)
+  continuous bound not enough for kernel [(0, 0), (0, 1), (1, 2), (1, 2), (2, 3), (3, 4), (3, 5), (4, 4), (5, 5)] (alpha 533/81) at n = 38..268 (231 values)
+  continuous bound not enough for kernel [(0, 0), (0, 1), (0, 2), (1, 1), (1, 3), (2, 2), (3, 3)] (alpha 13/2) at n = 32..52 (21 values)
+Step 4b: exact integer maxima of the escaping kernels on their windows
+  kernel [(0, 0), (0, 1), (0, 2), (1, 1), (2, 3), (2, 4), (3, 3), (4, 4)]: paths fixed at 1: [1, 2, 4, 5]; curvature bound 1
+  kernel [(0, 0), (0, 1), (1, 2), (1, 2), (2, 3), (3, 4), (3, 5), (4, 4), (5, 5)]: paths fixed at 1: [1, 4, 5, 6]; curvature bound 1/4
+  kernel [(0, 0), (0, 1), (0, 2), (1, 1), (1, 3), (2, 2), (3, 3)]: paths fixed at 1: [1, 2, 4]; curvature bound 1
+  box search validated against brute force (n = 18, 24, 30); fast simplicity test validated
+Step 4c: the maximum for every n = 13..600 (star, H, and the escaping kernels computed exactly)
+  n = 13..31: maximizer kernel(s): cycle star  (e.g. n=13: K = 355/8)
+  n = 32..32: maximizer kernel(s): kernel [(0, 0), (0, 1), (0, 2), (1, 1), (1, 3), (2, 2), (3, 3)]  (e.g. n=32: K = 7433/70, free lengths {0: 3, 3: 3, 5: 13, 6: 13})
+  n = 33..33: maximizer kernel(s): cycle star, kernel [(0, 0), (0, 1), (0, 2), (1, 1), (1, 3), (2, 2), (3, 3)]  (e.g. n=33: K = 985/9)
+  n = 34..34: maximizer kernel(s): kernel [(0, 0), (0, 1), (0, 2), (1, 1), (1, 3), (2, 2), (3, 3)]  (e.g. n=34: K = 8343/74, free lengths {0: 3, 3: 3, 5: 14, 6: 14})
+  n = 35..521: maximizer kernel(s): kernel [(0, 0), (0, 1), (0, 2), (1, 1), (2, 3), (2, 4), (3, 3), (4, 4)]  (e.g. n=35: K = 52907/456, free lengths {0: 3, 3: 13, 6: 9, 7: 9})
+  n = 522..522: maximizer kernel(s): H-tree  (e.g. n=522: K = 1804637/1050)
+  n = 523..523: maximizer kernel(s): kernel [(0, 0), (0, 1), (0, 2), (1, 1), (2, 3), (2, 4), (3, 3), (4, 4)]  (e.g. n=523: K = 10869215/6312, free lengths {0: 3, 3: 211, 6: 154, 7: 154})
+  n = 524..600: maximizer kernel(s): H-tree  (e.g. n=524: K = 1818449/1054)
+  n > 600: H-tree (Steps 3 and 4a)
+Step 5: small n (exact enumeration over all 111 kernels)
+  n= 7: max K = 835/38 ~ 21.973684; kernel [(0, 0), (0, 1), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lengths [3, 1, 1, 1, 1, 1, 1, 1]
+  n= 8: max K = 5210/209 ~ 24.928230; kernel [(0, 0), (0, 1), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lengths [4, 1, 1, 1, 1, 1, 1, 1]
+  n= 9: max K = 1585/57 ~ 27.807018; kernel [(0, 0), (0, 1), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] lengths [5, 1, 1, 1, 1, 1, 1, 1]
+  n=10: max K = 769/24 ~ 32.041667; kernel [(0, 0), (0, 1), (1, 2), (1, 3), (1, 4), (2, 2), (3, 4), (3, 4)] lengths [3, 1, 1, 1, 1, 3, 1, 2]
+  n=11: max K = 6893/196 ~ 35.168367; kernel [(0, 0), (0, 1), (1, 2), (1, 2), (1, 2), (1, 3), (3, 3)] lengths [3, 1, 1, 2, 2, 1, 4]
+  n=12: max K = 401/10 ~ 40.100000; kernel [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1), (2, 2), (3, 3)] lengths [3, 1, 1, 1, 3, 3, 3]
+  n=13: max K = 355/8 ~ 44.375000; kernel [(0, 0), (0, 1), (1, 2), (1, 3), (1, 4), (2, 2), (3, 3), (4, 4)] lengths [3, 1, 1, 1, 1, 3, 3, 3]
+  n=14: max K = 809/17 ~ 47.588235; kernel [(0, 0), (0, 1), (1, 2), (1, 3), (1, 4), (2, 2), (3, 3), (4, 4)] lengths [3, 1, 1, 1, 1, 3, 3, 4]
+ALL CHECKS PASSED (655 s)
+
+real	10m55.233s
+user	10m12.374s
+sys	0m32.270s

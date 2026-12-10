@@ -1,10 +1,10 @@
-# Nonbacktracking Kemeny constant: the maximizers with cyclomatic number 3
+# Nonbacktracking Kemeny constant: the maximizers with cyclomatic number 3 and 4
 
 **Paper:** Li, Sun and Yang, *Extremal problems for nonbacktracking Kemeny's constant*, arXiv:2612.12817 (Dec 2026). Section 6 asks:
 
 > Determine which connected simple graphs of prescribed order and minimum degree at least two maximize K_E^nb(G) for a fixed cyclomatic number greater than two.
 
-The paper settles cyclomatic number 2: two cycles of balanced lengths joined by one edge. This folder settles **cyclomatic number 3** for every order n ≥ 10, and gives the small cases n = 5–9.
+The paper settles cyclomatic number 2: two cycles of balanced lengths joined by one edge. This folder settles **cyclomatic number 3** (every n ≥ 10, plus n = 5–9) and **cyclomatic number 4** (every n ≥ 7; see below). For c = 4 the answer changes with n, and short cycles appear as spacers. Some data on c = 5 is included.
 
 ## Result
 
@@ -35,20 +35,35 @@ m·K_E^nb = (4 − 2/c)s² − (3/2 − 2/c)ΣL_i² + (6c − 13/2 + 4/c)s + 2c�
 
 with s = ΣL_i and m = s + c. This comes from a factorisation of the characteristic polynomial (see the project notes); the kernel method below re-derives it independently for c = 3.
 
-**c = 4 is different: the cycle star is *not* the maximizer for large n.** The same kernel method gives the 111 kernels of cyclomatic number 4. Two of them have a larger leading constant than the 4-cycle star (α = 13/2):
+## Cyclomatic number 4: complete answer (n ≥ 7)
 
-- the **H-shaped cycle tree**, α = 79/12: two adjacent centre vertices of degree 3, each carrying two pendant cycles by single edges;
-- two related kernels, α = 533/81.
+The same method, pushed further, settles c = 4 for every order. The answer is not one family: **the maximizer changes with n, and short cycles (triangles) appear as "spacers"**.
 
-Comparing best configurations with all connecting paths of length 1:
+**Theorem (c = 4).** Among connected simple graphs with n vertices, minimum degree ≥ 2 and n + 3 edges, the maximum of K_E^nb is attained by:
 
-- **n = 13–16:** the cycle star is the maximizer. This is exhaustive over all graphs, from an earlier independent scan.
-- **n = 44–60:** the best H-shaped tree beats the best cycle star (checked for each n).
-- **All large n:** the leading constants (79/12 > 13/2) settle it. Every subdivision of the star kernel has 2mK ≤ (13/2)m² − m, while balanced H-trees reach (79/12)m² − O(m).
+| n | maximizer (connecting paths have length 1 in every case) |
+|---|---|
+| 13–31 | the **cycle star**: four balanced cycles on a common centre |
+| 32, 34 | **two adjacent vertices, each carrying a triangle and one pendant long cycle** (the long cycles balanced) |
+| 33 | tie: the cycle star and the graph of the previous row |
+| 35–521, and 523 | **a triangle on a vertex v**; v is joined to one pendant long cycle and to a centre carrying two more long cycles (the pendant cycle at v is the longest: e.g. 211 vs 154, 154 at n = 523) |
+| 522, and every n ≥ 524 | the **H-tree**: two adjacent centres, each carrying two pendant cycles, all four balanced (for s ≡ 2 mod 4, the two longer cycles sit on different centres) |
 
-So for c = 4 the answer depends on n. The H-shaped kernel is the unique kernel with the largest leading constant, so for all sufficiently large n every maximizer is a subdivision of it. The best lengths inside it, the exact crossover, and whether the α = 533/81 kernels win anywhere in between are open.
+The value at each n is exact and printed in `c4_proof_output.txt`. The 4-cycle star gives K = (7s² − 2ΣL_i² + 37s + 40)/(2(n+3)) with s = n − 1. The H-tree gives (20/3·s² − 5/3·ΣL_i² + 4/3·PR + 47s + 191/3)/(2(n+3)) with s = n − 2, where P and R are the cycle-length totals at the two centres.
 
-A natural guess for general c is trees of cycles with all branch vertices of degree 3. For c = 3 the only such tree is the cycle star, which would explain why the star wins there. This guess is untested.
+For n = 7–12, where no four disjoint cycles fit, the exact maximizers are listed in the same file.
+
+**How it is proved** (`nbk_c4.py`, exact rational arithmetic, about 11 minutes):
+
+1. **Leading constants.** The 111 kernels of cyclomatic number 4 are enumerated, each with its quadratic Q_H. The H-tree has the unique largest leading constant (79/12). The cycle star has 13/2.
+2. **Exchange identities.** In the star and H kernels, moving one unit of length from any connecting path into a cycle strictly increases K. So connecting paths have length 1, and the cycle lengths are optimized in closed form.
+3. **Continuous bounds.** For every other kernel, the exact continuous maximum of Q_H is a piecewise quadratic in n (one piece per face of the length polytope). It lies strictly below the star/H value for every n ≥ 13, except for three kernels on finite windows (n = 32–52, 34–523, 38–268). Beyond n = 600 it is handled by exact quadratic analysis.
+4. **Exact integer search on the windows.** For those three kernels, exchange identities again fix the connecting paths. Each kernel is strictly concave in the remaining lengths with an explicit curvature bound λ. So Q(z) ≤ Q(z_c) − λ|z − z_c|² around the constrained real optimum z_c, and the exact integer maximum is found in a provably sufficient box.
+5. **Validation.** Box search vs brute force over all compositions (n = 18, 24, 30). The fast simplicity test vs the full graph check. Closed forms vs exact search. Small n by full enumeration over all kernels. The regime boundaries n = 31–35 were rechecked by building the graphs and computing K directly from the transition matrix in exact arithmetic, and n = 521–524 in floating point.
+
+**What this says about general c.** The cycle star is optimal only for c = 3 (where it is the only tree of cycles) and, for c = 4, in the window 13 ≤ n ≤ 33. For large n the c = 4 maximizer is a tree of four long cycles. In between, graphs with a triangle as a "spacer" at a branch vertex win.
+
+For c = 5 we enumerated all 1,076 kernels (exact canonical forms; the method reproduces the counts 15 and 111 for c = 3, 4). The largest leading constant is 85/12, attained by two kernels. In both, only four cycles grow, in H formation; the fifth cycle stays short, as a spacer at the middle. So for large n and c = 5, every maximizer presumably has a short cycle. A general-c answer would have to describe where the short cycles go, which we have not attempted.
 
 ## Proof
 
@@ -95,13 +110,15 @@ The proof is computer-assisted: steps 1, 3, 4 and the small cases use exact rati
 - **Paper's c = 2 theorem:** the same pipeline reproduces it for n = 6..30 (unique maximizer: two balanced cycles joined by one edge).
 - **Independent exhaustive search:** an earlier enumeration over all subdivisions of all kernels, with separate code, found the same maximizers for c = 3 at every n = 5..28. It also found the cycle star for c = 4 at n = 13..16.
 - **Star formula:** equals the kernel polynomial for every m = 12..199.
+- **c = 4 regime boundaries:** at n = 31–35 the winning graphs of all four competing kernels were built and K computed directly as tr((I − P + J/2m)⁻¹) − 1 in exact arithmetic; all values agree, including the tie at n = 33 (985/9 for both). At n = 521–524 a floating-point computation of the same trace reproduces the exact differences (H − other: −5/2096, +1/3150, −1/6312, +2/1581).
 
 ## Files
 
 - `nbk_c3.py`: the full proof computation and all checks.
 - `verify_output.txt`: its output.
 - `kernel_polynomials.txt`: Q_H and α_H for the 15 kernels.
-- `nbk_c4_star_vs_H.py` and `c4_output.txt`: the 111 kernels with c = 4, their leading constants, and best cycle star vs best H-shaped tree for n = 13..60.
+- `nbk_c4.py` and `c4_proof_output.txt`: the complete c = 4 computation (theorem above).
+- `nbk_c4_star_vs_H.py` and `c4_output.txt`: the earlier star-vs-H comparison for n = 13..60 (superseded by `nbk_c4.py`).
 
 ## Status and credit
 
