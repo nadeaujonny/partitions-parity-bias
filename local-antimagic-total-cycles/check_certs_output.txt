@@ -17,4 +17,10 @@
 4C_5: valid, 3 weights [51, 59, 71]
 5C_3: valid, 3 weights [37, 46, 48]
 5C_5: valid, 3 weights [65, 75, 105]
-19 certificates valid
+3C_13: valid, 3 weights [106, 120, 147]
+2C_15: valid, 3 weights [79, 84, 109]
+4C_7: valid, 3 weights [74, 84, 107]
+6C_3: valid, 3 weights [46, 52, 63]
+3C_11: valid, 3 weights [72, 93, 124]
+4C_9: valid, 3 weights [79, 113, 126]
+25 certificates valid

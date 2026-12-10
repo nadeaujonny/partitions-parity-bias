@@ -22,12 +22,15 @@ def solve_cert(comps,c,tl=90):
     if s.Solve(m) in (cp_model.OPTIMAL,cp_model.FEASIBLE):
         return {'edges':E,'vertex_labels':[s.Value(x) for x in hv],'edge_labels':[s.Value(x) for x in he]}
     return None
-certs={}
-for line in open('sCn.txt'):
-    if 'chi_lat=' not in line: continue
-    comps=re.findall(r'C\((\d+),\)',line); n=int(comps[0]); sct=len(comps)
-    c=2 if n%2==0 else 3
-    cert=solve_cert([(n,)]*sct,c)
-    if cert: certs[f'{sct}C_{n}']=dict(chi=c,**cert); print(f'{sct}C_{n} certificate saved',flush=True)
-    else: print(f'{sct}C_{n} re-solve timed out',flush=True)
-json.dump(certs,open('sCn_certificates.json','w'))
+def main():
+    certs={}
+    
+    for line in open('sCn.txt'):
+        if 'chi_lat=' not in line: continue
+        comps=re.findall(r'C\((\d+),\)',line); n=int(comps[0]); sct=len(comps)
+        c=2 if n%2==0 else 3
+        cert=solve_cert([(n,)]*sct,c)
+        if cert: certs[f'{sct}C_{n}']=dict(chi=c,**cert); print(f'{sct}C_{n} certificate saved',flush=True)
+        else: print(f'{sct}C_{n} re-solve timed out',flush=True)
+    json.dump(certs,open('sCn_certificates.json','w'))
+if __name__=='__main__': main()

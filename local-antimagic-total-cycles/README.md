@@ -58,18 +58,19 @@ Since χ_lat ≥ χ always, one labeling with χ weights *proves* χ_lat = χ. W
 - adjacent weights differ;
 - exactly χ distinct weights occur.
 
-All 19 pass (`check_certs_output.txt`). This settles Problem 5.1 for these cases:
+All 25 pass (`check_certs_output.txt`). The first 19 came from the sweep. Six more (2C_15, 3C_11, 3C_13, 4C_7, 4C_9, 6C_3) came from a second pass with a 120 s limit (`more_certs.py`). This settles Problem 5.1 for these cases:
 
 | s | n with χ_lat(sC_n) = χ(sC_n), proved by certificate |
 |---|---|
-| 2 | 3, 4, 5, 7, 8, 9, 11, 13 |
-| 3 | 3, 4, 5, 7, 8, 9 |
-| 4 | 3, 4, 5 |
+| 2 | 3, 4, 5, 7, 8, 9, 11, 13, 15 |
+| 3 | 3, 4, 5, 7, 8, 9, 11, 13 |
+| 4 | 3, 4, 5, 7, 9 |
 | 5 | 3, 5 |
+| 6 | 3 |
 
 That is χ_lat = 2 for n ≡ 0 (mod 4) and 3 for odd n, as small as possible.
 
-Larger cases timed out at 60 s in this solver (`sCn_sweep.txt`, marked UNKNOWN). That is a limit of the search, not evidence against. Every case that finished, here and in the one-point-union sweeps, reached the lower bound. We conjecture χ_lat(sC_n) = χ(sC_n) for all s and n, which would answer Problem 5.1 completely.
+Larger cases timed out in this solver: at 60 s in the sweep (`sCn_sweep.txt`, marked UNKNOWN), and 2C_12, 2C_16, 5C_4 and 6C_4 also at 120 s. Bipartite cases with longer cycles or more copies are the hardest for this model. That is a limit of the search, not evidence against. **Status: parked.** The next step would be a general labeling construction, not more search. Every case that finished, here and in the one-point-union sweeps, reached the lower bound. We conjecture χ_lat(sC_n) = χ(sC_n) for all s and n, which would answer Problem 5.1 completely.
 
 A search of recent work (12-10) found no later solution of Problem 5.1. The December 2026 paper above treats copies of one-point unions, kC(2r−1, 2n−2r), not sC_n.
 
