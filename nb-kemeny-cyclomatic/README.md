@@ -6,6 +6,8 @@
 
 The paper settles cyclomatic number 2: two cycles of balanced lengths joined by one edge. This folder settles **cyclomatic number 3** (every n ≥ 10, plus n = 5–9) and **cyclomatic number 4** (every n ≥ 7; see below). For c = 4 the answer changes with n, and short cycles appear as spacers. Some data on c = 5 is included.
 
+**Write-up:** a 5-page note with all results and proofs is [`../nb-kemeny-note/nb-kemeny.pdf`](../nb-kemeny-note/nb-kemeny.pdf).
+
 ## Result
 
 K_E^nb(G) is Kemeny's constant of the nonbacktracking walk on the 2m directed edges (arcs) of G. The *cycle star* S(L₁, L₂, L₃) is a centre vertex joined by one edge each to three vertex-disjoint cycles of lengths L₁, L₂, L₃ ≥ 3. It has n = L₁ + L₂ + L₃ + 1 vertices.

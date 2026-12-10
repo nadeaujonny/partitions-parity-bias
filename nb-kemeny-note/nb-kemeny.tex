@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\KE}{K_E^{\mathrm{nb}}}
+\newcommand{\KV}{K_{V,\mathrm{hit}}^{\mathrm{nb}}}
+
+\title{Nonbacktracking Kemeny constants: extremal graphs of cyclomatic number three and four, and a larger cubic constant}
+\author{Jonny Nadeau\thanks{Computations, proofs and drafting were done with Claude (Anthropic). All code and outputs: \url{https://github.com/nadeaujonny/partitions-parity-bias} (folders \texttt{nb-kemeny-cyclomatic}, \texttt{nb-kemeny-cubic}).}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Li, Sun and Yang (arXiv:2612.12817) determined the bicyclic graphs of order $n$ and minimum degree at least two that maximize the directed-edge nonbacktracking Kemeny constant $\KE$, and asked for the maximizers at larger fixed cyclomatic number, and for the leading constant of the maximum of $\KE$ over all graphs of order $n$, which they showed lies between $n^3/648$ and $9n^3$.
+We show that on any fixed ``kernel'' (the multigraph obtained by suppressing vertices of degree two) the quantity $2m\KE$ is an explicit quadratic polynomial in the lengths of the suppressed paths. Using this we prove: for cyclomatic number $3$ and every $n\ge 10$ the unique maximizer is the balanced cycle star; for cyclomatic number $4$ the maximizer changes with $n$, and we determine it for every $n\ge 7$ (the cycle star for $13\le n\le 31$, graphs with triangle ``spacers'' for $32\le n\le 521$ and $n=523$, and an H-shaped tree of four cycles for $n=522$ and all $n\ge 524$). For general cyclomatic number we exhibit ``spaced dumbbells'' whose leading constant $(6c+55)/12$ exceeds that of every cycle star. Finally, replacing the chain of four-cycles in the Li--Sun--Yang construction by a path carrying a triangle at every vertex doubles the cubic lower constant: both $\max\KE$ and $\max\KV$ over admissible graphs of order $n$ are at least $(1/324+o(1))n^3$. Parts of the proofs are computer-assisted, in exact rational arithmetic.
+\end{abstract}
+
+\section{Introduction}
+A graph is \emph{admissible} if it is finite, simple, connected, has minimum degree at least two and is not a cycle. The nonbacktracking random walk on an admissible graph $G$ with $m$ edges is the Markov chain on the $2m$ arcs (directed edges) with $P((u,v),(v,w))=1/(d(v)-1)$ for $w\ne u$. It is irreducible and doubly stochastic, and its Kemeny constant is
+\[
+\KE(G)=\sum_{j\ge2}\frac{1}{1-\lambda_j}=\sum_{f}\pi_f H(e,f)=\frac{1}{2m}\sum_f H(e,f)\quad\text{for any arc } e,
+\]
+where $H(e,f)$ is the mean hitting time and $H(e,e)=0$ \cite{breen2023,lsy}. Li, Sun and Yang \cite{lsy} proved that among bicyclic admissible graphs of order $n\ge6$ the unique maximizer is two balanced cycles joined by an edge, and asked:
+\begin{enumerate}
+\item[(Q1)] Determine the leading asymptotics of $M_E(n)=\max\KE(G)$ and $M_V(n)=\max\KV(G)$ over admissible $G$ of order $n$ (they proved $(1/648+o(1))n^3\le M_E(n),M_V(n)\le 9n^3$).
+\item[(Q2)] Determine the maximizers of $\KE$ among admissible graphs of order $n$ with fixed cyclomatic number $c\ge3$.
+\end{enumerate}
+
+\paragraph{Results.} The \emph{cycle star} $S(L_1,\dots,L_c)$ is a centre vertex joined by one edge to each of $c$ vertex-disjoint cycles of lengths $L_i\ge3$; it is balanced if $|L_i-L_j|\le1$.
+
+\begin{theorem}\label{thm:c3}
+Let $n\ge10$. Among admissible graphs of order $n$ with cyclomatic number $3$, $\KE$ is maximized by the balanced cycle star and by no other graph, with
+\[
+\KE=\frac{55n^2+121n-5}{18(n+2)}\ (n\equiv1\bmod 3),\qquad \KE=\frac{55n^2+121n-15}{18(n+2)}\ \text{otherwise}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:c4}
+Among admissible graphs of order $n$ with cyclomatic number $4$, the maximum of $\KE$ is attained by:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$n$ & maximizer (all connecting paths of length one)\\
+\midrule
+$13$--$31$ & the balanced cycle star with four cycles\\
+$32,34$ & two adjacent vertices, each carrying a triangle and one pendant long cycle\\
+$33$ & tie between the two graphs above ($\KE=985/9$)\\
+$35$--$521$, $523$ & a triangle at a vertex $v$; $v$ carries a pendant long cycle and is adjacent\\
+ & to a vertex carrying two pendant long cycles\\
+$522$, $\ge524$ & the H-tree: two adjacent vertices, each carrying two pendant long cycles\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact maxima for $7\le n\le 12$ are listed in the accompanying output files.
+\end{theorem}
+
+\begin{theorem}\label{thm:cubic}
+$M_V(n)\ge(1/324+o(1))\,n^3$ and $M_E(n)\ge(1/324+o(1))\,n^3$.
+\end{theorem}
+
+\begin{proposition}\label{prop:dumbbell}
+For $4\le c\le 10$, the spaced dumbbell $D_c$ (Section~\ref{sec:general}) has leading constant $\lim 2m\KE/m^2$ at least $(6c+55)/12$ along suitable length profiles, while every cycle star with $c$ cycles has leading constant $2(4-\tfrac{7}{2c}+\tfrac{2}{c^2})<8$. Hence for $4\le c\le 10$ and all large $n$ no cycle star maximizes $\KE$.
+\end{proposition}
+
+\begin{conjecture}\label{conj}
+For every $c\ge4$ and all sufficiently large $n$, the maximizers of $\KE$ at cyclomatic number $c$ are spaced dumbbells $D_c$ with four balanced long cycles, and the maximum is $\bigl(\tfrac{6c+55}{24}+o(1)\bigr)n$.
+\end{conjecture}
+
+Theorem~\ref{thm:c4} shows that the extremal graphs for fixed cyclomatic number are not a single family: short cycles (triangles) act as ``spacers'' at branch vertices.
+
+\section{The kernel polynomial}
+Let $G$ be admissible with cyclomatic number $c\ge2$. Suppressing all vertices of degree two gives the \emph{kernel} $H$, a connected multigraph (loops and parallel edges allowed) with minimum degree at least three and cyclomatic number $c$; $G$ is obtained from $H$ by replacing each edge $e$ by a path of length $\ell_e\ge1$ (a loop by a cycle of length $\ell_e\ge3$). A \emph{dart} of $H$ is an edge with an orientation; for a dart $X$ let $\bar X$ be its reverse and $\ell_X=\ell_e$.
+
+\begin{lemma}[kernel polynomial]\label{lem:kernel}
+For a fixed kernel $H$ there are rationals $N_Z(X\to Y)$, depending only on $H$, such that for every simple subdivision $G$ of $H$ with path lengths $(\ell_e)$ and every dart $X$,
+\[
+2m\,\KE(G)=\sum_{Y}\frac{\ell_Y(\ell_Y-1)}{2}+\sum_{Y\ne X}\ell_Y\sum_{Z}N_Z(X\to Y)\,\ell_Z ,
+\]
+the sums running over darts. In particular $2m\KE(G)=Q_H(\ell)$ is a quadratic polynomial in the lengths, and every linear coefficient equals $-1$.
+\end{lemma}
+\begin{proof}
+Write $Y_1,\dots,Y_{\ell_Y}$ for the arcs of $G$ along the path of the dart $Y$. Inside a path the walk is deterministic: from $Y_k$ it moves to $Y_{k+1}$. At a branch vertex $w$, arriving along a path, it continues along one of the $d_H(w)-1$ other darts leaving $w$, uniformly; this choice does not depend on the lengths. Hence the sequence of darts entered by the walk is a Markov chain on the darts of $H$ whose law does not depend on $(\ell_e)$; let $N_Z(X\to Y)$ be the expected number of times dart $Z$ is entered (counting the start) before $Y$ is first entered, starting from $X$. Each entered dart $Z$ is traversed completely, taking $\ell_Z$ steps, before the next dart is entered, so $H(X_1,Y_1)=\sum_Z N_Z(X\to Y)\ell_Z$ for $Y\ne X$, and $H(X_1,Y_k)=H(X_1,Y_1)+k-1$, $H(X_1,X_k)=k-1$. Summing $H(X_1,f)$ over all $2m$ arcs $f$ and using $\KE=\frac1{2m}\sum_f H(e,f)$ gives the formula.
+\end{proof}
+
+All $Q_H$ were computed exactly and checked against $\operatorname{tr}((I-P+J/2m)^{-1})-1$ in rational arithmetic on random subdivisions of every kernel (and reproduce $\KE(K_4-e)=301/30$ and $\KE(\text{bowtie})=49/4$ from \cite{lsy}).
+
+\paragraph{Tools.} (i) \emph{Leading constant:} $\alpha_H=\max\{x^{\mathsf T}A_Hx: x\ge0,\ \sum x_e=1\}$ for the quadratic part $A_H$ of $Q_H$, computed exactly by enumerating the faces of the simplex and solving the KKT system on each (a face whose system is singular attains its maximum on a smaller face). Since all linear coefficients are $-1$, $Q_H(\ell)\le\alpha_H m^2-m$.
+(ii) \emph{Continuous bounds:} for fixed $m$, the maximum of $Q_H$ over real $\ell$ with $\ell_e\ge1$ (loops $\ge3$) and $\sum\ell_e=m$ is obtained the same way; on each face the KKT solution is affine in $m$, so this bound is an explicit piecewise quadratic function of $m$.
+(iii) \emph{Exchange identities:} for a connecting edge $b$ and a loop $L$, $\Delta=Q_H(\ell+\mathbf e_L-\mathbf e_b)-Q_H(\ell)$ is affine in $\ell$; if all its coefficients are nonnegative and it is positive at the lower bounds, every maximizer has $\ell_b=1$.
+(iv) \emph{Exact integer maxima:} if $Q_H$ restricted to the remaining variables is strongly concave with modulus $\lambda$ (certified by an exact $LDL^{\mathsf T}$ test), and $z_c$ is the constrained real maximizer, then $Q_H(z)\le Q_H(z_c)-\lambda|z-z_c|^2$ for every feasible $z$, so once a feasible integer point of value $v$ is known, all better points lie in an explicit box around $z_c$.
+
+\section{Cyclomatic number three: proof of Theorem~\ref{thm:c3}}
+There are exactly $15$ kernels of cyclomatic number $3$ (at most four vertices). The cycle-star kernel (a degree-three centre joined to three looped vertices) has
+\[
+Q=5\textstyle\sum L_i^2+\frac{40}{3}\sum_{i<j}L_iL_j+2\sum b_i^2+\frac{16}{3}\sum_{i<j}b_ib_j+8\sum_iL_ib_i+\frac{28}{3}\sum_{i\ne j}L_ib_j-\sum L_i-\sum b_i ,
+\]
+with loop lengths $L_i$ and connecting lengths $b_i$. Moving one unit from $b_i\ge2$ to $L_i$ changes $Q$ by $2L_i+4(L_j+L_k)+4b_i+4(b_j+b_k)-1>0$, so maximizers have $b_i=1$; then $Q=\frac{20}{3}s^2-\frac53\sum L_i^2+\text{(terms in } s)$ with $s=\sum L_i$, so the cycle lengths must be balanced. This gives the stated value (it agrees with the cycle-star formula $m\KE=(4-\frac2c)s^2-(\frac32-\frac2c)\sum L_i^2+(6c-\frac{13}2+\frac4c)s+2c^2-\frac{7c}2+2$ derived from the characteristic polynomial).
+The star kernel has $\alpha=55/9$; every other kernel has $\alpha\le6$. With $m=n+2$ and $S(m)$ the balanced-star value, $S(m)\ge\frac{55}{9}(m-3)^2+\frac{77}{3}(m-3)+\frac{161}{9}$, so $\alpha_Hm^2-m<S(m)$ for $m\ge m_0$ ($m_0=100$ for the two kernels with $\alpha=6$, $m_0\le15$ otherwise), and for $12\le m<m_0$ the exact continuous bound (ii) is already below $S(m)$. \qed
+
+\section{Cyclomatic number four: proof of Theorem~\ref{thm:c4}}
+There are $111$ kernels. The H-tree kernel has the unique largest leading constant $\alpha=79/12$; the four-cycle star has $13/2$. In both kernels every connecting path can be shortened by (iii), and
+\[
+Q_{\text{star}}=7s^2-2\textstyle\sum L_i^2+37s+40\ (s=n-1),\qquad
+Q_{H}=\frac{20}{3}s^2-\frac53\textstyle\sum L_i^2+\frac43PR+47s+\frac{191}{3}\ (s=n-2),
+\]
+where $P,R$ are the total cycle lengths at the two centres of the H-tree. Hence both have balanced cycles (in the H-tree, when $s\equiv2\pmod 4$ the two longer cycles sit at different centres), and $Q_H>Q_{\text{star}}$ exactly for $n\ge44$. For every other kernel the piecewise bound (ii) lies strictly below $\max(Q_{\text{star}},Q_H)$ for all $n\ge13$, except for three kernels on the finite windows $32\le n\le52$, $34\le n\le523$ and $38\le n\le268$ (beyond $n=600$ this is checked by exact quadratic analysis of each piece). On these windows the connecting paths are fixed by (iii) and the exact integer maxima are computed by (iv); two of these kernels win on the ranges stated in the theorem. The regime boundaries were rechecked independently by building the graphs and computing $\KE$ from the transition matrix (exactly for $31\le n\le35$; in floating point at $521\le n\le524$, matching the exact differences $-\tfrac{5}{2096},+\tfrac1{3150},-\tfrac1{6312},+\tfrac{2}{1581}$). \qed
+
+\section{General cyclomatic number}\label{sec:general}
+The \emph{spaced dumbbell} $D_c$ consists of two vertices $a,b$, each joined by single edges to two pendant cycles, and a path from $a$ to $b$ whose $c-4$ interior vertices each carry one cycle. $D_4$ is the H-tree. Restricting the simplex in (i) to the four pendant cycles of $D_c$ gives exactly $(6c+55)/12$ for $4\le c\le10$ (with all spacer cycles and connecting paths of relative length zero, i.e.\ bounded length), which proves Proposition~\ref{prop:dumbbell}. For $c=5$ all $1076$ kernels were enumerated with exact canonical forms; the largest leading constant is $85/12$, attained by $D_5$ and by a variant whose spacer is a short theta, and the exact constrained continuous maxima differ by $m/3-63/4$ in favour of $D_5$ (the leading constants of the other kernels were screened in floating point with margin $0.015$). This, and Theorem~\ref{thm:c4}, motivate Conjecture~\ref{conj}.
+
+\section{The cubic constant: proof of Theorem~\ref{thm:cubic}}
+For $s\ge3$, $\ell\ge1$ let $T_{s,\ell}$ consist of two cliques $K_s$ with distinguished vertices $x$ and $y$, a path $x=v_0,v_1,\dots,v_\ell=y$, and a triangle $v_it_iu_i$ at each $v_i$, $1\le i\le\ell-1$. It is admissible, of order $n=2s+3(\ell-1)$ and size $m=s(s-1)+4\ell-3$. An \emph{attempt} is a traversal of the arc $(x,v_1)$; it \emph{succeeds} if the walk then reaches $y$ before $x$.
+
+\begin{lemma}\label{lem:cross}
+Each attempt succeeds with probability $2/(\ell+1)$, whatever happened before it.
+\end{lemma}
+\begin{proof}
+For $\ell=1$ the attempt reaches $y$ at once. Let $\ell\ge2$. Suppose the walk arrives at $v_i$ ($1\le i\le\ell-1$) from $v_{i-1}$. It moves to $v_{i+1}$ with probability $1/3$ and into the triangle with probability $2/3$; after going round the triangle it arrives at $v_i$ from $t_i$ or $u_i$, and from there moves to $v_{i-1}$, to $v_{i+1}$, or round the triangle again, each with probability $1/3$. By symmetry it eventually leaves towards $v_{i-1}$ or $v_{i+1}$ with probability $1/2$ each. So, arriving from the left, the walk next leaves $v_i$ to the right with probability $2/3$ and to the left with probability $1/3$, and symmetrically when arriving from the right. These are exactly the transition probabilities of the chain of four-cycles in \cite[Lemma 3.2]{lsy}, whose recursion gives success probability $2/(\ell+1)$. By the strong Markov property the probability does not depend on the past.
+\end{proof}
+
+\begin{lemma}\label{lem:wait}
+After a failed attempt (the walk traverses $(v_1,x)$), the expected number of steps until the next attempt is $s(s-1)+1$.
+\end{lemma}
+\begin{proof}
+Until the next attempt the walk stays on the $s(s-1)$ arcs of the left clique. Consider the chain on these arcs together with two extra states $a=(x,v_1)$ and $b=(v_1,x)$, where $a$ is always followed by $b$ and $b$ behaves like the arc $(v_1,x)$ of $T_{s,\ell}$. From $b$ the walk moves to one of the $s-1$ arcs $(x,w)$; from an arc $(w,x)$ it moves to one of $s-2$ clique arcs or to $a$, each with probability $1/(s-1)$. Every column of this transition matrix sums to one, so the chain (irreducible on $s(s-1)+2$ states) has uniform stationary distribution, and by Kac's lemma the mean return time to $a$ is $s(s-1)+2$. The return consists of the step $a\to b$ followed by the time from $b$ to $a$, which is the quantity in question.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+By Lemmas~\ref{lem:cross} and \ref{lem:wait}, exactly as in \cite[Lemma 3.4]{lsy}, a walk started on an arc of the left clique needs at least $F=\frac{\ell-1}{2}\,(s^2-s+1)$ steps in expectation to reach $y$ (the expected number of failed attempts is $(1-p)/p=(\ell-1)/2$, each followed by an expected wait of $s(s-1)+1$). As in \cite[Prop.~3.6]{lsy}, keeping only pairs of vertices in different cliques (excluding $x,y$; each of these vertex sets has stationary mass $(s-1)^2/(2m)$) gives $\KV(T_{s,\ell})\ge2\bigl(\tfrac{(s-1)^2}{2m}\bigr)^2F$. With $s=n/3+O(1)$ and $\ell=n/9+O(1)$ (adjusting parity), $m=s^2+O(n)$ and the bound is $(1/324+o(1))n^3$. Finally $\KV\le1+\KE$ \cite[Lemma 3.5]{lsy}.
+\end{proof}
+
+\begin{remark}[why this bridge]
+For two cliques of order $s$ joined by a bridge on $B$ vertices, $\KE\approx T/2$ with crossing time $T\approx(\text{clique arcs})/(e\,p)$, where $e$ is the number of arcs from the clique into the bridge and $p$ the crossing probability. If $pB\to\kappa$, the optimum $s=B=n/3$ gives $\KE\approx n^3/(54\,e\kappa)$. The chain of four-cycles has $e\kappa=2\cdot6=12$ (giving $1/648$); the triangle path has $e\kappa=1\cdot6=6$. Among about $970$ periodic bridges we evaluated (bundles of up to three parallel paths, joints carrying up to two short cycles, one- and two-joint periods, natural or pendant attachment), $e\kappa$ is at least $6$ up to the finite-length error in every case, and the best designs converge to exactly $6$. We conjecture that $e\kappa\ge6$ for every periodic bridge. The true leading constant of $M_E(n)$ remains open; the upper constant $9$ is unchanged.
+\end{remark}
+
+\paragraph{Computations.} All statements marked computer-assisted are reproduced by the scripts \texttt{nbk\_c3.py} (about 20 seconds), \texttt{nbk\_c4.py} (about 11 minutes), \texttt{nbk\_c5\_alpha.py}, \texttt{nbk\_general\_c.py} and \texttt{nbk\_cubic.py} in the repository, in pure Python with exact \texttt{Fraction} arithmetic (numpy only for floating-point cross-checks and the bridge search). The kernel enumeration reproduces the counts $3$, $15$, $111$ for $c=2,3,4$, and the method reproduces the bicyclic theorem of \cite{lsy} for $6\le n\le30$.
+
+\begin{thebibliography}{9}
+\bibitem{lsy} W.~Li, W.~Sun, Y.~Yang, Extremal problems for nonbacktracking Kemeny's constant, arXiv:2612.12817 (2026).
+\bibitem{breen2023} J.~Breen, N.~Faught, C.~Glover, M.~Kempton, A.~Knudson, A.~Oveson, Kemeny's constant for nonbacktracking random walks, \emph{Random Structures \& Algorithms} 63 (2023) 343--363.
+\bibitem{breen2025} J.~Breen, M.~Kempton, A.~Knudson, M.~Shumway, On defining Kemeny's constant for non-backtracking random walks, arXiv:2510.06650 (2025).
+\bibitem{kemeny} J.~G.~Kemeny, J.~L.~Snell, \emph{Finite Markov Chains}, Van Nostrand, 1960.
+\end{thebibliography}
+\end{document}

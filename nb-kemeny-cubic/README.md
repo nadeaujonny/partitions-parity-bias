@@ -6,6 +6,8 @@
 
 where M_E(n) and M_V(n) are the maxima, over admissible graphs on n vertices, of the directed-edge constant K_E^nb and the vertex first-hitting constant K_V,hit^nb. Admissible means connected, simple, minimum degree ≥ 2, not a cycle. Their Section 6 asks for the leading asymptotics.
 
+**Write-up:** a 5-page note with all results and proofs is [`../nb-kemeny-note/nb-kemeny.pdf`](../nb-kemeny-note/nb-kemeny.pdf).
+
 ## Result
 
 **Theorem.** M_V(n) ≥ (1/324 + o(1))·n³ and M_E(n) ≥ (1/324 + o(1))·n³.

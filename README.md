@@ -84,3 +84,7 @@ Open problem from arXiv:2612.12817 (Li–Sun–Yang): which graphs with minimum 
 ## nb-kemeny-cubic/
 
 The other open problem of arXiv:2612.12817: the leading constant of the cubic growth of the nonbacktracking Kemeny constants (known: between 1/648 and 9). The lower constant is doubled to 1/324: two cliques joined by a path that carries a triangle at every vertex (one entry arc instead of two, the same crossing probability 2/(l+1)), using the paper's own proof with exactly checked crossing probability and waiting time. A search over periodic bridges found nothing better than this one.
+
+## nb-kemeny-note/
+
+A 5-page note collecting the nonbacktracking Kemeny results (cyclomatic numbers 3 and 4, spaced dumbbells for general c, the cubic constant 1/324): `nb-kemeny.pdf`, LaTeX source `nb-kemeny.tex`.
