@@ -1,0 +1,8 @@
+1. identity holds for n <= 40: True
+2. m64 vs brute force: 78 values, 0 mismatches
+3. k=1: Mbar(2^(n+2)) = Mbar(2^n) mod 8, tested n = 2..33; fails at n = []
+3. k=2: Mbar(2^(n+4)) = Mbar(2^n) mod 16, tested n = 2..31; fails at n = []
+3. k=3: Mbar(2^(n+8)) = Mbar(2^n) mod 32, tested n = 2..27; fails at n = []
+3. k=4: Mbar(2^(n+16)) = Mbar(2^n) mod 64, tested n = 2..19; fails at n = [2, 3, 5, 8, 9, 11, 15, 19]
+   Conjecture con:q1 (c(2^n) mod 4) holds for n = 2..35: True
+   delta(2^n) mod 4, n = 2..35: [2, 1, 3, 0, 0, 3, 1, 2, 2, 1, 3, 0, 0, 3, 1, 2, 2, 1, 3, 0, 0, 3, 1, 2, 2, 1, 3, 0, 0, 3, 1, 2, 2, 1]
