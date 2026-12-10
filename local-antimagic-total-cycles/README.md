@@ -42,6 +42,37 @@ It is consistent with known results:
 
 This is computational evidence and a conjecture, **not a proof**. A proof would need a general labeling construction for all cycle lengths.
 
+## Related open problem: s disjoint copies of a cycle (Lau–Schaffer–Shiu Problem 5.1)
+
+Lau, Schaffer and Shiu (*Opuscula Math.* 43(6) (2023), 841–864) proved:
+
+- χ_lat(C_n) = 2 for even n and 3 for odd n (Theorem 3.7);
+- χ_lat(sC_{4k+2}) = 2 (Theorem 3.12).
+
+They left open (Problem 5.1): **determine χ_lat(sC_n) for s ≥ 2 and n ≢ 2 (mod 4).**
+
+Since χ_lat ≥ χ always, one labeling with χ weights *proves* χ_lat = χ. We found such labelings and saved them as certificates (`sCn_certificates.json`). `check_certs.py` verifies them without any solver:
+
+- the labels are a bijection;
+- the weights are recomputed from the labels;
+- adjacent weights differ;
+- exactly χ distinct weights occur.
+
+All 19 pass (`check_certs_output.txt`). This settles Problem 5.1 for these cases:
+
+| s | n with χ_lat(sC_n) = χ(sC_n), proved by certificate |
+|---|---|
+| 2 | 3, 4, 5, 7, 8, 9, 11, 13 |
+| 3 | 3, 4, 5, 7, 8, 9 |
+| 4 | 3, 4, 5 |
+| 5 | 3, 5 |
+
+That is χ_lat = 2 for n ≡ 0 (mod 4) and 3 for odd n, as small as possible.
+
+Larger cases timed out at 60 s in this solver (`sCn_sweep.txt`, marked UNKNOWN). That is a limit of the search, not evidence against. Every case that finished, here and in the one-point-union sweeps, reached the lower bound. We conjecture χ_lat(sC_n) = χ(sC_n) for all s and n, which would answer Problem 5.1 completely.
+
+A search of recent work (12-10) found no later solution of Problem 5.1. The December 2026 paper above treats copies of one-point unions, kC(2r−1, 2n−2r), not sC_n.
+
 ## Method
 
 - `lat.py` and `sweep2.py` decide "χ_lat ≤ c" exactly with the OR-Tools CP-SAT solver.
