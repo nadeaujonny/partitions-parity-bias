@@ -1,0 +1,133 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cF}{\mathcal{F}}
+
+\title[Non-degenerate PICF expansions of $\sqrt{m}$]{Non-degenerate periodic integer continued fractions of $\sqrt{m}$:\\ an answer to a question of Yoshizaki}
+\author{Jonathan Nadeau}
+\date{December 10, 2026}
+
+\begin{document}
+\begin{abstract}
+Yoshizaki asked whether, for every period length $\ell$, every $\sqrt m$ that has a periodic integer continued fraction expansion $[b,\overline{a_1,\dots,a_\ell}]$ also has one with $a_1\cdots a_\ell\neq0$. We show that the answer is yes. Combined with his pre-period independence theorem, this gives $\cM^*_{N,\ell}=\cM_{N,\ell}$ for all $N,\ell\ge1$. The proof translates expansions into walks in the Farey graph; the key step uses the involution $x\mapsto P(-x)$ attached to a Pell matrix $P$.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+We follow the notation of Yoshizaki~\cite{Y}. Write $M(c)=\left(\begin{smallmatrix} c&1\\1&0\end{smallmatrix}\right)$, $M(c_1,\dots,c_n)=M(c_1)\cdots M(c_n)$, acting on $\Q\cup\{\infty\}$ by M\"obius transformations, so that $[c_1,\dots,c_n]=M(c_1,\dots,c_n)\infty$. For a positive non-square integer $m$, an expansion $\sqrt m=[b_1,\dots,b_N,\overline{a_1,\dots,a_\ell}]$ with integer partial quotients (zeros allowed) is of \emph{$(N,\ell)$-type}, and it is \emph{non-degenerate} if $b_2\cdots b_Na_1\cdots a_\ell\neq0$. Let $\cM_{N,\ell}$ (resp.\ $\cM^*_{N,\ell}$) be the set of $m$ for which $\sqrt m$ has an expansion (resp.\ a non-degenerate expansion) of $(N,\ell)$-type. Yoshizaki proves $\cM_{1,\ell}=\cM_{N,\ell}$ for all $N,\ell$ \cite[Thm.~1.2]{Y} and $\cM_{N,\ell}=\cM^*_{1,\ell}$ for $\ell\le3$ \cite[Thm.~1.4]{Y}, and asks \cite[Question~4.1]{Y} whether $\cM_{1,\ell}=\cM^*_{1,\ell}$ for every $\ell$.
+
+\begin{theorem}\label{thm:main}
+$\cM_{1,\ell}=\cM^*_{1,\ell}$ for every $\ell\ge1$. Consequently $\cM^*_{1,\ell}=\cM^*_{N,\ell}=\cM_{N,\ell}$ for all $N,\ell\ge1$.
+\end{theorem}
+
+The consequence follows from the theorem as noted in~\cite{Y}: $\cM^*_{1,\ell}\subset\cM^*_{N,\ell}\subset\cM_{N,\ell}=\cM_{1,\ell}$.
+
+\section{Farey walks}
+
+The Farey graph $\cF$ has vertex set $\Q\cup\{\infty\}$, with $p/q$ and $r/s$ (in lowest terms, $\infty=1/0$) adjacent when $|ps-qr|=1$; $GL_2(\Z)$ acts on $\cF$ by automorphisms, and the neighbours of $\infty$ are the integers. We write $d$ for the graph distance. A \emph{walk} is a sequence of vertices in which consecutive vertices are adjacent; it \emph{backtracks} at $x_k$ if $x_{k+1}=x_{k-1}$. By \cite[Lemma~2.4]{Y}, $x=[c_0,\dots,c_{n-1}]$ if and only if $x_k=M(c_0,\dots,c_{k-1})\infty$ $(0\le k\le n)$ is a walk from $\infty$ to $x$.
+
+\begin{lemma}\label{lem:zero}
+For this walk and $1\le k\le n-1$, we have $c_k=0$ if and only if $x_{k+1}=x_{k-1}$.
+\end{lemma}
+\begin{proof}
+With $G=M(c_0,\dots,c_{k-1})$ we have $x_{k+1}=G(c_k)$ and, since $M(c)\cdot0=\infty$, $x_{k-1}=G(0)$.
+\end{proof}
+
+\begin{lemma}\label{lem:farey}
+\begin{enumerate}
+\item[(i)] Consecutive integers are adjacent.
+\item[(ii)] If $x\notin\Z$, every walk from $\infty$ to $x$ passes through $\lfloor x\rfloor$ or $\lceil x\rceil$; hence every geodesic from $\infty$ to $x$ starts at $\lfloor x\rfloor$ or $\lceil x\rceil$.
+\item[(iii)] Geodesics do not backtrack, and if $g$ is a geodesic of length $d\ge3$ then $g_2$ is not adjacent to $g_0$ and $g_{d-2}$ is not adjacent to $g_d$.
+\item[(iv)] For $P\in GL_2(\Z)$ the neighbours of $P\infty$ are the points $P(n)$, $n\in\Z$, and $P(n)$, $P(n+1)$ are adjacent.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(ii) Farey edges do not cross, and the edge joining $\lfloor x\rfloor$ and $\lceil x\rceil$ separates $x$ from $\infty$; a geodesic cannot reach a neighbour of $\infty$ after its first step. (iii) Otherwise there is a shortcut. (i) and (iv) are clear.
+\end{proof}
+
+\section{Reduction to walks}
+
+For integers $u,v$ with $v\neq0$ and $u^2-mv^2=\pm1$ put $P=\left(\begin{smallmatrix}u&mv\\v&u\end{smallmatrix}\right)$, so $P\infty=u/v$.
+
+\begin{lemma}\label{lem:reduction}
+Let $\ell\ge2$.
+\begin{enumerate}
+\item[(a)] If $m\in\cM_{1,\ell}$, then there are $u,v$ with $v\ne0$, $u^2-mv^2=(-1)^\ell$ and $d(\infty,u/v)\le\ell$.
+\item[(b)] Let $u,v$ be as in (a). If there is a walk $\infty=x_0,x_1,\dots,x_\ell=u/v$ that never backtracks and satisfies $x_{\ell-1}\neq P(x_1)$, then $m\in\cM^*_{1,\ell}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\sqrt m=[b,\overline{a_1,\dots,a_\ell}]$. By the definition of the PCF variety and \cite[Cor.~4.4]{BEJ}, as used in \cite[\S3]{Y}, $E=M(b)M(a_1,\dots,a_\ell)M(b)^{-1}=\left(\begin{smallmatrix}u&mv\\v&u\end{smallmatrix}\right)$ with $v\neq0$ and $\det E=(-1)^\ell$. Since $M(b)^{-1}\infty=0$ and $M(a_\ell)0=\infty$,
+\[
+\frac uv=E\infty=M(b,a_1,\dots,a_\ell)\,0=M(b,a_1,\dots,a_{\ell-1})\infty=[b,a_1,\dots,a_{\ell-1}],
+\]
+a walk of length $\ell$ from $\infty$ to $u/v$.
+
+(b) Read the walk as $u/v=[c_0,\dots,c_{\ell-1}]$ with $c_0=x_1$; by Lemma~\ref{lem:zero}, $c_1,\dots,c_{\ell-1}\neq0$. By \cite[Lemma~2.5]{Y} there is $c_\ell\in\Z$ with $\sqrt m=[c_0,\overline{c_1,\dots,c_\ell}]$ (possibly after negating every $c_i$, which keeps them non-zero), and its proof gives $M(c_1,\dots,c_\ell)=M(c_0)^{-1}PM(c_0)$, after replacing $(u,v)$ by $(-u,-v)$ if necessary. Hence $M(c_0,\dots,c_{\ell-1})=PM(c_0)M(c_\ell)^{-1}$. Applying both sides to $0$ gives
+\[
+x_{\ell-1}=P\bigl(M(c_0)(-1/c_\ell)\bigr)=P(c_0-c_\ell)=P(x_1-c_\ell)
+\]
+(with $-1/0=\infty$). So $c_\ell\neq0$ exactly when $x_{\ell-1}\neq P(x_1)$, and the expansion is non-degenerate.
+\end{proof}
+
+\section{The key lemma}
+
+\begin{lemma}\label{lem:uv}
+If $u^2-mv^2=\pm1$ with $m\ge2$ non-square and $v\ne0$, then $|u|>|v|$, unless $m=2$ and $|u|=|v|=1$.
+\end{lemma}
+\begin{proof}
+$u^2=mv^2\pm1\ge 2v^2-1\ge v^2$, with equality throughout only if $m=2$ and $v^2=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:key}
+Let $w=P\infty$ and $d=d(\infty,w)\ge2$. Then every geodesic $g$ from $\infty$ to $w$ satisfies $g_{d-1}\ne P(g_1)$.
+\end{lemma}
+\begin{proof}
+Let $\sigma(x)=-x$, i.e.\ $\sigma=\mathrm{diag}(1,-1)$. Since the diagonal entries of $P$ are equal, $\sigma P\sigma=\left(\begin{smallmatrix}u&-mv\\-v&u\end{smallmatrix}\right)$, which equals $P^{-1}$ as a M\"obius transformation. Hence $R=P\sigma$ is an automorphism of $\cF$ with $R(\infty)=w$ and $R(w)=P(\sigma P\sigma)(\sigma\infty)=\infty$, so $h_k=R(g_{d-k})$ is again a geodesic from $\infty$ to $w$. If $g_{d-1}=P(g_1)$, then
+\[
+h_1=R(g_{d-1})=P\sigma P(g_1)=P(\sigma P\sigma)(\sigma g_1)=-g_1.
+\]
+Since $d\ge2$, $w\notin\Z$, and Lemma~\ref{lem:farey}(ii) puts both $g_1$ and $-g_1$ in $\{\lfloor w\rfloor,\lceil w\rceil\}$. Two consecutive integers are never negatives of each other, so $g_1=0$ and $|w|<1$. This contradicts Lemma~\ref{lem:uv}; its exceptional case has $w=\pm1\in\Z$, i.e.\ $d=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:walk}
+Let $w=P\infty$, $d=d(\infty,w)$ and $\ell\ge\max(d,2)$. Then there is a walk $\infty=x_0,\dots,x_\ell=w$ that never backtracks and satisfies $x_{\ell-1}\neq P(x_1)$.
+\end{lemma}
+\begin{proof}
+Put $s=\ell-d\ge0$. If $d\ge2$ and $s=0$, any geodesic works, by Lemma~\ref{lem:key}.
+
+\emph{Case $d\ge2$, $s\ge1$.} Fix a geodesic $g$ and let $\pi\in\Z$ with $P(\pi)=g_{d-1}$ (Lemma~\ref{lem:farey}(iv)). For $s_1+s_2=s$ with $s_1,s_2\ge0$, consider
+\[
+\infty\to g_1+s_1\to g_1+s_1-1\to\dots\to g_1\to g_2\to\dots\to g_{d-1}\to P(\pi+1)\to\dots\to P(\pi+s_2)\to w,
+\]
+which has length $d+s_1+s_2=\ell$. Consecutive vertices are adjacent by Lemma~\ref{lem:farey}(i),(iv). There is no backtracking: the integer chain is monotone and ends with a step into $g_2\notin\Z$ (Lemma~\ref{lem:farey}(iii)); the chain $P(\pi+j)$ is monotone in $j$ and starts after $g_{d-2}$, which is not adjacent to $w$. When $d=2$ (so $g_1=g_{d-1}$) we use only $s_1\in\{0,s\}$, so that at most one chain is non-empty and no new junction arises. Here $x_1=g_1+s_1$ and $x_{\ell-1}=P(\pi+s_2)$, so the closing condition fails only if $g_1+s_1=\pi+s-s_1$, which happens for at most one value of $s_1$. Since at least two values of $s_1$ are available, one of them works.
+
+\emph{Case $d=1$.} Then $w\in\Z$, $v=\pm1$, and $m=w^2+\delta$ with $\delta=\pm1$; as a M\"obius map $P(x)=(wx+m)/(x+w)$, and $|w|\ge1$ because $m\ge2$. Since $\ell\ge2$, $s\ge1$. For $\varepsilon=\pm1$ the walk $\infty\to w+\varepsilon s\to w+\varepsilon(s-1)\to\dots\to w+\varepsilon\to w$ never backtracks and has $x_1=w+\varepsilon s$, $x_{\ell-1}=w+\varepsilon$. As $P(w+\varepsilon s)=w+\delta/(2w+\varepsilon s)$, the closing condition fails only if $2w+\varepsilon s=\delta\varepsilon$. If it failed for both signs, then $s=\delta-2w=\delta+2w$, so $w=0$, which is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $\ell=1$ this is \cite[Thm.~1.4]{Y}. Let $\ell\ge2$ and $m\in\cM_{1,\ell}$. Lemma~\ref{lem:reduction}(a) gives a Pell pair with $d(\infty,u/v)\le\ell$, Lemma~\ref{lem:walk} gives the required walk, and Lemma~\ref{lem:reduction}(b) gives $m\in\cM^*_{1,\ell}$. The other inclusion is trivial.
+\end{proof}
+
+\begin{remark}
+The argument is constructive. Code that builds the walk of Lemma~\ref{lem:walk}, converts it into an expansion via \cite[Lemma~2.5]{Y}, and checks non-degeneracy, the Brock--Elkies--Jordan convergence criterion and the value $\sqrt m$, passed in all $20{,}130$ cases with $m\le1500$, $P=$ a power $\pm k$ ($k\le3$) of the fundamental Pell matrix, and $\max(d,2)\le\ell\le d+6$. Lemma~\ref{lem:key} was also checked directly for all $26{,}102$ geodesics with $m\le3000$ and $k\le3$. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias/tree/main/picf-nondegenerate}.
+\end{remark}
+
+\subsection*{Acknowledgement}
+This note, its proof and the code were produced with Claude (Anthropic) at the author's direction. Corrections are welcome.
+
+\begin{thebibliography}{9}
+\bibitem{BEJ} T.~Brock, N.~D.~Elkies, B.~W.~Jordan, \emph{Periodic continued fractions over $S$-integers in number fields and Skolem's $p$-adic method}, Acta Arith.\ 197 (2021), 379--420; arXiv:1909.11214.
+\bibitem{Y} H.~Yoshizaki, \emph{Pre-period independence of periodic integer continued fraction expansions of $\sqrt{m}$}, arXiv:2612.09467 (2026).
+\end{thebibliography}
+\end{document}

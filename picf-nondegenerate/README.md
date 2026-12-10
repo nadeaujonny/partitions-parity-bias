@@ -1,5 +1,7 @@
 # Non-degenerate periodic integer continued fractions of √m: an answer to Yoshizaki's question
 
+Note (3 pages): [`picf.pdf`](picf.pdf), source `picf.tex`. The proof below is the same in plain text.
+
 Source: *Pre-period independence of periodic integer continued fraction expansions of √m*, arXiv:2612.09467 (December 2026).
 
 **Notation from the paper.**
@@ -7,13 +9,13 @@ Source: *Pre-period independence of periodic integer continued fraction expansio
 - It is *non-degenerate* if b₂⋯b_N a₁⋯a_ℓ ≠ 0.
 - M_{N,ℓ} is the set of non-square m > 0 for which √m has such an expansion; M*_{N,ℓ} is the set for which it has a non-degenerate one.
 
-The paper proves M_{1,ℓ} = M_{N,ℓ} for all N and ℓ (its Theorem 1.1), and M_{N,ℓ} = M*_{1,ℓ} for ℓ ≤ 3. It ends with:
+The paper proves M_{1,ℓ} = M_{N,ℓ} for all N and ℓ (its Theorem 1.2), and M_{N,ℓ} = M*_{1,ℓ} for ℓ ≤ 3 (Theorem 1.4). It ends with (Question 4.1):
 
 > **Question.** Do we have M_{1,ℓ} = M*_{1,ℓ} for every ℓ? An affirmative answer would imply M*_{1,ℓ} = M*_{N,ℓ} for all N and ℓ.
 
 ## Answer: yes
 
-**Theorem.** M_{1,ℓ} = M*_{1,ℓ} for every ℓ ≥ 1. Hence, by the paper's Theorem 1.1, M*_{1,ℓ} = M*_{N,ℓ} = M_{N,ℓ} for all N, ℓ ≥ 1.
+**Theorem.** M_{1,ℓ} = M*_{1,ℓ} for every ℓ ≥ 1. Hence, by the paper's Theorem 1.2, M*_{1,ℓ} = M*_{N,ℓ} = M_{N,ℓ} for all N, ℓ ≥ 1.
 
 The proof translates the question into walks in the Farey graph and uses one symmetry of Pell matrices. The paper's Lemma 2.5 (`pell_fICF_lem`) does the work of turning a walk into a convergent PICF.
 
@@ -112,7 +114,7 @@ Let w = P∞, d = d(∞, w), and ℓ ≥ max(d, 2). Then there is a walk ∞ = x
 
 ### Proof of the theorem
 
-- ℓ = 1 is in the paper (it is the case ℓ ≤ 3 of its §4).
+- ℓ = 1 is in the paper (its Theorem 1.4 covers ℓ ≤ 3).
 - For ℓ ≥ 2, let m ∈ M_{1,ℓ}. Lemma 2(a) gives a Pell pair (u, v) with d(∞, u/v) ≤ ℓ. Lemma 6 gives the required walk, and Lemma 2(b) gives m ∈ M*_{1,ℓ}.
 - The reverse inclusion is trivial. ∎
 
