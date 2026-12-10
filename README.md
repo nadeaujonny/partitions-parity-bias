@@ -68,3 +68,7 @@ Computer check of Li–Zheng Conjecture 5.1(i) (arXiv:2612.10295): every q-coeff
 ## ternary-power-permutations/
 
 Felke's ternary power permutation (Felke 2020; open question in arXiv:2612.14685): differentially 4-uniform for every odd n from 5 to 17, and its differential spectrum matches that of x^((3^n+7)/2) exactly, although the two are inequivalent (conjecture: for all n, which would prove Felke's conjecture). The whole family (3^n−1)/2 + 3^k + 1 is classified for odd n ≤ 17: 4-uniform exactly for k ∈ {0, 1, (n±1)/2, n−1}, 6-uniform otherwise, with a short proof of the bound 6. Computation plus conjectures, not a proof of Felke's conjecture.
+
+## gaussian-family-irreducibility/
+
+Conjecture of arXiv:2612.15256 (x(x^2+1)^m + p^k is irreducible for primes p ≡ 3 mod 4): for each m only finitely many (p, k) are open after the paper's own results, and all 209,972 of them for m ≤ 47 are irreducible. So the conjecture holds for every m ≤ 47, all p and all k (computer-assisted, with irreducibility certificates).

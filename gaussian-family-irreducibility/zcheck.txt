@@ -1,0 +1,1 @@
+full Z-factorization (no mod-l shortcut): 370 cases (300 random from m<=40 plus all 70 with m<=16): reducible 0
