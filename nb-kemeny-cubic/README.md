@@ -1,0 +1,68 @@
+# Cubic growth of the nonbacktracking Kemeny constant: lower-bound constant 1/324 (was 1/648)
+
+**Paper:** Li, Sun and Yang, *Extremal problems for nonbacktracking Kemeny's constant*, arXiv:2612.12817 (Dec 2026). They prove
+
+(1/648 + o(1))·n³ ≤ M_E(n), M_V(n) ≤ 9n³,
+
+where M_E(n) and M_V(n) are the maxima, over admissible graphs on n vertices, of the directed-edge constant K_E^nb and the vertex first-hitting constant K_V,hit^nb. Admissible means connected, simple, minimum degree ≥ 2, not a cycle. Their Section 6 asks for the leading asymptotics.
+
+## Result
+
+**Theorem.** M_V(n) ≥ (1/324 + o(1))·n³ and M_E(n) ≥ (1/324 + o(1))·n³.
+
+This doubles the known lower constant. The upper bound 9 is unchanged.
+
+**Construction T_{s,ℓ}.** Take two cliques K_s, with a vertex x in one and a vertex y in the other. Join x to y by a path x = v₀, v₁, …, v_ℓ = y, and attach a triangle v_i t_i u_i at every interior path vertex. The graph has order n = 2s + 3(ℓ − 1). It is admissible, and it is a member of the "spaced" family that also appears in `../nb-kemeny-cyclomatic/`.
+
+**Proof.** This follows the paper's Section 3 line by line, with two new inputs (both checked in exact arithmetic in `nbk_cubic.py`):
+
+1. **Crossing probability.** An attempt is a traversal of the arc x → v₁. It reaches y before returning to x with probability exactly 2/(ℓ + 1), the same as for the paper's chain of 4-cycles.
+   - At v_i the walk either moves on along the path (probability 1/3) or enters the triangle (2/3).
+   - Coming out of the triangle it is equally likely to go either way, so arriving from one side it continues with probability 2/3 and reverses with 1/3.
+   - That is exactly the paper's recursion (3.1)–(3.2).
+2. **Waiting time.** After a failed attempt (arc v₁ → x), the expected time until the next attempt arc x → v₁ is exactly s(s − 1) + 1. By Kac's formula, the clique's s(s − 1) arcs plus the two bridge arcs form a doubly stochastic return chain. The paper's chain has two entry arcs and waits (s² − s + 2)/2; here there is a single entry arc, so the wait doubles.
+
+So E T_{L→R} ≥ F := (ℓ − 1)(s² − s + 1)/2, as in their Lemma 3.4. Their Proposition 3.6 then gives K_V,hit^nb ≥ 2((s − 1)²/(2m))²·F with m = s(s − 1) + 4ℓ − 3. Choosing s ≈ n/3 and ℓ ≈ n/9 makes this (1/324 + o(1))·n³. Their Lemma 3.5 (K_V ≤ 1 + K_E) transfers the bound to K_E^nb. ∎
+
+## Why this bridge
+
+For a clique–bridge–clique graph, K ≈ T/2, where T is the expected crossing time of the bridge.
+
+- T ≈ (number of clique arcs)/(e·p). Here e is the number of arcs from the attachment vertex into the bridge, and p is the crossing probability.
+- If the bridge uses B vertices and p·B → κ, the best split (s = B = n/3) gives K ≈ n³/(54·e·κ).
+
+The paper's chain of 4-cycles has e = 2 and κ = 6, so e·κ = 12, which gives 1/648. The triangle-path has e = 1 and κ = 6, so e·κ = 6, which gives 1/324.
+
+A search over periodic bridges ranked them by e·κ (values at ℓ = 400; the limit is 6 for the best). The bridges were parallel bundles of 1–3 paths with lengths up to 4, with decorations at the joints (no cycle, one cycle of length 3, 4 or 5, or two cycles). Results:
+
+| bridge | e·κ |
+|---|---|
+| path with a triangle at every vertex | ≈ 5.97 → 6 |
+| path with two triangles per vertex | 7.47 |
+| path with a 4-cycle per vertex | 7.96 |
+| chain of triangles glued at vertices (cost 2 per unit, but e = 2) | 7.97 → 8 |
+| paper's 4-cycle chain | 11.95 → 12 |
+| powers of paths, ladders | ≥ 9.6 |
+
+So 1/324 is the best constant from this kind of construction among the bridges tried. The true leading constant of M_E(n) may still be larger; nothing here bounds it from above.
+
+## Numbers
+
+From `cubic_output.txt`. The bound divided by n³ is 0.003035 at n = 10³ and 0.003086 (= 1/324 to 6 digits) at n = 10⁵.
+
+Exact K_E^nb (trace of the fundamental matrix, floating point) at comparable orders:
+
+| s | new T (n, K) | paper's G (n, K) |
+|---|---|---|
+| 12 | 33, 461.6 | 35, 380.7 |
+| 18 | 51, 1215.4 | 53, 940.5 |
+| 24 | 69, 2457.4 | 71, 1816.4 |
+| 30 | 87, 4295.5 | 89, 3062.4 |
+
+The new family is larger at every size, even with fewer vertices.
+
+## Status and credit
+
+- Not refereed. No earlier improvement of 1/648 was found: GitHub issue and code search, the FlareZ123/sniper tree, and the web (Dec 10, 2026). Sniper's notes mention cubic growth for clique chains, with no constant.
+- The proof is the paper's, with a different bridge.
+- Done with Claude (Anthropic).

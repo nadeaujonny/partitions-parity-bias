@@ -1,0 +1,15 @@
+1. crossing probability (exact):
+   P(success) = 2/(l+1) for l = 1..8
+2. waiting time after a failure (exact):
+   E_R = s(s-1) + 1 for s = 3..8
+3. lower bound: K >= 2((s-1)^2/(2m))^2 (l-1)(s^2-s+1)/2 with n = 2s + 3(l-1)
+   n =     1000: bound/n^3 = 0.003035   (1/324 = 0.003086; paper 1/648 = 0.001543)
+   n =    10000: bound/n^3 = 0.003081   (1/324 = 0.003086; paper 1/648 = 0.001543)
+   n =   100000: bound/n^3 = 0.003086   (1/324 = 0.003086; paper 1/648 = 0.001543)
+   n =  1000000: bound/n^3 = 0.003086   (1/324 = 0.003086; paper 1/648 = 0.001543)
+4. K_E^nb (floating point, trace formula) at comparable orders: new family T vs paper's G
+   s=12: T_(s,4) n= 33 K=   461.55 K/n^3=0.01284 | G_(s,4) n= 35 K=   380.73 K/n^3=0.00888
+   s=18: T_(s,6) n= 51 K=  1215.37 K/n^3=0.00916 | G_(s,6) n= 53 K=   940.45 K/n^3=0.00632
+   s=24: T_(s,8) n= 69 K=  2457.39 K/n^3=0.00748 | G_(s,8) n= 71 K=  1816.37 K/n^3=0.00507
+   s=30: T_(s,10) n= 87 K=  4295.49 K/n^3=0.00652 | G_(s,10) n= 89 K=  3062.37 K/n^3=0.00434
+ALL CHECKS PASSED
