@@ -29,7 +29,7 @@ The paper proves congruences mod 8 and 16, gives a mod-32 expansion, and leaves:
 - `mbar.c`: M̄(n) mod 2⁶⁴ for all n ≤ N by multiplying out the product (unsigned 64-bit arithmetic is exact mod 2⁶⁴). Used to n = 524,288.
 - `m64.c`: M̄(N) mod 64 for single N, from the formula in item 4. δ(N) is computed exactly from δ = (T − σ + d)/2, T(N) = Σ_{m<N} d(m) d(N − m), with a segmented divisor sieve. δ(m) mod 2 is the number of pairs i < j with ij = m and i ≡ j (mod 2) (the self-conjugate count, as in the paper). Output: `N  M̄(N) mod 64  δ(N)`.
 - `m64c.c`: the same, also printing c(N) and Σ_{k≥1} δ(N − k²) mod 2; `components_n2_30.txt`.
-- `m64_powers_of_2.txt`: N = 2ⁿ, n = 1..37. n = 36 and 37 were computed overnight 12-09/10 on Jonny's laptop with the same `m64.c` built for Windows (n = 37: M̄ ≡ 0, δ = 54396970380324). A recompute of n = 37 on a Linux machine was started 12-10.
+- `m64_powers_of_2.txt`: N = 2ⁿ, n = 1..37. n = 36 and 37 were computed overnight 12-09/10 on Jonny's laptop with the same `m64.c` built for Windows (n = 37: M̄ ≡ 0, δ = 54396970380324). n = 37 was recomputed independently on a Linux machine (gcc build of the same `m64.c`, 3,740 s): identical output, `137438953472 0 54396970380324` (`n37_linux_recompute.txt`).
 - `verify.py` → `verify_output.txt`: checks the identity in item 5 with exact integers for n ≤ 40, checks `m64` against `mbar` at 78 values (60 random n ≤ 300,000 and every 2ⁿ, n ≤ 18), and prints the tables above.
 
 Build: `gcc -O3 -o mbar mbar.c`, `gcc -O3 -o m64 m64.c -lm`. M̄(2³⁵) took about 15 minutes on one core. Cost doubles with each n.
