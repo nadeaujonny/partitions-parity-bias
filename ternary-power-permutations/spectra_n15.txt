@@ -1,0 +1,16 @@
+n=15 k=0 d=7174455 gcd(d,q-1)=1 uniformity=4 spectrum: w0=8968067 w1=0 w2=3587226 w3=1 w4=1793613  N(0)=0
+n=15 k=1 d=7174457 gcd(d,q-1)=1 uniformity=4 spectrum: w0=8071079 w1=0 w2=5381202 w3=1 w4=896625  N(0)=0
+n=15 k=2 d=7174463 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8242724 w1=0 w2=5093697 w3=1 w4=956700 w5=0 w6=55785  N(0)=0
+n=15 k=3 d=7174481 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8237057 w1=0 w2=5103861 w3=1 w4=953373 w5=0 w6=54615  N(0)=0
+n=15 k=4 d=7174535 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8237984 w1=0 w2=5102787 w3=1 w4=952740 w5=0 w6=55395  N(0)=0
+n=15 k=5 d=7174697 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8224199 w1=0 w2=5125617 w3=1 w4=948435 w5=0 w6=50655  N(0)=0
+n=15 k=6 d=7175183 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8236127 w1=0 w2=5106891 w3=1 w4=950103 w5=0 w6=55785  N(0)=0
+n=15 k=7 d=7176641 gcd(d,q-1)=1 uniformity=4 spectrum: w0=8071079 w1=0 w2=5381202 w3=1 w4=896625  N(0)=0
+n=15 k=8 d=7181015 gcd(d,q-1)=1 uniformity=4 spectrum: w0=8071079 w1=0 w2=5381202 w3=1 w4=896625  N(0)=0
+n=15 k=9 d=7194137 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8236127 w1=0 w2=5106891 w3=1 w4=950103 w5=0 w6=55785  N(0)=0
+n=15 k=10 d=7233503 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8224199 w1=0 w2=5125617 w3=1 w4=948435 w5=0 w6=50655  N(0)=0
+n=15 k=11 d=7351601 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8237984 w1=0 w2=5102787 w3=1 w4=952740 w5=0 w6=55395  N(0)=0
+n=15 k=12 d=7705895 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8237057 w1=0 w2=5103861 w3=1 w4=953373 w5=0 w6=54615  N(0)=0
+n=15 k=13 d=8768777 gcd(d,q-1)=1 uniformity=6 spectrum: w0=8242724 w1=0 w2=5093697 w3=1 w4=956700 w5=0 w6=55785  N(0)=0
+n=15 k=14 d=11957423 gcd(d,q-1)=1 uniformity=4 spectrum: w0=8071079 w1=0 w2=5381202 w3=1 w4=896625  N(0)=0
+# took 19 s

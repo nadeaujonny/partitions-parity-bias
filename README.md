@@ -64,3 +64,7 @@ Exhaustive BFS showing that the recursive algorithms of *Cyclic-Colors Tower of 
 ## descent-maj-inv-logconcave/
 
 Computer check of Li–Zheng Conjecture 5.1(i) (arXiv:2612.10295): every q-coefficient sequence of the graphical descent–maj–inv polynomials is log-concave, for all n ≤ 20 and all S (about 10.5 million polynomials, no failures). Evidence, not a proof.
+
+## ternary-power-permutations/
+
+Felke's ternary power permutation (Felke 2020; open question in arXiv:2612.14685): differentially 4-uniform for every odd n from 5 to 17, and its differential spectrum matches that of x^((3^n+7)/2) exactly, although the two are inequivalent (conjecture: for all n, which would prove Felke's conjecture). The whole family (3^n−1)/2 + 3^k + 1 is classified for odd n ≤ 17: 4-uniform exactly for k ∈ {0, 1, (n±1)/2, n−1}, 6-uniform otherwise, with a short proof of the bound 6. Computation plus conjectures, not a proof of Felke's conjecture.

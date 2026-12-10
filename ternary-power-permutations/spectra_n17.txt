@@ -1,0 +1,10 @@
+# n = 17: k = 0..7 and 9 computed directly; k = 8 and 10..16 are cyclotomic equivalent to 9 and 7..1 (k <-> n-k) and have the same spectra.
+n=17 k=0 d=64570083 gcd(d,q-1)=1 uniformity=4 spectrum: w0=80712602 w1=0 w2=32285040 w3=1 w4=16142520  N(0)=0
+n=17 k=1 d=64570085 gcd(d,q-1)=1 uniformity=4 spectrum: w0=72638894 w1=0 w2=48432456 w3=1 w4=8068812  N(0)=0
+n=17 k=2 d=64570091 gcd(d,q-1)=1 uniformity=6 spectrum: w0=74156722 w1=0 w2=45902958 w3=1 w4=8574324 w5=0 w6=506158  N(0)=0
+n=17 k=3 d=64570109 gcd(d,q-1)=1 uniformity=6 spectrum: w0=74151537 w1=0 w2=45912852 w3=1 w4=8570091 w5=0 w6=505682  N(0)=0
+n=17 k=4 d=64570163 gcd(d,q-1)=1 uniformity=6 spectrum: w0=74160547 w1=0 w2=45893472 w3=1 w4=8581821 w5=0 w6=504322  N(0)=0
+n=17 k=5 d=64570325 gcd(d,q-1)=1 uniformity=6 spectrum: w0=74143428 w1=0 w2=45929172 w3=1 w4=8561778 w5=0 w6=505784  N(0)=0
+n=17 k=6 d=64570811 gcd(d,q-1)=1 uniformity=6 spectrum: w0=74147644 w1=0 w2=45920247 w3=1 w4=8566980 w5=0 w6=505291  N(0)=0
+n=17 k=7 d=64572269 gcd(d,q-1)=1 uniformity=6 spectrum: w0=74150041 w1=0 w2=45918513 w3=1 w4=8563257 w5=0 w6=508351  N(0)=0
+n=17 k=9 d=64589765 gcd(d,q-1)=1 uniformity=4 spectrum: w0=72638894 w1=0 w2=48432456 w3=1 w4=8068812  N(0)=0

@@ -1,0 +1,15 @@
+n=3 k=0 d=15 gcd(d,q-1)=1 uniformity=4 spectrum: w0=17 w1=0 w2=6 w3=1 w4=3  N(0)=0
+n=3 k=1 d=17 gcd(d,q-1)=1 uniformity=3 spectrum: w0=14 w1=0 w2=12 w3=1  N(0)=0
+n=3 k=2 d=23 gcd(d,q-1)=1 uniformity=3 spectrum: w0=14 w1=0 w2=12 w3=1  N(0)=0
+n=5 k=0 d=123 gcd(d,q-1)=1 uniformity=4 spectrum: w0=152 w1=0 w2=60 w3=1 w4=30  N(0)=0
+n=5 k=1 d=125 gcd(d,q-1)=1 uniformity=4 spectrum: w0=137 w1=0 w2=90 w3=1 w4=15  N(0)=0
+n=5 k=2 d=131 gcd(d,q-1)=1 uniformity=4 spectrum: w0=137 w1=0 w2=90 w3=1 w4=15  N(0)=0
+n=5 k=3 d=149 gcd(d,q-1)=1 uniformity=4 spectrum: w0=137 w1=0 w2=90 w3=1 w4=15  N(0)=0
+n=5 k=4 d=203 gcd(d,q-1)=1 uniformity=4 spectrum: w0=137 w1=0 w2=90 w3=1 w4=15  N(0)=0
+n=7 k=0 d=1095 gcd(d,q-1)=1 uniformity=4 spectrum: w0=1367 w1=0 w2=546 w3=1 w4=273  N(0)=0
+n=7 k=1 d=1097 gcd(d,q-1)=1 uniformity=4 spectrum: w0=1241 w1=0 w2=798 w3=1 w4=147  N(0)=0
+n=7 k=2 d=1103 gcd(d,q-1)=1 uniformity=6 spectrum: w0=1255 w1=0 w2=798 w3=1 w4=105 w5=0 w6=28  N(0)=0
+n=7 k=3 d=1121 gcd(d,q-1)=1 uniformity=4 spectrum: w0=1241 w1=0 w2=798 w3=1 w4=147  N(0)=0
+n=7 k=4 d=1175 gcd(d,q-1)=1 uniformity=4 spectrum: w0=1241 w1=0 w2=798 w3=1 w4=147  N(0)=0
+n=7 k=5 d=1337 gcd(d,q-1)=1 uniformity=6 spectrum: w0=1255 w1=0 w2=798 w3=1 w4=105 w5=0 w6=28  N(0)=0
+n=7 k=6 d=1823 gcd(d,q-1)=1 uniformity=4 spectrum: w0=1241 w1=0 w2=798 w3=1 w4=147  N(0)=0
