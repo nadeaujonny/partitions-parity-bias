@@ -1,0 +1,60 @@
+# Local antimagic total chromatic number of one-point unions of cycles
+
+**Paper:** *Cut-and-merge constructions for graphs with small local antimagic (total) chromatic number*, arXiv:2612.15117 (Dec 2026). Its concluding section poses this problem:
+
+> Determine the local antimagic total chromatic number of (disconnected) one-point unions of cycles. In particular, characterize those with χ_lat(G) = 3 as well as those with at most three components satisfying χ_lat(G) = 2.
+
+**Definitions.**
+
+- A *total labeling* is a bijection h : V ∪ E → {1, …, |V|+|E|}.
+- The *weight* of a vertex is w(u) = h(u) + Σ h(e), summed over the edges at u.
+- The labeling is *local antimagic total* if adjacent vertices get different weights.
+- χ_lat(G) is the minimum number of distinct weights over all such labelings.
+- Always χ_lat(G) ≥ χ(G), the chromatic number.
+- C(n₁, …, n_m) denotes m cycles of lengths n_i glued at one vertex.
+
+## Finding
+
+In every case computed, χ_lat equals the chromatic number:
+
+> **χ_lat(G) = χ(G)**: that is, 2 if every cycle is even and 3 if some cycle is odd.
+
+The cases computed are:
+
+- **242 connected graphs:** every cycle C_n with 3 ≤ n ≤ 20, and every one-point union of 2 to 5 cycles with total length ≤ 20.
+- **88 disconnected graphs:** every disjoint union of 2 or 3 components, each a cycle or a one-point union of two cycles, with total length ≤ 14.
+
+There are no exceptions: every bipartite example has χ_lat = 2 and every non-bipartite one has χ_lat = 3.
+
+**Conjecture.** For every (possibly disconnected) one-point union of cycles G, χ_lat(G) = χ(G).
+
+This would answer the paper's problem completely:
+
+- χ_lat = 3 exactly when some cycle is odd;
+- χ_lat = 2 exactly when every cycle is even, with any number of components.
+
+The contrast with the non-total parameter χ_la makes this worth stating. For χ_la, the paper recalls that characterizing χ_la = 2 for one-point unions needed genuine arithmetic conditions. In the total version no such condition showed up in any tested case.
+
+It is consistent with known results:
+
+- χ_lat(C_n) = 3 for odd n (Lau–Schaffer–Shiu) is reproduced here.
+- The paper's two figure examples, C(3, 4, 7, 7) and C(3, 6, 9) + C(5, 4, 9), give χ_lat = 3, matching the paper (`paper_examples.txt`).
+
+This is computational evidence and a conjecture, **not a proof**. A proof would need a general labeling construction for all cycle lengths.
+
+## Method
+
+- `lat.py` and `sweep2.py` decide "χ_lat ≤ c" exactly with the OR-Tools CP-SAT solver.
+  - The model's variables are the labels (an all-different constraint over 1…|V|+|E|), the vertex weights, and c weight values W₁ < … < W_c.
+  - Each vertex is assigned one of the c values, and the two ends of every edge must get different ones.
+- For c = χ(G) every instance was solved, so the lower bound is attained. No infeasibility proof was ever needed.
+- Every solution is decoded and re-checked by independent code:
+  - the labels are a bijection;
+  - the weights are recomputed from the labels;
+  - adjacent weights differ;
+  - at most c distinct weights occur.
+- Data files list each graph, its χ_lat, and the solve time. Every instance took at most about 12 s on 2 cores.
+
+## Credit and how this was done
+
+The problem is from the paper above. The computation, the conjecture as stated, and this write-up were done with Claude (Anthropic's AI model) at Jonny Nadeau's request. Jonny has not independently re-run the code.

@@ -72,3 +72,7 @@ Felke's ternary power permutation (Felke 2020; open question in arXiv:2612.14685
 ## gaussian-family-irreducibility/
 
 Conjecture of arXiv:2612.15256 (x(x^2+1)^m + p^k is irreducible for primes p ≡ 3 mod 4): for each m only finitely many (p, k) are open after the paper's own results, and all 209,972 of them for m ≤ 47 are irreducible. So the conjecture holds for every m ≤ 47, all p and all k (computer-assisted, with irreducibility certificates).
+
+## local-antimagic-total-cycles/
+
+Problem from arXiv:2612.15117: the local antimagic total chromatic number of (disconnected) one-point unions of cycles. Exact CP-SAT computation, with every labeling re-checked, for 242 connected and 88 disconnected cases. In every case χ_lat equals the chromatic number (2 if all cycles are even, 3 otherwise). Conjecture: this holds for all of them, which would answer the problem. Evidence, not a proof.
