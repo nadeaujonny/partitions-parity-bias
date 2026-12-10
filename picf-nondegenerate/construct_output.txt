@@ -1,0 +1,5 @@
+all checks passed: 20130 (m, P, l) cases
+
+real	0m41.864s
+user	0m41.190s
+sys	0m0.250s
