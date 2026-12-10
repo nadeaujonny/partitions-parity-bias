@@ -1,13 +1,13 @@
 # Cyclic-Colors Tower of Hanoi: optimality checked by BFS up to n = 19
 
-**Paper:** R. Breuer et al., *Cyclic-Colors Tower of Hanoi*, arXiv:2612.09902.
+**Paper:** R. Breuer and M. Gonen, *Cyclic-Colors Tower of Hanoi*, arXiv:2612.09902.
 In the puzzle each disk carries a colour in Z/3. Every move raises the moved disk's colour by 1, and a disk may only be put on a disk of the same colour (after the change). The paper gives recursive algorithms with move counts
 
 - A(n,0,0) = 2x_n + x_{n-1} + 1
 - A(n,0,1) = x_{n+1} - 1
 - A(n,0,2) = 2x_n + 3 (A(1,0,2) = 2)
 
-where x_1 = 1, x_2 = 2 and x_{n+1} = 2x_n + 2x_{n-1}. It proves lower bounds of the form x_n + O(1). Its Section 6 reports that a breadth-first search **verifies optimality for 1 ≤ n ≤ 11** and conjectures C(n,0,j) = A(n,0,j) for all n ≥ 1 and j ∈ {0,1,2}. Proving this is stated as the main open problem.
+where x_1 = 1, x_2 = 2 and x_{n+1} = 2x_n + 2x_{n-1}. It proves lower bounds of the form x_n + O(1). Its Section 5 (Summary and Future Work) reports that a breadth-first search **verifies optimality for 1 ≤ n ≤ 11** and conjectures C(n,0,j) = A(n,0,j) for all n ≥ 1 and j ∈ {0,1,2}. Proving this is stated as the main open problem.
 
 ## What this folder adds
 
