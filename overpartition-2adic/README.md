@@ -12,7 +12,7 @@ The paper proves congruences mod 8 and 16, gives a mod-32 expansion, and leaves:
 ## Results (computer-assisted, n ≤ 36, i.e. up to M̄(2³⁶))
 
 1. **Conjecture con:q1 holds for every 2 ≤ n ≤ 36.**
-2. **k = 3 (mod 32, period 8):** holds for every tested n, 2 ≤ n ≤ 27.
+2. **k = 3 (mod 32, period 8):** holds for every tested n, 2 ≤ n ≤ 28.
 3. **k = 4 (mod 64, period 16): the pattern fails, including at the two largest n we can test.** It fails for n = 2, 3, 5, 8, 9, 11, 15, 19 and 20, and holds for n = 4, 6, 7, 10, 12, 13, 14, 16, 17, 18. The last failures: M̄(2¹⁹) ≡ 40 but M̄(2³⁵) ≡ 8, and M̄(2²⁰) ≡ 6 but M̄(2³⁶) ≡ 38 (mod 64; n = 36 computed overnight 12-09/10 on a laptop with the same `m64.c`, built for Windows). (M̄(2¹⁹) was also computed by brute force: ≡ 40.) So the data give no sign that the k = 4 pattern becomes valid for large n. We cannot rule that out by computation.
 4. **Where it breaks.** Mod 64,
    M̄(n) ≡ 2a(n) + 4d(n) + 8c(n) + 16δ(n) + 32 Σ_{k≥1} δ(n − k²),
