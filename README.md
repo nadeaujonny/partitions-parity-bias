@@ -56,3 +56,7 @@ Revision 2026-12-06: Lemma 5.2 (Gauss's identity) now cites the known direct bij
 Revision 2026-12-09: `four-term/` gives an explicit injection proving Lemma 5.3, p(M)+p(M−6) ≤ p(M−1)+p(M−3) for M ≥ 13 (now Remark 5.4 in the note). With it, the proof of Theorem 1.3 (inequality (1.2) of Fan–Xia) uses only explicit bijections and injections plus a finite check. Theorem 1.4 still uses the lattice count and Lemma 6.3.
 
 Revision 2026-12-09 (afternoon): **Theorem 1.6 (new), the last of the four AKMS statements.** It proves Conjecture 10.1 for odd n in Convention (A), q^ou,(A)_ed(n) > q^eu_od(n) for all odd n ≥ 17, by an explicit injection. AKMS's own map φ fails only on an explicit set B(n). These partitions are sent injectively into partitions that are not images of φ, using a conjugate-partition model (Section 8). The injection is checked for every odd n ≤ 121 (`akms-10.1-odd/check_all.py`). AKMS (Remark 8.1) had noted that they could not do this case combinatorially. A generating-function proof had been announced in a public automated-proving tracker on 2026-12-01.
+
+## cyclic-colors-hanoi/
+
+Exhaustive BFS showing that the recursive algorithms of *Cyclic-Colors Tower of Hanoi* (arXiv:2612.09902) are optimal for every n ≤ 19 and every final colour. This extends the authors' own check (n ≤ 11) in support of their conjecture. It is evidence, not a proof.

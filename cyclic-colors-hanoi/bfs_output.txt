@@ -1,0 +1,23 @@
+# Optimal move counts by exhaustive BFS (cc2.c), start colour 0, all disks moved peg 0 -> peg 2.
+# Columns: n  OPT(final colour 0)  OPT(final colour 1)  OPT(final colour 2)
+1 3 1 2
+2 6 5 7
+3 15 15 15
+4 39 43 35
+5 105 119 91
+6 285 327 243
+7 777 895 659
+8 2121 2447 1795
+9 5793 6687 4899
+10 15825 18271 13379
+11 43233 49919 36547
+12 118113 136383 99843
+13 322689 372607 272771
+14 881601 1017983 745219
+15 2408577 2781183 2035971
+16 6580353 7598335 5562371
+17 17977857 20759039 15196675
+18 49116417 56714751 41518083
+19 134188545 154947583 113429507
+# n=18,19 rows copied from the background run log (18: 260 s, 19: 825 s on the cloud VM; n=19 uses a ~4 GB bitset).
+# bfs_check.py: independent Python BFS with explicit stacks and per-disk colours; agrees with cc2.c for n = 1..7.
