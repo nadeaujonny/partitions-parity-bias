@@ -33,9 +33,22 @@ Every number in this README comes from `verify_output.txt`.
 
 m·K_E^nb = (4 − 2/c)s² − (3/2 − 2/c)ΣL_i² + (6c − 13/2 + 4/c)s + 2c² − 7c/2 + 2,
 
-with s = ΣL_i and m = s + c. This comes from a factorisation of the characteristic polynomial (see the project notes); the kernel method below re-derives it independently for c = 3. Computation for c = 4 (exhaustive up to n = 16) points the same way.
+with s = ΣL_i and m = s + c. This comes from a factorisation of the characteristic polynomial (see the project notes); the kernel method below re-derives it independently for c = 3.
 
-**Conjecture.** For every c ≥ 3 and n ≥ 3c + 1, the balanced cycle star is the unique maximizer.
+**c = 4 is different: the cycle star is *not* the maximizer for large n.** The same kernel method gives the 111 kernels of cyclomatic number 4. Two of them have a larger leading constant than the 4-cycle star (α = 13/2):
+
+- the **H-shaped cycle tree**, α = 79/12: two adjacent centre vertices of degree 3, each carrying two pendant cycles by single edges;
+- two related kernels, α = 533/81.
+
+Comparing best configurations with all connecting paths of length 1:
+
+- **n = 13–16:** the cycle star is the maximizer. This is exhaustive over all graphs, from an earlier independent scan.
+- **n = 44–60:** the best H-shaped tree beats the best cycle star (checked for each n).
+- **All large n:** the leading constants (79/12 > 13/2) settle it. Every subdivision of the star kernel has 2mK ≤ (13/2)m² − m, while balanced H-trees reach (79/12)m² − O(m).
+
+So for c = 4 the answer depends on n. The H-shaped kernel is the unique kernel with the largest leading constant, so for all sufficiently large n every maximizer is a subdivision of it. The best lengths inside it, the exact crossover, and whether the α = 533/81 kernels win anywhere in between are open.
+
+A natural guess for general c is trees of cycles with all branch vertices of degree 3. For c = 3 the only such tree is the cycle star, which would explain why the star wins there. This guess is untested.
 
 ## Proof
 
@@ -88,6 +101,7 @@ The proof is computer-assisted: steps 1, 3, 4 and the small cases use exact rati
 - `nbk_c3.py`: the full proof computation and all checks.
 - `verify_output.txt`: its output.
 - `kernel_polynomials.txt`: Q_H and α_H for the 15 kernels.
+- `nbk_c4_star_vs_H.py` and `c4_output.txt`: the 111 kernels with c = 4, their leading constants, and best cycle star vs best H-shaped tree for n = 13..60.
 
 ## Status and credit
 
