@@ -60,3 +60,7 @@ Revision 2026-12-09 (afternoon): **Theorem 1.6 (new), the last of the four AKMS 
 ## cyclic-colors-hanoi/
 
 Exhaustive BFS showing that the recursive algorithms of *Cyclic-Colors Tower of Hanoi* (arXiv:2612.09902) are optimal for every n ≤ 19 and every final colour. This extends the authors' own check (n ≤ 11) in support of their conjecture. It is evidence, not a proof.
+
+## descent-maj-inv-logconcave/
+
+Computer check of Li–Zheng Conjecture 5.1(i) (arXiv:2612.10295): every q-coefficient sequence of the graphical descent–maj–inv polynomials is log-concave, for all n ≤ 20 and all S (about 10.5 million polynomials, no failures). Evidence, not a proof.
