@@ -1,0 +1,4 @@
+botbox (home Linux, i3), 2026-12-10 08:49 PT start, m64.c with primes(1<<21), gcc -O3, nice -n 19, 3 workers sharing 4 threads
+$ ./m64 0 274877906944
+274877906944 46 114794125734932
+n=38 exit=0 secs=43336
