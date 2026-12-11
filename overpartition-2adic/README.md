@@ -9,16 +9,16 @@ The paper proves congruences mod 8 and 16, gives a mod-32 expansion, and leaves:
 - **Conjecture (con:q1):** c(2ⁿ) ≡ 2, 1, 0, 1 (mod 4) for n ≡ 2, 3, 0, 1 (mod 4), where c(n) = Σ_{k≥1} (−1)^k d(n − k²). Checked there for n ≤ 30. It implies M̄(2^{n+8}) ≡ M̄(2ⁿ) (mod 32).
 - **Question 1:** does M̄(2^{n+2^k}) ≡ M̄(2ⁿ) (mod 2^{2+k}) hold for k ≥ 3 and sufficiently large n? (True for k = 1, 2.)
 
-## Results (computer-assisted, n ≤ 38, i.e. up to M̄(2³⁸))
+## Results (computer-assisted, n ≤ 39, i.e. up to M̄(2³⁹))
 
-1. **Conjecture con:q1 holds for every 2 ≤ n ≤ 38.**
-2. **k = 3 (mod 32, period 8):** holds for every tested n, 2 ≤ n ≤ 30.
-3. **k = 4 (mod 64, period 16): the pattern fails at n = 19, 20 and 22, and holds at n = 21.** It fails for n = 2, 3, 5, 8, 9, 11, 15, 19, 20 and 22, and holds for n = 4, 6, 7, 10, 12, 13, 14, 16, 17, 18 and 21 (M̄(2²¹) ≡ M̄(2³⁷) ≡ 0). New at n = 38: M̄(2³⁸) ≡ 46 but M̄(2²²) ≡ 14 (they differ by 32, so the k = 3 pattern mod 32 still holds). The last failures: M̄(2¹⁹) ≡ 40 but M̄(2³⁵) ≡ 8, and M̄(2²⁰) ≡ 6 but M̄(2³⁶) ≡ 38 (mod 64; n = 36 computed overnight 12-09/10 on a laptop with the same `m64.c`, built for Windows). (M̄(2¹⁹) was also computed by brute force: ≡ 40.) So the data give no sign that the k = 4 pattern becomes valid for large n. We cannot rule that out by computation.
+1. **Conjecture con:q1 holds for every 2 ≤ n ≤ 39.**
+2. **k = 3 (mod 32, period 8):** holds for every tested n, 2 ≤ n ≤ 31.
+3. **k = 4 (mod 64, period 16): the pattern fails at n = 19, 20, 22 and 23, and holds at n = 21.** It fails for n = 2, 3, 5, 8, 9, 11, 15, 19, 20, 22 and 23, and holds for n = 4, 6, 7, 10, 12, 13, 14, 16, 17, 18 and 21 (M̄(2²¹) ≡ M̄(2³⁷) ≡ 0). New at n = 38 and 39: M̄(2³⁸) ≡ 46 but M̄(2²²) ≡ 14, and M̄(2³⁹) ≡ 56 but M̄(2²³) ≡ 24 (each pair differs by 32, so the k = 3 pattern mod 32 still holds). The last failures: M̄(2¹⁹) ≡ 40 but M̄(2³⁵) ≡ 8, and M̄(2²⁰) ≡ 6 but M̄(2³⁶) ≡ 38 (mod 64; n = 36 computed overnight 12-09/10 on a laptop with the same `m64.c`, built for Windows). (M̄(2¹⁹) was also computed by brute force: ≡ 40.) So the data give no sign that the k = 4 pattern becomes valid for large n. We cannot rule that out by computation.
 4. **Where it breaks.** Mod 64,
    M̄(n) ≡ 2a(n) + 4d(n) + 8c(n) + 16δ(n) + 32 Σ_{k≥1} δ(n − k²),
    with a, c, δ as in the paper (δ = partitions with exactly two part sizes). For n = 2ⁿ:
    - d(2ⁿ) = n + 1 has period 16 mod 16.
-   - δ(2ⁿ) mod 4 has **period 8** for n ≥ 2 (2, 1, 3, 0, 0, 3, 1, 2), observed to n = 38. The paper proves the mod-2 version.
+   - δ(2ⁿ) mod 4 has **period 8** for n ≥ 2 (2, 1, 3, 0, 0, 3, 1, 2), observed to n = 39. The paper proves the mod-2 version.
    - The obstruction is c(2ⁿ) mod 8. Mod 4 it is periodic (the conjecture above); mod 8 it shows no period in the data.
 5. **The identity behind all moduli.** Since (1 + 3qᵏ)/(1 − qᵏ) = 1 + 4qᵏ/(1 − qᵏ),
    Σ M̄(n) qⁿ = φ(−q) · Σ_λ 4^{ℓ(λ)} q^{|λ|},
@@ -29,7 +29,7 @@ The paper proves congruences mod 8 and 16, gives a mod-32 expansion, and leaves:
 - `mbar.c`: M̄(n) mod 2⁶⁴ for all n ≤ N by multiplying out the product (unsigned 64-bit arithmetic is exact mod 2⁶⁴). Used to n = 524,288.
 - `m64.c`: M̄(N) mod 64 for single N, from the formula in item 4. δ(N) is computed exactly from δ = (T − σ + d)/2, T(N) = Σ_{m<N} d(m) d(N − m), with a segmented divisor sieve. δ(m) mod 2 is the number of pairs i < j with ij = m and i ≡ j (mod 2) (the self-conjugate count, as in the paper). Output: `N  M̄(N) mod 64  δ(N)`.
 - `m64c.c`: the same, also printing c(N) and Σ_{k≥1} δ(N − k²) mod 2; `components_n2_30.txt`.
-- `m64_powers_of_2.txt`: N = 2ⁿ, n = 1..38. n = 38 was computed 12-10/11 on a home Linux box (gcc build of `m64.c` with `primes(1<<21)` so that trial division stays exact above 2³⁸; 43,336 s at `nice 19` sharing the machine): `274877906944 46 114794125734932` (`n38_botbox.txt`). n = 36 and 37 were computed overnight 12-09/10 on Jonny's laptop with the same `m64.c` built for Windows (n = 37: M̄ ≡ 0, δ = 54396970380324). n = 37 was recomputed independently on a Linux machine (gcc build of the same `m64.c`, 3,740 s): identical output, `137438953472 0 54396970380324` (`n37_linux_recompute.txt`).
+- `m64_powers_of_2.txt`: N = 2ⁿ, n = 1..39. n = 38 and 39 were computed 12-10/11 on a home Linux box (gcc build of `m64.c` with `primes(1<<21)` so that trial division stays exact above 2³⁸; 43,336 s and 72,437 s at `nice 19` sharing the machine): `274877906944 46 114794125734932` and `549755813888 56 241909767017831` (`n38_botbox.txt`, `n39_botbox.txt`). n = 36 and 37 were computed overnight 12-09/10 on Jonny's laptop with the same `m64.c` built for Windows (n = 37: M̄ ≡ 0, δ = 54396970380324). n = 37 was recomputed independently on a Linux machine (gcc build of the same `m64.c`, 3,740 s): identical output, `137438953472 0 54396970380324` (`n37_linux_recompute.txt`).
 - `verify.py` → `verify_output.txt`: checks the identity in item 5 with exact integers for n ≤ 40, checks `m64` against `mbar` at 78 values (60 random n ≤ 300,000 and every 2ⁿ, n ≤ 18), and prints the tables above.
 
 Build: `gcc -O3 -o mbar mbar.c`, `gcc -O3 -o m64 m64.c -lm`. M̄(2³⁵) took about 15 minutes on one core. Cost doubles with each n.
