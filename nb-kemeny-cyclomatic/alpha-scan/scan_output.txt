@@ -1,0 +1,19 @@
+c=4 total 111  0 s
+END 56 kernels, 48 below THRESH by certificate, 8 enumerated, best enumerated 6.5833333333, max reduced edges 9
+END 55 kernels, 51 below THRESH by certificate, 4 enumerated, best enumerated 6.5802469136, max reduced edges 9
+c=5 total 1076  0 s
+END 538 kernels, 506 below THRESH by certificate, 32 enumerated, best enumerated 7.0683760684, max reduced edges 12
+END 538 kernels, 513 below THRESH by certificate, 25 enumerated, best enumerated 7.0833333333, max reduced edges 12
+c=6 total 13870  1 s
+END 6935 kernels, 6763 below THRESH by certificate, 172 enumerated, best enumerated 7.5620915033, max reduced edges 15
+END 6935 kernels, 6779 below THRESH by certificate, 156 enumerated, best enumerated 7.5833333333, max reduced edges 15
+c=7 total 220520  11 s
+END 110260 kernels, 109154 below THRESH by certificate, 1106 enumerated, best enumerated 8.0833333333, max reduced edges 18
+END 110260 kernels, 109161 below THRESH by certificate, 1099 enumerated, best enumerated 8.0833333333, max reduced edges 18
+c=8 total 4185406
+END 2092703 kernels, 2085208 below THRESH by certificate, 7495 enumerated, best enumerated 8.5833333333, max reduced edges 21
+END 2092703 kernels, 2085176 below THRESH by certificate, 7527 enumerated, best enumerated 8.5833333333, max reduced edges 21
+c = 5: top constant 7.0833333333 = (6c+55)/12, attained by 2 kernels = the 2 spacer chains (words in L, T up to reversal)
+c = 6: top constant 7.5833333333 = (6c+55)/12, attained by 3 kernels = the 3 spacer chains (words in L, T up to reversal)
+c = 7: top constant 8.0833333333 = (6c+55)/12, attained by 6 kernels = the 6 spacer chains (words in L, T up to reversal)
+c = 8: top constant 8.5833333333 = (6c+55)/12, attained by 10 kernels = the 10 spacer chains (words in L, T up to reversal)

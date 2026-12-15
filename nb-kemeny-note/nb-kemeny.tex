@@ -14,16 +14,16 @@
 \newcommand{\KE}{K_E^{\mathrm{nb}}}
 \newcommand{\KV}{K_{V,\mathrm{hit}}^{\mathrm{nb}}}
 
-\title{Nonbacktracking Kemeny constants: extremal graphs of cyclomatic number three and four, and a larger cubic constant}
+\title{Nonbacktracking Kemeny constants: extremal graphs of cyclomatic number three, four and five, and a larger cubic constant}
 \author{Jonny Nadeau\thanks{Computations, proofs and drafting were done with Claude (Anthropic). All code and outputs: \url{https://github.com/nadeaujonny/partitions-parity-bias} (folders \texttt{nb-kemeny-cyclomatic}, \texttt{nb-kemeny-cubic}).}}
-\date{December 10, 2026}
+\date{December 14, 2026 (first version December 10, 2026)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Li, Sun and Yang (arXiv:2612.12817) determined the bicyclic graphs of order $n$ and minimum degree at least two that maximize the directed-edge nonbacktracking Kemeny constant $\KE$, and asked for the maximizers at larger fixed cyclomatic number, and for the leading constant of the maximum of $\KE$ over all graphs of order $n$, which they showed lies between $n^3/648$ and $9n^3$.
-We show that on any fixed ``kernel'' (the multigraph obtained by suppressing vertices of degree two) the quantity $2m\KE$ is an explicit quadratic polynomial in the lengths of the suppressed paths. Using this we prove: for cyclomatic number $3$ and every $n\ge 10$ the unique maximizer is the balanced cycle star; for cyclomatic number $4$ the maximizer changes with $n$, and we determine it for every $n\ge 7$ (the cycle star for $13\le n\le 31$, graphs with triangle ``spacers'' for $32\le n\le 521$ and $n=523$, and an H-shaped tree of four cycles for $n=522$ and all $n\ge 524$). For general cyclomatic number we exhibit ``spaced dumbbells'' whose leading constant $(6c+55)/12$ exceeds that of every cycle star. Finally, replacing the chain of four-cycles in the Li--Sun--Yang construction by a path carrying a triangle at every vertex doubles the cubic lower constant: both $\max\KE$ and $\max\KV$ over admissible graphs of order $n$ are at least $(1/324+o(1))n^3$. Parts of the proofs are computer-assisted, in exact rational arithmetic.
+We show that on any fixed ``kernel'' (the multigraph obtained by suppressing vertices of degree two) the quantity $2m\KE$ is an explicit quadratic polynomial in the lengths of the suppressed paths. Using this we prove: for cyclomatic number $3$ and every $n\ge 10$ the unique maximizer is the balanced cycle star; for cyclomatic number $4$ the maximizer changes with $n$, and we determine it for every $n\ge 7$ (the cycle star for $13\le n\le 31$, graphs with triangle ``spacers'' for $32\le n\le 521$ and $n=523$, and an H-shaped tree of four cycles for $n=522$ and all $n\ge 524$); for cyclomatic number $5$ we determine it for every $n\ge5$ (four families in turn for $n\ge15$, the last one from $n=203$ on). For every cyclomatic number $c\ge4$ we exhibit ``spacer chains'' whose leading constant is $(6c+55)/12$, which exceeds that of every cycle star. Finally, replacing the chain of four-cycles in the Li--Sun--Yang construction by a path carrying a triangle at every vertex doubles the cubic lower constant: both $\max\KE$ and $\max\KV$ over admissible graphs of order $n$ are at least $(1/324+o(1))n^3$. Parts of the proofs are computer-assisted, in exact rational arithmetic.
 \end{abstract}
 
 \section{Introduction}
@@ -65,19 +65,43 @@ $522$, $\ge524$ & the H-tree: two adjacent vertices, each carrying two pendant l
 The exact maxima for $7\le n\le 12$ are listed in the accompanying output files.
 \end{theorem}
 
+\begin{theorem}\label{thm:c5}
+Among admissible graphs of order $n\ge5$ with cyclomatic number $5$, the maximum of $\KE$ is attained by:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$n$ & maximizer (for $n\ge15$ all connecting paths have length one)\\
+\midrule
+$5$--$14$ & small special graphs, listed in the accompanying output file\\
+$15$, $20$--$63$ & a path of three vertices, each carrying a triangle, with a pendant long cycle at\\
+ & each end\\
+$16$--$19$ & the balanced cycle star with five cycles\\
+$64$--$202$ & two adjacent vertices, each carrying a triangle; one carries a pendant long cycle,\\
+ & the other is adjacent to a vertex carrying two pendant long cycles\\
+$\ge203$ & the spaced dumbbell $D_5$: two vertices, each carrying two pendant long cycles,\\
+ & both adjacent to one vertex carrying a triangle\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n\le1200$ the maximizing graph is unique up to isomorphism except at $n=73$, $75$, $112$, $114$, $151$, $153$, $190$, $192$, where two length patterns of the fourth row tie.
+\end{theorem}
+
 \begin{theorem}\label{thm:cubic}
 $M_V(n)\ge(1/324+o(1))\,n^3$ and $M_E(n)\ge(1/324+o(1))\,n^3$.
 \end{theorem}
 
-\begin{proposition}\label{prop:dumbbell}
-For $4\le c\le 10$, the spaced dumbbell $D_c$ (Section~\ref{sec:general}) has leading constant $\lim 2m\KE/m^2$ at least $(6c+55)/12$ along suitable length profiles, while every cycle star with $c$ cycles has leading constant $2(4-\tfrac{7}{2c}+\tfrac{2}{c^2})<8$. Hence for $4\le c\le 10$ and all large $n$ no cycle star maximizes $\KE$.
-\end{proposition}
+A \emph{spacer} is either a vertex carrying one cycle (type $L$) or two vertices joined by two parallel paths (type $T$). A \emph{spacer chain} with $c$ independent cycles consists of two vertices $a,b$, each joined by single edges to two pendant cycles, and a path from $a$ to $b$ through $c-4$ spacers. The \emph{spaced dumbbell} $D_c$ is the spacer chain with all spacers of type $L$; $D_4$ is the H-tree.
+
+\begin{theorem}\label{thm:chain}
+Let $c\ge4$. In every spacer chain with $c$ independent cycles, if the four pendant cycles at $a$ and $b$ grow at equal rates and all other lengths stay bounded, then $2m\KE/m^2\to(6c+55)/12$, and no other split of the length among these four cycles gives a larger limit. Every cycle star with $c$ cycles has leading constant at most $2(4-\tfrac{7}{2c}+\tfrac{2}{c^2})<8$. Hence for every $c\ge4$ and all large $n$ no cycle star maximizes $\KE$.
+\end{theorem}
 
 \begin{conjecture}\label{conj}
-For every $c\ge4$ and all sufficiently large $n$, the maximizers of $\KE$ at cyclomatic number $c$ are spaced dumbbells $D_c$ with four balanced long cycles, and the maximum is $\bigl(\tfrac{6c+55}{24}+o(1)\bigr)n$.
+For every $c\ge4$ the largest leading constant over all kernels is $(6c+55)/12$, attained exactly by the spacer chains. For all sufficiently large $n$ the maximizers of $\KE$ at cyclomatic number $c$ are spaced dumbbells $D_c$ with four balanced long cycles, and the maximum is $\bigl(\tfrac{6c+55}{24}+o(1)\bigr)n$.
 \end{conjecture}
+The computations behind Theorems~\ref{thm:c4} and~\ref{thm:c5} prove this for $c=4,5$; numerical evidence for $c=6,7,8$ is in Section~\ref{sec:general}.
 
-Theorem~\ref{thm:c4} shows that the extremal graphs for fixed cyclomatic number are not a single family: short cycles (triangles) act as ``spacers'' at branch vertices.
+Theorems~\ref{thm:c4} and~\ref{thm:c5} show that the extremal graphs for fixed cyclomatic number are not a single family: short cycles (triangles) act as ``spacers'' at branch vertices.
 
 \section{The kernel polynomial}
 Let $G$ be admissible with cyclomatic number $c\ge2$. Suppressing all vertices of degree two gives the \emph{kernel} $H$, a connected multigraph (loops and parallel edges allowed) with minimum degree at least three and cyclomatic number $c$; $G$ is obtained from $H$ by replacing each edge $e$ by a path of length $\ell_e\ge1$ (a loop by a cycle of length $\ell_e\ge3$). A \emph{dart} of $H$ is an edge with an orientation; for a dart $X$ let $\bar X$ be its reverse and $\ell_X=\ell_e$.
@@ -116,8 +140,40 @@ Q_{H}=\frac{20}{3}s^2-\frac53\textstyle\sum L_i^2+\frac43PR+47s+\frac{191}{3}\ (
 \]
 where $P,R$ are the total cycle lengths at the two centres of the H-tree. Hence both have balanced cycles (in the H-tree, when $s\equiv2\pmod 4$ the two longer cycles sit at different centres), and $Q_H>Q_{\text{star}}$ exactly for $n\ge44$. For every other kernel the piecewise bound (ii) lies strictly below $\max(Q_{\text{star}},Q_H)$ for all $n\ge13$, except for three kernels on the finite windows $32\le n\le52$, $34\le n\le523$ and $38\le n\le268$ (beyond $n=600$ this is checked by exact quadratic analysis of each piece). On these windows the connecting paths are fixed by (iii) and the exact integer maxima are computed by (iv); two of these kernels win on the ranges stated in the theorem. The regime boundaries were rechecked independently by building the graphs and computing $\KE$ from the transition matrix (exactly for $31\le n\le35$; in floating point at $521\le n\le524$, matching the exact differences $-\tfrac{5}{2096},+\tfrac1{3150},-\tfrac1{6312},+\tfrac{2}{1581}$). \qed
 
+\section{Cyclomatic number five: proof of Theorem~\ref{thm:c5}}
+There are $1076$ kernels. For $n\le14$ all simple length vectors of all kernels are enumerated. For $15\le n\le1200$ a lower bound $v$ for the maximum of $2m\KE$ is found by hill climbing, and only kernels whose exact bound (ii), after fixing the connecting paths given by (iii), is at least $v$ are kept; from $n=203$ on a single kernel is left. The exact integer maxima of the remaining kernels are found by enumeration for $n\le26$ and by (iv) for $n\ge27$: if an integer point has value $v$, every point at least as good lies within $2\sqrt{(Q_H(z_c)-v)/\lambda}$ of it, and this ball is searched completely. For $n>1200$, let $q(m)=\frac{85}{12}t^2+\beta t+\gamma$ be the continuous maximum for $D_5$, where $t=m-m_{\min}$ and $m_{\min}$ is the sum of the lower bounds on the lengths. Its maximizer is interior in the four long cycles, and rounding it to an integer point loses at most $4\Lambda$, where $\Lambda$ is the largest absolute row sum of the quadratic form. Every piece of the bound (ii) of every other kernel lies strictly below $q(m)-4\Lambda$ for all $n>1200$, by exact comparison of quadratics. On both sides of each change ($19/20$, $63/64$, $202/203$) the graphs were also built and $\KE$ computed from the transition matrix in floating point. \qed
+
 \section{General cyclomatic number}\label{sec:general}
-The \emph{spaced dumbbell} $D_c$ consists of two vertices $a,b$, each joined by single edges to two pendant cycles, and a path from $a$ to $b$ whose $c-4$ interior vertices each carry one cycle. $D_4$ is the H-tree. Restricting the simplex in (i) to the four pendant cycles of $D_c$ gives exactly $(6c+55)/12$ for $4\le c\le10$ (with all spacer cycles and connecting paths of relative length zero, i.e.\ bounded length), which proves Proposition~\ref{prop:dumbbell}. For $c=5$ all $1076$ kernels were enumerated with exact canonical forms; the largest leading constant is $85/12$, attained by $D_5$ and by a variant whose spacer is a short theta, and the exact constrained continuous maxima differ by $m/3-63/4$ in favour of $D_5$ (the leading constants of the other kernels were screened in floating point with margin $0.015$). This, and Theorem~\ref{thm:c4}, motivate Conjecture~\ref{conj}.
+\begin{proof}[Proof of Theorem~\ref{thm:chain}]
+\emph{Spacers.} A walk that enters a spacer from one side leaves it on the far side with probability $2/3$. For type $L$, let $x$ and $y$ be the probabilities of finally leaving on the far side when arriving from the near side and from the spacer's own cycle. Then $x=\frac13+\frac23y$ and $y=\frac13+\frac13y$, so $y=\frac12$, $x=\frac23$. For type $T$, let $x$ and $y$ be the corresponding probabilities when arriving at the far vertex and at the near vertex along one of the parallel paths. Then $x=\frac12+\frac12y$ and $y=\frac12x$, so $x=\frac23$; and a walk entering the spacer must first go to the far vertex.
+
+\emph{Chains.} If two symmetric obstacles with crossing probabilities $p,q$ are in series, the pair is crossed with probability $r=pq/(1-(1-p)(1-q))$, so $\frac{1-r}{r}=\frac{1-p}{p}+\frac{1-q}{q}$. Each spacer contributes $\frac12$. Hence $k=c-4$ spacers are crossed with probability $p_k=2/(k+2)$, whatever their types.
+
+\emph{Reduced walk.} By Lemma~\ref{lem:kernel}, the part of $2m\KE$ that is quadratic in the four long lengths is determined by the numbers $N_Z(X\to Y)$ for darts $X,Y,Z$ on the four long cycles. These depend only on the walk watched at its entries into these eight darts. That is a Markov chain with transition probabilities determined by $p_k$: after a cycle the walk repeats it in the same direction with probability $\frac12$; otherwise it reaches the centre and goes to the sibling cycle or into the chain with probability $\frac12$ each; after crossing the chain, or returning from it, it enters each of the two cycles there with probability $\frac12$; each direction of a newly entered cycle has probability $\frac12$. Solving the linear systems for symbolic $k$ gives the quadratic form
+\[
+5\sum_{i}L_i^2+\tfrac{40}{3}(L_1L_2+L_3L_4)+2\bigl(k+\tfrac{22}{3}\bigr)(L_1+L_2)(L_3+L_4),
+\]
+where $L_1,L_2$ are the long cycles at $a$ and $L_3,L_4$ those at $b$. At $L_i=\frac14$ its value is $\frac{6k+79}{12}=\frac{6c+55}{12}$. On vectors with sum zero it is negative definite, with eigenvalues $-\frac53$ and $-(2k+3)$, so this is its maximum on the simplex.
+
+\emph{Cycle stars.} By the cycle-star formula in the proof of Theorem~\ref{thm:c3}, the leading constant of a star is at most $2(4-\frac{7}{2c}+\frac2{c^2})$, which is less than $8$. For $c\ge7$, $(6c+55)/12>8$; for $c=4,5,6$ the two values are compared directly.
+\end{proof}
+
+The $4\times4$ form was also extracted from the full kernel polynomial in exact arithmetic for all $31$ words with $4\le c\le8$, with the same result.
+
+\paragraph{All kernels up to $c=8$.} We generated all kernels of cyclomatic number $5\le c\le8$ and computed their leading constants in floating point. Most are rejected by a certificate: if $\theta J-A_H$ is the sum of a positive semidefinite and an entrywise nonnegative matrix ($J$ the all-ones matrix), then $\alpha_H\le\theta$. The others are treated as in (i).
+\begin{center}
+\begin{tabular}{rrcr}
+\toprule
+$c$ & kernels & largest $\alpha_H$ & attained by\\
+\midrule
+5 & 1\,076 & $85/12$ & 2 kernels\\
+6 & 13\,870 & $91/12$ & 3 kernels\\
+7 & 220\,520 & $97/12$ & 6 kernels\\
+8 & 4\,185\,406 & $103/12$ & 10 kernels\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case the largest value agrees with $(6c+55)/12$ to ten digits, and the kernels attaining it are exactly the spacer chains (words in $L,T$ up to reversal). For $c\ge6$ this is numerical evidence, not a proof.
 
 \section{The cubic constant: proof of Theorem~\ref{thm:cubic}}
 For $s\ge3$, $\ell\ge1$ let $T_{s,\ell}$ consist of two cliques $K_s$ with distinguished vertices $x$ and $y$, a path $x=v_0,v_1,\dots,v_\ell=y$, and a triangle $v_it_iu_i$ at each $v_i$, $1\le i\le\ell-1$. It is admissible, of order $n=2s+3(\ell-1)$ and size $m=s(s-1)+4\ell-3$. An \emph{attempt} is a traversal of the arc $(x,v_1)$; it \emph{succeeds} if the walk then reaches $y$ before $x$.
@@ -144,7 +200,7 @@ By Lemmas~\ref{lem:cross} and \ref{lem:wait}, exactly as in \cite[Lemma 3.4]{lsy
 For two cliques of order $s$ joined by a bridge on $B$ vertices, $\KE\approx T/2$ with crossing time $T\approx(\text{clique arcs})/(e\,p)$, where $e$ is the number of arcs from the clique into the bridge and $p$ the crossing probability. If $pB\to\kappa$, the optimum $s=B=n/3$ gives $\KE\approx n^3/(54\,e\kappa)$. The chain of four-cycles has $e\kappa=2\cdot6=12$ (giving $1/648$); the triangle path has $e\kappa=1\cdot6=6$. Among about $970$ periodic bridges we evaluated (bundles of up to three parallel paths, joints carrying up to two short cycles, one- and two-joint periods, natural or pendant attachment), $e\kappa$ is at least $6$ up to the finite-length error in every case, and the best designs converge to exactly $6$. We conjecture that $e\kappa\ge6$ for every periodic bridge. The true leading constant of $M_E(n)$ remains open; the upper constant $9$ is unchanged.
 \end{remark}
 
-\paragraph{Computations.} All statements marked computer-assisted are reproduced by the scripts \texttt{nbk\_c3.py} (about 20 seconds), \texttt{nbk\_c4.py} (about 11 minutes), \texttt{nbk\_c5\_alpha.py}, \texttt{nbk\_general\_c.py} and \texttt{nbk\_cubic.py} in the repository, in pure Python with exact \texttt{Fraction} arithmetic (numpy only for floating-point cross-checks and the bridge search). The kernel enumeration reproduces the counts $3$, $15$, $111$ for $c=2,3,4$, and the method reproduces the bicyclic theorem of \cite{lsy} for $6\le n\le30$.
+\paragraph{Computations.} All statements marked computer-assisted are reproduced by the scripts \texttt{nbk\_c3.py} (about 20 seconds), \texttt{nbk\_c4.py} (about 11 minutes), \texttt{nbk\_c5.py} (about a minute), \texttt{nbk\_chain\_constant.py}, \texttt{nbk\_general\_c.py} and \texttt{nbk\_cubic.py} in the repository, in Python with exact rational or integer arithmetic (floating point only for pre-screening with a margin, cross-checks and the bridge search). The scan for $c\le8$ is in the folder \texttt{alpha-scan} (C and C++, double precision). The kernel enumeration gives $3$, $15$, $111$, $1076$ kernels for $c=2,3,4,5$, and the method reproduces the bicyclic theorem of \cite{lsy} for $6\le n\le30$.
 
 \begin{thebibliography}{9}
 \bibitem{lsy} W.~Li, W.~Sun, Y.~Yang, Extremal problems for nonbacktracking Kemeny's constant, arXiv:2612.12817 (2026).

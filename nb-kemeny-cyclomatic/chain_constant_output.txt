@@ -1,0 +1,7 @@
+1-2. both spacers cross with probability 2/3; k in series with probability 2/(k+2)
+3. form in the four long lengths: [[5, 20/3, k + 22/3, k + 22/3], [20/3, 5, k + 22/3, k + 22/3], [k + 22/3, k + 22/3, 5, 20/3], [k + 22/3, k + 22/3, 20/3, 5]]
+   value at equal lengths 1/4: (6*k + 79)/12 = (6c+55)/12
+   eigenvalues on sum-zero vectors: {-2*k - 3, -5/3}
+   both negative for every k >= 0: equal lengths are optimal among the four cycles
+4. agrees exactly with the full kernel for all 31 words with c = 4..8
+ALL CHECKS PASSED

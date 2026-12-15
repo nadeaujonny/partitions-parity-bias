@@ -1,12 +1,12 @@
-# Nonbacktracking Kemeny constant: the maximizers with cyclomatic number 3 and 4
+# Nonbacktracking Kemeny constant: the maximizers with cyclomatic number 3, 4 and 5
 
 **Paper:** Li, Sun and Yang, *Extremal problems for nonbacktracking Kemeny's constant*, arXiv:2612.12817 (Dec 2026). Section 6 asks:
 
 > Determine which connected simple graphs of prescribed order and minimum degree at least two maximize K_E^nb(G) for a fixed cyclomatic number greater than two.
 
-The paper settles cyclomatic number 2: two cycles of balanced lengths joined by one edge. This folder settles **cyclomatic number 3** (every n ≥ 10, plus n = 5–9) and **cyclomatic number 4** (every n ≥ 7; see below). For c = 4 the answer changes with n, and short cycles appear as spacers. Some data on c = 5 is included.
+The paper settles cyclomatic number 2: two cycles of balanced lengths joined by one edge. This folder settles **cyclomatic number 3** (every n ≥ 10, plus n = 5–9), **cyclomatic number 4** (every n ≥ 7) and **cyclomatic number 5** (every n ≥ 5). For c = 4 and 5 the answer changes with n, and short cycles appear as spacers. For every c ≥ 4 it also proves a lower bound for the leading constant, (6c + 55)/12, and a scan of all kernels with c ≤ 8 (4.2 million for c = 8) finds nothing larger.
 
-**Write-up:** a 5-page note with all results and proofs is [`../nb-kemeny-note/nb-kemeny.pdf`](../nb-kemeny-note/nb-kemeny.pdf).
+**Write-up:** a 7-page note with all results and proofs is [`../nb-kemeny-note/nb-kemeny.pdf`](../nb-kemeny-note/nb-kemeny.pdf).
 
 ## Result
 
@@ -63,17 +63,60 @@ For n = 7–12, where no four disjoint cycles fit, the exact maximizers are list
 4. **Exact integer search on the windows.** For those three kernels, exchange identities again fix the connecting paths. Each kernel is strictly concave in the remaining lengths with an explicit curvature bound λ. So Q(z) ≤ Q(z_c) − λ|z − z_c|² around the constrained real optimum z_c, and the exact integer maximum is found in a provably sufficient box.
 5. **Validation.** Box search vs brute force over all compositions (n = 18, 24, 30). The fast simplicity test vs the full graph check. Closed forms vs exact search. Small n by full enumeration over all kernels. The regime boundaries n = 31–35 were rechecked by building the graphs and computing K directly from the transition matrix in exact arithmetic, and n = 521–524 in floating point.
 
-**What this says about general c.** The cycle star is optimal only for c = 3 (where it is the only tree of cycles) and, for c = 4, in the window 13 ≤ n ≤ 33. For large n the c = 4 maximizer is a tree of four long cycles. In between, graphs with a triangle as a "spacer" at a branch vertex win.
+**What this says.** For c = 4 the cycle star is optimal only in the window 13 ≤ n ≤ 33. For large n the c = 4 maximizer is a tree of four long cycles. In between, graphs with a triangle as a "spacer" at a branch vertex win.
+
+## Cyclomatic number 5: complete answer (n ≥ 5), added Dec 14, 2026
+
+**Theorem (c = 5).** Among connected simple graphs with n vertices, minimum degree ≥ 2 and n + 4 edges, K_E^nb is maximized by:
+
+| n | maximizer (for n ≥ 15 all connecting paths have length 1) |
+|---|---|
+| 5–14 | small special graphs, listed exactly in `c5_proof_output.txt` (for example K = 247/15 at n = 5, 2909/60 at n = 14) |
+| 15, and 20–63 | **triangle chain**: a path of three vertices, each carrying a triangle, with one pendant long cycle at each end |
+| 16–19 | the **cycle star** with five balanced cycles |
+| 64–202 | **two triangles and three long cycles**: a path of two triangle-carrying vertices; one long cycle hangs at the first, and the second is joined to a centre carrying two long cycles |
+| every n ≥ 203 | the **spaced dumbbell D₅**: two centres with two long cycles each, joined through one triangle-carrying vertex |
+
+The maximizing graph is unique up to isomorphism for every n ≤ 1200 except n = 73, 75, 112, 114, 151, 153, 190, 192, where two different length patterns of the third shape tie. Example values: K = 11626/51 at n = 64 and K = 893851/1242 at n = 203.
+
+**How it is proved** (`nbk_c5.py`, self-contained, about a minute on 2 cores). The method is the one used for c = 4, with fraction-free integer elimination instead of `Fraction` elimination.
+
+1. All 1,076 kernels, each with an exact piecewise-quadratic upper bound in n (exchange identities first fix the reducible connecting paths at length 1).
+2. n ≤ 14: brute force over all kernels and all length vectors. 15 ≤ n ≤ 1200: a lower bound by hill climbing, then only the kernels whose exact bound reaches it are kept. From n = 203 on, only one kernel survives.
+3. Exact integer maxima of the surviving kernels: brute force for n ≤ 26; for n ≥ 27 a complete scan of the ball that strong concavity allows.
+4. n > 1200: rounding to integers costs D₅ at most an explicit constant, and D₅ minus that constant beats every piece of every other kernel (exact quadratics).
+5. Cross-check: at both sides of each change (19/20, 63/64, 202/203) the graphs are built and K is computed from the transition matrix in floating point. All values agree.
 
 ## General c: spaced dumbbells beat the cycle star
 
 Define the **spaced dumbbell** D_c: two "cherries" (a centre vertex with two pendant cycles) joined by a path whose c − 4 interior vertices each carry one short cycle (a triangle). Only the four cherry cycles grow with n; the triangles act as spacers. D₄ is the H-tree.
 
-- **Leading constants (exact, `nbk_general_c.py`).** For every 4 ≤ c ≤ 10, D_c has leading constant (the limit of 2mK/m²) at least **(6c + 55)/12**, which grows linearly in c. Every cycle star has 2(4 − 7/(2c) + 2/c²) < 8. So for 4 ≤ c ≤ 10 the spaced dumbbells beat every cycle star for all large n, by a margin that grows with c (1.3% at c = 4, 31% at c = 10).
-- **c = 5 (`nbk_c5_alpha.py`).** We enumerated all 1,076 kernels, with exact canonical forms; the method reproduces 15 and 111 for c = 3, 4. The largest leading constant is 85/12, tied between D₅ and a variant whose spacer is a short theta instead of a triangle.
-  - The tie breaks at second order: the exact constrained continuous maxima differ by m/3 − 63/4 in D₅'s favour. Integer maxima at n = 30 and 50 agree (D₅ ahead by about 1.2 in K).
-  - So for large n the c = 5 maximizer is presumably D₅ with balanced long cycles and a triangle spacer. The screening of the other kernels' leading constants is floating-point, with a margin of 0.015, and exact for the top four, so this is strong computer evidence, not yet a full proof.
-- **Conjecture.** For every c ≥ 4 and all sufficiently large n, the maximizers are spaced dumbbells D_c with triangle spacers and four balanced long cycles, and the maximum is ((6c + 55)/24 + o(1))·n. For moderate n other configurations win, as the complete c = 4 table shows.
+**Spacer chains.** More generally, build the path between the two cherries from c − 4 *spacers*, each of one of two types: **L**, a vertex carrying a cycle, or **T**, two vertices joined by two parallel paths. D_c is the word LL…L.
+
+**Theorem (every c ≥ 4).** Let the four cherry cycles grow at equal rates while everything else stays bounded. Then 2mK/m² → **(6c + 55)/12**, for every word in L and T. This is the best possible split among the four cycles.
+
+*Proof* (`nbk_chain_constant.py`).
+- A walk entering a spacer from one side leaves on the far side with probability 2/3. For L: arriving from the left, x = 1/3 + (2/3)y, and arriving from the cycle, y = 1/3 + y/3, so y = 1/2 and x = 2/3. For T: x = 1/2 + y/2 and y = x/2, so x = 2/3.
+- For obstacles in series the odds (1 − p)/p add. Each spacer contributes 1/2, so k = c − 4 spacers are crossed with probability 2/(k + 2), whatever the word.
+- So the walk, watched only when it enters one of the four long cycles, is an 8-state chain that depends on k alone. By the kernel lemma the part of 2mK quadratic in the four long lengths has diagonal entries 5, entry 20/3 for two cycles at the same centre and k + 22/3 for two at different centres.
+- At lengths 1/4 each this is (6k + 79)/12 = (6c + 55)/12. On sum-zero vectors the form has eigenvalues −5/3 and −(2k + 3), both negative, so equal lengths are optimal. ∎
+
+The same matrix comes out of the full kernel computation, exactly, for all 31 words with c = 4..8.
+
+**Consequence.** Every cycle star has leading constant 2(4 − 7/(2c) + 2/c²) < 8. For 4 ≤ c ≤ 10 the comparison with (6c + 55)/12 is checked exactly, and for c ≥ 7 it is immediate because (6c + 55)/12 > 8. So **for every c ≥ 4 the cycle star is not the maximizer for large n.**
+
+**Scan of all kernels** (`alpha-scan/`, floating point):
+
+| c | kernels | largest leading constant | attained by |
+|---|---|---|---|
+| 5 | 1,076 | 85/12 | 2 kernels |
+| 6 | 13,870 | 91/12 | 3 kernels |
+| 7 | 220,520 | 97/12 | 6 kernels |
+| 8 | 4,185,406 | 103/12 | 10 kernels |
+
+In each case the maximum is (6c + 55)/12 to 10 digits, and the kernels attaining it are exactly the spacer chains (words in L, T up to reversal). Most kernels are rejected by a certificate (threshold·J − A is a positive semidefinite matrix plus an entrywise nonnegative one, up to a small allowed error); the rest are enumerated face by face. The c = 8 scan was run on two machines with the same counts and the same top values. This is strong numerical evidence, not a proof: the arithmetic is double precision, and duplicates are removed by a 128-bit hash.
+
+**Conjecture.** For every c ≥ 4 the largest leading constant is (6c + 55)/12, attained exactly by the spacer chains. Among them D_c (all L) wins at second order, so for all large n the maximizers are the D_c with four balanced long cycles. This is proved for c = 4 and c = 5.
 
 ## Proof
 
@@ -128,12 +171,15 @@ The proof is computer-assisted: steps 1, 3, 4 and the small cases use exact rati
 - `verify_output.txt`: its output.
 - `kernel_polynomials.txt`: Q_H and α_H for the 15 kernels.
 - `nbk_c4.py` and `c4_proof_output.txt`: the complete c = 4 computation (theorem above).
-- `nbk_c5_alpha.py` and `c5_alpha_output.txt`: all 1,076 kernels with c = 5 and their leading constants.
+- `nbk_c5.py` and `c5_proof_output.txt`: the complete c = 5 computation (theorem above).
+- `nbk_chain_constant.py` and `chain_constant_output.txt`: the leading constant (6c + 55)/12 of every spacer chain, for every c.
+- `alpha-scan/`: all kernels for c ≤ 8. `run.sh` builds and runs `kernels.cpp` (generator) and `alpha.c` (leading constants); `ties.py` identifies the kernels attaining the maximum; `top_c*.txt` are the top lists.
+- `nbk_c5_alpha.py` and `c5_alpha_output.txt`: the earlier c = 5 scan of leading constants (superseded).
 - `nbk_general_c.py` and `general_c_output.txt`: spaced dumbbells vs cycle stars for c = 4..10, and the c = 5 second-order comparison.
 - `nbk_c4_star_vs_H.py` and `c4_output.txt`: the earlier star-vs-H comparison for n = 13..60 (superseded by `nbk_c4.py`).
 
 ## Status and credit
 
-- **Not refereed.** No earlier answer was found: GitHub issue and code search for the arXiv number and for "nonbacktracking Kemeny", the FlareZ123/sniper and trureturing trees, and a web search (all Dec 10, 2026). The sniper project is working on related questions from Breen–Kempton–Knudson–Shumway (arXiv:2510.06650), but not this one.
+- **Not refereed.** No earlier answer was found: GitHub issue and code search for the arXiv number and for "nonbacktracking Kemeny", the FlareZ123/sniper and trureturing trees, and a web search (Dec 10, 2026); the two trees were checked again on Dec 14, before the c = 5 result was posted. The sniper project is working on related questions from Breen–Kempton–Knudson–Shumway (arXiv:2510.06650) and cites this paper, but has nothing on this question.
 - The method (per-kernel polynomials plus a comparison) is the authors' own bicyclic approach, automated.
 - Done with Claude (Anthropic): the computation, proof and write-up.

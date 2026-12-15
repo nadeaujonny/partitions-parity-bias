@@ -1,0 +1,23 @@
+Steps 1-2: 1076 kernels, exact bounds (30 s)
+  n = 5: kernel [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)], lengths (1, 1, 1, 1, 1, 1, 1, 1, 1); K = 247/15 ~ 16.466667
+  n = 6: kernel [(0, 1), (0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (2, 3)], lengths (1, 2, 1, 1, 1, 1, 1, 2); K = 741/40 ~ 18.525000
+  n = 7: kernel [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 2), (3, 4)], lengths (1, 1, 1, 1, 1, 1, 1, 3, 1); K = 14389/660 ~ 21.801515
+  n = 8: kernel [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (2, 3), (3, 4), (4, 4)], lengths (1, 1, 1, 1, 1, 1, 2, 1, 3); K = 4056165/155144 ~ 26.144517
+  n = 10: kernel [(0, 1), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (2, 2), (3, 3), (4, 5)], lengths (1, 1, 1, 1, 1, 1, 1, 3, 3, 1); K = 62193/1820 ~ 34.171978
+  n = 13: kernel [(0, 1), (0, 1), (0, 2), (1, 2), (2, 3), (2, 4), (2, 5), (3, 3), (4, 4), (5, 5)], lengths (1, 2, 1, 1, 1, 1, 1, 3, 3, 3); K = 14819/330 ~ 44.906061
+  n = 14: kernel [(0, 1), (0, 1), (0, 1), (0, 3), (2, 2), (2, 3), (3, 4), (3, 5), (4, 4), (5, 5)], lengths (1, 2, 2, 1, 3, 1, 1, 1, 3, 3); K = 2909/60 ~ 48.483333
+  n = 15: triangle chain T3, lengths (3, 1, 1, 3, 1, 1, 3, 3, 3); K = 2019/38 ~ 53.131579
+  n = 16: star, lengths (3, 1, 3, 1, 1, 1, 1, 3, 3, 3); K = 2319/40 ~ 57.975000
+  n = 20: triangle chain T3, lengths (3, 1, 1, 3, 1, 1, 5, 3, 6); K = 6869/96 ~ 71.552083
+  n = 64: two triangles + three long cycles, lengths (3, 1, 1, 3, 1, 16, 1, 25, 1, 16); K = 11626/51 ~ 227.960784
+  n = 203: D_5, lengths (3, 1, 1, 49, 1, 49, 1, 1, 50, 1, 50); K = 893851/1242 ~ 719.686795
+Steps 3-4, 6: exact maxima for n = 5..1200; more than one maximizing graph at n = [73, 75, 112, 114, 151, 153, 190, 192]; only one kernel survives the bound for all n >= 203 (60 s)
+Step 5: D_5 beats every other kernel for all n > 1200
+  direct, n = 19: star 68.073913 > triangle chain T3 67.934783
+  direct, n = 20: triangle chain T3 71.552083 > star 71.479167
+  direct, n = 63: triangle chain T3 224.440299 > two triangles + three long cycles 224.420398
+  direct, n = 64: two triangles + three long cycles 227.960784 > triangle chain T3 227.944853
+  direct, n = 202: two triangles + three long cycles 716.147249 > D_5 716.143608
+  direct, n = 203: D_5 719.686795 > two triangles + three long cycles 719.680354
+Step 7: transition-matrix values agree
+ALL CHECKS PASSED (66 s)
