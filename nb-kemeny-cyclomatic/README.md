@@ -150,9 +150,19 @@ In each case the maximum is (6c + 55)/12 to 10 digits, and the kernels attaining
 
 Example values: K = 519355/648 at c = 6, n = 211 and K = 2777381/2904 at c = 7, n = 236. For c = 6 two length patterns of the third shape tie at n = 96, 98, 147, 149, 198, 200.
 
-**The pattern.** For c = 4, 5, 6 and 7 the last three shapes are the same: c − 2 triangles and 2 long cycles, then c − 3 triangles and 3 long cycles, then D_c with c − 4 triangles and 4 long cycles.
+**Theorem (c = 8, n ≥ 24; added Dec 22).** All 4,185,406 kernels, exact arithmetic.
 
-**Leading constants, now exact.** The largest leading constant is exactly 91/12 for c = 6 (3 kernels) and 97/12 for c = 7 (6 kernels), attained only by the spacer chains. A floating-point scan of all 92,235,118 kernels with c = 9 gives 9.0833333333 = 109/12, attained by exactly the 20 predicted spacer chains (`alpha-scan/top_c9.txt`); that is numerical evidence, not a proof.
+| n | maximizer for c = 8 |
+|---|---|
+| 24–159 | chain of six triangles with one pendant long cycle at each end |
+| 160–265 | chain of five triangles, one long cycle at one end, a centre with two long cycles at the other (two length patterns tie at 14 orders, listed in `c8_output.txt`) |
+| every n ≥ 266 | the spaced dumbbell D₈ |
+
+At n = 266, K = 625561/546. For n ≤ 23 the case c = 8 is open here. The 1,977 values for 24 ≤ n ≤ 2000 agree between two machines, and 78 graphs were checked against their transition matrices (`check_c8.py`, `c8_output.txt`, `table8.json`).
+
+**The pattern.** For c = 4, 5, 6, 7 and 8 the last three shapes are the same: c − 2 triangles and 2 long cycles, then c − 3 triangles and 3 long cycles, then D_c with c − 4 triangles and 4 long cycles.
+
+**Leading constants, now exact.** The largest leading constant is exactly 91/12 for c = 6 (3 kernels), 97/12 for c = 7 (6 kernels) and 103/12 for c = 8 (10 kernels), attained only by the spacer chains. A floating-point scan of all 92,235,118 kernels with c = 9 gives 9.0833333333 = 109/12, attained by exactly the 20 predicted spacer chains (`alpha-scan/top_c9.txt`); that is numerical evidence, not a proof.
 
 **General c.** Since r_e ≥ 1/3, we have q_e ≤ 3, so the leading constant of H is at most 5 + 2·S(H), where S(H) = max over probability vectors μ of Σ μ_e μ_f R_ef is the largest mean resistance between two independent random edges. **Theorem:** S(H) ≤ c/4 − 5/24 for every kernel with c ≥ 4, with equality only for the spacer chains. This gives the constant (6c + 55)/12 for every c. A second-order comparison (each spacer T costs 5/4 in K against a spacer L) then singles out D_c for large n.
 
