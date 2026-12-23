@@ -1,4 +1,4 @@
-# Nonbacktracking Kemeny constant: the maximizers with cyclomatic number 3 to 7
+# Nonbacktracking Kemeny constant: the maximizers at every fixed cyclomatic number
 
 **Paper:** Li, Sun and Yang, *Extremal problems for nonbacktracking Kemeny's constant*, arXiv:2612.12817 (Dec 2026). Section 6 asks:
 
@@ -6,7 +6,9 @@
 
 The paper settles cyclomatic number 2: two cycles of balanced lengths joined by one edge. This folder settles **cyclomatic number 3** (every n ≥ 10, plus n = 5–9), **cyclomatic number 4** (every n ≥ 7) **cyclomatic number 5** (every n ≥ 5), **6** (every n ≥ 5) and **7** (every n ≥ 6). For c ≥ 4 the answer changes with n, and short cycles appear as spacers. For every c ≥ 4 it also proves a lower bound for the leading constant, (6c + 55)/12, and a scan of all kernels with c ≤ 8 (4.2 million for c = 8) finds nothing larger.
 
-**Write-up:** a 7-page note with the results and proofs up to c = 5 (it does not yet include c = 6, 7) is [`../nb-kemeny-note/nb-kemeny.pdf`](../nb-kemeny-note/nb-kemeny.pdf).
+**Main theorem (Dec 22, 2026): every c ≥ 4.** For every fixed c ≥ 4 and all large n, the maximizers are the **spaced dumbbells D_c**: two centres with two long cycles each (the four lengths differ by at most 1), joined by a path whose c − 4 inner vertices each carry a triangle. The maximum is ((6c + 55)/24 + o(1))·n. Proof: [`../nb-kemeny-note/nb-kemeny-general.pdf`](../nb-kemeny-note/nb-kemeny-general.pdf) (8 pages, by hand, not refereed); checks in [`general-c/`](general-c/). For c = 4 to 7 the maximizers are known for every n (below).
+
+**Earlier write-up:** a 7-page note with the results and proofs up to c = 5 is [`../nb-kemeny-note/nb-kemeny.pdf`](../nb-kemeny-note/nb-kemeny.pdf).
 
 ## Result
 
@@ -116,7 +118,7 @@ The same matrix comes out of the full kernel computation, exactly, for all 31 wo
 
 In each case the maximum is (6c + 55)/12 to 10 digits, and the kernels attaining it are exactly the spacer chains (words in L, T up to reversal). Most kernels are rejected by a certificate (threshold·J − A is a positive semidefinite matrix plus an entrywise nonnegative one, up to a small allowed error); the rest are enumerated face by face. The c = 8 scan was run on two machines with the same counts and the same top values. This is strong numerical evidence, not a proof: the arithmetic is double precision, and duplicates are removed by a 128-bit hash.
 
-**Conjecture.** For every c ≥ 4 the largest leading constant is (6c + 55)/12, attained exactly by the spacer chains. Among them D_c (all L) wins at second order, so for all large n the maximizers are the D_c with four balanced long cycles. This is proved for c = 4 to 7 (c = 6 and 7: next section).
+**Conjecture (Dec 14; proved Dec 22, see the main theorem at the top).** For every c ≥ 4 the largest leading constant is (6c + 55)/12, attained exactly by the spacer chains. Among them D_c (all L) wins at second order, so for all large n the maximizers are the D_c with four balanced long cycles. 
 
 ## Cyclomatic numbers 6 and 7, and a resistance form of the problem (added Dec 22, 2026)
 
@@ -150,13 +152,9 @@ Example values: K = 519355/648 at c = 6, n = 211 and K = 2777381/2904 at c = 7, 
 
 **The pattern.** For c = 4, 5, 6 and 7 the last three shapes are the same: c − 2 triangles and 2 long cycles, then c − 3 triangles and 3 long cycles, then D_c with c − 4 triangles and 4 long cycles.
 
-**Leading constants, now exact.** The largest leading constant is exactly 91/12 for c = 6 (3 kernels) and 97/12 for c = 7 (6 kernels), attained only by the spacer chains. So the conjecture is proved for c = 4, 5, 6, 7. A floating-point scan of all 92,235,118 kernels with c = 9 gives 9.0833333333 = 109/12, attained by exactly the 20 predicted spacer chains (`alpha-scan/top_c9.txt`); that is numerical evidence, not a proof.
+**Leading constants, now exact.** The largest leading constant is exactly 91/12 for c = 6 (3 kernels) and 97/12 for c = 7 (6 kernels), attained only by the spacer chains. A floating-point scan of all 92,235,118 kernels with c = 9 gives 9.0833333333 = 109/12, attained by exactly the 20 predicted spacer chains (`alpha-scan/top_c9.txt`); that is numerical evidence, not a proof.
 
-**What is left for general c.** Since r_e ≥ 1/3, we have q_e ≤ 3, so the leading constant of H is at most 5 + 2·S(H), where S(H) = max over probability vectors μ of Σ μ_e μ_f R_ef: the largest possible mean resistance between two independent random edges. The conjectured constant (6c + 55)/12 would follow for every c from
-
-S(H) ≤ c/4 − 5/24 for every kernel with c ≥ 4.
-
-In floating point this holds for all kernels with c = 4, 5, 6, with equality only at the spacer chains. Not proved in general.
+**General c.** Since r_e ≥ 1/3, we have q_e ≤ 3, so the leading constant of H is at most 5 + 2·S(H), where S(H) = max over probability vectors μ of Σ μ_e μ_f R_ef is the largest mean resistance between two independent random edges. **Theorem:** S(H) ≤ c/4 − 5/24 for every kernel with c ≥ 4, with equality only for the spacer chains. This gives the constant (6c + 55)/12 for every c. A second-order comparison (each spacer T costs 5/4 in K against a spacer L) then singles out D_c for large n.
 
 **How it is computed** (`nbk_resist.py`; kernels from `alpha-scan/kernels.cpp`): exact bounds for every kernel and every n; a double-precision comparison discards a kernel at a given n only if its exact bound, evaluated in floating point, is at least 10⁻⁴ below a known value, and everything else is decided in rational arithmetic; complete integer search on what is left; for large n, D_c minus an explicit rounding loss beats every piece of every other bound. `check_resist.py` compares the resistance form with the first-passage form (exactly, on all kernels with c ≤ 5 and random ones with c = 6, 7) and the winners with the transition matrix of the actual graphs.
 

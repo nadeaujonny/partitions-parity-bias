@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\KE}{K_E^{\mathrm{nb}}}
+\newcommand{\E}{\mathbb E}
+\title{The nonbacktracking Kemeny constant at every fixed cyclomatic number}
+\author{Jonny Nadeau\thanks{The proof, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{nb-kemeny-cyclomatic}.}}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li, Sun and Yang (arXiv:2612.12817) asked which connected simple graphs of order $n$, minimum degree at least two and fixed cyclomatic number $c\ge3$ maximize the directed-edge nonbacktracking Kemeny constant $\KE$. We answer this for every $c\ge4$ and all large $n$: the maximizers are the \emph{spaced dumbbells}, in which two centres, each with two pendant long cycles, are joined by a path whose $c-4$ inner vertices each carry a triangle. The maximum is $\bigl(\frac{6c+55}{24}+o(1)\bigr)n$. The proof writes $\KE$ through effective resistances and bounds the mean resistance between two random edges by $c/4-5/24$.
+\end{abstract}
+
+\section{Results}
+A graph is \emph{admissible} if it is finite, simple, connected, has minimum degree at least two and is not a cycle. Let $m$ be its number of edges and $c=m-n+1\ge2$ its cyclomatic number. The nonbacktracking walk lives on the $2m$ arcs: from $(u,v)$ it moves to a uniformly chosen $(v,w)$ with $w\ne u$. Its Kemeny constant is $\KE(G)=\frac1{2m}\sum_f H(e,f)$ for any arc $e$, where $H$ is the mean hitting time and $H(e,e)=0$ \cite{breen2023,lsy}.
+
+Suppressing the vertices of degree two gives the \emph{kernel} $H$ of $G$: a connected multigraph, loops allowed, with minimum degree at least three and the same $c$. For fixed $c$ there are finitely many kernels, and $G$ is $H$ with edges replaced by paths of lengths $\ell_e$, $\sum\ell_e=m$.
+
+\begin{definition}
+A \emph{cherry} is a centre joined by single edges to two vertices, each carrying a loop. A \emph{spacer} is either $L$, a vertex carrying a loop, or $T$, two vertices joined by two parallel edges. For $c\ge4$ a \emph{spacer chain} is a kernel made of the centres of two cherries joined by a path through $c-4$ spacers, consecutive items being joined by one edge. The \emph{spaced dumbbell} $D_c$ is the subdivision of the chain $LL\cdots L$ in which the $c-4$ spacer loops are triangles, all non-loop edges have length one, and the four cherry loops are cycles whose lengths differ by at most one.
+\end{definition}
+
+\begin{theorem}\label{main}
+Let $c\ge4$ be fixed. The maximum of $\KE$ over admissible graphs of order $n$ and cyclomatic number $c$ is $\bigl(\frac{6c+55}{24}+o(1)\bigr)n$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ every maximizer is a spaced dumbbell $D_c$.
+\end{theorem}
+For $c=2$ the answer is in \cite{lsy}. For $c=3$, and for every feasible $n$ when $4\le c\le7$, see the repository. There $n_0(c)=524,203,211,236$ for $c=4,5,6,7$, and other graphs win for smaller $n$. The bound $n_0(c)$ is not made explicit here for $c\ge8$.
+
+\section{Resistance form}
+Let $d_v$ be the degree of $v$ in $H$ and $h_v=\frac12-\frac1{d_v}\in[\frac16,\frac12)$. Let $\mathcal N$ be the electrical network with a node for each vertex and each edge of $H$, in which the node of $e=uv$ is joined to $u$ by a resistor $h_u$ and to $v$ by a resistor $h_v$ (a loop at $v$ gets two resistors $h_v$ to $v$). Let $R$ denote effective resistance in $\mathcal N$. For an edge $e=uv$ put $q_e=1/(h_u+h_v+R'_e)$, where $R'_e$ is the resistance between $u$ and $v$ after removing the node $e$ ($R'_e=0$ for a loop, $q_e=0$ for a bridge).
+
+\begin{lemma}\label{form}
+$\displaystyle 2m\KE+m=2\sum_{e,f}\ell_e\ell_fR_{ef}+2m^2+m\sum_eq_e\ell_e .$
+\end{lemma}
+\begin{proof}
+Let $P$ be the nonbacktracking walk on the $2|E(H)|$ arcs of $H$, $J$ the matrix with all entries $1/(2|E(H)|)$, and $Z=(I-P+J)^{-1}-J$. In $G$ the walk is deterministic inside a path and chooses among paths as $P$ does. So the hitting time from the first arc of path $x$ to the $k$-th arc of path $y\neq x$ is $\sum_z\ell_zN_z(x,y)+k-1$, where $N_z(x,y)=Z_{xz}-Z_{yz}+Z_{yy}-Z_{xy}$ is the expected number of visits of $P$ to $z$ before $y$. Summing over all targets, and noting that $\sum_{y,z}\ell_y\ell_z(Z_{xz}-Z_{xy})=0$,
+\[2m\KE+m=\sum_e\ell_e^2+\tfrac12\sum_{y,z}\ell_y\ell_z(Z_{yy}+Z_{zz}-Z_{yz}-Z_{zy}),\]
+with $y,z$ running over arcs. Let $1_e$ be the indicator of the two arcs of $e$, and $a_e$ the vector that is $1$ on one of them and $-1$ on the other. Then the terms with $y\in e$, $z\in f$, $e\ne f$ add up to $(1_e-1_f)^TZ(1_e-1_f)+a_e^TZa_e+a_f^TZa_f$, and those with $y,z\in e$ to $2a_e^TZa_e$. We claim
+\[(1_e-1_f)^TZ(1_e-1_f)=4R_{ef}+2,\qquad a_e^TZa_e=1+q_e .\]
+Given the claim, the sum equals $\sum_e\ell_e^2+2\sum\ell_e\ell_fR_{ef}+2m^2-\sum_e\ell_e^2+m\sum q_e\ell_e$, as stated.
+
+\emph{Claim.} Let $s$ have zero sum and $f=Zs$, so $f-Pf=s$. Fix a vertex $v$ of degree $d$ with incoming arcs $x_1,\dots,x_d$ and reversed arcs $\bar x_i$. With $\Sigma=\sum_if(\bar x_i)$ we have $(d-1)(f(x_i)-s(x_i))+f(\bar x_i)=\Sigma$. Put $J_i=f(x_i)-s(x_i)-f(\bar x_i)$. Summing over $i$ gives $\sum_iJ_i=0$. Solving,
+\[\frac{f(x_i)+f(\bar x_i)}2-\frac{s(x_i)}2=\frac{\Sigma}{d}-J_i\Bigl(\frac12-\frac1d\Bigr).\]
+So $V_v=\Sigma/d$ is a potential at $v$ and $-J_i$ is the current from the edge node to $v$ through $h_v$. If $s$ takes the same value $s_e$ on both arcs of each $e$, the left side is the same at both ends of $e$, so it is the potential $\psi_e$ of node $e$, and the current injected at $e$ is $2s_e$. For $s=1_e-1_f$ this gives $s^Tf=2(\psi_e-\psi_f)+2=4R_{ef}+2$. If $s=a_e$, no current is injected, the potentials of $e$ seen from its two ends differ by $1$, and a current $1/(h_u+h_v+R'_e)=q_e$ circulates through $e$. At the end where $s=1$ we get $J=q_e$, hence $a_e^Tf=J+1=1+q_e$.
+\end{proof}
+
+Since $h\ge\frac16$ we have $q_e\le3$, with equality only for loops at vertices of degree three. Put
+\[S(H)=\max_\mu\ \sum_{e,f}\mu_e\mu_fR_{ef}=\max_\mu\ \E R(X,Y),\]
+over probability vectors $\mu$ on $E(H)$, with $X,Y$ independent of law $\mu$. By Lemma~\ref{form}, for fixed $H$ and $m\to\infty$, $2m\KE\le(5+2S(H)+o(1))m^2$.
+
+\begin{theorem}\label{S}
+If $H$ has cyclomatic number $c\ge4$, then $S(H)\le\frac c4-\frac5{24}$, with equality exactly for the spacer chains. For a spacer chain the maximizing $\mu$ is unique, with mass $\frac14$ on each of the four cherry loops.
+\end{theorem}
+
+\section{Proof of Theorem \ref{S}}
+We count in units of $\frac1{12}$, so the claim is $12\,\E R(X,Y)\le3c-\frac52$. Write $y(x)=2x(1-x)\le\frac12$ and $\eta_v=12h_v=6-12/d_v$.
+
+\paragraph{No mass on bridges.} Let $e$ be a bridge with $\mu_e>0$. One of its two sides carries at most half of the mass outside $e$. Move $\mu_e$ to a non-bridge edge $z$ on that side. For $Y$ on the other side $R(\cdot,Y)$ grows by $R(e,z)$, and for $Y$ on the same side it drops by at most $R(e,z)$. So $\E R$ does not decrease. If $\E R$ is unchanged, the other side has exactly half of the mass outside $e$ too. We may therefore assume that $\mu$ vanishes on bridges.
+
+\paragraph{Pieces.} Resistances add up at cut vertices. So $12\,\E R(X,Y)$ is the sum of
+\begin{itemize}
+\item $\eta_v\,y(p)$ for each end $v$ of each bridge, where $p$ is the mass on one side of the bridge;
+\item $\frac{\eta_v}2y(m_j)$ for each loop at $v$, of mass $m_j$;
+\item $12\,\E R_B(\pi X,\pi Y)$ for each \emph{block} $B$. By a block we mean a 2-connected component that is neither a bridge nor a loop, and $\pi$ is the projection to $B$ (a point outside $B$ goes to the vertex of $B$ where it is attached).
+\end{itemize}
+For loops at one vertex with total mass $M$ and number $\lambda$, $\sum_jy(m_j)\le2M-2M^2/\lambda$.
+
+For a block $B$ let $b\ge1$ be its cyclomatic number, $a_u\ge2$ the degree of $u$ inside $B$, so $\sum_{u\in B}(a_u-2)=2b-2$, and $w=\sum_{u\in B}2h_u=\sum_{u\in B}(1-2/d_u)$. Any two points of $B$ (vertices or edge nodes) lie on a common cycle, whose total resistance is at most $w$, so $R_B\le w/4$ and
+\begin{equation}\label{block}
+12\,\E R_B(\pi X,\pi Y)\le3wP_B,\qquad P_B=1-\sum_x\Pr(\pi X=x)^2 .
+\end{equation}
+
+\paragraph{Structure.} At a vertex $v$ let $\beta$ be the number of bridges, $\lambda$ the number of loops and $\kappa$ the number of blocks. A vertex $v$ of a block is an \emph{exit} if $(\beta,\kappa)\ne(0,1)$. A non-exit vertex with $\lambda\ge1$ is \emph{decorated}. A non-exit, undecorated vertex has $d_u=a_u\ge3$.
+
+If $H$ has no bridge and no exit, it is a single vertex with loops or a single block with decorations. In the first case $R(e,f)=h<\frac12$ and $12\,\E R\le6<3c-\frac52$. In the second case \eqref{block} and \eqref{dec} below (with $P_B\le1$) give $12\,\E R\le(2b-2)+3\cdot\#\text{loops}\le3c-\frac52-\frac12$. From now on $H$ has a bridge or an exit.
+
+An \emph{end} is one of the following, together with all loops at its non-exit vertices:
+\begin{itemize}
+\item a \emph{loop end}: a vertex with $\beta=1$, $\kappa=0$, and its $\lambda\ge1$ loops;
+\item a \emph{small end block}: a block with exactly one exit, $b\le2$, and mass at most $\frac12$ (including decorations).
+\end{itemize}
+The \emph{middle nodes} are all other blocks, and all vertices with $\beta+\kappa\ge2$. At most one block with one exit and $b\le2$ has mass more than $\frac12$. It is a middle node and is called \emph{heavy}. Middle nodes and ends form a tree whose edges are the bridges and the incidences between exits and blocks. The degree $k$ of a vertex in it is $\beta+\kappa$, that of a block is its number $t$ of exits. If there is no middle node, $H$ consists of two loop ends joined by a bridge (treated at the end). Otherwise let $\ell$ be the number of ends, $\mu_i$ the mass of end $i$, $c_i$ its cyclomatic number, and $\Lambda=1-\sum\mu_i$. There are $\ell=2+\sum_{\text{middle}}(k-2)$ ends.
+
+\paragraph{Allowances.} Give each middle node $2(k-3)$, plus $3$ for each independent cycle in it (its loops for a vertex; $b$ plus the decorating loops for a block). Give each end $5y(\mu_i)+3(c_i-1)$. Give each tree edge between two middle nodes $2$. With $N$ middle nodes there are $N-1$ such edges, so the total is
+\begin{equation}\label{total}
+2(\ell-3)+3(c-\ell)+5\sum_iy(\mu_i).
+\end{equation}
+We show that the costs are covered by the allowances up to an error of at most $3\Lambda$, and $\frac54$ more if there is a heavy block. The two halves of a bridge between middle vertices receive $1$ each from its tree edge. For a bridge from a loop end to a middle vertex, the loop end pays its own half and $2y$ of the far half. In both cases the middle vertex pays at most $\frac{\eta_v}2-1=2-\frac6{d_v}$ per bridge. The $2$ of an incidence goes to the vertex.
+
+\emph{(a) Loop ends.} Here $d=1+2\lambda$. The surplus is $3(\lambda-1)-(\eta-3)y(\mu)-\frac\eta2\sum y(m_j)$. For $\lambda=1$ it is $0$. For $\lambda=2$ it is at least $3-\frac3{10}-\frac95=\frac9{10}$. For $\lambda=3$ it is at least $\frac52$, and for $\lambda\ge4$ at least $3\lambda-3-\frac32-6>0$; in all cases with $\lambda\ge2$ it is at least $\frac9{10}$.
+
+\emph{(b) Middle vertices with $\kappa=0$.} Let $M$ be the mass of the loops at $v$. We have $\beta=d-2\lambda$, and the surplus is at least
+\[2(\beta-3)+3\lambda-\beta\Bigl(2-\frac6d\Bigr)-\eta M=3\lambda-\frac{12\lambda}d-\eta M .\]
+For $\lambda=0$ it is $\ge0$. For $\lambda\ge1$ (so $d\ge4$) we may add $3M$ from the error term and get at least $3\lambda-\frac{12\lambda}d-(3-\frac{12}d)=3(\lambda-1)(1-\frac4d)\ge0$.
+
+\emph{(c) Decorated vertices.} In \eqref{block} compare $3w=\sum_u(3-6/d_u)$ with $\sum_u(a_u-2)=2b-2$. An undecorated non-exit has $3-\frac6{a}\le a-2$, as $(a-2)(a-3)\ge0$. For a decorated vertex, $d=a+2\lambda$,
+\begin{equation}\label{dec}
+3\lambda-\Bigl[\Bigl(3-\frac6d\Bigr)-(a-2)\Bigr]P-\frac\eta2\sum_jy(m_j)\ \ge\ \frac34\qquad(0\le P\le1).
+\end{equation}
+If the bracket is negative or $P=0$, the left side is at least $3-\frac32$ for $\lambda=1$, and at least $3\lambda-6(1-\frac1\lambda)\ge3$ for $\lambda\ge2$. So let $P=1$. For $\lambda=1$ we get at least $a-\frac72+\frac9{a+2}$, which is $\frac34,\frac{13}{10}$ for $a=2,3$ and at least $2$ for $a\ge4$. For $\lambda=2$ we get at least $a-2+\frac{12}d\geq\frac34$, and for $\lambda\ge3$ at least $3\lambda+a-5-6(1-\frac1\lambda)\ge2$. If the mass of $B$ with its decorations is at most $\frac12$ and $P\le\frac34$, then for $\lambda\ge2$ and $a=2$ the left side is at least $3$: for $\lambda=2$ it is at least $6-2\cdot\frac34-2\cdot\frac34$, for $\lambda\ge3$ at least $9-\frac94-3$.
+
+\emph{(d) Middle blocks.} Suppose that each exit $u$ of a middle block hands over to it an amount $\sigma_u$ (possibly negative). By (c), the block then has surplus at least
+\begin{equation}\label{mid}
+2(t-3)+3b-(2b-2)+\sum_{\text{exits}}\Bigl[\sigma_u+(a_u-2)-\Bigl(3-\frac6{d_u}\Bigr)\Bigr]+\tfrac34\delta+3w(1-P_B),
+\end{equation}
+where $\delta$ is the number of decorated vertices. We let every exit hand over $\sigma_u=4-a_u-\frac6{d_u}$, so that each bracket equals $-1$. In (e), (f) we show that the exits can afford this. Let $\kappa_i$ middle blocks and $\kappa_e$ small end blocks meet at $v$, let $A$ be the sum of the $a_v$ over the middle ones, and let $X$ be the surplus of an end block. Then what is left at $v$ is at least
+\begin{equation}\label{exit}
+\rho_v=A+\frac{6(\kappa_i+\beta)}d-6+2\kappa_e+3\lambda-\eta M+\sum X .
+\end{equation}
+(The vertex has $2(\beta+\kappa_i+\kappa_e-3)+3\lambda+2\kappa_i$, pays $\beta(2-\frac6d)+\eta M$, and hands over $4\kappa_i-A-\frac{6\kappa_i}d$.) With this, the surplus of a middle block is at least
+\begin{equation}\label{blocksurplus}
+b+t-4+\tfrac34\delta+3w(1-P_B).
+\end{equation}
+This is nonnegative if $b+t\ge4$. A middle block with $t=1$ has $b\ge3$ unless it is heavy. A heavy block has deficit at most $1$ if $b=2$, and at most $2-\frac34=\frac54$ if $b=1$: then all $a_u=2$, so every non-exit is decorated, and there is at least one. The remaining case is $t=2$, $b=1$. Let $\Lambda_B$ be the mass of $B$ and its decorations. The exits have projected masses with sum $1-\Lambda_B$, so $1-P_B\ge\frac12(1-\Lambda_B)^2$. As $3w\ge2$, \eqref{blocksurplus} is at least $-1+(1-\Lambda_B)^2\ge-2\Lambda_B$, which the error term covers.
+
+\emph{(e) Exits without small end blocks.} Here $\kappa_i\ge1$, $\beta+\kappa_i\ge2$, $d=A+\beta+2\lambda$, $A\ge2\kappa_i$. For $\lambda=0$, $\rho_v\ge0$ is clear for $A\ge6$. If $\kappa_i=1$, then $A+\frac{6(1+\beta)}{A+\beta}$ increases with $\beta$, and at $\beta=1$ it is $6,6,\frac{32}5,7$ for $A=2,3,4,5$. If $\kappa_i=2$, then $A\ge4$ and $A+\frac{6(2+\beta)}{A+\beta}\ge7$. So $\rho_v\ge0$, and $\rho_v\ge\frac25$ except for $\kappa_i=\beta=1$, $A\in\{2,3\}$, where $\rho_v=0$. For $\lambda\ge1$ we add $3M$ from the error term, so that $3\lambda-\eta M$ becomes at least $3\lambda-3+\frac{12}d$. For $\lambda=1$ we get $\rho_v+3M\ge A-6+\frac{6(\kappa_i+\beta+2)}{A+\beta+2}\geq\frac45$, the least value being at $A=2$, $\kappa_i=\beta=1$. For $\lambda=2$ it is at least $A-3+\frac{6(\kappa_i+\beta+2)}{A+\beta+4}\ge1$, and for $\lambda\ge3$ at least $A\ge2$.
+
+\emph{(f) Exits with small end blocks.} For an end block of mass $\mu\le\frac12$ we have $P_B\le P:=2\mu-\mu^2\le\frac34$. By \eqref{block} and (c), leaving out the terms \eqref{dec} for the moment,
+\[X\ge5y(\mu)+3(b-1)-\Bigl(2b+3-a-\frac6d\Bigr)P,\]
+with $a=a_v$. If $b=2$, then $a\in\{2,3\}$, the terms \eqref{dec} are positive, and the bound is concave in $\mu$; from its values at $0$ and $\frac12$ we get $X\ge\min(3,\frac14+\frac34a+\frac9{2d})$. If $b=1$, then $a=2$ and there is at least one decorated vertex. If one has $\lambda=1$, then \eqref{dec} contributes $3-\frac32P-\frac32y(m)$ with $y(m)\le y(\mu)$, and the concave bound $3+\frac72y(\mu)-(\frac92-\frac6d)P$ gives $X\ge\min(3,\frac{11}8+\frac9{2d})$. Otherwise \eqref{dec} contributes at least $3$ and $X\ge3+5y(\mu)-(3-\frac6d)P\ge3$. So in all cases
+\[X\ge\min\Bigl(3,\frac{11}8+\frac9{2d}\Bigr),\quad\text{and}\quad X\ge\frac52\ \text{ if }a=3 .\]
+We claim $\rho_v+3M\ge\frac38$, where $3M$ is needed only if $\lambda\ge1$, and then $3\lambda-\eta M+3M\ge3\lambda-3+\frac{12}d\geq0$.
+\begin{itemize}
+\item $\kappa_e\ge2$: $\rho_v\ge-6+4+\frac{11}4=\frac34$ (for $\kappa_e\ge3$ it is larger).
+\item $\kappa_e=1$, $\kappa_i=0$, $\lambda=0$: $\beta\ge1$, $d=a+\beta$, $\rho_v\ge\frac{6\beta}d-4+X$. For $a=2$ and $\beta=1,2$ this is at least $\frac78,\frac32$, and for $\beta\ge3$ at least $-\frac25+\frac{11}8$. For $a=3$ we have $X\ge\min(3,\frac52+\frac9{2d})$, which gives at least $\frac12$ for $\beta=1$, and at least $\frac{12}5-4+\frac52=\frac9{10}$ for $\beta\ge2$.
+\item $\kappa_e=1$, $\kappa_i=0$, $\lambda\ge1$: $\rho_v+3M\ge\frac{6(\beta+2)}d-7+3\lambda+X$. For $\lambda=1$ it is at least $\frac{18}5-4+\frac{11}8$ if $a=2$, and at least $3-4+\frac52$ if $a=3$. For $\lambda\ge2$ it exceeds $-1+\frac{11}8$.
+\item $\kappa_e=1$, $\kappa_i\ge1$: $\rho_v+3M\ge A-4+\frac{6(\kappa_i+\beta)}d+X$, with a further $3\lambda-3+\frac{12}d$ if $\lambda\ge1$. If $A\ge3$ this is at least $-1+\frac{11}8$. If $A=2$ and $a=3$ it is at least $-2+\frac52$. If $A=a=2$, then $\kappa_i=1$ and $d=4+\beta+2\lambda$. If $X\ge3$ it is at least $1$. Otherwise, for $\lambda=0$ it is at least $-\frac58+\frac{6\beta+21/2}{\beta+4}\ge2$, for $\lambda=1$ at least $-\frac58+\frac{6\beta+45/2}{\beta+6}>2$, and for $\lambda\ge2$ at least $-\frac58+3$.
+\end{itemize}
+
+\paragraph{Summing up.} If there is no heavy block, \eqref{total} and the above give
+\[12\,\E R\le2(\ell-3)+3(c-\ell)+5\sum_iy(\mu_i)+3\Lambda,\qquad 5\sum_iy(\mu_i)\le10(1-\Lambda)-\frac{10}\ell(1-\Lambda)^2 .\]
+\begin{itemize}
+\item $\ell\ge4$: the right side decreases in $\Lambda$, since $-10+\frac{20}\ell+3<0$. So the total is at most $3c+4-\ell-\frac{10}\ell\le3c-\frac52$, with equality only for $\ell=4$, $\Lambda=0$ and all $\mu_i=\frac14$.
+\item $\ell=2$: the total is at most $3c-8+5+3\Lambda-5\Lambda^2\le3c-3+\frac9{20}<3c-\frac52$.
+\item $\ell=1$: $-4+3(c-1)+10\mu_1(1-\mu_1)+3(1-\mu_1)\le3c-7+4.225<3c-\frac52$.
+\item $\ell=0$: at most $3c-6+3$.
+\item $\ell=3$: at most $3c-\frac73-\frac\Lambda3$. This misses the target by $\frac16$ and is treated below.
+\end{itemize}
+If there is a heavy block, the other masses satisfy $\sum\mu_i+\Lambda'\le\frac12$, where $\Lambda'$ is the mass in the other middle nodes (the bound for the heavy block does not use the error term). For $\ell\ge2$ the total is at most $2(\ell-3)+3(c-\ell)+\frac54+5-\frac5{2\ell}\le3c-3$. For $\ell=1$ it is at most $3c-7+\frac54+\max_{x\le1/2}(10x(1-x)+3(\frac12-x))<3c-3$, and for $\ell=0$ at most $3c-6+\frac54+\frac32$. If there is no middle node, two loop ends are joined by a bridge, and the two payments of $2y$ for far halves are not needed. The cost is at most $5y+5y-4y+3(c-2)\le3c-3$.
+
+\paragraph{Three ends.} Let $\ell=3$, $c\ge4$, no heavy block. We need a further $\frac16$, and may use $\frac\Lambda3$. We go through the surpluses.
+\begin{itemize}
+\item Loop ends with $\lambda\ge2$ have $\frac9{10}$, and exits with a small end block have $\frac38$.
+\item In (b), a vertex with $\lambda\ge2$ has $d\ge6$ and surplus at least $1$. If $\lambda=1$, the exact surplus with the error term is $(3-\frac{12}d)(1-M)+\eta M^2$, which exceeds $\frac12$ for $d\ge5$.
+\item In (e), all exits have at least $\frac25$ except those with $\lambda=0$, $\kappa_i=\beta=1$, $A\in\{2,3\}$.
+\item A middle block with $b+t\ge5$ has at least $1$. If $b+t=4$, it has at least $3w(1-P_B)\ge3w(1-\Lambda_B)^2/t\ge(1-\Lambda_B)^2$, since $w\ge t/3$; and $(1-\Lambda_B)^2+\frac{\Lambda_B}3>\frac16$. If $t=2$, $b=1$ and $B$ has a decorated vertex, then $3w\ge\frac72$, and with the error term $3\Lambda_B$ there is at least $-1+\frac34+\frac74(1-\Lambda_B)^2+3\Lambda_B>\frac16$.
+\end{itemize}
+So we may assume that none of these occurs. Then every middle block is a pair of parallel edges. An exit of it has $a=2$, and $A=2$, $\beta=1$, $d=3$. Every other middle vertex has no blocks, and either $\lambda=0$ or $d=4$, $\lambda=1$, $\beta=2$. As $\sum(k-2)=1$, exactly one middle node has $k=3$, and it is a vertex with three bridges and nothing else. Hence $H$ consists of three loops at vertices of degree three, joined to a centre by three legs that pass through spacers of types $L$ and $T$.
+
+Consider a spacer of mass $m$, with mass $p$ on one side and $q$ on the other. For type $L$ the vertex costs $3y(p)+3y(q)+\frac32y(m)$. For type $T$ the block with the two adjacent half-bridges costs $2y(p)+2y(q)+4pq+3m(1-m)+4m_1m_2$, where $m=m_1+m_2$: in the pair of parallel edges the exits have resistance $\frac16$, an exit and an edge node $\frac18$, the two edge nodes $\frac16$. Since $y(p)+y(q)=4pq+2m(1-m)$ and $4m_1m_2\le m^2$, type $L$ costs at least $m(2-3m)$ more. If some $m>\frac23$, then $\frac\Lambda3>\frac16$ and we are done. Otherwise we may assume that all spacers are of type $L$ (the two types have the same number of cycles).
+
+Let a leg have end loop mass $s_0$ and let $s_j=s_{j-1}+m_j$ be the mass up to and including its $j$-th spacer, $1\le j\le r$. As $y(s)=\frac12-2(s-\frac12)^2$, the cost of the leg minus $3$ per spacer is $5y(s_0)+\sum_{j=1}^r[y(s_{j-1})+5y(s_j)+\frac32y(m_j)-3]$, that is, with $s=s_r$,
+\[10s(1-s)+D,\quad D=-12\sum_{j<r}(s_j-\tfrac12)^2+3\sum_j(m_j-m_j^2)\ \ (r\ge1),\qquad D=0\ \ (r=0).\]
+We must show that the sum over the three legs is less than $\frac{13}2$, where the three values of $s$ add up to $1$. For $r=1$ let $x=s_0$; maximizing $-12(x-\frac12)^2+3(s-x)-3(s-x)^2$ over $0\le x\le s$ gives $D\le D_1(s)$, where $D_1(s)=\frac{24}5s-\frac{12}5s^2-\frac{33}{20}$ for $s\ge\frac38$, and $D_1(s)=-12(s-\frac12)^2$ for $s\leq\frac38$. For $r\ge2$ we drop $-3\sum m_j^2$ and keep the terms $j=0,1$ of the first sum. This gives $D\le D_2(s)$, where $D_2(s)=3s-\frac{21}{16}-12(\frac12-s)_+^2$ for $s\ge\frac38$, and $D_2(s)<0$ for $s<\frac38$. Both $D_1$ and $D_2$ are at most $3s-\frac{21}{16}$ for $s\ge\frac38$, and positive only for $s>0.44$. Replacing a leg with $D\le0$ by one without spacers does not decrease the sum, and at most two legs have $D>0$, since $3\cdot0.44>1$.
+\begin{itemize}
+\item One leg: the sum is at most $10-10s^2-5(1-s)^2+D$. With $D_1$ this is $\frac{67}{20}+\frac{74}5s-\frac{87}5s^2\le\frac{2261}{348}<\frac{13}2$. With $D_2$ it is $\frac{11}{16}+25s-27s^2\le\frac{2797}{432}<\frac{13}2$ for $s\le\frac12$, and $\frac{59}{16}+13s-15s^2\le\frac{103}{16}$ for $s\ge\frac12$.
+\item Two legs, with $\sigma=s+s'\in(0.88,1]$: the sum is at most $10-5\sigma^2+3\sigma-\frac{21}8<\frac{13}2$.
+\end{itemize}
+The first bound also settles the case in which no leg has $D>0$. As $c\ge4$, some leg has a spacer, and we replace the other two by legs without spacers. For $s\ge\frac38$ the one-leg bounds apply. For $s<\frac38$ we have $D\le-12(s-\frac12)^2$, and the sum is at most $2+22s-27s^2\le\frac{175}{27}<\frac{13}2$.
+
+\paragraph{Equality.} Equality needs $\ell=4$, $\Lambda=0$, $\mu_i=\frac14$ and no surplus anywhere. By (a) and (f), the ends are single loops at vertices of degree three. No middle block has $b+t\ge4$: as $\Lambda=0$, the term $3w(1-P_B)$ is positive. So middle blocks have $t=2$, $b=1$, they are undecorated, and equality in $3w(1-P_B)\ge1$ forces $w=\frac23$ and mass $\frac12$ on each side; these are spacers $T$. In (b) equality needs $\lambda=0$, or $\lambda=1$ and $d=4$. Finally $\eta_vy(p)$ was bounded by $\eta_v/2$ on bridges between middle vertices, and $(\eta_v-2)y(p)$ by $(\eta_v-2)/2$ on bridges to loop ends. So bridges between middle vertices split the mass equally, and a middle vertex next to a loop end has $\eta_v=2$, $d_v=3$. A vertex with $\lambda=0$, $\kappa=0$ and $d\ge4$ would have at least four bridges, all of them splitting the mass equally, which is impossible. As $\sum(k-2)=2$, there are exactly two vertices with $k=3$, each with $d=3$. All other middle nodes are spacers and are not adjacent to ends. So $H$ is a spacer chain and $\mu$ is uniform on the four end loops. The maximizing $\mu$ is unique, because $\mu\mapsto\E R$ is strictly concave: if $\sum z_e=0$ and $z\ne0$, then $-\sum z_ez_fR_{ef}$ is twice the energy of the current with sources $z$. Conversely, for a spacer chain with this $\mu$ all inequalities used are equalities. \qed
+
+\section{Proof of Theorem \ref{main}}
+Let $c\ge4$. There are finitely many kernels, and for each $2m\KE\le(5+2S(H)+o(1))m^2$. For a spacer chain $q_e=3$ on the four cherry loops, so with $\ell=\frac m4$ on each of them the bound is attained up to $O(m)$. So the maximum of $2m\KE$ is $(\frac{6c+55}{12}+o(1))m^2$, and since $m=n+c-1$, for large $n$ every maximizer has a spacer chain $H$ as its kernel and $\ell/m\to\mu$, the uniform measure on the cherry loops.
+
+Fix a spacer chain, and call its other edges short. Put $\bar R_e=\sum_f\mu_fR_{ef}$ and $S=S(H)$. By optimality of $\mu$, $\bar R_e\le S$ for all $e$. By Lemma~\ref{form}, moving one unit of length from a short edge $e$ to a cherry loop changes $2m\KE$ by $m(\delta_e+o(1))$ with $\delta_e=4(S-\bar R_e)+3-q_e$. As $q_e<3$ for short edges, $\delta_e>0$. So for large $n$ all short edges are as short as simplicity allows: length $1$ for bridges, $3$ for a loop, and $1$ and $2$ for the two edges of a spacer $T$. Consequently
+\[2m\KE=\frac{6c+55}{12}m^2-m\sum_{e\text{ short}}\ell_e\delta_e+O(1)\]
+for the best lengths. The bridges contribute the same for all chains with $c-4$ spacers: on the four cherry edges the same is clear, and for a bridge of the central path $\bar R_e=\frac12\bar R$, where $\bar R$ is the resistance between two loops in different cherries, while $S=\frac14\cdot\frac56+\frac12\bar R$, so $\delta_e=\frac56+3$; there are $c-3$ of them. For the loop of a spacer $L$, $\bar R_e=\frac12\bar R+\frac18$ and $q_e=2$, so $\delta_e=\frac13+1$ and the spacer costs $3\cdot\frac43=4$. For the edges of a spacer $T$, $\bar R_e=\frac12(\bar R+\frac14-\frac16)$ and $q_e=\frac32$, so $\delta_e=\frac23+\frac32$ and the spacer costs $3\cdot\frac{13}6=\frac{13}2$. Hence each $T$ lowers $2m\KE$ by $\frac52m+O(1)$ against an $L$, and for large $n$ the chain is $LL\cdots L$.
+
+It remains to choose the four long lengths $L_1,L_2$ (first cherry) and $L_3,L_4$ with fixed sum. By Lemma~\ref{form} the part of $2m\KE$ quadratic in them is $5\sum L_i^2+\frac{40}3(L_1L_2+L_3L_4)+2\gamma(L_1+L_2)(L_3+L_4)$, and by symmetry the linear part is constant. Here $\gamma=2\bar R+5=c+\frac{10}3$, as $\bar R=2(\frac1{12}+\frac13)+\frac13+\frac{c-4}2$. For fixed sum this is a constant minus $\frac53\sum L_i^2+(\gamma-\frac{20}3)\cdot\frac12(L_1+L_2-L_3-L_4)^2$. Here $\gamma>\frac{20}3$. The first term is smallest exactly when any two $L_i$ differ by at most one, the second exactly when $|L_1+L_2-L_3-L_4|\le1$, and both can be achieved together. So the maximizer is a spaced dumbbell $D_c$. \qed
+
+\begin{remark}
+If the sum of the long lengths is $\equiv2\pmod4$, the two longer cycles sit at different centres. For other residues the balanced lengths determine $D_c$ up to isomorphism.
+\end{remark}
+
+\begin{remark}[Checks]
+Lemma~\ref{form} was compared exactly with first-passage computations for all kernels with $c\le5$ and for random ones with $c=6,7$. The inequality behind \emph{Summing up} was tested numerically by local maximization over $\mu$ for all kernels with $c\le6$ and a sample for $c=7$, with no violation. The cost pieces, blocks, exits and ends were also recomputed from the network for random $\mu$ on kernels with $c=4,5,6$ (about 34,000 cases); the pieces add up and every local surplus is nonnegative. The inequalities in (a)--(f) and the three-end case were checked in exact arithmetic on a large grid of parameters (\texttt{check\_general.py}). Theorem~\ref{S} agrees with the exact leading constants for all $235{,}577$ kernels with $4\le c\le7$. The loss of $\frac54$ in $\KE$ per spacer $T$ was confirmed at $n=8000$ for $c=5,\dots,8$.
+\end{remark}
+
+\begin{remark}[Related work]
+For $c=3$ a Lean-verified classification is in the trureturing project (issue \#45761, December 2026). Qian and Yu (OpenRSI physics-commons, issue \#4577, December 21, 2026) give a finite algorithm for each fixed $c$, the complete table for $c=4$, and the growth $c/4$ of the leading constant for large $c$. They use effective resistances with the same resistors $\frac12-\frac1d$. We saw a summary of their post before finding the proof above, and the electrical point of view is theirs.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{lsy} W.~Li, W.~Sun, Y.~Yang, Extremal problems for nonbacktracking Kemeny's constant, arXiv:2612.12817 (2026).
+\bibitem{breen2023} J.~Breen, N.~Faught, C.~Glover, M.~Kempton, A.~Knudson, A.~Oveson, Kemeny's constant for nonbacktracking random walks, \emph{Random Structures \& Algorithms} 63 (2023) 343--363.
+\end{thebibliography}
+\end{document}

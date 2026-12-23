@@ -1,0 +1,11 @@
+a: loop end                                   min =          0 = 0.0000 at (1, Fraction(0, 1))
+b: vertex, bridges and loops                  min =          0 = 0.0000 at (2, 1, Fraction(0, 1))
+c: exit gives >= 1 to each middle block       min =          0 = 0.0000 at (1, 2, 1, 0, Fraction(0, 1))
+d: decorated vertex                           min =        3/4 = 0.7500 at (2, 1)
+e: one end block at v                         min =        1/2 = 0.5000 at (3, 2, 0, 0, 1, 0, [], Fraction(0, 1), Fraction(0, 1))
+f: two end blocks at v                        min =      51/52 = 0.9808 at (39, 2, 1, 2, 1, Fraction(1, 2), Fraction(1, 2))
+g: double edge (Fraction(0, 1), 3, 3, Fraction(0, 1))
+h: f(l) = {2: '-3', 3: '-7/3', 4: '-5/2', 5: '-3', 6: '-11/3', 7: '-31/7', 8: '-21/4'}
+i: [('2261/348', 6.497126436781609, 0.42528735632183906), ('2797/432', 6.474537037037037, 0.46296296296296297)] 6.4375
+j: cost L 4 cost T 13/2
+ALL LOCAL CHECKS PASSED

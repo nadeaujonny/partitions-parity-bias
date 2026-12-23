@@ -1,0 +1,21 @@
+c = 5, n = 8000: D_c K = 28334.164, lengths [1998, 1999, 1999, 1999] + [1, 1, 1, 1, 1, 1, 3]
+    T loses 1.2497  (5/4 per T: 1.25)
+c = 6, n = 8000: D_c K = 30335.034, lengths [1998, 1998, 1998, 1998] + [1, 1, 1, 1, 1, 1, 1, 3, 3]
+    LT loses 1.2497  (5/4 per T: 1.25)
+    TT loses 2.4995  (5/4 per T: 2.5)
+c = 7, n = 8000: D_c K = 32336.401, lengths [1997, 1997, 1997, 1998] + [1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3]
+    LLT loses 1.2497  (5/4 per T: 1.25)
+    LTL loses 1.2497  (5/4 per T: 1.25)
+    LTT loses 2.4995  (5/4 per T: 2.5)
+    TLT loses 2.4995  (5/4 per T: 2.5)
+    TTT loses 3.7492  (5/4 per T: 3.75)
+c = 8, n = 8000: D_c K = 34338.263, lengths [1996, 1996, 1997, 1997] + [1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3]
+    LLLT loses 1.2497  (5/4 per T: 1.25)
+    LLTL loses 1.2497  (5/4 per T: 1.25)
+    LLTT loses 2.4995  (5/4 per T: 2.5)
+    LTLT loses 2.4995  (5/4 per T: 2.5)
+    LTTL loses 2.4995  (5/4 per T: 2.5)
+    LTTT loses 3.7492  (5/4 per T: 3.75)
+    TLLT loses 2.4995  (5/4 per T: 2.5)
+    TLTT loses 3.7492  (5/4 per T: 3.75)
+    TTTT loses 4.9989  (5/4 per T: 5.0)
