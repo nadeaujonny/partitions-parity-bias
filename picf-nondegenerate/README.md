@@ -4,6 +4,8 @@ Note (3 pages): [`picf.pdf`](picf.pdf), source `picf.tex`. The proof below is th
 
 Source: *Pre-period independence of periodic integer continued fraction expansions of √m*, arXiv:2612.09467 (December 2026).
 
+Independent work: the paper's author told us on Dec 10–11, 2026 that another reader had independently found a different proof at about the same time.
+
 **Notation from the paper.**
 - A PICF expansion √m = [b₁, …, b_N, overline(a₁, …, a_ℓ)] has integer partial quotients, zeros allowed. It is of *(N, ℓ)-type*.
 - It is *non-degenerate* if b₂⋯b_N a₁⋯a_ℓ ≠ 0.
