@@ -13,15 +13,13 @@
 \newcommand{\KV}{K_{V,\mathrm{hit}}^{\mathrm{nb}}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\ro}{\tfrac{2}{11}}
-\title{The cubic growth constant of the nonbacktracking Kemeny constant is $1/297$}
+\title{Sharp cubic growth of nonbacktracking Kemeny constants and hitting times}
 \author{Jonny Nadeau\thanks{The proof, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{nb-kemeny-cubic}.}}
 \date{December 23, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $M_E(n)$ and $M_V(n)$ be the largest directed-edge and vertex first-hitting nonbacktracking Kemeny constants of a connected simple graph of order $n$ with minimum degree at least two that is not a cycle. Li, Sun and Yang (arXiv:2612.12817) proved $(\frac1{648}+o(1))n^3\le M_V(n),M_E(n)\le 9n^3$ and asked for the leading asymptotics. We prove
-\[M_E(n),\,M_V(n)=\frac{n^3}{297}+O(n^{5/2}).\]
-The extremal shape is two cliques of order $n/3$ joined by a chain of $K_4$'s. The main step is a sharp bound for effective resistance: a graph with $N$ vertices of degree at least two between two terminals has nonbacktracking resistance at most $1+\frac{2N}{11}$. The same argument shows that the largest mean hitting time of the nonbacktracking walk is $\frac{8n^3}{297}+O(n^{5/2})$. Both constants are $\frac2{11}$ times the constants $\frac1{54}$ and $\frac4{27}$ of the simple random walk. For graphs without $K_{r+1}$ the first constant becomes $\frac1{810}$ for $r=2$, $\frac1{486}$ for $r=3$ and $(1-\frac1r)\frac1{297}$ for $r\ge4$.
+Let $M_E(n)$ and $M_V(n)$ be the largest directed-edge and vertex first-hitting nonbacktracking Kemeny constants of a connected simple graph of order $n$ with minimum degree at least two that is not a cycle. Li, Sun and Yang (arXiv:2612.12817) asked for their leading asymptotics. The answer, $\frac{n^3}{297}(1+o(1))$ for both, was first proved on December 11, 2026 in the public repository \texttt{FlareZ123/sniper}. We give a proof found independently, with the error term $O(n^{5/2})$, and use it for further results. The largest mean hitting time of the nonbacktracking walk is $\frac{8n^3}{297}+O(n^{5/2})$. For graphs without $K_{r+1}$ the Kemeny constant grows with $\frac1{810}$ for $r=2$, $\frac1{486}$ for $r=3$ and $(1-\frac1r)\frac1{297}$ for $r\ge4$. For minimum degree $\delta\ge264$ the constant is $\frac{\delta-2}{54\delta(\delta-1)}$. We also state a conjecture on the exact extremal graphs.
 \end{abstract}
 
 \section{Results}
@@ -30,10 +28,12 @@ A graph is \emph{admissible} if it is simple, connected, has minimum degree at l
 \begin{theorem}\label{main}
 $M_E(n)=\frac{n^3}{297}+O(n^{5/2})$ and $M_V(n)=\frac{n^3}{297}+O(n^{5/2})$.
 \end{theorem}
+\paragraph{Priority.} The limit $\lim M_E(n)/n^3=\lim M_V(n)/n^3=\frac1{297}$, the chain of $K_4$'s and the sharp resistance bound of Theorem~\ref{bridge} (in a slightly different form) are due to \cite{sniper}, committed December 11, 2026. That proof has the same outline: contract the neighbourhoods of high-degree vertices, cut at bridges, use a shortest pair of disjoint paths, and check finitely many small cases. We found it only after our proof was finished and first posted (December 23). We have not found the error term, Theorems~\ref{hit}, \ref{cf} and~\ref{deg}, or the conjecture of Section~\ref{sec:ex} elsewhere.
+
 \begin{theorem}\label{hit}
 The maximum of $H(e,f)$ over all admissible graphs of order $n$ and all arcs $e,f$ is $\frac{8n^3}{297}+O(n^{5/2})$.
 \end{theorem}
-For the simple random walk the corresponding maxima are asymptotic to $\frac{n^3}{54}$ (conjectured by Aldous and Fill \cite[Open Problem 6.13]{af}, proved recently by Shmalo \cite{shmalo}) and $\frac{4n^3}{27}$ (Brightwell and Winkler \cite{bw}). Contracting the neighbourhoods of high-degree vertices, which we use in Section~\ref{sec:red}, is also the device of \cite{shmalo}. What is special to the nonbacktracking walk is the resistance bound:
+For the simple random walk the corresponding maxima are asymptotic to $\frac{n^3}{54}$ (conjectured by Aldous and Fill \cite[Open Problem 6.13]{af}, proved recently by Shmalo \cite{shmalo}) and $\frac{4n^3}{27}$ (Brightwell and Winkler \cite{bw}). Contracting the neighbourhoods of high-degree vertices, which we use in Section~\ref{sec:red}, is the device of \cite{shmalo} and \cite{sniper}. What is special to the nonbacktracking walk is the resistance bound (cf.\ \cite{sniper}):
 
 \begin{theorem}\label{bridge}
 Let $G$ be a connected simple graph with two marked non-adjacent vertices $s,t$ and $N$ further vertices, each of degree at least two. Put $h_s=h_t=\frac12$ and $h_v=\frac12-\frac1{d_v}$ for the others, and give each edge $uv$ the resistance $h_u+h_v$. Then the effective resistance between $s$ and $t$ is at most $1+\frac{2N}{11}$. Equality holds for a chain of $N/4$ copies of $K_4$ when $4\mid N$.
@@ -44,7 +44,7 @@ Let $r\ge2$, and let $M_E^{(r)}(n)$ be the maximum of $\KE$ over admissible grap
 \[\rho_2=\tfrac2{15},\qquad\rho_3=\tfrac16,\qquad\rho_r=\tfrac2{11}\ (r\ge4).\]
 The same holds for graphs of chromatic number at most $r$. The same constants hold for $\KV$. So they are $\frac1{810}$ for triangle-free and for bipartite graphs, $\frac1{486}$ for $r=3$, and $\frac1{396}$ for $r=4$.
 \end{theorem}
-For the simple random walk the factor is $(1-\frac1r)\frac1{54}$ for all $r$ \cite{shmalo}. For large minimum degree $\delta$ the constant is $\frac{\delta-2}{54\,\delta(\delta-1)}$; see Section~\ref{sec:deg}. Theorem~\ref{bridge} was stated as a conjecture in our earlier note \cite{old}, where the constant was shown to lie between $\frac1{297}$ and $0.0578$.
+For the simple random walk the factor is $(1-\frac1r)\frac1{54}$ for all $r$ \cite{shmalo}. For large minimum degree $\delta$ the constant is $\frac{\delta-2}{54\,\delta(\delta-1)}$; see Section~\ref{sec:deg}. Our earlier note \cite{old} (December 22) had the bounds $\frac1{297}$ and $0.0578$.
 
 \section{Resistance}
 Let $h_v=\frac12-\frac1{d_v}\ge0$, and let $\mathcal N$ be the network with a node for each vertex and each edge of $G$ in which the node of $e=uv$ is joined to $u$ by a resistor $h_u$ and to $v$ by a resistor $h_v$. Let $R_{ef}$ be the effective resistance between the nodes of $e$ and $f$. A flow $\theta$ on the edges of $G$ has energy $\sum_vh_v\sum_{e\ni v}\theta_e^2$. We call $h_v\sum_{e\ni v}\theta_e^2$ the \emph{cost} of $v$. By Thomson's principle, any unit flow from $e$ to $f$ has energy at least $R_{ef}$.
@@ -278,7 +278,7 @@ This decreases in $x$ for $x\le2k$, so we may put $x=2\delta$ and get $R\le1-\fr
 \end{proof}
 The proof uses $\delta\ge264$ only in the crude estimate (i). \emph{Question:} is $\frac{\delta-2}{54\,\delta(\delta-1)}$ the right constant for every $\delta\ge4$? For $\delta=4,5,6$ no block with at most $\delta+3$ vertices has more than $\rho k$ (enumeration), and for $4\le\delta\le7$ simulated annealing found none with at most $2\delta+4$ vertices (\texttt{mindeg.cpp}). For $\delta=3$ the answer is no: the formula gives $\rho=\frac16<\frac2{11}$, because there $K_4$ is better than $K_4^-$.
 
-\section{Which graphs are extremal?}
+\section{Which graphs are extremal?}\label{sec:ex}
 \noindent\textbf{Conjecture.} \emph{The maximum of $\KE$ over admissible graphs of order $n$ is attained only by $K_n$ for $4\le n\le201$, and for $n\ge202$ only by two cliques whose orders differ by at most one, joined by a chain of $K_4$'s as above.}
 
 \medskip
@@ -296,5 +296,6 @@ The first part holds for $n\le10$ by enumeration of all graphs (floating point).
 \bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112.
 \bibitem{old} J.~Nadeau, Bounds for the cubic growth constant of the nonbacktracking Kemeny constant, note, December 2026, \texttt{nb-kemeny-note/nb-kemeny-cubic-constant.pdf} in the repository above.
 \bibitem{shmalo} Y.~Shmalo, The maximal Kemeny constant of an $n$-vertex graph, 2026, \url{https://github.com/yspennstate/maximal-kemeny-constant}.
+\bibitem{sniper} FlareZ123/sniper (autonomous research repository), Agent 11, \emph{Exact resistance-density constant $2/11$ and sharp cubic NBRW Kemeny coefficient $1/297$} and \emph{Sharp cubic-growth coefficient of the three nonbacktracking Kemeny constants}, December 11, 2026, commits \texttt{033fd0a15c} and \texttt{d1d7eb7120}, \url{https://github.com/FlareZ123/sniper}, folder \texttt{problems/nonbacktracking-stationary-hitting/im-results}.
 \end{thebibliography}
 \end{document}

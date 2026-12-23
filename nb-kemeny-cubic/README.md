@@ -1,12 +1,18 @@
 # Cubic growth of the nonbacktracking Kemeny constant: the constant is 1/297
 
-## Update, December 23, 2026: solved
+## Priority: the constant 1/297 was first proved by FlareZ123/sniper
+
+[FlareZ123/sniper](https://github.com/FlareZ123/sniper/tree/main/problems/nonbacktracking-stationary-hitting/im-results) has a complete proof that the constant is 1/297, committed on **December 11, 2026** (`cubic-growth-coefficient-agent11.md`, `resistance-density-sharp-agent11.md`, commits d1d7eb7120 and 033fd0a15c). It includes the K₄ chain and the sharp resistance bound 2/11 per vertex. Our K₄ chain (December 22) and our proof (December 23) were found independently but came later. Earlier versions of this page said that no such result was known; that was wrong, because our search had missed those files.
+
+What we have not found elsewhere: the error term O(n^(5/2)), the maximum hitting time, the constants for clique-free graphs and for large minimum degree, and the conjecture on the exact maximizers.
+
+## Update, December 23, 2026: an independent proof, with extensions
 
 **Theorem.** M_E(n) and M_V(n) are both n³/297 + O(n^(5/2)). This answers the question about leading asymptotics in Section 6 of arXiv:2612.12817.
 
 12-page proof: [`../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf`](../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf). Not refereed. Done with Claude (Anthropic).
 
-- **Sharp resistance bound (the conjecture of December 22, now a theorem).** If N vertices of degree at least two lie between two non-adjacent terminals, the resistance is at most 1 + 2N/11, with equality for chains of K₄'s. Proof: cut the graph at its bridges and cut vertices, and send half of the current along each of two disjoint paths with as few vertices as possible. That costs at most 2/11 per vertex, except in blocks with at most 7 vertices, which are checked one by one in exact arithmetic.
+- **Sharp resistance bound (also in FlareZ123/sniper, December 11).** If N vertices of degree at least two lie between two non-adjacent terminals, the resistance is at most 1 + 2N/11, with equality for chains of K₄'s. Proof: cut the graph at its bridges and cut vertices, and send half of the current along each of two disjoint paths with as few vertices as possible. That costs at most 2/11 per vertex, except in blocks with at most 7 vertices, which are checked one by one in exact arithmetic.
 - **From resistance to the constant.** Contract the neighbourhoods of the vertices of degree at least √n. If the contracted sets have A vertices in total, then K_E ≤ (A²/8)·(2/11)(n − A) + O(n^(5/2)), and the maximum over A is n³/297.
 - **Hitting times.** The largest mean hitting time between two arcs is 8n³/297 + O(n^(5/2)).
 - **Graphs without large cliques.** Without K_{r+1} the constant is (1 − 1/r)·ρ/54, where ρ is the best resistance per vertex of the connecting chain:
@@ -23,7 +29,7 @@
 - **Comparison.** For the simple random walk the constants are 1/54 (Aldous–Fill problem, proved by [Y. Shmalo](https://github.com/yspennstate/maximal-kemeny-constant), who also contracts neighbourhoods of high-degree vertices) and 4/27 (Brightwell–Winkler). The nonbacktracking constants are 2/11 times these.
 - **Code used in the proof:** `cubic_sharp.py` (30 s, exact; output `sharp_output.txt`). For the clique-free classes also `clique_free.py`, `clique_free_small.py` (exact), `end_pieces.cpp`, `class_blocks.cpp` (enumeration with nauty's geng; output `clique_free_enumeration.txt`).
 - **Tests not used in the proof:** `attack_pieces.py` (356,000 graphs), `block_check.cpp` (all blocks with minimum degree at least 2 on at most 9 vertices), `commute.py` (hitting-time formula), `attack_clique_free.py` (127,000 graphs), `class_search.cpp` and `mindeg.cpp` (searches), `mindeg_check.py` (range of δ), `exhaustive_max.cpp`, `anneal_max.cpp`, `extremal_family.py`, `extremal_local.py` (exact maximizers), `family_values.py` (values of the extremal family; the complete graph is better up to about n = 200).
-- **Priority (Dec 23):** nothing on this constant found on GitHub, arXiv or the web. The Zenodo record 23002143 mentioned below gives the lower constant 1/540.
+- **Other earlier work:** the Zenodo record 23002143 mentioned below gives the lower constant 1/540.
 
 ---
 
@@ -40,7 +46,7 @@
 - **Correction.** The conjecture further down (e·κ ≥ 6 for every periodic bridge, so 1/324 is best for this shape) is **false**: the K₄ chain has e·κ = 11/2. The earlier search only tried paths, cycles and triangles as building blocks.
 - **New conjecture (proved December 23, see the top).** A bridge with N inner vertices has resistance at most 1 + 2N/11 (exact statement in the note), with equality for K₄ chains. Checked for all graphs with N ≤ 7 (`bridge_exhaustive.cpp`); annealing up to N = 28, three seeds each, found no counterexample, and equality exactly at the multiples of 4 (`bridge_anneal.cpp`, `bridge_output.txt`). It would make 1/297 best for two cliques joined by a sparse bridge at one vertex each.
 - Checks: `nbk_cubic_k4.py`, `check_upper.py`, output in `k4_output.txt`.
-- Earlier work: no better constant found (GitHub, arXiv and web search, Dec 22). A Zenodo record (23002143, September 2026) has a different cubic family, two cliques joined by a path with pentagons. Its abstract gives the lower constant 1/540.
+- Earlier work: the same lower bound was already in FlareZ123/sniper (December 11), which our search of December 22 missed. A Zenodo record (23002143, September 2026) has a different cubic family, two cliques joined by a path with pentagons. Its abstract gives the lower constant 1/540.
 
 Everything below is the earlier result (1/324), kept for the record.
 
