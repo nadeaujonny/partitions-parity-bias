@@ -6,3 +6,8 @@ N=8 2.454545  N=9 2.560606  N=10 2.727275  N=11 2.954549  N=12 3.181818  N=13 3.
 N=15 3.681821  N=16 3.909091  N=18 4.181826  N=20 4.636364  N=24 5.181826
 never above 1 + 2N/11; equal at N = 4, 8, 12, 16, 20 (chain of K4's). N = 18 and 24 are likely not converged
 (24 should reach 5.363636). The last digit is affected by a 1e-9 regularization per edge.
+
+Longer annealing (Dec 23, home Linux box, 8 h, 2 workers): N = 8..28, 3 seeds each, 12 runs of N*2,000,000 steps per seed. No value above 1 + 2N/11.
+All three seeds agree at every N (to 2e-5). Best value minus (1 + 2N/11), depending only on N mod 4:
+N = 0 (mod 4): 0        N = 1 (mod 4): -0.075758 (= -5/66)        N = 2 (mod 4): -0.0909 (= -1/11)        N = 3 (mod 4): -0.0454 (= -1/22)
+This replaces the unconverged N = 18 and N = 24 values above (now 4.181830 and 5.363636).
