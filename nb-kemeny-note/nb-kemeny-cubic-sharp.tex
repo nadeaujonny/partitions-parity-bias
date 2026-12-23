@@ -42,7 +42,7 @@ The chains of $K_4$'s have minimum degree three, so nothing changes in Theorems~
 \begin{theorem}\label{cf}
 Let $r\ge2$, and let $M_E^{(r)}(n)$ be the maximum of $\KE$ over admissible graphs of order $n$ without $K_{r+1}$. Then $M_E^{(r)}(n)=\bigl(1-\frac1r\bigr)\frac{\rho_r}{54}\,n^3+O(n^{5/2})$ with
 \[\rho_2=\tfrac2{15},\qquad\rho_3=\tfrac16,\qquad\rho_r=\tfrac2{11}\ (r\ge4).\]
-The same holds for graphs of chromatic number at most $r$. So the constants are $\frac1{810}$ for triangle-free and for bipartite graphs, $\frac1{486}$ for $r=3$, and $\frac1{396}$ for $r=4$.
+The same holds for graphs of chromatic number at most $r$. The same constants hold for $\KV$. So they are $\frac1{810}$ for triangle-free and for bipartite graphs, $\frac1{486}$ for $r=3$, and $\frac1{396}$ for $r=4$.
 \end{theorem}
 For the simple random walk the factor is $(1-\frac1r)\frac1{54}$ for all $r$ \cite{shmalo}. For large minimum degree $\delta$ the constant is $\frac{\delta-2}{54\,\delta(\delta-1)}$; see Section~\ref{sec:deg}. Theorem~\ref{bridge} was stated as a conjecture in our earlier note \cite{old}, where the constant was shown to lie between $\frac1{297}$ and $0.0578$.
 
@@ -58,11 +58,19 @@ Let $m$ be the number of edges. There are numbers $0\le q_e\le3$ such that
 where $\overline H(e,f)$ is the mean of $H$ over the two orientations of $e$ and the two of $f$. The two orientations $e,\bar e$ of an edge satisfy $H(e,\bar e)+H(\bar e,e)=2m(1+q_e)\le8m$.
 \end{lemma}
 \begin{proof}
-The first formula is Lemma 3 of \cite{general}, where it is written for the kernel of $G$; a vertex of degree two has $h_v=0$, so all edges of a suppressed path are one electrical node. Its proof contains the following. Let $P$ be the transition matrix, $J$ the matrix with all entries $\frac1{2m}$, and $Z=(I-P+J)^{-1}$. Let $1_e$ be the indicator of the two orientations of $e$ and $a_e$ the vector that is $1$ on one and $-1$ on the other. Then
-\[(1_e-1_f)^TZ(1_e-1_f)=4R_{ef}+2,\qquad a_e^TZa_e=1+q_e.\]
-Now use $H(x,y)=2m(Z_{yy}-Z_{xy})$. The third statement is $H(e,\bar e)+H(\bar e,e)=2m\,a_e^TZa_e$. For the second, put $S_e=1_e^TZ1_e$. Then $Z_{ee}+Z_{\bar e\bar e}=\frac12(S_e+1+q_e)$, so
+(The first formula is also in \cite{general}.) Let $P$ be the transition matrix, $J$ the matrix with all entries $\frac1{2m}$, and $Z=(I-P+J)^{-1}$. Let $1_e$ be the indicator of the two orientations of $e$ and $a_e$ the vector that is $1$ on one and $-1$ on the other. For a bridge put $q_e=0$, and otherwise $q_e=1/(h_u+h_v+R'_e)$, where $e=uv$ and $R'_e$ is the resistance between $u$ and $v$ in $\mathcal N$ without the node $e$. We claim
+\begin{equation}\label{Z}
+(1_e-1_f)^TZ(1_e-1_f)=4R_{ef}+2\ \ (e\ne f),\qquad a_e^TZa_e=1+q_e .
+\end{equation}
+Let $\sigma$ be a vector on the arcs with zero sum and $f=Z\sigma$, so $f-Pf=\sigma$. Fix a vertex $v$ of degree $d$ with incoming arcs $x_1,\dots,x_d$ and reversed arcs $\bar x_i$, and let $S=\sum_if(\bar x_i)$. Then $(d-1)(f(x_i)-\sigma(x_i))+f(\bar x_i)=S$. With $j_i=f(x_i)-\sigma(x_i)-f(\bar x_i)$ we get $\sum_ij_i=0$ and
+\[\frac{f(x_i)+f(\bar x_i)}2-\frac{\sigma(x_i)}2=\frac Sd-j_i\Bigl(\frac12-\frac1d\Bigr).\]
+So $S/d$ is a potential at $v$, the left side is a potential at the node of the edge of $x_i$, and $-j_i$ is the current from this node to $v$ through the resistor $h_v$. If $\sigma=1_e-1_f$, the potential $\psi$ of an edge node is the same seen from both ends, and the currents leaving the nodes of $e$ and $f$ add up to $2$ and $-2$. So $\sigma^Tf=2(\psi_e-\psi_f)+2=4R_{ef}+2$. If $\sigma=a_e$, no current enters or leaves the network, but the potentials of $e$ seen from its two ends differ by $1$. So a current $q_e$ circulates through $e$, and $a_e^Tf=1+q_e$.
+
+We have $q_e\le3$: a current that circulates through $e$ passes, on the suppressed path that contains $e$, the resistors $h_w,h_{w'}$ of the two vertices of degree at least three where this path ends (possibly the same vertex twice), and each is at least $\frac16$.
+
+Now use $H(x,y)=2m(Z_{yy}-Z_{xy})$. The third statement of the lemma is $H(e,\bar e)+H(\bar e,e)=2m\,a_e^TZa_e$. Put $S_e=1_e^TZ1_e$. Then $Z_{ee}+Z_{\bar e\bar e}=\frac12(S_e+1+q_e)$, so
 \[\frac{\overline H(e,f)+\overline H(f,e)}{2m}=\tfrac14(S_e+1+q_e)+\tfrac14(S_f+1+q_f)-\tfrac14(S_e+S_f-4R_{ef}-2),\]
-which is the claim.
+which is the second. For the first, average $H(x,y)$ over all $x,y$: as $Z$ has row and column sums $1$, $\KE=\operatorname{tr}Z-1=\frac12\sum_e(S_e+1+q_e)-1$. Adding the first identity in \eqref{Z} over all ordered pairs gives $4\sum_{e,f}R_{ef}+2m(m-1)=2m\sum_eS_e-4m$. Eliminate $\sum S_e$.
 \end{proof}
 Consequently
 \begin{equation}\label{K}
@@ -155,7 +163,7 @@ It remains to look at the pure pieces in runs that are not pure. If such a piece
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{bridge}]
-Take $\mathcal G=G$ with $s,t$ as the only special vertices, but now they have costs with $h_s=h_t=\frac12$. All edges are simple. As $s$ and $t$ are not adjacent, the piece at $s$ is a link, and then $s$ costs $\frac12$, or it is not, and then $s$ sends $\frac12$ along two edges and costs $\frac14$. We allow $\frac12$ for $s$, so in the second case the end $s$ contributes $\alpha=-\frac14<0<\mathrm c(x)$ to \eqref{exc}. The bounds for $\Delta$ hold as before, since no other property of the special vertices was used: here an edge at $s$ counts like any other edge. So a piece at $s$ or $t$ has smaller excess than a piece with a separator in place of $s$ or $t$, hence negative excess. The other runs are pure. Together the cost is at most $\frac12+\frac12+\frac{2N}{11}$. For the chain of $K_4$'s, each block has resistance $\frac8{11}$ from its incoming to its outgoing edge (\cite[Lemma 1]{old}, or the case $k=4$ above), and $s$, $t$ contribute $\frac12$ each.
+Take $\mathcal G=G$ with $s,t$ as the only special vertices, but now they have costs with $h_s=h_t=\frac12$. All edges are simple. As $s$ and $t$ are not adjacent, the piece at $s$ is a link, and then $s$ costs $\frac12$, or it is not, and then $s$ sends $\frac12$ along two edges and costs $\frac14$. We allow $\frac12$ for $s$, so in the second case the end $s$ contributes $\alpha=-\frac14<0<\mathrm c(x)$ to \eqref{exc}. The bounds for $\Delta$ hold as before, since no other property of the special vertices was used: here an edge at $s$ counts like any other edge. So a piece at $s$ or $t$ has smaller excess than a piece with a separator in place of $s$ or $t$, hence negative excess. The other runs are pure. Together the cost is at most $\frac12+\frac12+\frac{2N}{11}$. For the chain of $K_4$'s, each block has resistance $\frac8{11}$ (Section~\ref{sec:low}), and $s$, $t$ contribute $\frac12$ each.
 \end{proof}
 
 \section{Upper bounds}\label{sec:red}
@@ -198,8 +206,14 @@ For the hitting time, $2m\le\sum|W_i|^2+2m'\le A^2+\eps n^2$, so by \eqref{K} an
 \[H(e,f)\le2mR_{ef}+O(m)\le\frac2{11}A^2N_0+O(n^{5/2})\le\frac2{11}\cdot\frac{4n^3}{27}+O(n^{5/2}).\qedhere\]
 \end{proof}
 
-\section{Lower bounds}
-\emph{Kemeny constant.} Let $G$ consist of two cliques of order $\lfloor n/3\rfloor$, or up to three more in one of them, joined by a chain of $L\sim\frac n{12}$ copies of $K_4$, consecutive ones linked by single edges that end at two different vertices of each $K_4$. Theorem 2 of \cite{old} gives $\KV(G)\ge\frac{n^3}{297}-O(n^2)$, by the argument of \cite[Section 3]{lsy}; and $\KE\ge\KV-1$.
+\section{Lower bounds}\label{sec:low}
+\emph{The block.} Let $K_4$ have one incoming link at a vertex $\alpha$ and one outgoing link at another vertex $\beta$. Then $h_\alpha=h_\beta=\frac14$ and the other two vertices have $h=\frac16$. Between $\alpha$ and $\beta$ there are three parallel paths of resistance $\frac12$, $\frac56$, $\frac56$, so the block has resistance $\frac14+\frac14+\frac5{22}=\frac8{11}$.
+
+\emph{Kemeny constant.} Let $G$ consist of two cliques $A,A'$ whose orders differ by at most $3$, joined by a chain of $L\sim\frac n{12}$ copies of $K_4$, consecutive ones linked by single edges that end at two different vertices of each $K_4$, with $|A|,|A'|=\frac n3+O(1)$. Let $g$ and $g'$ be the last arcs of the chain into $A'$ and into $A$, and let $e$ be an arc in $A$ and $e'$ one in $A'$. The first arc $f$ of the chain at $A$ satisfies $H(f,e)=O(n^2)$ by \eqref{K}, as $R_{ef}=O(1)$. So $H(e,g)\ge H(f,g)-O(n^2)$, and similarly $H(e',g')\ge H(f',g')-O(n^2)$. By Lemma~\ref{form}, with changes of orientation costing $O(n^2)$,
+\[H(e,g)+H(e',g')\ge2m\cdot\tfrac{8L}{11}-O(n^2).\]
+$\KV$ is the mean time to hit a random target vertex from a random initial vertex, both chosen with probability proportional to the degree, with a uniform first step \cite{lsy}. With probability $\frac14-O(\frac1n)$ the start is in $A$ and the target in $A'$, and then the walk must use $g$; similarly with $g'$. Since $m=\frac{n^2}9+O(n)$,
+\[\KV\ge\Bigl(\frac14-O\bigl(\tfrac1n\bigr)\Bigr)\Bigl(\frac{2n^2}9\cdot\frac{8}{11}\cdot\frac n{12}-O(n^2)\Bigr)=\frac{n^3}{297}-O(n^2),\]
+and $\KE\ge\KV-1$ \cite{lsy}.
 
 \emph{Hitting time.} Let $G$ consist of a clique $K$ of order $s=\frac{2n}3+O(1)$, joined at one vertex $x$ to a chain of $L=\frac n{12}+O(1)$ copies of $K_4$ of the same kind that ends in another $K_4$, at a vertex of it. Let $e$ be an arc in $K$ and $f$ an arc in the last $K_4$. Every block of the chain has resistance $\frac8{11}$ and all current passes it, so $R_{ef}\ge\frac{8L}{11}$ and Lemma~\ref{form} gives
 \[H(e,f)+H(f,e)\ge2m\cdot\tfrac{8L}{11}-O(m)=\frac{4n^2}9\cdot\frac{2n}{33}-O(n^2)=\frac{8n^3}{297}-O(n^2).\]
@@ -208,7 +222,7 @@ Moreover $H(f,e)=O(n^2)$. Let $g$ be the arc from the chain into $x$. Until the 
 \section{Graphs without large cliques}\label{sec:cf}
 Here we prove Theorem~\ref{cf}. In Section~\ref{sec:red} the only change is Tur\'an's theorem: $W_i$ spans no $K_{r+1}$, so $M_i\le\frac12(1-\frac1r)|W_i|^2$, and both sides of Lemma~\ref{opt} are multiplied by $1-\frac1r$. The rest of that section applies with $\frac2{11}$ replaced by any $\rho$ for which Proposition~\ref{prop} holds in the given class. For $r\ge4$ we use $\rho=\frac2{11}$. It remains to prove Proposition~\ref{prop} with $\rho=\frac16$ for graphs without $K_4$ and with $\rho=\frac2{15}$ for triangle-free graphs. (Contracting the $W_i$ may create cliques with special vertices. We use the absence of cliques only for ordinary vertices.)
 
-For the lower bounds, join two Tur\'an graphs $T_r(\frac n3)$ by a chain of blocks with single edges between consecutive blocks: $K_4$'s for $r\ge4$; $K_4$ minus an edge for $r=3$, entered and left at its two vertices of degree three; $K_{2,3}$ for $r=2$, entered and left at its two vertices of degree three. These blocks have resistance $\frac8{11}$, $\frac23$ and $\frac23$, that is, $\rho_r$ per vertex. The graphs have chromatic number $r$. With $m\sim(1-\frac1r)\frac{n^2}9$, half of the edges in each Tur\'an graph, Lemma~\ref{form} gives $\KE\ge\frac1m\sum_{e,f}R_{ef}-\frac12\ge\frac m2\cdot\rho_r\frac n3-O(n^2)$, as claimed.
+For the lower bounds, join two Tur\'an graphs $T_r(\frac n3)$ by a chain of blocks with single edges between consecutive blocks: $K_4$'s for $r\ge4$; $K_4$ minus an edge for $r=3$, entered and left at its two vertices of degree three; $K_{2,3}$ for $r=2$, entered and left at its two vertices of degree three. These blocks have resistance $\frac8{11}$, $\frac23$ and $\frac23$, that is, $\rho_r$ per vertex. The graphs have chromatic number $r$. With $m\sim(1-\frac1r)\frac{n^2}9$, half of the edges in each Tur\'an graph, Lemma~\ref{form} gives $\KE\ge\frac1m\sum_{e,f}R_{ef}-\frac12\ge\frac m2\cdot\rho_r\frac n3-O(n^2)$, as claimed. The argument of Section~\ref{sec:low} gives the same for $\KV$.
 
 \paragraph{Splitting at crossings.} If $p_jq_k$ and $p_{j+1}q_{k-1}$ are both edges, we call them a \emph{crossing} and replace the flows $\frac12$ on $p_jp_{j+1}$ and $q_{k-1}q_k$ by flows $\frac14$ on the four edges between $\{p_j,q_{k-1}\}$ and $\{p_{j+1},q_k\}$. By the proof of Lemma~\ref{struct}(4) different crossings use different edges of $P$ and of $Q$, so this can be done for all of them. An inner path vertex $v$ that takes part in $g_v\in\{0,1,2\}$ crossings now costs $(\frac12-\frac{g_v}8)h(d_v)$, and $d_v\ge2+g_v$. Let $\nu$ be the number of antidiagonals that contain a pair and $\chi$ the number of crossings. Then $E=\nu+\chi$ and $\sum g_v=4\chi$. For $d_0>0$ put $B=\frac1{2d_0^2}$, $A=\frac14-\frac1{d_0}$, so that $\frac12h(d)\le A+Bd$, and let $\Gamma\geq0$ be such that $(\frac12-\frac g8)h(d)\le A+Bd-\Gamma g$ for $g=1,2$ and $d\ge2+g$. If $D$ is the number of edges from outsiders to inner path vertices, the inner path vertices cost at most
 \begin{equation}\label{split}
@@ -264,9 +278,15 @@ This decreases in $x$ for $x\le2k$, so we may put $x=2\delta$ and get $R\le1-\fr
 \end{proof}
 The proof uses $\delta\ge264$ only in the crude estimate (i). \emph{Question:} is $\frac{\delta-2}{54\,\delta(\delta-1)}$ the right constant for every $\delta\ge4$? For $\delta=4,5,6$ no block with at most $\delta+3$ vertices has more than $\rho k$ (enumeration), and for $4\le\delta\le7$ simulated annealing found none with at most $2\delta+4$ vertices (\texttt{mindeg.cpp}). For $\delta=3$ the answer is no: the formula gives $\rho=\frac16<\frac2{11}$, because there $K_4$ is better than $K_4^-$.
 
+\section{Which graphs are extremal?}
+\noindent\textbf{Conjecture.} \emph{The maximum of $\KE$ over admissible graphs of order $n$ is attained only by $K_n$ for $4\le n\le201$, and for $n\ge202$ only by two cliques whose orders differ by at most one, joined by a chain of $K_4$'s as above.}
+
+\medskip
+The first part holds for $n\le10$ by enumeration of all graphs (floating point). Annealing over all graphs of order $11,12,14,16,18,20,24$ and $28$ also ended at $K_n$ in every run. At $n=201$ the best graph of the second kind has cliques of order $74$ and $75$ and $13$ blocks, and is behind $K_{201}$ by only $0.34$ ($40196.69$ against $40197.02$). At $n=202$ it is ahead by $137.7$, with $75$, $75$ and $13$. There, all changes of one edge that we tried (325, near the ends and in the middle of the chain) lower the value by more than $7$. For $225\le n\le420$ (samples), replacing one or two blocks by $K_5$, $K_5^-$ or $K_4^-$ never helped.
+
 \section*{Checks}
 \texttt{cubic\_sharp.py} contains the exact computations used in Lemma~\ref{pure}. The rest are tests that the proof does not use.
-\texttt{attack\_pieces.py} builds the pieces and minimal path pairs of about 356,000 graphs, obtained by random search for a large excess, and tests Lemma~\ref{struct} and the bounds of Lemma~\ref{pure} on them. \texttt{commute.py} compares Lemma~\ref{form} with direct matrix computation. \texttt{block\_check.cpp} computes the resistance of all blocks with minimum degree at least two on at most nine vertices, 7.3 million pairs of ends: no violation of $\frac{2k}{11}$, and equality only for $K_4$ and two linked $K_4$'s. The value of $297\,\KE/n^3$ for the extremal family at $n=600$, $1200$, $2400$ is $1.142$, $1.071$, $1.035$. \texttt{attack\_clique\_free.py} tests the structure and the flows of Section~\ref{sec:cf} on 127,000 graphs. For small $n$ other graphs are better; the complete graph beats this family up to about $n=200$.
+\texttt{attack\_pieces.py} builds the pieces and minimal path pairs of about 356,000 graphs, obtained by random search for a large excess, and tests Lemma~\ref{struct} and the bounds of Lemma~\ref{pure} on them. \texttt{extremal\_family.py}, \texttt{extremal\_local.py}, \texttt{exhaustive\_max.cpp} and \texttt{anneal\_max.cpp} contain the searches of the last section. \texttt{commute.py} compares Lemma~\ref{form} with direct matrix computation. \texttt{block\_check.cpp} computes the resistance of all blocks with minimum degree at least two on at most nine vertices, 7.3 million pairs of ends: no violation of $\frac{2k}{11}$, and equality only for $K_4$ and two linked $K_4$'s. The value of $297\,\KE/n^3$ for the extremal family at $n=600$, $1200$, $2400$ is $1.142$, $1.071$, $1.035$. \texttt{attack\_clique\_free.py} tests the structure and the flows of Section~\ref{sec:cf} on 127,000 graphs.
 
 \begin{thebibliography}{9}
 \bibitem{af} D.~Aldous and J.~A.~Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph, 2002 (recompiled 2014).

@@ -4,7 +4,7 @@
 
 **Theorem.** M_E(n) and M_V(n) are both n³/297 + O(n^(5/2)). This answers the question about leading asymptotics in Section 6 of arXiv:2612.12817.
 
-11-page proof: [`../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf`](../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf). Not refereed. Done with Claude (Anthropic).
+12-page proof: [`../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf`](../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf). Not refereed. Done with Claude (Anthropic).
 
 - **Sharp resistance bound (the conjecture of December 22, now a theorem).** If N vertices of degree at least two lie between two non-adjacent terminals, the resistance is at most 1 + 2N/11, with equality for chains of K₄'s. Proof: cut the graph at its bridges and cut vertices, and send half of the current along each of two disjoint paths with as few vertices as possible. That costs at most 2/11 per vertex, except in blocks with at most 7 vertices, which are checked one by one in exact arithmetic.
 - **From resistance to the constant.** Contract the neighbourhoods of the vertices of degree at least √n. If the contracted sets have A vertices in total, then K_E ≤ (A²/8)·(2/11)(n − A) + O(n^(5/2)), and the maximum over A is n³/297.
@@ -19,9 +19,10 @@
 
   This part uses floating-point enumeration of small blocks (up to 13 vertices for triangle-free graphs), with gaps far above rounding error.
 - **Minimum degree at least δ.** The constant is unchanged for δ = 3, and is (δ − 2)/(54δ(δ − 1)) for every δ ≥ 264 (chains of K_{δ+1} minus an edge). For 4 ≤ δ ≤ 263 this is a conjecture; searches for δ = 4..7 found nothing better.
+- **Exact maximizers (conjecture).** The complete graph for 4 ≤ n ≤ 201, and from n = 202 on two cliques of nearly equal order joined by a chain of K₄'s. Checked by enumeration for n ≤ 10 and by annealing up to n = 28; at n = 201 the two shapes differ by only 0.34 in about 40,197.
 - **Comparison.** For the simple random walk the constants are 1/54 (Aldous–Fill problem, proved by [Y. Shmalo](https://github.com/yspennstate/maximal-kemeny-constant), who also contracts neighbourhoods of high-degree vertices) and 4/27 (Brightwell–Winkler). The nonbacktracking constants are 2/11 times these.
 - **Code used in the proof:** `cubic_sharp.py` (30 s, exact; output `sharp_output.txt`). For the clique-free classes also `clique_free.py`, `clique_free_small.py` (exact), `end_pieces.cpp`, `class_blocks.cpp` (enumeration with nauty's geng; output `clique_free_enumeration.txt`).
-- **Tests not used in the proof:** `attack_pieces.py` (356,000 graphs), `block_check.cpp` (all blocks with minimum degree at least 2 on at most 9 vertices), `commute.py` (hitting-time formula), `attack_clique_free.py` (127,000 graphs), `class_search.cpp` and `mindeg.cpp` (searches), `mindeg_check.py` (range of δ), `family_values.py` (values of the extremal family; the complete graph is better up to about n = 200).
+- **Tests not used in the proof:** `attack_pieces.py` (356,000 graphs), `block_check.cpp` (all blocks with minimum degree at least 2 on at most 9 vertices), `commute.py` (hitting-time formula), `attack_clique_free.py` (127,000 graphs), `class_search.cpp` and `mindeg.cpp` (searches), `mindeg_check.py` (range of δ), `exhaustive_max.cpp`, `anneal_max.cpp`, `extremal_family.py`, `extremal_local.py` (exact maximizers), `family_values.py` (values of the extremal family; the complete graph is better up to about n = 200).
 - **Priority (Dec 23):** nothing on this constant found on GitHub, arXiv or the web. The Zenodo record 23002143 mentioned below gives the lower constant 1/540.
 
 ---
