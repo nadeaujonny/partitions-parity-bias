@@ -22,6 +22,8 @@ This combines the computation with the paper's Corollary (a)–(c). Previously t
 
 The open cases are those with g = gcd(m,k) ≥ 2, p^k ≤ 2^m and not (g = 2, m ≡ 2 mod 4). There are none at all when m is prime: then g ≥ 2 forces m | k, and so p^k ≥ 3^m > 2^m. Odd m has far fewer than even m.
 
+> **Update, December 23, 2026.** [FlareZ123/sniper](https://github.com/FlareZ123/sniper/tree/main/problems/bhattacharjee-multiplier-classification) has since posted proofs for several infinite families of this conjecture, for example all cases where gcd(m, k) is a power of p. According to its page the full conjecture is still open.
+
 ## Method and checks
 
 - `irr.py` lists the open cases for each m: k from 2 to ⌊m·log 2/log 3⌋, skipping gcd(m,k) = 1 and the (c) case, and for each k all primes p ≡ 3 (mod 4) with p^k ≤ 2^m.

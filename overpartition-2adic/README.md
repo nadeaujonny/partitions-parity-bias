@@ -9,6 +9,8 @@ The paper proves congruences mod 8 and 16, gives a mod-32 expansion, and leaves:
 - **Conjecture (con:q1):** c(2ⁿ) ≡ 2, 1, 0, 1 (mod 4) for n ≡ 2, 3, 0, 1 (mod 4), where c(n) = Σ_{k≥1} (−1)^k d(n − k²). Checked there for n ≤ 30. It implies M̄(2^{n+8}) ≡ M̄(2ⁿ) (mod 32).
 - **Question 1:** does M̄(2^{n+2^k}) ≡ M̄(2ⁿ) (mod 2^{2+k}) hold for k ≥ 3 and sufficiently large n? (True for k = 1, 2.)
 
+> **Update, December 23, 2026.** The conjecture con:q1 is now proved for every n ≥ 2 in [FlareZ123/sniper](https://github.com/FlareZ123/sniper/tree/main/problems/overpartition-missing-integer-dyadic) (`im-results/weighted-involution-agent11.md`, December 10, 2026). It follows there that M̄(2ⁿ) mod 32 has period 8 for every n ≥ 2, which is the case k = 3 of Question 1. So items 1 and 2 below are now only a numerical confirmation. The data for k = 4 (items 3 and 4) are not affected.
+
 ## Results (computer-assisted, n ≤ 41, i.e. up to M̄(2⁴¹))
 
 1. **Conjecture con:q1 holds for every 2 ≤ n ≤ 41.**
