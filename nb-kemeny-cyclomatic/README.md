@@ -1,12 +1,12 @@
-# Nonbacktracking Kemeny constant: the maximizers with cyclomatic number 3, 4 and 5
+# Nonbacktracking Kemeny constant: the maximizers with cyclomatic number 3 to 7
 
 **Paper:** Li, Sun and Yang, *Extremal problems for nonbacktracking Kemeny's constant*, arXiv:2612.12817 (Dec 2026). Section 6 asks:
 
 > Determine which connected simple graphs of prescribed order and minimum degree at least two maximize K_E^nb(G) for a fixed cyclomatic number greater than two.
 
-The paper settles cyclomatic number 2: two cycles of balanced lengths joined by one edge. This folder settles **cyclomatic number 3** (every n ≥ 10, plus n = 5–9), **cyclomatic number 4** (every n ≥ 7) and **cyclomatic number 5** (every n ≥ 5). For c = 4 and 5 the answer changes with n, and short cycles appear as spacers. For every c ≥ 4 it also proves a lower bound for the leading constant, (6c + 55)/12, and a scan of all kernels with c ≤ 8 (4.2 million for c = 8) finds nothing larger.
+The paper settles cyclomatic number 2: two cycles of balanced lengths joined by one edge. This folder settles **cyclomatic number 3** (every n ≥ 10, plus n = 5–9), **cyclomatic number 4** (every n ≥ 7) **cyclomatic number 5** (every n ≥ 5), **6** (every n ≥ 5) and **7** (every n ≥ 6). For c ≥ 4 the answer changes with n, and short cycles appear as spacers. For every c ≥ 4 it also proves a lower bound for the leading constant, (6c + 55)/12, and a scan of all kernels with c ≤ 8 (4.2 million for c = 8) finds nothing larger.
 
-**Write-up:** a 7-page note with all results and proofs is [`../nb-kemeny-note/nb-kemeny.pdf`](../nb-kemeny-note/nb-kemeny.pdf).
+**Write-up:** a 7-page note with the results and proofs up to c = 5 (it does not yet include c = 6, 7) is [`../nb-kemeny-note/nb-kemeny.pdf`](../nb-kemeny-note/nb-kemeny.pdf).
 
 ## Result
 
@@ -116,7 +116,51 @@ The same matrix comes out of the full kernel computation, exactly, for all 31 wo
 
 In each case the maximum is (6c + 55)/12 to 10 digits, and the kernels attaining it are exactly the spacer chains (words in L, T up to reversal). Most kernels are rejected by a certificate (threshold·J − A is a positive semidefinite matrix plus an entrywise nonnegative one, up to a small allowed error); the rest are enumerated face by face. The c = 8 scan was run on two machines with the same counts and the same top values. This is strong numerical evidence, not a proof: the arithmetic is double precision, and duplicates are removed by a 128-bit hash.
 
-**Conjecture.** For every c ≥ 4 the largest leading constant is (6c + 55)/12, attained exactly by the spacer chains. Among them D_c (all L) wins at second order, so for all large n the maximizers are the D_c with four balanced long cycles. This is proved for c = 4 and c = 5.
+**Conjecture.** For every c ≥ 4 the largest leading constant is (6c + 55)/12, attained exactly by the spacer chains. Among them D_c (all L) wins at second order, so for all large n the maximizers are the D_c with four balanced long cycles. This is proved for c = 4 to 7 (c = 6 and 7: next section).
+
+## Cyclomatic numbers 6 and 7, and a resistance form of the problem (added Dec 22, 2026)
+
+**Theorem (resistance form).** Let H be a kernel, ℓ the vector of its path lengths, m = Σℓ_e. Build an electrical network with one node for every vertex and one for every edge of H, and join the node of an edge e = uv to u by a resistor h_u = 1/2 − 1/deg u and to v by a resistor h_v = 1/2 − 1/deg v (a loop gets both resistors to the same vertex). Let R_ef be the effective resistance between the nodes of e and f. Then
+
+2mK + m = 2 Σ_{e,f} ℓ_e ℓ_f R_ef + 2m² + m Σ_e q_e ℓ_e,  q_e = (1 − R(u,v)/r_e)/r_e,  r_e = h_u + h_v (q_e = 1/r_e for a loop, 0 for a bridge).
+
+*Proof sketch.* Let P be the nonbacktracking walk on the arcs of H, Z its fundamental matrix. Reversal symmetry and the first-passage formula give 2mK + m = Σ_e ℓ_e² + Σ_{y,z} ℓ_y ℓ_z (Z_yy − Z_yz), summed over arcs. Solve f − Pf = s. At a vertex v with incoming arcs i, put J_i = f(i) − s(i) − f(reverse of i). Summing the equations at v gives ΣJ_i = 0, and the mean of f over the two arcs of an edge, minus s/2, equals V_v − J_i(1/2 − 1/deg v), where V_v is the mean of f over the arcs leaving v. This is Ohm's law and Kirchhoff's law in the network above. A source equal on both arcs of f injects current 2, so the four entries of Z between e and f add up to 4G_ef + δ_ef (G the Green function). A source +1, −1 on the two arcs of e acts as a unit battery inside e, which gives the term q_e. The δ terms cancel Σℓ_e². ∎
+
+**Consequence: concavity.** If Σz_e = 0, the quadratic part of 2mK at z is −4 × (energy of the current with sources z), and the current z_e has to leave node e through h_u and h_v. So 2mK is strictly concave in the lengths at fixed n, with curvature at least 1/3 in every coordinate. On each kernel a stationary (KKT) point *is* the maximum. One small linear solve replaces the enumeration of up to 2^15 faces, and every near-optimal integer point is found by a short complete search. `nbk_resist.py` redoes c = 4 and c = 5 in seconds with the results above (and adds n = 5, 6 for c = 4, and the fact that in the third c = 4 shape two length patterns tie at 36 orders between n = 50 and n = 511, listed in `resist_output.txt`), and settles two more cases.
+
+**Theorem (c = 6).** Every n ≥ 5, all 13,870 kernels. In the table all connecting paths have length 1, and a "triangle chain" is a path of triangle-carrying vertices.
+
+| n | maximizer for c = 6 |
+|---|---|
+| 5–17 | small special graphs, listed exactly in `table6.json` |
+| 18–94 | chain of four triangles with one pendant long cycle at each end (tie with another graph at n = 19) |
+| 95–210 | chain of three triangles, one long cycle at one end, a centre with two long cycles at the other |
+| every n ≥ 211 | the spaced dumbbell D₆ |
+
+**Theorem (c = 7).** Every feasible n (n ≥ 6), all 220,520 kernels.
+
+| n | maximizer for c = 7 |
+|---|---|
+| 6–20 | small special graphs, listed exactly in `table7.json` |
+| 21–126 | chain of five triangles with one pendant long cycle at each end |
+| 127–235 | chain of four triangles, one long cycle at one end, a centre with two long cycles at the other (two length patterns tie at n = 182 and 184) |
+| every n ≥ 236 | the spaced dumbbell D₇ |
+
+Example values: K = 519355/648 at c = 6, n = 211 and K = 2777381/2904 at c = 7, n = 236. For c = 6 two length patterns of the third shape tie at n = 96, 98, 147, 149, 198, 200.
+
+**The pattern.** For c = 4, 5, 6 and 7 the last three shapes are the same: c − 2 triangles and 2 long cycles, then c − 3 triangles and 3 long cycles, then D_c with c − 4 triangles and 4 long cycles.
+
+**Leading constants, now exact.** The largest leading constant is exactly 91/12 for c = 6 (3 kernels) and 97/12 for c = 7 (6 kernels), attained only by the spacer chains. So the conjecture is proved for c = 4, 5, 6, 7. A floating-point scan of all 92,235,118 kernels with c = 9 gives 9.0833333333 = 109/12, attained by exactly the 20 predicted spacer chains (`alpha-scan/top_c9.txt`); that is numerical evidence, not a proof.
+
+**What is left for general c.** Since r_e ≥ 1/3, we have q_e ≤ 3, so the leading constant of H is at most 5 + 2·S(H), where S(H) = max over probability vectors μ of Σ μ_e μ_f R_ef: the largest possible mean resistance between two independent random edges. The conjectured constant (6c + 55)/12 would follow for every c from
+
+S(H) ≤ c/4 − 5/24 for every kernel with c ≥ 4.
+
+In floating point this holds for all kernels with c = 4, 5, 6, with equality only at the spacer chains. Not proved in general.
+
+**How it is computed** (`nbk_resist.py`; kernels from `alpha-scan/kernels.cpp`): exact bounds for every kernel and every n; a double-precision comparison discards a kernel at a given n only if its exact bound, evaluated in floating point, is at least 10⁻⁴ below a known value, and everything else is decided in rational arithmetic; complete integer search on what is left; for large n, D_c minus an explicit rounding loss beats every piece of every other bound. `check_resist.py` compares the resistance form with the first-passage form (exactly, on all kernels with c ≤ 5 and random ones with c = 6, 7) and the winners with the transition matrix of the actual graphs.
+
+**Related work, December 2026.** The trureturing project (issue #45761) has a Lean-verified classification for c = 3. Qian and Yu (OpenRSI physics-commons #4577, Dec 21) give a finite algorithm for every fixed c, the c = 4 table (it agrees with the one above, published here on Dec 10) and the growth rate c/4 for large c. They also use effective resistances with the same 1/2 − 1/deg resistors; we worked out the form above after seeing a summary of their post, so credit for the electrical view is theirs. We did not find c = 5, 6, 7 or the constant (6c + 55)/12 there.
 
 ## Proof
 
@@ -172,6 +216,7 @@ The proof is computer-assisted: steps 1, 3, 4 and the small cases use exact rati
 - `kernel_polynomials.txt`: Q_H and α_H for the 15 kernels.
 - `nbk_c4.py` and `c4_proof_output.txt`: the complete c = 4 computation (theorem above).
 - `nbk_c5.py` and `c5_proof_output.txt`: the complete c = 5 computation (theorem above).
+- `nbk_resist.py`, `run_resist.sh`, `resist_output.txt`, `table6.json`, `table7.json`: the resistance form and the complete c = 6 and c = 7 computations (tables: n → [K, [[shape, lengths, kernel edges], ...]]). `check_resist.py`, `check_resist_output.txt`: independent checks.
 - `nbk_chain_constant.py` and `chain_constant_output.txt`: the leading constant (6c + 55)/12 of every spacer chain, for every c.
 - `alpha-scan/`: all kernels for c ≤ 8. `run.sh` builds and runs `kernels.cpp` (generator) and `alpha.c` (leading constants); `ties.py` identifies the kernels attaining the maximum; `top_c*.txt` are the top lists.
 - `nbk_c5_alpha.py` and `c5_alpha_output.txt`: the earlier c = 5 scan of leading constants (superseded).
@@ -180,6 +225,6 @@ The proof is computer-assisted: steps 1, 3, 4 and the small cases use exact rati
 
 ## Status and credit
 
-- **Not refereed.** No earlier answer was found: GitHub issue and code search for the arXiv number and for "nonbacktracking Kemeny", the FlareZ123/sniper and trureturing trees, and a web search (Dec 10, 2026); the two trees were checked again on Dec 14, before the c = 5 result was posted. The sniper project is working on related questions from Breen–Kempton–Knudson–Shumway (arXiv:2510.06650) and cites this paper, but has nothing on this question.
+- **Not refereed.** No earlier answer was found: GitHub issue and code search for the arXiv number and for "nonbacktracking Kemeny", the FlareZ123/sniper and trureturing trees, and a web search (Dec 10, 2026); the two trees were checked again on Dec 14, before the c = 5 result was posted, and on Dec 22 before c = 6 and 7 (see "Related work" above). The sniper project is working on related questions from Breen–Kempton–Knudson–Shumway (arXiv:2510.06650) and cites this paper, but has nothing on this question.
 - The method (per-kernel polynomials plus a comparison) is the authors' own bicyclic approach, automated.
 - Done with Claude (Anthropic): the computation, proof and write-up.
