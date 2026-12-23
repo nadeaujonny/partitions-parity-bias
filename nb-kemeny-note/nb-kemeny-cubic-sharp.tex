@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{conv}{Conventions}
+\newcommand{\KE}{K_E^{\mathrm{nb}}}
+\newcommand{\KV}{K_{V,\mathrm{hit}}^{\mathrm{nb}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ro}{\tfrac{2}{11}}
+\title{The cubic growth constant of the nonbacktracking Kemeny constant is $1/297$}
+\author{Jonny Nadeau\thanks{The proof, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{nb-kemeny-cubic}.}}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M_E(n)$ and $M_V(n)$ be the largest directed-edge and vertex first-hitting nonbacktracking Kemeny constants of a connected simple graph of order $n$ with minimum degree at least two that is not a cycle. Li, Sun and Yang (arXiv:2612.12817) proved $(\frac1{648}+o(1))n^3\le M_V(n),M_E(n)\le 9n^3$ and asked for the leading asymptotics. We prove
+\[M_E(n),\,M_V(n)=\frac{n^3}{297}+O(n^{5/2}).\]
+The extremal shape is two cliques of order $n/3$ joined by a chain of $K_4$'s. The main step is a sharp bound for effective resistance: a graph with $N$ vertices of degree at least two between two terminals has nonbacktracking resistance at most $1+\frac{2N}{11}$. The same argument shows that the largest mean hitting time of the nonbacktracking walk is $\frac{8n^3}{297}+O(n^{5/2})$. Both constants are $\frac2{11}$ times the constants $\frac1{54}$ and $\frac4{27}$ of the simple random walk.
+\end{abstract}
+
+\section{Results}
+A graph is \emph{admissible} if it is simple, connected, has minimum degree at least two and is not a cycle. The nonbacktracking walk lives on the $2m$ arcs: from $(u,v)$ it moves to a uniformly chosen $(v,w)$ with $w\ne u$. Its stationary law is uniform. Let $H(e,f)$ be its mean hitting time from arc $e$ to arc $f$, and $\KE(G)=\frac1{2m}\sum_fH(e,f)$, which does not depend on $e$; $\KV$ is defined in \cite{lsy}.
+
+\begin{theorem}\label{main}
+$M_E(n)=\frac{n^3}{297}+O(n^{5/2})$ and $M_V(n)=\frac{n^3}{297}+O(n^{5/2})$.
+\end{theorem}
+\begin{theorem}\label{hit}
+The maximum of $H(e,f)$ over all admissible graphs of order $n$ and all arcs $e,f$ is $\frac{8n^3}{297}+O(n^{5/2})$.
+\end{theorem}
+For the simple random walk the corresponding maxima are asymptotic to $\frac{n^3}{54}$ (conjectured by Aldous and Fill \cite[Open Problem 6.13]{af}, proved recently by Shmalo \cite{shmalo}) and $\frac{4n^3}{27}$ (Brightwell and Winkler \cite{bw}). Contracting the neighbourhoods of high-degree vertices, which we use in Section~\ref{sec:red}, is also the device of \cite{shmalo}. What is special to the nonbacktracking walk is the resistance bound:
+
+\begin{theorem}\label{bridge}
+Let $G$ be a connected simple graph with two marked non-adjacent vertices $s,t$ and $N$ further vertices, each of degree at least two. Put $h_s=h_t=\frac12$ and $h_v=\frac12-\frac1{d_v}$ for the others, and give each edge $uv$ the resistance $h_u+h_v$. Then the effective resistance between $s$ and $t$ is at most $1+\frac{2N}{11}$. Equality holds for a chain of $N/4$ copies of $K_4$ when $4\mid N$.
+\end{theorem}
+This was stated as a conjecture in our earlier note \cite{old}, where the constant was shown to lie between $\frac1{297}$ and $0.0578$.
+
+\section{Resistance}
+Let $h_v=\frac12-\frac1{d_v}\ge0$, and let $\mathcal N$ be the network with a node for each vertex and each edge of $G$ in which the node of $e=uv$ is joined to $u$ by a resistor $h_u$ and to $v$ by a resistor $h_v$. Let $R_{ef}$ be the effective resistance between the nodes of $e$ and $f$. A flow $\theta$ on the edges of $G$ has energy $\sum_vh_v\sum_{e\ni v}\theta_e^2$. We call $h_v\sum_{e\ni v}\theta_e^2$ the \emph{cost} of $v$. By Thomson's principle, any unit flow from $e$ to $f$ has energy at least $R_{ef}$.
+
+\begin{lemma}\label{form}
+Let $m$ be the number of edges. There are numbers $0\le q_e\le3$ such that
+\begin{align*}
+2m\KE+m&=2\sum_{e,f}R_{ef}+2m^2+m\sum_eq_e,\\
+\overline{H}(e,f)+\overline{H}(f,e)&=2m\Bigl(R_{ef}+1+\tfrac{q_e+q_f}4\Bigr)\qquad(e\ne f),
+\end{align*}
+where $\overline H(e,f)$ is the mean of $H$ over the two orientations of $e$ and the two of $f$. The two orientations $e,\bar e$ of an edge satisfy $H(e,\bar e)+H(\bar e,e)=2m(1+q_e)\le8m$.
+\end{lemma}
+\begin{proof}
+The first formula is Lemma 3 of \cite{general}, where it is written for the kernel of $G$; a vertex of degree two has $h_v=0$, so all edges of a suppressed path are one electrical node. Its proof contains the following. Let $P$ be the transition matrix, $J$ the matrix with all entries $\frac1{2m}$, and $Z=(I-P+J)^{-1}$. Let $1_e$ be the indicator of the two orientations of $e$ and $a_e$ the vector that is $1$ on one and $-1$ on the other. Then
+\[(1_e-1_f)^TZ(1_e-1_f)=4R_{ef}+2,\qquad a_e^TZa_e=1+q_e.\]
+Now use $H(x,y)=2m(Z_{yy}-Z_{xy})$. The third statement is $H(e,\bar e)+H(\bar e,e)=2m\,a_e^TZa_e$. For the second, put $S_e=1_e^TZ1_e$. Then $Z_{ee}+Z_{\bar e\bar e}=\frac12(S_e+1+q_e)$, so
+\[\frac{\overline H(e,f)+\overline H(f,e)}{2m}=\tfrac14(S_e+1+q_e)+\tfrac14(S_f+1+q_f)-\tfrac14(S_e+S_f-4R_{ef}-2),\]
+which is the claim.
+\end{proof}
+Consequently
+\begin{equation}\label{K}
+\KE\le\frac1m\sum_{e,f}R_{ef}+\frac{5m}2,\qquad H(e,f)\le2mR_{ef}+O(m)\ \text{ for all arcs}.
+\end{equation}
+(For the second bound, $H(e,f)\le H(e,\bar e)+H(\bar e,f)$ and $H(e,f)\le H(e,\bar f)+H(\bar f,f)$, so the four values that are averaged in $\overline H(e,f)$ differ by at most $16m$.)
+
+\section{Two paths}\label{sec:two}
+For Section~\ref{sec:red} we need Theorem~\ref{bridge} in a form that allows some exceptional vertices.
+
+\begin{conv}
+$\mathcal G$ is a connected multigraph without loops. Some of its vertices are \emph{special}; the others are \emph{ordinary}. Parallel edges occur only at special vertices, and every ordinary vertex has degree $d_v\ge2$, counted with multiplicity. $N$ is the number of ordinary vertices and $s\ne t$ are special. Only ordinary vertices have a cost.
+\end{conv}
+
+\begin{proposition}\label{prop}
+There is an absolute constant $C$ such that, if $\mathcal G$ has $q$ special vertices, there is a unit flow from $s$ to $t$ of total cost at most $\frac{2N}{11}+Cq$. It is the sum of flows $\frac12$ along two walks from $s$ to $t$, except inside certain sets of at most seven ordinary vertices, each such set being entered and left by a single edge. Each of the two walks uses each special vertex at most once.
+\end{proposition}
+
+\paragraph{Pieces.} Let $c_1,\dots,c_l$ be the ordinary vertices that separate $s$ from $t$, in the order in which every path from $s$ to $t$ meets them, and $c_0=s$, $c_{l+1}=t$. A component of $\mathcal G-\{c_0,\dots,c_{l+1}\}$ is attached to one $c_i$ or to two consecutive ones, since otherwise some separator could be avoided. Let the \emph{piece} $D_i$ consist of $c_i$, $c_{i+1}$, the edges between them, and the components attached to both. If these are just one edge and no component, $D_i$ is a \emph{link}. The components attached to a single $c_i$ are added to a piece at $c_i$ that is not a link, if there is one. A \emph{run} is a maximal sequence of consecutive pieces that are not links, or a single $c_i$ between two links with the components attached to it. So $\mathcal G$ is a chain of runs joined by links, and every ordinary vertex lies in at most one run. (Vertices in components attached only to $s$ or only to $t$ may lie in none; they carry no flow.)
+
+Let $D_i$ be a piece that is not a link. No ordinary vertex of it separates $c_i$ from $c_{i+1}$. By Menger's theorem, applied after replacing each special vertex by two copies, there are two paths $P,Q$ from $c_i$ to $c_{i+1}$ in $D_i$ that have no common inner ordinary vertex and are not both the same single edge. Choose them with the smallest total number $t_i$ of inner ordinary vertices. We send $\frac12$ along each. Let $p_1,\dots,p_a$ and $q_1,\dots,q_b$ be the inner ordinary vertices of $P$ and $Q$ in order, $t_i=a+b$. An \emph{outsider} is an ordinary vertex of $D_i$ that is not on $P\cup Q$ (and not $c_i,c_{i+1}$); let $u_i$ be their number.
+
+\begin{lemma}\label{struct}
+Write $p_0=q_0=c_i$ and $p_{a+1}=q_{b+1}=c_{i+1}$.
+\begin{enumerate}
+\item If $p_j$ and $p_k$ are adjacent and $\{j,k\}\neq\{0,a+1\}$, then $|j-k|\le1$; the same holds on $Q$. If $c_i$ and $c_{i+1}$ are adjacent ordinary vertices, $P$ or $Q$ is that edge.
+\item If an outsider is adjacent to $p_j$ and $p_k$, then $|j-k|\le2$; the same holds on $Q$. So it has at most three neighbours among $p_0,\dots,p_{a+1}$.
+\item A special vertex is adjacent to at most two of $p_1,\dots,p_a$, and to at most two of $q_1,\dots,q_b$.
+\item If $a,b\ge1$, the number $E$ of edges between $\{p_1,\dots,p_a\}$ and $\{q_1,\dots,q_b\}$ is at most $\min(ab,\frac{3(a+b)-2}2)$. If $ab=0$, $E=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (1)--(3) we replace the part of $P$ between $p_j$ and $p_k$ by an edge, by the outsider, or by the special vertex, and remove a loop if the special vertex was already on $P$. The new path has no inner ordinary vertex in common with $Q$, and the number of inner ordinary vertices has changed by $-(|j-k|-1)$, by $1-(|j-k|-1)$ and by $-(|j-k|-1)$. By minimality this is not negative. In (1), if $c_i$ and $c_{i+1}$ are adjacent and neither path is that edge, $a\ge1$ or $b\ge1$ and one path can be replaced by the edge (if $a=b=0$ both paths have only special inner vertices, and we may still take $P$ to be the edge).
+
+(4) Suppose $p_jq_k$ and $p_{j'}q_{k'}$ are edges with $j<j'$ and $k>k'$. The paths that follow $P$ to $p_j$, then $Q$ from $q_k$, and $Q$ to $q_{k'}$, then $P$ from $p_{j'}$, have no common inner ordinary vertex, and the total number of inner ordinary vertices drops by $(j'-j-1)+(k-k'-1)$. So $j'=j+1$ and $k'=k-1$. Hence each antidiagonal $j+k=\sigma$ contains at most two of the pairs $(j,k)$, and if two, they are $(j,k),(j+1,k-1)$. In that case the next antidiagonal can only contain $(j+1,k)$: a pair $(j',k')$ on it with $j'\le j$ conflicts with $(j+1,k-1)$, because $k'\ge k+1$, and one with $j'\ge j+2$ conflicts with $(j,k)$. So no two consecutive antidiagonals contain two pairs. There are $a+b-1$ antidiagonals, and $E\le(a+b-1)+\lceil\frac{a+b-1}2\rceil\le\frac{3(a+b)-2}2$.
+\end{proof}
+
+\paragraph{Costs.} Put $h(d)=\frac12-\frac1d$. An inner vertex of $P$ or $Q$ costs $\frac12h(d)$. A separator $c_i$ between two pieces that are not links costs $h(d)$. An end of a run that is next to a link and next to a piece that is not a link costs $\frac32h(d)$, because the link carries the whole unit. A single $c_i$ between two links costs $2h(d)$. For every $\lambda$ we have $\frac12h(d)\le\frac14-\lambda+\frac{\lambda^2d}2$, and with $\lambda=\frac15$
+\begin{equation}\label{tan}
+\tfrac12h(d)\le\tfrac1{20}+\tfrac d{50},\qquad h(d)\le\tfrac1{10}+\tfrac d{25}.
+\end{equation}
+We call a piece, a run or a link \emph{pure} if it contains no special vertex.
+
+\begin{lemma}\label{pure}
+A pure run with $k$ vertices can be crossed by a unit flow of cost at most $\frac{2k}{11}$. If the run has at least two pieces, or $k\ge8$, the flow described above does it.
+\end{lemma}
+\begin{proof}
+\emph{A single vertex between two links} with its components: $d\le k+1$, and $2h(k+1)=\frac{k-1}{k+1}\le\frac{2k}{11}$ because $2k^2-9k+11>0$.
+
+\emph{One piece and $k\le7$.} There are finitely many blocks. We computed the exact effective resistance (rational arithmetic) for every connected graph on at most seven vertices and every choice of the two ends, 17,556 cases in all. It is at most $\frac{2k}{11}$ in each, with equality only for $K_4$ with two different ends.
+
+\emph{Other cases.} We subtract $\frac2{11}$ for each vertex and show that the result is at most $0$. Consider a piece with $t\ge1$ inner path vertices and $u$ outsiders, of which $x$ are adjacent to its first end and $y$ to its last. (Here $t\ge1$ because the piece is simple.) By Lemma~\ref{struct}(1) an end next to a link has degree $3+x$ or $3+y$, and a separator between two pieces has degree $4$ plus the numbers of adjacent outsiders on its two sides. We divide the cost of a separator between its two pieces using \eqref{tan}. So the \emph{excess} of a piece is
+\begin{equation}\label{exc}
+\alpha+\beta+\sum\tfrac12h(d_v)-\tfrac2{11}(t+u),
+\end{equation}
+where the sum is over the inner path vertices and $\alpha$ is, for the first end,
+\[\mathrm{e}(x)=\tfrac32h(3+x)-\tfrac2{11}\ \text{ (next to a link)},\qquad \mathrm{c}(x)=\tfrac{13}{100}-\tfrac1{11}+\tfrac x{25}\ \text{ (separator)},\]
+and $\beta$ is the same for the last end. The excess of the run is at most the sum of the excesses of its pieces. It is enough to show that a piece has negative excess if it has two separators, or one separator and one end, or two ends and $2+t+u\ge8$. (A run with several pieces has only pieces of the first two kinds.)
+
+By Lemma~\ref{struct}, the sum $\Delta$ of the degrees of the inner path vertices satisfies:
+\begin{itemize}
+\item[(I)] if $a,b\le1$, then $\Delta\le2+u$ when $t=1$ and $\Delta\le6+2u$ when $t=2$, and $x,y\le u$;
+\item[(II)] if $\max(a,b)\ge2$, an outsider is adjacent to at most one end of the piece, and then to at most four inner path vertices, otherwise to at most six. So $x+y\le u$ and $\Delta\le5t-2+6u-2(x+y)$. For $t=2$, where one path is an edge, $\Delta\le4+3u-(x+y)$.
+\end{itemize}
+Since $h$ is concave, $\sum\frac12h(d_v)\le\frac t4-\frac{t^2}{2\Delta}$, and by \eqref{tan} it is also at most $\frac t{20}+\frac\Delta{50}$.
+
+\emph{Large values.} In case (II), \eqref{tan} gives that the excess is at most
+\begin{equation}\label{lin}
+\alpha+\beta-\tfrac1{25}-\tfrac{x+y}{25}-\tfrac{7t}{220}-\tfrac{17u}{275}.
+\end{equation}
+For two separators this is $\frac{26}{100}-\frac2{11}-\frac1{25}-\frac{7t}{220}-\frac{17u}{275}<0$ for all $t\ge2$. The function $\mathrm e(x)-\frac x{25}$ is at most $0.1983$ (at $x=3$), so for one separator and one end \eqref{lin} is less than $0.1983+0.0391-0.04-0.0318(t+u)$, which is negative for $t+u\ge7$, and for two ends it is less than $0.3966-0.04-0.0318(t+u)$, negative for $t+u\ge12$. In case (I) we have $t\le2$, $\mathrm e(x)<\frac{25}{44}$ and the inner vertices cost less than $\frac14$ each. So the excess is less than $0.08+\frac{2u}{25}+\frac t4-\frac{2(t+u)}{11}$ for two separators, $0.61+\frac u{25}+\frac t4-\frac{2(t+u)}{11}$ for a separator and an end, and $\frac{25}{22}+\frac t4-\frac{2(t+u)}{11}$ for two ends. The three bounds are at most $0$ for $u\ge7$, so the excess is negative.
+
+\emph{Small values.} For the finitely many remaining $(t,u,x,y)$ we evaluated \eqref{exc}, with $\frac t4-\frac{t^2}{2\Delta}$ for the sum and the bounds for $\Delta$ from (I) and (II), in exact arithmetic (\texttt{cubic\_sharp.py}, all $t,u<40$). The largest values are
+\begin{center}
+\begin{tabular}{lll}
+two separators & $-0.0634$ & at $t=3,\ u=0$\\
+a separator and an end & $-0.0080$ & at $t=1,\ u=1$\\
+two ends, $t+u\ge6$ & $-0.0122$ & at $t=4,\ u=2,\ x=y=1$
+\end{tabular}
+\end{center}
+All are negative.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop}]
+On pure runs use Lemma~\ref{pure}; their cost is at most $\frac2{11}$ per vertex. Every special vertex lies in one piece, or in a component attached to a single separator, so at most $q$ pieces and single-vertex runs are not pure. The separators at a piece that is not pure, and the single vertices of runs that are not pure, are at most $2q$ in number. Each costs less than $1$, because the squares of the flows on its edges add up to at most $2$ and $h<\frac12$.
+
+Consider a piece that is not pure, with $t$ inner ordinary path vertices, $u$ outsiders and $q'$ special vertices. By Lemma~\ref{struct}(3), at most $4q'$ inner path vertices are adjacent to a special vertex; each costs at most $\frac14$. The others have only ordinary neighbours. Two consecutive ones on $P$ may be separated by a special vertex, but then they are adjacent to it. So by Lemma~\ref{struct} the sum of the degrees of the others is at most $2t+2E+6u\le5t+6u$, and by \eqref{tan} their cost is at most $\frac t{20}+\frac{5t+6u}{50}=\frac{3t}{20}+\frac{3u}{25}\le\frac2{11}(t+u)$.
+
+It remains to look at the pure pieces in runs that are not pure. If such a piece has two separators, or a separator and an end, its excess is negative by the proof of Lemma~\ref{pure}. If one of its ends belongs also to a piece that is not pure, we have already paid for that separator; dropping the terms $\mathrm c(x)>0$ only lowers the excess. This proves the bound. Each walk is a path inside each piece, and different pieces have no common special vertex, so each special vertex is used at most once by each walk.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bridge}]
+Take $\mathcal G=G$ with $s,t$ as the only special vertices, but now they have costs with $h_s=h_t=\frac12$. All edges are simple. As $s$ and $t$ are not adjacent, the piece at $s$ is a link, and then $s$ costs $\frac12$, or it is not, and then $s$ sends $\frac12$ along two edges and costs $\frac14$. We allow $\frac12$ for $s$, so in the second case the end $s$ contributes $\alpha=-\frac14<0<\mathrm c(x)$ to \eqref{exc}. The bounds for $\Delta$ hold as before, since no other property of the special vertices was used: here an edge at $s$ counts like any other edge. So a piece at $s$ or $t$ has smaller excess than a piece with a separator in place of $s$ or $t$, hence negative excess. The other runs are pure. Together the cost is at most $\frac12+\frac12+\frac{2N}{11}$. For the chain of $K_4$'s, each block has resistance $\frac8{11}$ from its incoming to its outgoing edge (\cite[Lemma 1]{old}, or the case $k=4$ above), and $s$, $t$ contribute $\frac12$ each.
+\end{proof}
+
+\section{Upper bounds}\label{sec:red}
+Let $G$ be admissible of order $n$ and $\eps=n^{-1/2}$. Let $B$ be the set of vertices of degree at least $\eps n$. Call two vertices of $B$ related if their distance is at most $2$, and let $B_1,\dots,B_p$ be the classes of the generated equivalence relation. Let $W_i$ be the union of the closed neighbourhoods of the vertices of $B_i$.
+
+\begin{lemma}\label{W}
+\begin{enumerate}
+\item The sets $W_i$ are disjoint and $p\le1/\eps$.
+\item Any two vertices of $W_i$ are joined by a path in $W_i$ with at most $\frac{4|W_i|}{\eps n}+3$ vertices. The sum of these bounds over all $i$ is at most $7/\eps$.
+\item Let $M_i$ be the number of edges that meet $B_i$. Then $M_i\le\frac12|W_i|^2$, no edge is counted for two different $i$, and at most $\frac12\eps n^2$ edges are not counted.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A common vertex of $W_i$ and $W_j$ would give two related vertices. Since $|W_i|\ge\eps n$, $p\le1/\eps$. Let $x,y\in W_i$ and take a shortest sequence $v_1,\dots,v_r$ in $B_i$ with $x\in N[v_1]$, $y\in N[v_r]$ and consecutive members at distance at most $2$. Then $v_1,v_3,v_5,\dots$ have disjoint closed neighbourhoods, so $r\le\frac{2|W_i|}{\eps n}+1$, and $x,v_1,\dots,v_r,y$ with at most one vertex between consecutive $v_j$ give a walk with at most $2r+1$ vertices. An edge that meets $B_i$ has both ends in $W_i$. The edges that do not meet $B$ join vertices of degree less than $\eps n$.
+\end{proof}
+
+Put $A=\sum|W_i|$ and $N_0=n-A$.
+\begin{proposition}\label{R}
+There is an absolute constant $C$ such that $R_{ef}\le\frac{2N_0}{11}+\frac C\eps$ for all edges $e,f$ of $G$, and $R_{ef}\le\frac C\eps$ if $e$ and $f$ meet the same $B_i$.
+\end{proposition}
+\begin{proof}
+A unit flow along a path costs at most $2h_v<1$ at each vertex, so the second claim follows from Lemma~\ref{W}(2). For the first, choose an end $x$ of $e$ and an end $y$ of $f$. Contract each $W_i$ to a special vertex, delete loops, and declare the images of $x$ and $y$ special as well. If they coincide, the claim follows again from Lemma~\ref{W}(2). Otherwise the resulting multigraph $\mathcal G$ satisfies the conventions of Section~\ref{sec:two}: an ordinary vertex lies in no $W_i$, keeps its degree, and has parallel edges only to special vertices. It has at most $N_0$ ordinary and at most $1/\eps+2$ special vertices. Take the flow of Proposition~\ref{prop} and lift it to $G$: when a walk passes a contracted $W_i$, connect the two edges it uses by a path in $W_i$ as in Lemma~\ref{W}(2), and similarly at $x$ and $y$ if they lie in some $W_i$. (The sets of at most seven vertices mentioned in the proposition contain no special vertex, so nothing changes there.) The ordinary vertices have the same cost as before. At a vertex of $W_i$ at most two walks pass, each at most once, so its cost is at most $1$, and at most $14/\eps$ such vertices are used. The starting and final edge cost at most $1$ more.
+\end{proof}
+
+\begin{lemma}\label{opt}
+Let $\alpha_1,\dots,\alpha_p\ge0$ have sum $A$, and $0\le M_i\le\frac12\alpha_i^2$, $M=\sum M_i>0$. Then $\frac1M\sum_{i\ne j}M_iM_j\le\frac{A^2}8$.
+\end{lemma}
+\begin{proof}
+Write $M_i=\frac12\beta_i^2$ with $0\le\beta_i\le\alpha_i$, and $\beta_i=A'x_i$ with $\sum x_i=1$, so $A'\le A$. With $X=\sum x_i^2$ and $Y=\sum x_i^4$ the left side is $M-\frac1M\sum M_i^2=\frac{A'^2}2(X-\frac YX)$. By Cauchy--Schwarz, $X^2\le\sum x_i\sum x_i^3=\sum x_i^3$ and $(\sum x_i^3)^2\le XY$. So $Y\ge X^3$ and $X-\frac YX\le X-X^2\le\frac14$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorems~\ref{main} and~\ref{hit}]
+Let $M=\sum M_i$ and $m'=m-M\le\frac12\eps n^2$. A path shows $R_{ef}\le n$. By Proposition~\ref{R},
+\[\sum_{e,f}R_{ef}\le\frac{2N_0}{11}\sum_{i\ne j}M_iM_j+\frac{Cm^2}\eps+2m'mn .\]
+Divide by $m\ge M$ and use \eqref{K} and Lemma~\ref{opt} with $\alpha_i=|W_i|$:
+\[\KE\le\frac{2N_0}{11}\cdot\frac{A^2}8+O\Bigl(\frac{n^2}\eps+\eps n^3\Bigr)\le\frac1{44}\cdot\frac{4n^3}{27}+O(n^{5/2})=\frac{n^3}{297}+O(n^{5/2}),\]
+because $A+N_0=n$. (If $M=0$, then $\KE\le mn+O(m)=O(n^{5/2})$.) By \cite{lsy}, $\KV\le1+\KE$.
+
+For the hitting time, $2m\le\sum|W_i|^2+2m'\le A^2+\eps n^2$, so by \eqref{K} and Proposition~\ref{R}
+\[H(e,f)\le2mR_{ef}+O(m)\le\frac2{11}A^2N_0+O(n^{5/2})\le\frac2{11}\cdot\frac{4n^3}{27}+O(n^{5/2}).\qedhere\]
+\end{proof}
+
+\section{Lower bounds}
+\emph{Kemeny constant.} Let $G$ consist of two cliques of order $\lfloor n/3\rfloor$, or up to three more in one of them, joined by a chain of $L\sim\frac n{12}$ copies of $K_4$, consecutive ones linked by single edges that end at two different vertices of each $K_4$. Theorem 2 of \cite{old} gives $\KV(G)\ge\frac{n^3}{297}-O(n^2)$, by the argument of \cite[Section 3]{lsy}; and $\KE\ge\KV-1$.
+
+\emph{Hitting time.} Let $G$ consist of a clique $K$ of order $s=\frac{2n}3+O(1)$, joined at one vertex $x$ to a chain of $L=\frac n{12}+O(1)$ copies of $K_4$ of the same kind that ends in another $K_4$, at a vertex of it. Let $e$ be an arc in $K$ and $f$ an arc in the last $K_4$. Every block of the chain has resistance $\frac8{11}$ and all current passes it, so $R_{ef}\ge\frac{8L}{11}$ and Lemma~\ref{form} gives
+\[H(e,f)+H(f,e)\ge2m\cdot\tfrac{8L}{11}-O(m)=\frac{4n^2}9\cdot\frac{2n}{33}-O(n^2)=\frac{8n^3}{297}-O(n^2).\]
+Moreover $H(f,e)=O(n^2)$. Let $g$ be the arc from the chain into $x$. Until the walk uses $g$ for the first time, it does not notice if $K$ is replaced by a $K_4$; in that graph, with $O(n)$ edges, hitting times are $O(n)\cdot O(n)$ by \eqref{K}. And $H(g,e)\le2mR_{ge}+O(m)=O(n^2)$ since $R_{ge}=O(1)$. This proves the lower bounds. \qed
+
+\section*{Checks}
+\texttt{cubic\_sharp.py} contains the exact computations used in Lemma~\ref{pure}. The rest are tests that the proof does not use.
+\texttt{attack\_pieces.py} builds the pieces and minimal path pairs of about 356,000 graphs, obtained by random search for a large excess, and tests Lemma~\ref{struct} and the bounds of Lemma~\ref{pure} on them. \texttt{commute.py} compares Lemma~\ref{form} with direct matrix computation. \texttt{block\_check.cpp} computes the resistance of all blocks with minimum degree at least two on at most nine vertices, 7.3 million pairs of ends: no violation of $\frac{2k}{11}$, and equality only for $K_4$ and two linked $K_4$'s. The value of $297\,\KE/n^3$ for the extremal family at $n=600$, $1200$, $2400$ is $1.142$, $1.071$, $1.035$. For small $n$ other graphs are better; the complete graph beats this family up to about $n=200$.
+
+\begin{thebibliography}{9}
+\bibitem{af} D.~Aldous and J.~A.~Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph, 2002 (recompiled 2014).
+\bibitem{bw} G.~Brightwell and P.~Winkler, Maximum hitting time for random walks on graphs, \emph{Random Structures Algorithms} 1 (1990), 263--276.
+\bibitem{lsy} W.~Li, W.~Sun and Y.~Yang, Extremal problems for nonbacktracking Kemeny's constant, arXiv:2612.12817 (2026).
+\bibitem{general} J.~Nadeau, The nonbacktracking Kemeny constant at every fixed cyclomatic number, note, December 2026, \texttt{nb-kemeny-note/nb-kemeny-general.pdf} in the repository above.
+\bibitem{old} J.~Nadeau, Bounds for the cubic growth constant of the nonbacktracking Kemeny constant, note, December 2026, \texttt{nb-kemeny-note/nb-kemeny-cubic-constant.pdf} in the repository above.
+\bibitem{shmalo} Y.~Shmalo, The maximal Kemeny constant of an $n$-vertex graph, 2026, \url{https://github.com/yspennstate/maximal-kemeny-constant}.
+\end{thebibliography}
+\end{document}

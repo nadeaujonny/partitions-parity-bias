@@ -1,4 +1,22 @@
-# Cubic growth of the nonbacktracking Kemeny constant: constant between 1/297 and 0.0578 (was 1/648 and 9)
+# Cubic growth of the nonbacktracking Kemeny constant: the constant is 1/297
+
+## Update, December 23, 2026: solved
+
+**Theorem.** M_E(n) and M_V(n) are both n³/297 + O(n^(5/2)). This answers the question about leading asymptotics in Section 6 of arXiv:2612.12817.
+
+7-page proof: [`../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf`](../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf). Not refereed. Done with Claude (Anthropic).
+
+- **Sharp resistance bound (the conjecture of December 22, now a theorem).** If N vertices of degree at least two lie between two non-adjacent terminals, the resistance is at most 1 + 2N/11, with equality for chains of K₄'s. Proof: cut the graph at its bridges and cut vertices, and send half of the current along each of two disjoint paths with as few vertices as possible. That costs at most 2/11 per vertex, except in blocks with at most 7 vertices, which are checked one by one in exact arithmetic.
+- **From resistance to the constant.** Contract the neighbourhoods of the vertices of degree at least √n. If the contracted sets have A vertices in total, then K_E ≤ (A²/8)·(2/11)(n − A) + O(n^(5/2)), and the maximum over A is n³/297.
+- **Hitting times.** The largest mean hitting time between two arcs is 8n³/297 + O(n^(5/2)).
+- **Comparison.** For the simple random walk the constants are 1/54 (Aldous–Fill problem, proved by [Y. Shmalo](https://github.com/yspennstate/maximal-kemeny-constant), who also contracts neighbourhoods of high-degree vertices) and 4/27 (Brightwell–Winkler). The nonbacktracking constants are 2/11 times these.
+- **Code used in the proof:** `cubic_sharp.py` (30 s, exact; output `sharp_output.txt`).
+- **Tests not used in the proof:** `attack_pieces.py` (356,000 graphs), `block_check.cpp` (all blocks with minimum degree at least 2 on at most 9 vertices), `commute.py` (hitting-time formula), `family_values.py` (values of the extremal family; the complete graph is better up to about n = 200).
+- **Priority (Dec 23):** nothing on this constant found on GitHub, arXiv or the web. The Zenodo record 23002143 mentioned below gives the lower constant 1/540.
+
+---
+
+# December 22: constant between 1/297 and 0.0578 (was 1/648 and 9)
 
 ## Update, December 22, 2026
 
@@ -9,9 +27,9 @@
 - **Lower bound.** Join two cliques of n/3 vertices by a chain of n/12 copies of K₄, consecutive ones linked by single edges that end at two different vertices of each K₄. The crossing probability of L blocks is 11/(11 + 8L), and the rest is the paper's Section 3 argument. This beats the triangle path below (1/324).
 - **Upper bound.** From the effective-resistance formula in `../nb-kemeny-note/nb-kemeny-general.pdf`, K_E ≤ m·max R + 5m/2. A shortest path with t vertices limits both the resistance (≤ 3t(n − t)/(3n − t)) and the number of edges (≤ (n − t)²/2 + 3n). The best trade-off gives max 3x(1 − x)³/(2(3 − x)) = 0.05771….
 - **Correction.** The conjecture further down (e·κ ≥ 6 for every periodic bridge, so 1/324 is best for this shape) is **false**: the K₄ chain has e·κ = 11/2. The earlier search only tried paths, cycles and triangles as building blocks.
-- **New conjecture.** A bridge with N inner vertices has resistance at most 1 + 2N/11 (exact statement in the note), with equality for K₄ chains. Checked for all graphs with N ≤ 7 (`bridge_exhaustive.cpp`); annealing up to N = 28, three seeds each, found no counterexample, and equality exactly at the multiples of 4 (`bridge_anneal.cpp`, `bridge_output.txt`). It would make 1/297 best for two cliques joined by a sparse bridge at one vertex each.
+- **New conjecture (proved December 23, see the top).** A bridge with N inner vertices has resistance at most 1 + 2N/11 (exact statement in the note), with equality for K₄ chains. Checked for all graphs with N ≤ 7 (`bridge_exhaustive.cpp`); annealing up to N = 28, three seeds each, found no counterexample, and equality exactly at the multiples of 4 (`bridge_anneal.cpp`, `bridge_output.txt`). It would make 1/297 best for two cliques joined by a sparse bridge at one vertex each.
 - Checks: `nbk_cubic_k4.py`, `check_upper.py`, output in `k4_output.txt`.
-- Earlier work: no better constant found (GitHub, arXiv and web search, Dec 22). A Zenodo record (23002143, September 2026) has a different cubic family, two cliques joined by a path with pentagons. We could not open the record itself, so its constant has not been compared.
+- Earlier work: no better constant found (GitHub, arXiv and web search, Dec 22). A Zenodo record (23002143, September 2026) has a different cubic family, two cliques joined by a path with pentagons. Its abstract gives the lower constant 1/540.
 
 Everything below is the earlier result (1/324), kept for the record.
 
