@@ -1,0 +1,8 @@
+exhaustive (./bridge_exhaustive N), max resistance over all graphs with N interior vertices, bound 1 + 2N/11
+N=1 1.000000 (1.181818)   N=2 1.000000 (1.363636)   N=3 1.500000 (1.545455)   N=4 1.727273 (1.727273)
+N=5 1.833333 (1.909091)   N=6 2.000001 (2.090909)   N=7 2.227274 (2.272727; 161,148,111 labelled graphs)
+annealing (./bridge_anneal N seed iterations runs), best found; a lower bound for the maximum
+N=8 2.454545  N=9 2.560606  N=10 2.727275  N=11 2.954549  N=12 3.181818  N=13 3.287879  N=14 3.454551
+N=15 3.681821  N=16 3.909091  N=18 4.181826  N=20 4.636364  N=24 5.181826
+never above 1 + 2N/11; equal at N = 4, 8, 12, 16, 20 (chain of K4's). N = 18 and 24 are likely not converged
+(24 should reach 5.363636). The last digit is affected by a 1e-9 regularization per edge.

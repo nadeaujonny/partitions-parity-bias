@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\KE}{K_E^{\mathrm{nb}}}
+\newcommand{\KV}{K_{V,\mathrm{hit}}^{\mathrm{nb}}}
+\title{Bounds for the cubic growth constant of the nonbacktracking Kemeny constant}
+\author{Jonny Nadeau\thanks{The proof, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{nb-kemeny-cubic}.}}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M_E(n)$ and $M_V(n)$ be the largest directed-edge and vertex first-hitting nonbacktracking Kemeny constants of a connected simple graph of order $n$ with minimum degree at least two that is not a cycle. Li, Sun and Yang (arXiv:2612.12817) proved $(\frac1{648}+o(1))n^3\le M_V(n),M_E(n)\le 9n^3$ and asked for the leading asymptotics. We prove
+\[\Bigl(\frac1{297}+o(1)\Bigr)n^3\le M_V(n),\,M_E(n)\le(0.0578+o(1))\,n^3 .\]
+The lower bound uses two cliques joined by a chain of $K_4$'s; the upper bound uses an effective-resistance formula for $\KE$.
+\end{abstract}
+
+\section{Lower bound}
+Let $G_{s,L}$ consist of two cliques $K_s$ with chosen vertices $x,y$, and $L$ copies $Q_1,\dots,Q_L$ of $K_4$ with two chosen vertices $a_i\ne b_i$ in each, together with the edges $xa_1,\ b_1a_2,\ \dots,\ b_{L-1}a_L,\ b_Ly$. It has $n=2s+4L$ vertices and $m=s(s-1)+7L+1$ edges.
+
+\begin{lemma}\label{cross}
+Started from the arc $(x,a_1)$, the nonbacktracking walk uses the arc $(b_L,y)$ before the arc $(a_1,x)$ with probability $p_L=\dfrac{11}{11+8L}$.
+\end{lemma}
+\begin{proof}
+Let $c,d$ be the other two vertices of a block. After entering at $a$ the walk is at $b$, $c$ or $d$ with probability $\frac13$ each. For the walk standing at a vertex and having come from another vertex of the block, let the values be the probabilities of leaving the block at $b$: $\beta$ on the arc $(a,b)$, $\gamma$ on $(a,c)$ (equal to that on $(a,d)$), $\delta$ on $(c,d)$ (equal to that on $(d,c)$), $\varepsilon$ on $(c,b)$ (equal to $(d,b)$). By the symmetry exchanging $a$ and $b$, the arcs $(b,a),(b,c),(c,a)$ have the values $1-\beta,1-\gamma,1-\varepsilon$, and $\delta=\frac12$. Degrees are $d(a)=d(b)=4$, $d(c)=d(d)=3$, so
+\[\beta=\tfrac13+\tfrac23(1-\gamma),\qquad \gamma=\tfrac12\varepsilon+\tfrac12\cdot\tfrac12,\qquad \varepsilon=\tfrac13+\tfrac13(1-\beta)+\tfrac13(1-\gamma).\]
+The solution is $\beta=\frac{12}{19}$, $\gamma=\frac{21}{38}$, $\varepsilon=\frac{23}{38}$, so a walk entering a block at $a$ leaves it at $b$ with probability $T=\frac13(\beta+2\gamma)=\frac{11}{19}$, and by symmetry the same holds from $b$ to $a$.
+
+Consecutive blocks are joined by single edges, so the walk between blocks is a Markov chain on these edges with their directions. If two pieces with transmission probabilities $T',T''$, each the same in both directions, are put in series, summing over the number of internal reflections gives $1/T-1=(1/T'-1)+(1/T''-1)$. Hence $1/p_L-1=L(\frac{19}{11}-1)=\frac{8L}{11}$.
+\end{proof}
+
+\begin{theorem}\label{low}
+$M_V(n),M_E(n)\ge(\frac1{297}+o(1))n^3$.
+\end{theorem}
+\begin{proof}
+We follow Section 3 of \cite{lsy}, with a different bridge. Call each use of the arc $(x,a_1)$ an attempt; it succeeds if the walk uses $(b_L,y)$ before $(a_1,x)$. After a failed attempt the walk is on $(a_1,x)$, and until the next attempt it moves on the $s(s-1)$ arcs of the clique and the arc $(a_1,x)$. Identify the arc $(a_1,x)$ with the end of the arc $(x,a_1)$: the resulting chain on $s(s-1)+2$ arcs, with $(x,a_1)$ followed by $(a_1,x)$, is doubly stochastic, so by Kac's formula the mean return time to $(x,a_1)$ is $s(s-1)+2$, and the mean time from $(a_1,x)$ to $(x,a_1)$ is $s(s-1)+1$. The mean number of failures before a success is $1/p_L-1=8L/11$, so from any start in the left clique the mean time to reach the right clique is at least
+\[F=\tfrac{8L}{11}(s^2-s+1).\]
+By symmetry the same holds from right to left. As in Proposition 3.6 of \cite{lsy},
+\[\KV(G_{s,L})\ge 2\Bigl(\frac{(s-1)^2}{2m}\Bigr)^2F .\]
+Take $s=\lfloor n/3\rfloor$ and $L\sim n/12$ (for $n-2s$ not divisible by 4, enlarge one clique by at most three vertices, which changes nothing at leading order). Then $m\sim s^2$ and the bound is $\frac12\cdot\frac{8}{11}\cdot\frac n{12}\cdot\frac{n^2}{9}(1+o(1))=(\frac1{297}+o(1))n^3$. Since $\KV\le1+\KE$ \cite{lsy}, the same holds for $\KE$.
+\end{proof}
+The best previous constant we know of is $\frac1{324}$, from our earlier note, where the bridge is a path with a triangle at every vertex. There we conjectured that $\frac1{324}$ is best possible for two cliques joined by a periodic bridge. Theorem~\ref{low} shows that this conjecture is false.
+
+\section{Upper bound}
+Let $G$ be admissible, with $n$ vertices, $m$ edges and degrees $d_v$. Put $h_v=\frac12-\frac1{d_v}\ge0$, and let $\mathcal N$ be the network with a node for each vertex and each edge of $G$ in which the node of $e=uv$ is joined to $u$ by a resistor $h_u$ and to $v$ by a resistor $h_v$. Let $R_{ef}$ be the effective resistance between the nodes of $e$ and $f$.
+
+\begin{lemma}\label{res}
+$\displaystyle \KE(G)\le m\max_{e,f}R_{ef}+\tfrac52m.$
+\end{lemma}
+\begin{proof}
+The resistance formula of \cite[Section 2]{general} says $2m\KE+m=2\sum_{e,f}R_{ef}+2m^2+m\sum_eq_e$, where the sums run over the edges of $G$ and $0\le q_e\le3$. It is stated there for the kernel of $G$, with $R$ weighted by the lengths of the suppressed paths. The form used here is the same, because a vertex of degree two has $h_v=0$, so all edges of a suppressed path are one electrical node. Now bound the first sum by $m^2\max R_{ef}$ and the last by $3m$.
+\end{proof}
+
+\begin{lemma}\label{path}
+If a shortest path from an end of $e$ to an end of $f$ has $t$ vertices, then
+\[R_{ef}\le\frac{3t(n-t)}{3n-t}\qquad\text{and}\qquad m\le\frac{(n-t)^2}2+3n .\]
+\end{lemma}
+\begin{proof}
+Let $P$ be the path. A vertex outside $P$ has at most three neighbours on $P$, since otherwise $P$ could be shortened, and $P$ has no chords. So $\sum_{v\in P}d_v\le3(n-t)+2(t-1)$, that is, $\sum_{v\in P}(d_v-2)\le3(n-t)$. The number of edges is at most $\binom{n-t}2+3(n-t)+t-1$, which gives the second claim.
+
+The path from $e$ to $f$ along $P$ in $\mathcal N$ passes two resistors $h_v$ at every vertex $v$ of $P$, so $R_{ef}\le\sum_{v\in P}2h_v=\sum_{v\in P}\frac{d_v-2}{d_v}$. The function $z\mapsto z/(z+2)$ is concave and increasing, so with $z=3(n-t)/t$ the sum is at most $t\,z/(z+2)=3t(n-t)/(3n-t)$.
+\end{proof}
+
+\begin{theorem}\label{up}
+$M_V(n)-1\le M_E(n)\le(\kappa+o(1))n^3$ with
+\[\kappa=\max_{0\le x\le1}\frac{3x(1-x)^3}{2(3-x)}=0.05771\ldots<0.0578,\]
+attained at $x\approx0.268$.
+\end{theorem}
+\begin{proof}
+Choose $e,f$ with $R_{ef}$ largest and let $x=t/n$ for the path of Lemma~\ref{path}. Both bounds of that lemma apply with the same $t$. By Lemma~\ref{res}, $\KE\le\frac{(1-x)^2}2\cdot\frac{3x(1-x)}{3-x}n^3+O(n^2)$. The bound for $M_V$ follows from $\KV\le1+\KE$.
+\end{proof}
+
+\section{Is $1/297$ the right constant?}
+We do not know. By the resistance formula, for two cliques of size $\alpha n$ joined by a bridge with resistance $\rho$ per vertex, $\KE\approx\rho\alpha^2(1-2\alpha)n^3/2$, which is at most $\rho n^3/54$, with equality at $\alpha=\frac13$. The chain of $K_4$'s has $\rho=\frac2{11}$. So for this shape the question is how much resistance $N$ vertices can hold.
+
+\begin{conjecture}
+Let $G$ be a simple graph with two marked non-adjacent vertices $s,t$ and $N$ further vertices, each of degree at least two. Put $h_s=h_t=\frac12$ and $h_v=\frac12-\frac1{d_v}$ for the others, and give each edge $uv$ the resistance $h_u+h_v$. Then the resistance between $s$ and $t$ is at most $1+\frac{2N}{11}$.
+\end{conjecture}
+The chain of $N/4$ copies of $K_4$ gives equality when $4\mid N$. We checked the conjecture for all graphs with $N\le7$ (in floating point), and a simulated-annealing search for larger $N$, up to $24$, found no counterexample. If it holds, then $\frac1{297}$ is the best constant for two cliques joined, at one vertex each, by a bridge with $o(n^2)$ edges.
+
+\section*{Checks}
+\texttt{nbk\_cubic\_k4.py} confirms Lemma~\ref{cross} for $L\le5$ and the waiting time for $3\le s\le6$ in exact arithmetic, and compares $\KE$ of actual graphs with the bound. \texttt{check\_upper.py} tests the resistance formula and the inequalities behind Theorem~\ref{up} on 405 graphs, 400 of them random.
+
+\begin{thebibliography}{9}
+\bibitem{lsy} W.~Li, W.~Sun and Y.~Yang, Extremal problems for nonbacktracking Kemeny's constant, arXiv:2612.12817 (2026).
+\bibitem{general} J.~Nadeau, The nonbacktracking Kemeny constant at every fixed cyclomatic number, note, December 2026, \texttt{nb-kemeny-note/nb-kemeny-general.pdf} in the repository above.
+\end{thebibliography}
+\end{document}

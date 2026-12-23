@@ -1,4 +1,23 @@
-# Cubic growth of the nonbacktracking Kemeny constant: lower-bound constant 1/324 (was 1/648)
+# Cubic growth of the nonbacktracking Kemeny constant: constant between 1/297 and 0.0578 (was 1/648 and 9)
+
+## Update, December 22, 2026
+
+**Theorem.** (1/297 + o(1))·n³ ≤ M_V(n), M_E(n) ≤ (0.0578 + o(1))·n³.
+
+3-page proof: [`../nb-kemeny-note/nb-kemeny-cubic-constant.pdf`](../nb-kemeny-note/nb-kemeny-cubic-constant.pdf).
+
+- **Lower bound.** Join two cliques of n/3 vertices by a chain of n/12 copies of K₄, consecutive ones linked by single edges that end at two different vertices of each K₄. The crossing probability of L blocks is 11/(11 + 8L), and the rest is the paper's Section 3 argument. This beats the triangle path below (1/324).
+- **Upper bound.** From the effective-resistance formula in `../nb-kemeny-note/nb-kemeny-general.pdf`, K_E ≤ m·max R + 5m/2. A shortest path with t vertices limits both the resistance (≤ 3t(n − t)/(3n − t)) and the number of edges (≤ (n − t)²/2 + 3n). The best trade-off gives max 3x(1 − x)³/(2(3 − x)) = 0.05771….
+- **Correction.** The conjecture further down (e·κ ≥ 6 for every periodic bridge, so 1/324 is best for this shape) is **false**: the K₄ chain has e·κ = 11/2. The earlier search only tried paths, cycles and triangles as building blocks.
+- **New conjecture.** A bridge with N inner vertices has resistance at most 1 + 2N/11 (exact statement in the note), with equality for K₄ chains. Checked for all graphs with N ≤ 7 (`bridge_exhaustive.cpp`); annealing up to N = 24 found no counterexample (`bridge_anneal.cpp`, `bridge_output.txt`). It would make 1/297 best for two cliques joined by a sparse bridge at one vertex each.
+- Checks: `nbk_cubic_k4.py`, `check_upper.py`, output in `k4_output.txt`.
+- Earlier work: no better constant found (GitHub, arXiv and web search, Dec 22). A Zenodo record (23002143, September 2026) has a different cubic family, two cliques joined by a path with pentagons. We could not open the record itself, so its constant has not been compared.
+
+Everything below is the earlier result (1/324), kept for the record.
+
+---
+
+# Earlier: lower-bound constant 1/324 (was 1/648)
 
 **Paper:** Li, Sun and Yang, *Extremal problems for nonbacktracking Kemeny's constant*, arXiv:2612.12817 (Dec 2026). They prove
 
@@ -12,7 +31,7 @@ where M_E(n) and M_V(n) are the maxima, over admissible graphs on n vertices, of
 
 **Theorem.** M_V(n) ≥ (1/324 + o(1))·n³ and M_E(n) ≥ (1/324 + o(1))·n³.
 
-This doubles the known lower constant. The upper bound 9 is unchanged.
+This doubles the paper's lower constant.
 
 **Construction T_{s,ℓ}.** Take two cliques K_s, with a vertex x in one and a vertex y in the other. Join x to y by a path x = v₀, v₁, …, v_ℓ = y, and attach a triangle v_i t_i u_i at every interior path vertex. The graph has order n = 2s + 3(ℓ − 1). It is admissible, and it is a member of the "spaced" family that also appears in `../nb-kemeny-cyclomatic/`.
 
@@ -46,9 +65,9 @@ A search over periodic bridges ranked them by e·κ (values at ℓ = 400; the li
 | paper's 4-cycle chain | 11.95 → 12 |
 | powers of paths, ladders | ≥ 9.6 |
 
-A second, broader search tried 918 designs: periodic units of one or two joints, with asymmetric bundles of 1–3 paths of lengths 1–3, an optional triangle at each joint, and attachment by the natural edges or by a single pendant edge. Several designs come close to 6 at length 240 (5.92–5.95). At lengths 960 and 3,840 they converge to exactly 6 (Richardson extrapolation 5.99998–6.00000), for example "edge, then edge-plus-2-path, alternating". **Conjecture:** e·κ ≥ 6 for every periodic bridge, so 1/324 is the best constant obtainable from clique–bridge–clique constructions.
+A second, broader search tried 918 designs: periodic units of one or two joints, with asymmetric bundles of 1–3 paths of lengths 1–3, an optional triangle at each joint, and attachment by the natural edges or by a single pendant edge. Several designs come close to 6 at length 240 (5.92–5.95). At lengths 960 and 3,840 they converge to exactly 6 (Richardson extrapolation 5.99998–6.00000), for example "edge, then edge-plus-2-path, alternating". **Conjecture (now known to be false, see the top):** e·κ ≥ 6 for every periodic bridge, so 1/324 is the best constant obtainable from clique–bridge–clique constructions.
 
-So 1/324 is the best constant from this kind of construction among the bridges tried. The true leading constant of M_E(n) may still be larger; nothing here bounds it from above.
+So 1/324 was the best constant among the bridges tried here; the K₄ chain at the top is better.
 
 ## Numbers
 

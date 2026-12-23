@@ -83,8 +83,8 @@ Open problem from arXiv:2612.12817 (Li–Sun–Yang): which graphs with minimum 
 
 ## nb-kemeny-cubic/
 
-The other open problem of arXiv:2612.12817: the leading constant of the cubic growth of the nonbacktracking Kemeny constants (known: between 1/648 and 9). The lower constant is doubled to 1/324: two cliques joined by a path that carries a triangle at every vertex (one entry arc instead of two, the same crossing probability 2/(l+1)), using the paper's own proof with exactly checked crossing probability and waiting time. A search over periodic bridges found nothing better than this one.
+The other open problem of arXiv:2612.12817: the leading constant of the cubic growth of the nonbacktracking Kemeny constants (known: between 1/648 and 9). **Now proved: between 1/297 and 0.0578.** Lower bound: two cliques joined by a chain of K₄'s. Upper bound: the effective-resistance formula plus a shortest-path argument. The earlier record 1/324 (a path with a triangle at every vertex) is kept there too; the conjecture that it was best of its kind turned out false.
 
 ## nb-kemeny-note/
 
-`nb-kemeny-general.pdf` (8 pages, Dec 22): the proof for every cyclomatic number c ≥ 4 and large n. Also a 7-page note collecting the earlier nonbacktracking Kemeny results (cyclomatic numbers 3, 4 and 5, spacer chains for general c, the cubic constant 1/324): `nb-kemeny.pdf`, LaTeX source `nb-kemeny.tex`.
+`nb-kemeny-general.pdf` (8 pages, Dec 22): the proof for every cyclomatic number c ≥ 4 and large n. `nb-kemeny-cubic-constant.pdf` (3 pages, Dec 22): the bounds 1/297 and 0.0578 for the cubic constant. Also a 7-page note collecting the earlier nonbacktracking Kemeny results (cyclomatic numbers 3, 4 and 5, spacer chains for general c, the cubic constant 1/324): `nb-kemeny.pdf`, LaTeX source `nb-kemeny.tex`.
