@@ -150,15 +150,16 @@ In each case the maximum is (6c + 55)/12 to 10 digits, and the kernels attaining
 
 Example values: K = 519355/648 at c = 6, n = 211 and K = 2777381/2904 at c = 7, n = 236. For c = 6 two length patterns of the third shape tie at n = 96, 98, 147, 149, 198, 200.
 
-**Theorem (c = 8, n ≥ 24; added Dec 22).** All 4,185,406 kernels, exact arithmetic.
+**Theorem (c = 8; added Dec 22–23).** Every feasible n (n ≥ 6), all 4,185,406 kernels, exact arithmetic.
 
 | n | maximizer for c = 8 |
 |---|---|
+| 6–23 | small special graphs, a unique one at each n, listed exactly in `c8_small.json` |
 | 24–159 | chain of six triangles with one pendant long cycle at each end |
 | 160–265 | chain of five triangles, one long cycle at one end, a centre with two long cycles at the other (two length patterns tie at 14 orders, listed in `c8_output.txt`) |
 | every n ≥ 266 | the spaced dumbbell D₈ |
 
-At n = 266, K = 625561/546. For n ≤ 23 the case c = 8 is open here. The 1,977 values for 24 ≤ n ≤ 2000 agree between two machines, and 78 graphs were checked against their transition matrices (`check_c8.py`, `c8_output.txt`, `table8.json`).
+At n = 266, K = 625561/546. The 1,977 values for 24 ≤ n ≤ 2000 agree between two machines, and 78 graphs were checked against their transition matrices (`check_c8.py`, `c8_output.txt`, `table8.json`). For n = 6 and 7 a direct check of all graphs gives the same maximum; for n = 8–23 annealing directly over graphs never beat the scan and reached the same value at nine orders (`check_c8_small.py`).
 
 **The pattern.** For c = 4, 5, 6, 7 and 8 the last three shapes are the same: c − 2 triangles and 2 long cycles, then c − 3 triangles and 3 long cycles, then D_c with c − 4 triangles and 4 long cycles.
 

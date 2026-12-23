@@ -4,7 +4,7 @@ for every n > 2000 the spaced dumbbell D_8 beats all other kernels
 n = 24..2000: one maximizing kernel at every n; it changes at n = 24, 160, 266
 two length patterns tie at n = 172, 174, 187, 189, 202, 204, 217, 219, 232, 234, 247, 249, 262, 264
 sha256 of the 1977 values: b66ec2ed7f8d9a57a6997780b2063a612d9c802064a5cb7fae5e1090fc788ac1
-n <= 23 was not settled: the starting lower bound was too weak there.
+n <= 23: see the second scan at the end of this file.
 
 Second computation (another machine, check_c8.py: three families only, then transition matrices):
 the three winning kernels of the scan are P1,1  P1,2  P2,2
@@ -13,3 +13,25 @@ the three winning kernels of the scan are P1,1  P1,2  P2,2
   n = 266: K = 625561/546 ['P2,2'] [1, 63, 1, 63, 1, 3, 1, 3, 1, 3, 1, 3, 1, 1, 63, 1, 63]
 hash b66ec2ed7f8d9a57a6997780b2063a612d9c802064a5cb7fae5e1090fc788ac1
 transition matrices agree on 78 graphs (largest difference 3.8e-11)
+
+n = 6..23 (second full scan, Dec 23, 1 worker, 5.9 h; bounds taken over simple graphs only): one maximizing graph at every n, listed in c8_small.json as n -> [K, kernel edges, lengths]. The same program reproduced all known values for c = 6, n = 5..20. check_c8_small.py:
+18 winners rebuilt: exact form agrees, transition matrices agree to 4.3e-14
+n = 6: 4 graphs (degrees sorted), maximum 24.125854467, scan 24.125854467
+n = 7: 1189 graphs (degrees sorted), maximum 26.233698105, scan 26.233698105
+n = 8: best found 29.854188, scan 29.854188
+n = 9: best found 34.352081, scan 34.352081
+n = 10: best found 37.607730, scan 37.607730
+n = 11: best found 42.902778, scan 42.902778
+n = 12: best found 46.438596, scan 46.438596
+n = 13: best found 49.870833, scan 49.870833
+n = 14: best found 54.429670, scan 54.520426
+n = 15: best found 58.010839, scan 58.563451
+n = 16: best found 62.015778, scan 62.037518
+n = 17: best found 66.973116, scan 66.973116
+n = 18: best found 71.050426, scan 71.050426
+n = 19: best found 75.006405, scan 76.704453
+n = 20: best found 80.955166, scan 80.955166
+n = 21: best found 84.212094, scan 85.080827
+n = 22: best found 88.750616, scan 90.470443
+n = 23: best found 92.219841, scan 94.957619
+annealing never beat the scan; it reached the same maximum at n = [8, 9, 10, 11, 12, 13, 17, 18, 20]
