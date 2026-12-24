@@ -15,7 +15,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The Kemeny constant and the relaxation time of the simple random walk on a connected graph of order $n$ are at most $(1+o(1))\frac{n^3}{54}$. This was conjectured by Aldous and Fill and proved by Shmalo and by Aksoy, Chung, Tait and Tobin. We show that for all large $n$ there is exactly one graph with the largest Kemeny constant and exactly one with the largest relaxation time. Both consist of two cliques of the same order $k$ joined by a path, with $k=\lfloor\frac{n+1}3\rfloor$ for the Kemeny constant and $k=\lceil\frac n3\rceil$ for the relaxation time. So they are different if $n\equiv1$ (mod $3$). The maxima are $\frac{n^3}{54}+\frac{n^2}{18}+O(n)$, for which we give a closed form, and $\frac{n^3}{54}+\frac{n^2}{54}+O(n)$. The proofs are elementary and give no explicit bound for ``large''. By an exhaustive search the statements also hold for $3\le n\le11$, except that $n=7$ is an exception for the Kemeny constant. For minimum degree $\delta\ge2$, a resistance bound of Abdi and Ghorbani gives the constant $\frac1{54(\delta-1)}$ for the Kemeny constant.
+The Kemeny constant and the relaxation time of the simple random walk on a connected graph of order $n$ are at most $(1+o(1))\frac{n^3}{54}$. This was conjectured by Aldous and Fill and proved by Shmalo and by Aksoy, Chung, Tait and Tobin. We show that for all large $n$ there is exactly one graph with the largest Kemeny constant and exactly one with the largest relaxation time. Both consist of two cliques of the same order $k$ joined by a path, with $k=\lfloor\frac{n+1}3\rfloor$ for the Kemeny constant and $k=\lceil\frac n3\rceil$ for the relaxation time. So they are different if $n\equiv1$ (mod $3$). The maxima are $\frac{n^3}{54}+\frac{n^2}{18}+O(n)$, for which we give a closed form, and $\frac{n^3}{54}+\frac{n^2}{54}+O(n)$. The proofs are elementary and give no explicit bound for ``large''. By an exhaustive search the statements also hold for $3\le n\le11$, except that $n=7$ is an exception for the Kemeny constant. For minimum degree $\delta\ge2$, a resistance bound of Abdi and Ghorbani gives the constant $\frac1{54(\delta-1)}$ for the Kemeny constant. The same method applies to the multiplicative degree-Kirchhoff index $\sum_{x<y}d_xd_yR_{xy}$: for all large $n$ the unique maximizer has $\lfloor\frac n5\rfloor$ vertices inside the path and two cliques of nearly equal order. So a conjecture of Palacios and Renom, that the barbell with three equal parts is best, is false.
 \end{abstract}
 
 \section{Results}
@@ -230,6 +230,35 @@ So $z$ and $\Delta$ are bounded for the maximizer. We have $z\in\mathbb Z-\frac 
 \end{itemize}
 \end{proof}
 
+\section{The degree-Kirchhoff index}
+The \emph{multiplicative degree-Kirchhoff index} of $G$ is
+\[\mathcal R(G)=\sum_{\{x,y\}}d_xd_yR_{xy}=2m\,\K(G).\]
+Palacios and Renom conjectured that for $3\mid n$ it is largest for $B(\frac n3,\frac n3;\frac n3)$ (see \cite{bcprt}). This is false for every $n=3k\ge6$, since the exact formula gives $\mathcal R(B(k+1,k+1;k-2))>\mathcal R(B(k,k;k))$ for all $k\ge2$. It also fails asymptotically: $\mathcal R(B(k,k;k))\sim\frac{n^5}{243}$, while cliques of order $\frac{2n}5$ and a path with $\frac n5$ vertices give $\frac{16}{3125}n^5$, which is larger by the factor $1.244$. That $\frac{16}{3125}$ is the correct constant follows from known results on the Gutman index $\sum d_xd_y\operatorname{dist}(x,y)\ge\mathcal R(G)$, whose maximum is $\frac{16}{3125}n^5+O(n^4)$ \cite{dgms,muk}. We determine the maximizer. (For another index of this kind, $\sum(\frac{d_x}{d_y}+\frac{d_y}{d_x})R_{xy}$, the repository \url{https://github.com/FlareZ123/sniper} reports a disproof of a similar conjecture and the maximizers for large $n$, December 2026.)
+
+\begin{theorem}\label{kir}
+There is an $n_2$ such that for every $n\ge n_2$ the only connected simple graph of order $n$ with the largest $\mathcal R$ is $B(\lceil\frac s2\rceil,\lfloor\frac s2\rfloor;N)$ with $N=\lfloor\frac n5\rfloor$ and $s=n-N$. The maximum is
+\[\frac{16}{3125}n^5+\frac8{625}n^4+\frac{c}{1875}n^3+O(n^2),\qquad c=730,\,718,\,754,\,718,\,730\quad\text{for }n\equiv0,1,2,3,4\pmod5.\]
+\end{theorem}
+\begin{proof}
+We follow Sections~2 and~3 and only give the changes. Let $G$ be a maximizer and use $\eps=10^{-4}$. By \eqref{K}, as in Lemma~\ref{coarse},
+\[\mathcal R(G)\le2Cm^2+2\Phi\Bigl(m^2-\sum M_i^2\Bigr)\le O(n^4)+2\Phi\Bigl(\sum_{i\ne j}M_iM_j+2mX\Bigr).\]
+Here $\sum_{i\ne j}M_iM_j=\frac12A'^4T$ with $T=\sum_{i<j}x_i^2x_j^2$. Let $x_1$ be the largest $x_i$ and $e=\sum_{2\le i<j}x_ix_j$. As $x_ix_j\le x_1^2$,
+\[T\le x_1^2\sum_{i\ge2}x_i^2+x_1^2e=x_1^2(1-x_1)^2-x_1^2e\le\tfrac1{16}-x_1^2e .\]
+So $\mathcal R(G)\le\frac{\Phi A^4}{16}+4\Phi mX+O(n^4)$. If $A<\frac n2$, this is less than $(\frac1{256}+\frac1{4000})n^5$, which is too small. Otherwise the terms with $N'$ are at most $-N'\bigl(\frac{n^4}{1024}-2\eps n^4\bigr)$. As $(n-A)A^4$ has a non-degenerate maximum at $A=\frac{4n}5$, comparison with the lower bound $\frac{16}{3125}n^5-O(n^4)$ gives $N'=O(1)$, $X=O(n)$, $A=\frac{4n}5+O(\sqrt n)$, $A'=A-O(1)$, $x_1=\frac12+O(n^{-1/2})$ and $e=O(\frac1n)$. Since $e\ge\frac12(1-x_1)(1-x_1-x_2)$ for the second largest $x_2$, all other $\beta_i$ are $O(1)$, and as before there are none. So $p=2$, $|W_i|=\frac{2n}5+O(\sqrt n)$, $N_0=\frac n5+O(\sqrt n)$, and $O(n)$ pairs in the $W_i$ are not adjacent.
+
+The cores and Lemma~\ref{core} are as before, with $s_i=\frac{2n}5+O(\sqrt n)$ and $N=\frac n5+O(\sqrt n)$. Define $f$, $k_1$, $k_2$, $\tau$, $\xi$ as in Proposition~\ref{struct}. The first paragraph of the proof of Lemma~\ref{res} gives $R_{xy}\le N_0-f+C$ between the two cores, so $f=O(1)$. Multiplying the estimate for $\K(G)$ in the proof of Proposition~\ref{struct} by $2m$ gives
+\begin{align*}
+\mathcal R(G)&\le m^2(N+1-\tau)-\tfrac14N\Delta^2s^2+O(n^{7/2})\\
+&\le G(N)-\tfrac18Ns^2\Delta^2-\tfrac12Ns^2\miss+\tfrac12Ns^2\xi-\tau m^2+O(n^{7/2}),
+\end{align*}
+with $G(N)=(N+1)\bigl(\frac{(n-N)^2}4-\frac{n-N}2+N+1\bigr)^2$, whose maximum is $\frac{16}{3125}n^5+\frac8{625}n^4+O(n^3)$. Now $m^2\sim\frac{16}{625}n^4$ and $\frac12Ns^2\sim\frac8{125}n^3$. If $f\ge1$, then $\tau m^2\ge0.025fn^4$ and $\frac12Ns^2\xi\le0.003fn^4$. If $f=0$ and $k_1\ge2$, the loss is at least $0.012n^4$ and the gain at most $0.001n^4$. So $f=0$, $k_1=k_2=1$, and $\Delta^2$, $(N-\frac n5)^2$ and $\miss$ are $O(\sqrt n)$.
+
+If $\miss\ge1$, add the missing edges. By \eqref{exact}, $\mathcal R$ is half the right-hand side there. The first line grows by at least $4\miss N\cdot\frac{4n^2}{25}(1-o(1))$, and by the estimates after \eqref{two} the second line drops by at most $O(n^2\miss)$. So $\miss=0$, and $G$ is a barbell. Expanding \eqref{exact} with $z=N-\frac n5$ and $\Delta=a-b$ gives
+\[\mathcal R=\frac{16}{3125}n^5+\frac8{625}n^4+n^3\Bigl(\frac{146}{375}-\frac{2z^2}{25}-\frac{8z}{125}-\frac{2\Delta^2}{125}\Bigr)+o(n^3)(1+z^2+\Delta^2).\]
+Here $z\in\mathbb Z-\frac n5$, and $\Delta\equiv n-N$ (mod $2$), so $\Delta\in\{0,1\}$ for the maximizer. The bracket is $\frac{146}{375}+\frac8{625}-\frac2{25}(z+\frac25)^2-\frac{2\Delta^2}{125}$. For $n=5k+r$ the values for $z=-\frac r5$, that is $N=k$, are $\frac c{1875}$ with the $c$ of the theorem, where $\Delta=0$ for even $r$ and $\Delta=1$ for odd $r$. All other pairs $(z,\Delta)$ give values that are smaller by at least $\frac4{125}$.
+\end{proof}
+By exhaustive search the largest value for $3\le n\le7$ is that of $K_n$, namely $(n-1)^3$, and for $n=8,9,10,11$ it is attained only by $B(4,4;0)$, $B(4,4;1)$, $B(5,4;1)$ and $B(5,5;1)$. Among barbells, the graph of Theorem~\ref{kir} is the best for all $32\le n\le400$; for $9\le n\le31$ the exceptions are $n=10,11,15,16,20,21,25,26,30,31$, where $N=\lfloor\frac n5\rfloor-1$ is better.
+
 \section{Minimum degree}
 Abdi and Ghorbani \cite[Theorem 5.3]{ag} proved a sharp resistance bound: if $H$ is a connected simple graph of order $h$ with minimum degree at least $\delta\ge2$ and $s\ne t$, then
 \begin{equation}\label{ag}
@@ -250,15 +279,18 @@ For hitting times, $\mathbb E_xT_y\le2mR_{xy}$ and $2m\le A^2+2X$, so the bound 
 For $\delta\ge4$ the constant for the nonbacktracking walk is $\frac{\delta-2}{54\delta(\delta-1)}$ \cite{nb}, which is smaller by the factor $1-\frac2\delta$; the extremal chains are the same.
 
 \section{Checks}\label{sec:checks}
-The formula \eqref{exact} for barbells, the expansion \eqref{exp}, the three closed forms and the two limits were computed with a computer algebra system and compared with eigenvalue computations (\texttt{barbell.py}, \texttt{closed\_forms.py}). The exhaustive search (\texttt{exhaustive.cpp}) runs over all connected graphs from \texttt{geng} \cite{nauty}; for $n=11$ these are $1\,006\,700\,565$ graphs. The random tests are \texttt{attack.py} and \texttt{perturb.py}. The estimates \eqref{fine} and \eqref{finer} were tested on perturbed barbells with $150\le n\le1200$ (\texttt{test\_bounds.py}): $\K$ and $\mathcal T$ exceeded the right-hand sides without error terms by at most $1.1n$, and in the case $f=0$ the relaxation time differed from it by less than $0.4n$. For the relaxation time, \texttt{relaxation.py} compares \eqref{freq} with eigenvalue computations and \eqref{relexp} with solutions of \eqref{freq} for $n$ up to $300{,}002$, and \texttt{exhaustive\_relaxation.cpp} is the exhaustive search (graphs whose Kemeny constant is already too small are skipped). The eigenvalues and the exhaustive searches use floating point.
+The formula \eqref{exact} for barbells, the expansion \eqref{exp}, the three closed forms and the two limits were computed with a computer algebra system and compared with eigenvalue computations (\texttt{barbell.py}, \texttt{closed\_forms.py}). The exhaustive search (\texttt{exhaustive.cpp}) runs over all connected graphs from \texttt{geng} \cite{nauty}; for $n=11$ these are $1\,006\,700\,565$ graphs. The random tests are \texttt{attack.py} and \texttt{perturb.py}. The estimates \eqref{fine} and \eqref{finer} were tested on perturbed barbells with $150\le n\le1200$ (\texttt{test\_bounds.py}): $\K$ and $\mathcal T$ exceeded the right-hand sides without error terms by at most $1.1n$, and in the case $f=0$ the relaxation time differed from it by less than $0.4n$. For the relaxation time, \texttt{relaxation.py} compares \eqref{freq} with eigenvalue computations and \eqref{relexp} with solutions of \eqref{freq} for $n$ up to $300{,}002$, and \texttt{exhaustive\_relaxation.cpp} is the exhaustive search (graphs whose Kemeny constant is already too small are skipped). The formulas for $\mathcal R$ are checked in \texttt{kirchhoff.py}, and \texttt{exhaustive\_rstar.cpp} is the exhaustive search. The eigenvalues and the exhaustive searches use floating point.
 
 \begin{thebibliography}{9}
 \bibitem{ag} M.~Abdi and E.~Ghorbani, Graphs with minimum algebraic connectivity I: proofs of Aldous--Fill and Guiduli--Mohar conjectures, arXiv:2609.26699 (2026).
 \bibitem{acTT} S.~G.~Aksoy, F.~Chung, M.~Tait and J.~Tobin, The maximum relaxation time of a random walk, \emph{Adv. in Appl. Math.} 101 (2018), 1--14.
 \bibitem{af} D.~Aldous and J.~A.~Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph, 2002 (recompiled 2014).
+\bibitem{bcprt} M.~Bianchi, A.~Cornaro, J.~L.~Palacios, J.~M.~Renom and A.~Torriero, Revisiting bounds for the multiplicative degree-Kirchhoff index, \emph{MATCH Commun. Math. Comput. Chem.} 75 (2016), 227--231. (The conjecture is from J.~L.~Palacios and J.~M.~Renom, \emph{Int. J. Quantum Chem.} 111 (2011), 35--39.)
 \bibitem{breen} J.~Breen, S.~Butler, N.~Day, C.~DeArmond, K.~Lorenzen, H.~Qian and J.~Riesen, Computing Kemeny's constant for a barbell graph, \emph{Electron. J. Linear Algebra} 35 (2019), 583--598.
+\bibitem{dgms} P.~Dankelmann, I.~Gutman, S.~Mukwembi and H.~C.~Swart, The edge-Wiener index of a graph, \emph{Discrete Math.} 309 (2009), 3452--3457.
 \bibitem{fkk} N.~Faught, M.~Kempton and A.~Knudson, A 1-separation formula for the graph Kemeny constant and Braess edges, \emph{J. Math. Chem.} 60 (2022), 49--69, arXiv:2108.01061.
 \bibitem{ltw} L.~Liu, M.~Tait and Y.~Wang, Connected graphs with minimum adjacency spectral gap, arXiv:2609.37774 (2026).
+\bibitem{muk} S.~Mukwembi, On the upper bound of Gutman index of graphs, \emph{MATCH Commun. Math. Comput. Chem.} 68 (2012), 343--348.
 \bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112.
 \bibitem{nb} J.~Nadeau, Sharp cubic growth of nonbacktracking Kemeny constants and hitting times, note, December 2026, \texttt{nb-kemeny-note/nb-kemeny-cubic-sharp.pdf} in the repository above.
 \bibitem{sh1} Y.~Shmalo, The largest Kemeny constant and the largest relaxation time of a graph, 2026, \url{https://github.com/yspennstate/largest-kemeny-constant}.

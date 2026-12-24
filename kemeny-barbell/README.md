@@ -1,10 +1,12 @@
 # The largest Kemeny constant and relaxation time (simple random walk)
 
-`kemeny-barbell.pdf` (10 pages, not refereed; done with Claude).
+`kemeny-barbell.pdf` (12 pages, not refereed; done with Claude).
 
 **Result.** For all large n exactly one connected graph of order n has the largest Kemeny constant: two cliques of order k = floor((n+1)/3) joined by a path (a barbell). The maximum is n³/54 + n²/18 + O(n), with a closed form. "Large" is not made explicit. For minimum degree δ ≥ 2 the leading constant is 1/(54(δ−1)), using a resistance bound of Abdi and Ghorbani (arXiv:2609.26699).
 
 **Relaxation time.** For all large n exactly one connected graph has the largest relaxation time 1/(1−λ₂): two cliques of order ceil(n/3) joined by a path. For n ≡ 1 (mod 3) this is not the graph with the largest Kemeny constant. The maximum is n³/54 + n²/54 + (38/135 + κ)n + o(n), κ = 0, −1/27, 1/27 for n ≡ 0, 1, 2 (mod 3). The leading term is due to Aksoy, Chung, Tait and Tobin (2018). Exhaustive search: same graph for all 3 ≤ n ≤ 11.
+
+**Degree-Kirchhoff index.** For R*(G) = Σ d_x d_y R_xy (sum over pairs), Palacios and Renom conjectured that the barbell with three equal parts is best. That is false for every n = 3k ≥ 6. The right proportions are 2n/5, n/5, 2n/5 (factor 1.244 better in the limit; the constant 16/3125 follows from known results on the Gutman index), and for all large n the unique maximizer has floor(n/5) vertices inside the path and two cliques whose orders differ by at most one.
 
 **Known before (Kemeny constant).** The asymptotics n³/54 were conjectured by Aldous and Fill (Open Problem 6.13) and proved by [Y. Shmalo](https://github.com/yspennstate/maximal-kemeny-constant) with error O(n^(5/2)); he left the exact maximizer and the true size of the error open. The best graph among barbells is due to Faught, Kempton and Knudson (arXiv:2108.01061) for n divisible by 3. That barbells are optimal among all graphs was believed from computations.
 
@@ -18,6 +20,7 @@
 | `exhaustive.cpp` | all connected graphs, callbacks for nauty's `geng` (compile `geng.c` with `-DOUTPROC=myproc -DSUMMARY=mysum -DMAXN=32 -DWORDSIZE=32`) |
 | `relaxation.py` | relaxation time of barbells: frequency equation, expansion, best barbell for n ≤ 300 |
 | `exhaustive_relaxation.cpp` | exhaustive search for the relaxation time (compiled like `exhaustive.cpp`) |
+| `kirchhoff.py`, `exhaustive_rstar.cpp` | the same checks for the multiplicative degree-Kirchhoff index |
 | `test_bounds.py` | tests the two key estimates of the proof on perturbed barbells, 150 ≤ n ≤ 1200 |
 | `attack.py` | simulated annealing, 11 ≤ n ≤ 18 |
 | `perturb.py` | random changes of good barbells, 20 ≤ n ≤ 60 |
