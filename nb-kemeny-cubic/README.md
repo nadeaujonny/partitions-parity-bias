@@ -4,7 +4,7 @@
 
 [FlareZ123/sniper](https://github.com/FlareZ123/sniper/tree/main/problems/nonbacktracking-stationary-hitting/im-results) has a complete proof that the constant is 1/297, committed on **December 11, 2026** (`cubic-growth-coefficient-agent11.md`, `resistance-density-sharp-agent11.md`, commits d1d7eb7120 and 033fd0a15c). It includes the K₄ chain and the sharp resistance bound 2/11 per vertex. Our K₄ chain (December 22) and our proof (December 23) were found independently but came later. Earlier versions of this page said that no such result was known; that was wrong, because our search had missed those files.
 
-What we have not found elsewhere: the error term O(n²), the maximum hitting time, the constants for clique-free graphs and for every minimum degree, and the exact maximizers for large n.
+The error term O(n²) and a description of all graphs near the maximum were first proved by [Octopus Math](https://github.com/octopus-sios/math-killer/tree/main/results/nonbacktracking-kemeny-extrema) and, independently, by [J. Cardi](https://github.com/devvv1337/mathematical-results/tree/main/arxiv/2612.12817/asymptotics), both on Dec 12, 2026; we found their papers on Dec 23, after posting ours. What we have not found elsewhere: the maximum hitting time, the constants for clique-free graphs and for every minimum degree, and the exact maximizers for large n.
 
 ## Update, December 23, 2026: an independent proof, with extensions
 

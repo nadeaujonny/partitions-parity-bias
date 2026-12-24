@@ -19,6 +19,7 @@
 \maketitle
 \begin{abstract}
 Li, Sun and Yang (arXiv:2612.12817) asked which connected simple graphs of order $n$, minimum degree at least two and fixed cyclomatic number $c\ge3$ maximize the directed-edge nonbacktracking Kemeny constant $\KE$. We answer this for every $c\ge4$ and all large $n$: the maximizers are the \emph{spaced dumbbells}, in which two centres, each with two pendant long cycles, are joined by a path whose $c-4$ inner vertices each carry a triangle. The maximum is $\bigl(\frac{6c+55}{24}+o(1)\bigr)n$. The proof writes $\KE$ through effective resistances and bounds the mean resistance between two random edges by $c/4-5/24$.
+This was first proved by J.~Cardi on December 12, 2026, with an explicit bound for ``large''; our proof is independent and later.
 \end{abstract}
 
 \section{Results}
@@ -33,6 +34,8 @@ A \emph{cherry} is a centre joined by single edges to two vertices, each carryin
 \begin{theorem}\label{main}
 Let $c\ge4$ be fixed. The maximum of $\KE$ over admissible graphs of order $n$ and cyclomatic number $c$ is $\bigl(\frac{6c+55}{24}+o(1)\bigr)n$. There is $n_0(c)$ such that for every $n\ge n_0(c)$ every maximizer is a spaced dumbbell $D_c$.
 \end{theorem}
+\paragraph{Priority.} Theorem~\ref{main} was first proved by Cardi \cite{cardi} on December 12, 2026: for every $c\ge4$ and $n+c-1\ge\max\{5200c,45c^{3/2}\}$ the spaced dumbbell is the unique maximizer, and he gives the exact value. He proves a conjecture from our note of December 10. We did not know his paper when we wrote the proof below (December 22), and found it on December 23. Both proofs use an electrical identity.
+
 For $c=2$ the answer is in \cite{lsy}. For $c=3$, and for every feasible $n$ when $4\le c\le7$, see the repository. There $n_0(c)=524,203,211,236$ for $c=4,5,6,7$, and other graphs win for smaller $n$. The bound $n_0(c)$ is not made explicit here for $c\ge8$.
 
 \section{Resistance form}
@@ -191,6 +194,7 @@ For $c=3$ a Lean-verified classification is in the trureturing project (issue \#
 \end{remark}
 
 \begin{thebibliography}{9}
+\bibitem{cardi} J.~Cardi, The extremal nonbacktracking Kemeny constant at fixed cyclomatic number, December 12, 2026, \url{https://github.com/devvv1337/mathematical-results}, folder \texttt{arxiv/2612.12817/fixed-cyclomatic}.
 \bibitem{lsy} W.~Li, W.~Sun, Y.~Yang, Extremal problems for nonbacktracking Kemeny's constant, arXiv:2612.12817 (2026).
 \bibitem{breen2023} J.~Breen, N.~Faught, C.~Glover, M.~Kempton, A.~Knudson, A.~Oveson, Kemeny's constant for nonbacktracking random walks, \emph{Random Structures \& Algorithms} 63 (2023) 343--363.
 \end{thebibliography}
