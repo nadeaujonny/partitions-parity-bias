@@ -21,4 +21,11 @@ k   D   cases      violations  equality  max excess
 10  7   7784       0           0         -0.218183663
 10  8   325        0           0         -0.099846390
 10  9   56         0           1          0
+11  4   12557800881 0          0         -0.100000000
+11  5   1993960724  0          0         -0.412500000
+11  6   93252566    0          0         -0.456873413
+11  7   1324828     0          0         -0.326488649
+11  8   14308       0          0         -0.200731367
+11  9   395         0          0         -0.092071027
+11  10  67          0          1          0             (11 vertices: 600 slices on a home Linux machine, 14,646,353,769 cases)
 The other equality cases are K_{D+1} minus the edge between the ends.
