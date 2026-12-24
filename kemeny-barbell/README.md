@@ -18,5 +18,6 @@
 | `exhaustive.cpp` | all connected graphs, callbacks for nauty's `geng` (compile `geng.c` with `-DOUTPROC=myproc -DSUMMARY=mysum -DMAXN=32 -DWORDSIZE=32`) |
 | `relaxation.py` | relaxation time of barbells: frequency equation, expansion, best barbell for n ≤ 300 |
 | `exhaustive_relaxation.cpp` | exhaustive search for the relaxation time (compiled like `exhaustive.cpp`) |
+| `test_bounds.py` | tests the two key estimates of the proof on perturbed barbells, 150 ≤ n ≤ 1200 |
 | `attack.py` | simulated annealing, 11 ≤ n ≤ 18 |
 | `perturb.py` | random changes of good barbells, 20 ≤ n ≤ 60 |

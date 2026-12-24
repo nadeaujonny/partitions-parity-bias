@@ -1,0 +1,4 @@
+150 K: (value-bound)/n in [-24.645, 1.055]   relaxation (f=0): [0.055, 0.193]
+300 K: (value-bound)/n in [-34.344, 1.008]   relaxation (f=0): [0.057, 0.277]
+600 K: (value-bound)/n in [-67.700, 0.997]   relaxation (f=0): [0.107, 0.301]
+1200 K: (value-bound)/n in [-154.542, 0.941]   relaxation (f=0): [0.140, 0.253]
