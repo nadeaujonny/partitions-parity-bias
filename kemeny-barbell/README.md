@@ -1,6 +1,6 @@
 # The largest Kemeny constant and relaxation time (simple random walk)
 
-`kemeny-barbell.pdf` (15 pages, not refereed; done with Claude).
+`kemeny-barbell.pdf` (17 pages, not refereed; done with Claude).
 
 **Priority.** The first result below (the exact maximizer of the Kemeny constant for all large n) was first announced by [L. Eriksson](https://doi.org/10.5281/zenodo.25440395) on December 19, 2026, together with the graph in second place. We proved it independently on December 23 and found his paper a few hours after posting; we have read only its abstract so far. We have not found the other results elsewhere.
 
@@ -11,6 +11,8 @@
 **Degree-Kirchhoff index.** For R*(G) = Σ d_x d_y R_xy (sum over pairs), Palacios and Renom conjectured that the barbell with three equal parts is best. That is false for every n = 3k ≥ 6. The right proportions are 2n/5, n/5, 2n/5 (factor 1.244 better in the limit; the constant 16/3125 follows from known results on the Gutman index), and for all large n the unique maximizer has floor(n/5) vertices inside the path and two cliques whose orders differ by at most one.
 
 **Additive degree-Kirchhoff index.** For Σ (d_x + d_y) R_xy, Palacios's conjecture (three equal parts) is true for all large n = 3k; for all large n the unique maximizer has floor((n+1)/3) vertices inside the path and two cliques whose orders differ by at most one. The leading term n⁴/27 was known (degree distance), and T. Newton ([Zenodo, Nov 20, 2026](https://doi.org/10.5281/zenodo.24407496)) has earlier partial results on this conjecture. Exhaustive for n = 9, 10, 11; false for n = 6.
+
+**Connectivity.** For κ-connected graphs the largest Kemeny constant and the largest relaxation time are n³/(54κ²) + O(n^2.5), and the largest mean hitting time is 4n³/(27κ²) + O(n^2.5). For graphs without bridges: n³/162 and 4n³/81. Extremal shapes: two cliques joined by K_κ × path, or by a chain of triangles. Proof: disjoint paths and contraction. Checks: `connectivity.py`, `connectivity_output.txt`.
 
 **No K_{r+1}.** For all large n every maximizer of the Kemeny constant among connected graphs without K_{r+1} is two Turán graphs joined by a path. For triangle-free graphs it is unique: with n = 6k + j, both ends have order 2k − 1 (j = 0, 1) or 2k (j = 2, ..., 5). Exhaustive for n = 12, 13, 14. The constant (1 − 1/r)/54 is due to Shmalo.
 
