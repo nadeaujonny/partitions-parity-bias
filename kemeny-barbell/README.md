@@ -2,7 +2,9 @@
 
 `kemeny-barbell.pdf` (15 pages, not refereed; done with Claude).
 
-**Result.** For all large n exactly one connected graph of order n has the largest Kemeny constant: two cliques of order k = floor((n+1)/3) joined by a path (a barbell). The maximum is n³/54 + n²/18 + O(n), with a closed form. "Large" is not made explicit. For minimum degree δ ≥ 2 the leading constant is 1/(54(δ−1)), using a resistance bound of Abdi and Ghorbani (arXiv:2609.26699).
+**Priority.** The first result below (the exact maximizer of the Kemeny constant for all large n) was first announced by [L. Eriksson](https://doi.org/10.5281/zenodo.25440395) on December 19, 2026, together with the graph in second place. We proved it independently on December 23 and found his paper a few hours after posting; we have read only its abstract so far. We have not found the other results elsewhere.
+
+**Result (first by Eriksson).** For all large n exactly one connected graph of order n has the largest Kemeny constant: two cliques of order k = floor((n+1)/3) joined by a path (a barbell). The maximum is n³/54 + n²/18 + O(n), with a closed form. "Large" is not made explicit. For minimum degree δ ≥ 2 the leading constant is 1/(54(δ−1)), using a resistance bound of Abdi and Ghorbani (arXiv:2609.26699).
 
 **Relaxation time.** For all large n exactly one connected graph has the largest relaxation time 1/(1−λ₂): two cliques of order ceil(n/3) joined by a path. For n ≡ 1 (mod 3) this is not the graph with the largest Kemeny constant. The maximum is n³/54 + n²/54 + (38/135 + κ)n + o(n), κ = 0, −1/27, 1/27 for n ≡ 0, 1, 2 (mod 3). The leading term is due to Aksoy, Chung, Tait and Tobin (2018). Exhaustive search: same graph for all 3 ≤ n ≤ 11.
 
