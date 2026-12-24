@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $M_E(n)$ and $M_V(n)$ be the largest directed-edge and vertex first-hitting nonbacktracking Kemeny constants of a connected simple graph of order $n$ with minimum degree at least two that is not a cycle. Li, Sun and Yang (arXiv:2612.12817) asked for their leading asymptotics. The answer, $\frac{n^3}{297}(1+o(1))$ for both, was first proved on December 11, 2026 in the public repository \texttt{FlareZ123/sniper}. We give a proof found independently, with the error term $O(n^2)$, which has the right order, and use it for further results. The largest mean hitting time of the nonbacktracking walk is $\frac{8n^3}{297}+O(n^2)$. For graphs without $K_{r+1}$ the Kemeny constant grows with $\frac1{810}$ for $r=2$, $\frac1{486}$ for $r=3$ and $(1-\frac1r)\frac1{297}$ for $r\ge4$. For minimum degree $\delta$ the constant is $\frac{\delta-2}{54\delta(\delta-1)}$ for every $\delta\ge4$. We also state a conjecture on the exact extremal graphs.
+Let $M_E(n)$ and $M_V(n)$ be the largest directed-edge and vertex first-hitting nonbacktracking Kemeny constants of a connected simple graph of order $n$ with minimum degree at least two that is not a cycle. Li, Sun and Yang (arXiv:2612.12817) asked for their leading asymptotics. The answer, $\frac{n^3}{297}(1+o(1))$ for both, was first proved on December 11, 2026 in the public repository \texttt{FlareZ123/sniper}. We give a proof found independently, with the error term $O(n^2)$, which has the right order, and use it for further results. The largest mean hitting time of the nonbacktracking walk is $\frac{8n^3}{297}+O(n^2)$. For graphs without $K_{r+1}$ the Kemeny constant grows with $\frac1{810}$ for $r=2$, $\frac1{486}$ for $r=3$ and $(1-\frac1r)\frac1{297}$ for $r\ge4$. For minimum degree $\delta$ the constant is $\frac{\delta-2}{54\delta(\delta-1)}$ for every $\delta\ge4$. For all large $n$ the graphs with the largest $\KE$ are exactly two cliques whose orders differ by at most one, joined by a chain of $\approx\frac{n-49}{12}$ copies of $K_4$, and the maximum is $\frac{n^3}{297}+\frac{113n^2}{396}+O(n)$.
 \end{abstract}
 
 \section{Results}
@@ -28,9 +28,10 @@ A graph is \emph{admissible} if it is simple, connected, has minimum degree at l
 \begin{theorem}\label{main}
 $M_E(n)=\frac{n^3}{297}+O(n^2)$ and $M_V(n)=\frac{n^3}{297}+O(n^2)$.
 \end{theorem}
-The order of the error terms cannot be improved: by Proposition~\ref{second},
-\[M_E(n)\ge\frac{n^3}{297}+\frac{113}{396}\,n^2-O(n).\]
-\paragraph{Priority.} The limit $\lim M_E(n)/n^3=\lim M_V(n)/n^3=\frac1{297}$, the chain of $K_4$'s and the sharp resistance bound of Theorem~\ref{bridge} (in a slightly different form) are due to \cite{sniper}, committed December 11, 2026. That proof has the same outline: contract the neighbourhoods of high-degree vertices, cut at bridges, use a shortest pair of disjoint paths, and check finitely many small cases. We found it only after our proof was finished and first posted (December 23). We have not found the error term, Theorems~\ref{hit}, \ref{cf} and~\ref{deg}, or the conjecture of Section~\ref{sec:ex} elsewhere.
+The order of the error terms cannot be improved: by Theorem~\ref{ext},
+\[M_E(n)=\frac{n^3}{297}+\frac{113}{396}\,n^2+O(n),\]
+and for all large $n$ the extremal graphs are two cliques joined by a chain of $K_4$'s.
+\paragraph{Priority.} The limit $\lim M_E(n)/n^3=\lim M_V(n)/n^3=\frac1{297}$, the chain of $K_4$'s and the sharp resistance bound of Theorem~\ref{bridge} (in a slightly different form) are due to \cite{sniper}, committed December 11, 2026. That proof has the same outline: contract the neighbourhoods of high-degree vertices, cut at bridges, use a shortest pair of disjoint paths, and check finitely many small cases. We found it only after our proof was finished and first posted (December 23). We have not found the second term, Theorems~\ref{hit}, \ref{cf} and~\ref{deg}, or the determination of the extremal graphs for large $n$ (Theorem~\ref{ext}) elsewhere.
 
 \begin{theorem}\label{hit}
 The maximum of $H(e,f)$ over all admissible graphs of order $n$ and all arcs $e,f$ is $\frac{8n^3}{297}+O(n^2)$.
@@ -230,7 +231,7 @@ and with $\frac1m=\frac1{s^2}\bigl(1+\frac1s-\frac{7L}{s^2}+O(\frac1{n^2})\bigr)
 \[\KE=\frac4{11}Ls^2-\frac4{11}Ls+\frac{28}{11}L^2+\frac52s^2+O(n).\]
 For $s=\frac n3+O(1)$, $n=2s+4L+O(1)$, the first term is $\frac{n^3}{297}+O(n)$, because $Ls^2$ has its maximum there, and the others give $\bigl(-\frac1{99}+\frac7{396}+\frac5{18}\bigr)n^2=\frac{113}{396}n^2$.
 \end{proof}
-(For $n=600,1200,2400$ the values of $\bigl(\KE-\frac{n^3}{297}\bigr)/n^2$ are $0.28608$, $0.28572$, $0.28554$, and $\frac{113}{396}=0.28535\ldots$ If the conjecture of Section~\ref{sec:ex} is true, this is the exact second term.)
+(For $n=600,1200,2400$ the values of $\bigl(\KE-\frac{n^3}{297}\bigr)/n^2$ are $0.28608$, $0.28572$, $0.28554$, and $\frac{113}{396}=0.28535\ldots$)
 
 \emph{Hitting time.} Let $G$ consist of a clique $K$ of order $s=\frac{2n}3+O(1)$, joined at one vertex $x$ to a chain of $L=\frac n{12}+O(1)$ copies of $K_4$ of the same kind that ends in another $K_4$, at a vertex of it. Let $e$ be an arc in $K$ and $f$ an arc in the last $K_4$. Every block of the chain has resistance $\frac8{11}$ and all current passes it, so $R_{ef}\ge\frac{8L}{11}$ and Lemma~\ref{form} gives
 \[H(e,f)+H(f,e)\ge2m\cdot\tfrac{8L}{11}-O(m)=\frac{4n^2}9\cdot\frac{2n}{33}-O(n^2)=\frac{8n^3}{297}-O(n^2).\]
@@ -359,15 +360,69 @@ where $g'$ is the smallest of $g_{j-2}$, $g_{j+2}$ and $\max(g_{j-1},g_{j+1})$. 
 \medskip
 \emph{Tests.} The inequality $R\le\rho k$ was also computed for all connected graphs with at most $10$ vertices, all pairs of ends and all $\delta\ge4$ (87 million cases, \texttt{mindeg\_exhaustive.cpp}). Equality occurs only for $K_{\delta+1}^-$ and for two linked $K_5^-$'s. All inequalities of this section were tested on 32,000 random blocks with $4\le\delta\le12$ (\texttt{attack\_mindeg.py}).
 
-\section{Which graphs are extremal?}\label{sec:ex}
-\noindent\textbf{Conjecture.} \emph{The maximum of $\KE$ over admissible graphs of order $n$ is attained only by $K_n$ for $4\le n\le201$, and for $n\ge202$ only by two cliques whose orders differ by at most one, joined by a chain of $K_4$'s as above.}
+\section{The extremal graphs}\label{sec:ex}
+For $s_1+s_2+4L=n$ let $G(s_1,s_2,L)$ be the graph of two cliques of orders $s_1,s_2$, joined by a chain of $L$ copies of $K_4$, consecutive parts being linked by single edges that end at two different vertices of each $K_4$.
+\begin{theorem}\label{ext}
+There is an $n_0$ such that for $n\ge n_0$ every admissible graph of order $n$ with the largest $\KE$ is a graph $G(s_1,s_2,L)$ with $|s_1-s_2|\le1$ and $\bigl|L-\frac{n-49}{12}\bigr|\le\frac12+o(1)$. Moreover
+\[M_E(n)=\frac{n^3}{297}+\frac{113}{396}\,n^2+O(n).\]
+\end{theorem}
+We do not compute $n_0$. In this section $c,c_0,\dots$ are positive absolute constants, $C$ is a constant that may change from line to line, $\eps$ is as in Section~\ref{sec:red} and also small compared with $c_0$ (from Lemma~\ref{defect}), and $C$ may depend on $\eps$. Let $G$ have order $n$ and $\KE(G)=M_E(n)$. By Proposition~\ref{second},
+\begin{equation}\label{low}
+\KE(G)\ge\frac{n^3}{297}+\frac{113}{396}n^2-Cn .
+\end{equation}
+
+\paragraph{Step 1: two clusters.} We use the notation of Section~\ref{sec:red}, and $F=\frac1M\sum_{i\ne j}M_iM_j\le\frac{A^2}8$. There we proved $\KE\le\Phi(F+2X)+Cn^2$. Now \eqref{low} excludes $A<\frac n4$. As $\Phi X\le Cn^2+\eps n^2N'$ and $N'\le n$, it also gives $F\ge\frac{n^2}{100}$, and then the terms with $N'$ add up to at most $-cn^2N'$. So $N'\le C$, $X\le Cn$ and $\frac{2N_0}{11}F\ge\frac{n^3}{297}-Cn^2$. Since $\frac{2N_0}{11}\cdot\frac{A^2}8\le\frac{n^3}{297}-cn(A-\frac{2n}3)^2$, we get $A=\frac{2n}3+O(\sqrt n)$ and $F\ge\frac{A^2}8-Cn$.
+
+In the proof of Lemma~\ref{opt} we have $F=\frac{A'^2}2(Z-\frac YZ)$, so $A'\ge A-C$ and $Z-\frac YZ\ge\frac14-\frac Cn$. By Lagrange's identity $\sum x_i^3=Z^2+\frac12\sum_{i,j}x_ix_j(x_i-x_j)^2$, and $Y\ge(\sum x_i^3)^2/Z$. Hence
+\[\frac14-\Bigl(Z-\frac YZ\Bigr)\ge\Bigl(Z-\frac12\Bigr)^2+\sum_{i,j}x_ix_j(x_i-x_j)^2 .\]
+Both terms on the right are at most $\frac Cn$. Let $x_1$ be the largest $x_i$. Then $x_1\ge Z\ge\frac12-\frac C{\sqrt n}$ and $x_1\le\sqrt Z<0.72$. The $x_i$ with $i\ge2$ and $x_i<x_1-0.1$ have sum at most $\frac Cn$. There is exactly one other $x_i$, say $x_2$, because three numbers larger than $0.39$, one of them close to $\frac12$ or larger, have sum more than $1$. So $x_2\ge0.27$, $|x_1-x_2|\le\frac C{\sqrt n}$, and the clusters $W_i$ with $i\ge3$ have $\sum\beta_i\le C$. As $\sum(|W_i|-\beta_i)\le C$ and $|W_i|\ge\eps n$, there are none. So $p=2$, $|W_i|=\frac n3+O(\sqrt n)$, and at most $Cn$ pairs of vertices in $W_1$ or in $W_2$ are not adjacent.
+
+\paragraph{Step 2: the cores.} All but at most $C$ vertices of $W_i$ have at most $\frac n{100}$ non-neighbours in $W_i$; let $W_i^*$ be the set of these vertices. Let $Q_i$ be the set of all vertices in $W_i$ with at least $\eps n$ neighbours in $W_i^*$, and $s_i=|Q_i|$. Let $\mu$ be the number of non-adjacent pairs inside $Q_1$ or inside $Q_2$, let $M_i$ from now on be the number of edges in $Q_i$, $M=M_1+M_2$, let $U$ be the set of the other $N=n-s_1-s_2$ vertices, and $Y$ the number of edges with an end in $U$. There is no edge between $Q_1$ and $Q_2$, and $m=M+Y$. Since $U$ consists of the vertices outside $W_1\cup W_2$ and at most $C$ others, at most $C$ vertices of $U$ have degree at least $50$, and every vertex of $U$ has at most $\eps n+C$ neighbours in $Q_1\cup Q_2$. Call the vertices of $U$ of degree at least $50$ \emph{big}. Finally $|M_1-M_2|\le Cn^{3/2}$.
+
+Contract $Q_1$ and $Q_2$ to vertices $s$ and $t$. In the resulting network let every edge have the resistance $h_u+h_v$, with $h_s=h_t=\frac12$, as in Theorem~\ref{bridge}, but there may be parallel edges at $s$ and $t$. Let $R^*$ be the resistance between $s$ and $t$. Call a run \emph{good} if it is a $K_4$ that is entered and left by links at two different vertices. Let $D$ be the number of vertices in $U$ that are not in a good run.
+\begin{lemma}\label{defect}
+There is a $c_0>0$ with $R^*\le1+\frac{2N}{11}-c_0D$.
+\end{lemma}
+\begin{proof}
+By the proof of Theorem~\ref{bridge} it is enough that every other run and piece has excess at most $-c$ times its number of vertices. For pure runs this follows from Lemma~\ref{pure} and its proof: the excess is negative in the finitely many small cases, as $K_4$ with two different ends is the only case of equality, and it is at most $-\frac{t+u}{65}$ for large pieces. Vertices in no run cost nothing. It remains to look at a piece at $s$ (or $t$) that is not a link; now $s$ costs at most $\frac14$ and not $\frac12$. Parallel edges at $s$ can only end at the first inner vertices $p_1$ and $q_1$ of the two paths, at outsiders, or at the other end $c$ of the piece. We charge $\frac14$ for each of $p_1,q_1$, and the other inner vertices have degree sum at most $\Delta-4$ (or $\Delta-2$ if only one path has inner vertices), with the bounds (I), (II) for $\Delta$. The excess is then at most $-0.03$ in all cases, and it decreases linearly in $t$ and $u$ (\texttt{special\_end.py}). If $c$ is joined to $s$ by $\nu\ge2$ parallel edges, we send $\frac1\nu$ along each. Then $s$ and $c$ cost together at least $0.18$ less than what is allowed for them, for all $\nu$ and all degrees of $c$ (same program). A piece that contains both $s$ and $t$ is treated in the same way; it is large, because its vertices and those in no run are all of $U$.
+\end{proof}
+If $D=0$, then $U$ is a chain of $K_4$'s as in $G(s_1,s_2,L)$, attached to $Q_1$ and to $Q_2$ by one edge each.
+
+\paragraph{Step 3: an upper bound for $\KE$.} We estimate $\sum R_{ef}$ in Lemma~\ref{form}. Every vertex of $Q_i$ has at least $\eps n$ neighbours in $W_i^*$, and two vertices of $W_i^*$ have at least $\frac n4$ common neighbours. So a unit flow can be spread inside $Q_i$ at a cost of $\frac Cn$. This gives $R_{ef}\le\frac12+\frac Cn$ for $e,f$ in the same $Q_i$, and $R_{ef}\le R^*+\frac12+\frac Cn$ if $e$ lies in $Q_1$ and $f$ in $Q_2$: the edges $e$ and $f$ are left in two halves, which costs $\frac14$ for each, and an edge that leaves $Q_i$ costs at its end in $Q_i$ at most $\frac12$ times the square of its flow. For the $Y$ edges $f$ that meet $U$ let $r_1(f),r_2(f)$ be the resistances from $s$ and from $t$. If $f$ meets no vertex outside the good runs, then $r_1(f)+r_2(f)\le R^*+C$. The number of the other $f$ is at most
+\[Y'\le49D+D'(\eps n+C),\]
+where $D'\le\min(C,D)$ is the number of big vertices. (An edge between a big vertex and a good run is a link, and there are at most $C$ of them.) For these $f$ we use $r_1(f)+r_2(f)\le n$. The good runs lie symmetrically up to the influence of the others, so $\bigl|\sum_f(r_1(f)-r_2(f))\bigr|\le Cn(D+1)+nY'$. Together
+\begin{align*}
+\sum_{e,f}R_{ef}\le{}&2M_1M_2\bigl(R^*+\tfrac12\bigr)+\tfrac12(M_1^2+M_2^2)+M\bigl(YR^*+CY+nY'\bigr)\\
+&+Cn^{3/2}\bigl(n(D+1)+nY'\bigr)+Cn^3 .
+\end{align*}
+We have $q_e\le1+\frac Cn$ for the edges in $Q_1$ and $Q_2$. Also $Y\le\frac{7N}4+D+1+Y'$, as a good run has $6$ edges and there are at most $\frac{N-D}4+D+1$ links. We insert this in $\KE=\frac1m\sum R_{ef}+m+\frac12\sum q_e-\frac12$. The terms with $R^*$ add up to
+\[\frac{2M_1M_2+MY}m\,R^*=\Bigl(\frac m2-\frac{Y^2}{2m}-\frac{(M_1-M_2)^2}{2m}\Bigr)R^* .\]
+Here we use Lemma~\ref{defect}, $m\ge\frac{n^2}{10}$ and $R^*\le n$. The terms with $D$ and $Y'$ are at most $n^2D\bigl(3\eps+o(1)-\frac{c_0}{20}\bigr)\le-cn^2D$. So
+\begin{equation}\label{up}
+\KE\le\Bigl(\frac{M+\frac{7N}4}2-\frac{(M_1-M_2)^2}{2m}\Bigr)\Bigl(1+\frac{2N}{11}\Bigr)+2M-cn^2D+Cn .
+\end{equation}
+Let $A=s_1+s_2=n-N$ and $d=s_1-s_2$. Then $M=\frac{A^2}4-\frac A2+\frac{d^2}4-\mu$. Moreover $M_1-M_2$ differs from $\frac{d(A-1)}2$ by at most $\mu$, and $m=\frac{A^2}4+O(n^{3/2})$, so $\frac{(M_1-M_2)^2}{2m}\ge\frac{d^2}2\bigl(1-\frac C{\sqrt n}\bigr)-\frac{C|d|\mu}n$ with $|d|\le C\sqrt n$. The positive term $\frac{d^2}8$ is smaller than this. So
+\[\KE\le\Psi(N)-cn^2D-cn\mu-cnd^2+Cn,\qquad\Psi(N)=\frac12\Bigl(\frac{A^2}4-\frac A2+\frac{7N}4\Bigr)\Bigl(1+\frac{2N}{11}\Bigr)+\frac{A^2}2 .\]
+For $N=\frac n3+z$ with $|z|\le C\sqrt n$ we have $\Psi(N)\le\frac{n^3}{297}+\frac{113}{396}n^2-cnz^2+Cn(|z|+1)$; the second coefficient is $-\frac1{99}+\frac7{396}+\frac5{18}$ as in Proposition~\ref{second}. This proves the formula for $M_E(n)$. With \eqref{low} we get $D=0$, $\mu\le C$, $|d|\le C$ and $|z|\le C$, for large $n$.
+
+\paragraph{Step 4: the cliques are complete.} Suppose $\mu>0$, and let $G'$ be $G$ with one more edge $e_0=uv$ in $Q_1$, say. Take edges $e,f$ of $G$ and the optimal flow between them in $G'$. It has a value $\varphi$ on $e_0$. We remove it and spread $\varphi$ over the paths of length two from $u$ to $v$, of which there are at least $\frac n4$. Since the resistances in $G$ are not larger than in $G'$, this gives $R_{ef}(G)\le R_{ef}(G')+\frac{C|\varphi|}n$. If $e,f$ do not meet $e_0$, the potentials of all vertices of $Q_1$ in such a flow differ by at most $\frac Cn$, so $|\varphi|\le\frac Cn$. For the $Cn^3$ other pairs $|\varphi|\le1$. So $\sum_{e,f}R_{ef}$ over the old edges drops by at most $Cn^2$, and $\sum q_e$ by at most $C$. The new edge contributes $2\sum_fR_{e_0f}\ge2M_2\cdot\frac{8L}{11}$, while $\sum_{e,f}R_{ef}(G)\le2M_1M_2\cdot\frac{8L}{11}+Cn^4$. Hence
+\[\KE(G')-\KE(G)\ge\frac{8L}{11}\Bigl(\frac{2M_2}{m+1}-\frac{2M_1M_2}{m(m+1)}\Bigr)-C\ge\frac{4L}{11}-C>0,\]
+because $M_1,M_2=\frac m2\bigl(1+O(\frac1n)\bigr)$. This contradicts the choice of $G$. So $\mu=0$ and $G=G(s_1,s_2,L)$.
+
+\paragraph{Step 5: the orders.} All current between different parts of $G(s_1,s_2,L)$ passes the links, so resistances add along the chain, and $\KE$ is an explicit rational function of $s_1,s_2,L$ (\texttt{family\_formula.py}). It follows that for fixed $d=s_1-s_2\ge2$ and $L=\frac n{12}+O(1)$
+\[\KE(G(s_1-1,s_2+1,L))-\KE(G(s_1,s_2,L))=\tfrac{12}{11}(d-1)L+O(1)>0 .\]
+So $|s_1-s_2|\le1$. For $s_1=s_2$ and $L=\frac n{12}+z$,
+\[\KE=\frac{n^3}{297}+\frac{113}{396}n^2-\frac{1920z^2+15680z-2361}{5280}\,n+O(1),\]
+and for $s_1=s_2+1$ this changes by a multiple of $n$ that does not depend on $z$, and by $O(1)$. The maximum is at $z=-\frac{49}{12}$. This proves Theorem~\ref{ext}.\qed
+
+\paragraph{Small orders.} \textbf{Conjecture.} \emph{Theorem~\ref{ext} holds with $n_0=202$, and for $4\le n\le201$ only $K_n$ is extremal.}
 
 \medskip
-The first part holds for $n\le10$ by enumeration of all graphs (floating point). Annealing over all graphs of order $11,12,14,16,18,20,24$ and $28$ also ended at $K_n$ in every run. At $n=201$ the best graph of the second kind has cliques of order $74$ and $75$ and $13$ blocks, and is behind $K_{201}$ by only $0.34$ ($40196.69$ against $40197.02$). At $n=202$ it is ahead by $137.7$, with $75$, $75$ and $13$. There, all changes of one edge that we tried (325, near the ends and in the middle of the chain) lower the value by more than $7$. For $225\le n\le420$ (samples), replacing one or two blocks by $K_5$, $K_5^-$ or $K_4^-$ never helped.
+The part about $K_n$ holds for $n\le10$ by enumeration of all graphs (floating point). Annealing over all graphs of order $11,12,14,16,18,20,24$ and $28$ also ended at $K_n$ in every run. At $n=201$ the best graph of the second kind has cliques of order $74$ and $75$ and $13$ blocks, and is behind $K_{201}$ by only $0.34$ ($40196.69$ against $40197.02$). At $n=202$ it is ahead by $137.7$, with $75$, $75$ and $13$. There, all changes of one edge that we tried (325, near the ends and in the middle of the chain) lower the value by more than $7$. For $225\le n\le420$ (samples), replacing one or two blocks by $K_5$, $K_5^-$ or $K_4^-$ never helped.
 
 \section*{Checks}
 \texttt{cubic\_sharp.py} contains the exact computations used in Lemma~\ref{pure}. The rest are tests that the proof does not use.
-\texttt{attack\_pieces.py} builds the pieces and minimal path pairs of about 356,000 graphs, obtained by random search for a large excess, and tests Lemma~\ref{struct} and the bounds of Lemma~\ref{pure} on them. \texttt{extremal\_family.py}, \texttt{extremal\_local.py}, \texttt{exhaustive\_max.cpp} and \texttt{anneal\_max.cpp} contain the searches of the last section. \texttt{commute.py} compares Lemma~\ref{form} with direct matrix computation. \texttt{block\_check.cpp} computes the resistance for all connected graphs with minimum degree at least two on at most eleven vertices (912,898,348 graphs, all pairs of ends): no violation of $\frac{2k}{11}$, and equality only for $K_4$ and two linked $K_4$'s. The value of $297\,\KE/n^3$ for the extremal family at $n=600$, $1200$, $2400$ is $1.142$, $1.071$, $1.035$. \texttt{attack\_clique\_free.py} tests the structure and the flows of Section~\ref{sec:cf} on 127,000 graphs.
+\texttt{attack\_pieces.py} builds the pieces and minimal path pairs of about 356,000 graphs, obtained by random search for a large excess, and tests Lemma~\ref{struct} and the bounds of Lemma~\ref{pure} on them. \texttt{extremal\_family.py}, \texttt{extremal\_local.py}, \texttt{exhaustive\_max.cpp} and \texttt{anneal\_max.cpp} contain the searches of the last section. \texttt{commute.py} compares Lemma~\ref{form} with direct matrix computation. \texttt{block\_check.cpp} computes the resistance for all connected graphs with minimum degree at least two on at most eleven vertices (912,898,348 graphs, all pairs of ends): no violation of $\frac{2k}{11}$, and equality only for $K_4$ and two linked $K_4$'s. The value of $297\,\KE/n^3$ for the extremal family at $n=600$, $1200$, $2400$ is $1.142$, $1.071$, $1.035$. \texttt{attack\_extremal.py} compares graphs $G(s_1,s_2,L)$ of order $480$ to $720$ with defects to the best one: the smallest loss was $0.0029n^2$ for a changed block (a triangle; Lemma~\ref{defect} predicts about $\frac{n^2}{18}\cdot\frac1{22}\approx0.0025n^2$), and $0.032n$ for a missing clique edge (predicted $\frac n{33}$). \texttt{attack\_saving.py} tests Proposition~\ref{prop}. \texttt{attack\_clique\_free.py} tests the structure and the flows of Section~\ref{sec:cf} on 127,000 graphs.
 
 \begin{thebibliography}{9}
 \bibitem{af} D.~Aldous and J.~A.~Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph, 2002 (recompiled 2014).
