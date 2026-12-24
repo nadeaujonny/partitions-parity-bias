@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathcal K}
+\newcommand{\miss}{\mu}
+\title{The graphs with the largest Kemeny constant are barbells, for large order}
+\author{Jonny Nadeau\thanks{The proof, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{kemeny-barbell}.}}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kemeny's constant of the simple random walk on a connected graph of order $n$ is at most $(1+o(1))\frac{n^3}{54}$; this was conjectured by Aldous and Fill and proved recently by Shmalo with an error term $O(n^{5/2})$. We show that for all large $n$ there is exactly one graph with the largest Kemeny constant: two cliques of order $\lfloor\frac{n+1}3\rfloor$ joined by a path. This was expected from computations. The maximum is $\frac{n^3}{54}+\frac{n^2}{18}+O(n)$, and we give it in closed form. The proof is elementary and gives no explicit bound for ``large''. For minimum degree $\delta\ge2$, a resistance bound of Abdi and Ghorbani gives the constant $\frac1{54(\delta-1)}$. By an exhaustive search the barbell statement also holds for $3\le n\le11$, $n\ne7$.
+\end{abstract}
+
+\section{Result}
+Let $G$ be a connected simple graph with $n$ vertices, $m$ edges and degrees $d_x$, and let $R_{xy}$ be the effective resistance between $x$ and $y$ when every edge is a unit resistor. Kemeny's constant of the simple random walk is
+\begin{equation}\label{K}
+\K(G)=\frac1{4m}\sum_{x,y}d_xd_yR_{xy},
+\end{equation}
+where the sum is over ordered pairs. (It is $\sum_{i\ge2}\frac1{1-\lambda_i}$ for the eigenvalues $1=\lambda_1>\lambda_2\ge\dots$ of the transition matrix. Some authors add $1$.) Let $B(a,b;N)$ be the \emph{barbell}: disjoint cliques $K_a$ and $K_b$, a vertex of the first and a vertex of the second joined by a path with $N$ inner vertices. Its order is $a+b+N$.
+
+\begin{theorem}\label{main}
+There is an $n_0$ such that for every $n\ge n_0$ the graph $B(k,k;n-2k)$ with $k=\lfloor\frac{n+1}3\rfloor$ is the only connected simple graph of order $n$ with the largest Kemeny constant. The maximum is
+\begin{align*}
+n=3k:&\quad\frac{3k^6+3k^5+23k^4-27k^3+31k^2-39k+24}{6k(k^2+1)},\\
+n=3k+1:&\quad\frac{3k^6+6k^5+29k^4-12k^3+55k^2-72k+48}{6k(k^2+2)},\\
+n=3k-1:&\quad\frac{3k^5+17k^3-30k^2+7k+6}{6k^2},
+\end{align*}
+and so it is $\frac{n^3}{54}+\frac{n^2}{18}+O(n)$.
+\end{theorem}
+
+\paragraph{What was known.} Aldous and Fill \cite[Open Problem 6.13]{af} conjectured that the maximum is asymptotic to $\frac{n^3}{54}$. Shmalo \cite{sh1,sh2} proved the bound $\frac{n^3}{54}+\frac{37}8n^{5/2}$; he remarks that the exact maximizer and the true size of the error term are left open, and that the error should be $O(n^2)$. (For the relaxation time, which is at most $\K$, the constant $\frac1{54}$ is due to Aksoy, Chung, Tait and Tobin \cite{acTT}.) Breen et al.\ \cite{breen} computed $\K$ for barbells. Faught, Kempton and Knudson \cite{fkk} simplified the formula, showed that for $3\mid n$ the barbell $B(\frac n3,\frac n3;\frac n3)$ is the best barbell, and noted that barbells are believed, from computations, to be optimal among all graphs. We have not found a proof of this, or the second term as an upper bound, elsewhere. The device of contracting the neighbourhoods of high-degree vertices is from \cite{sh1,sh2}. The rest of the argument follows our note \cite{nb} on the nonbacktracking walk, where the extremal graphs are chains of $K_4$'s between two cliques; here everything is simpler.
+
+\paragraph{Small orders.} By exhaustive computation over all connected graphs, the graph of Theorem~\ref{main} is the only maximizer for $3\le n\le11$, $n\ne7$. For $n=7$ the maximizer is $B(3,3;1)$ with $\K=\frac{293}{24}$, slightly more than the path $P_7=B(2,2;3)$ with $\frac{73}6$. Among barbells the graph of Theorem~\ref{main} is the best for all $n\le400$ except $n=7$. For each $n$ from $11$ to $18$, simulated annealing (twelve runs) found this barbell as the best graph. We also computed $\K$ for about $14{,}000$ connected graphs obtained by random changes of good barbells with $20\le n\le60$; none has a larger value. So we expect that the theorem holds for all $n\ge8$.
+
+\section{Structure up to small errors}
+Let $G$ be a graph of order $n$ with the largest Kemeny constant. By \eqref{exact} below, applied to $B(k,k;n-2k)$,
+\begin{equation}\label{low}
+\K(G)\ge\frac{n^3}{54}+\frac{n^2}{18}-O(n).
+\end{equation}
+Fix $\eps=\frac1{2000}$. Constants $C$ and $O$-terms are absolute, and $C$ may change from line to line. We assume that $n$ is large.
+
+Call vertices of degree at least $\eps n$ \emph{big}, and call two big vertices related if their distance is at most $3$. Let $W_1,\dots,W_p$ be the unions of the closed neighbourhoods of the vertices in the classes of the generated equivalence relation, $O$ the set of the remaining vertices, $A=\sum|W_i|$ and $N_0=|O|=n-A$. Let $M_i$ be the number of edges inside $W_i$, $M=\sum M_i$, and $X=m-M$.
+
+The $W_i$ are disjoint and there are no edges between them, since otherwise big vertices of different classes would be at distance at most $3$. So $p\le\frac1\eps$, and an edge that is not inside some $W_i$ has an end in $O$. Any two vertices of the same $W_i$ have distance at most $C$: in a shortest chain of consecutively related big vertices, every second one has a closed neighbourhood disjoint from the others, so the chain has at most $\frac2\eps+1$ members. In particular $R_{xy}\le C$ if $x,y$ are in the same $W_i$.
+
+\begin{lemma}\label{res}
+Let $N'$ be the number of vertices in $O$ of degree at least three. Then $R_{xy}\le N_0-\frac{N'}4+C$ for all $x,y$.
+\end{lemma}
+\begin{proof}
+Contract each $W_i$ to a special vertex and delete loops; call the result $H$. Its other vertices, the \emph{ordinary} ones, are the vertices of $O$, with their degrees in $G$, and parallel edges occur only at special vertices. Let $P$ be a shortest path in $H$ between the images of $x$ and $y$, and let $f$ be the number of ordinary vertices outside $P$. Then $P$ has at most $N_0-f+p$ vertices, and with paths of length at most $C$ inside the sets $W_i$ it lifts to a path in $G$. So $R_{xy}\le N_0-f+C$.
+
+An ordinary vertex $v$ of $P$ of degree at least three has an edge that is not in $P$. Since $P$ is a shortest path, this edge goes to a vertex outside $P$, or it is parallel to an edge of $P$ that ends in a special vertex. The latter happens for at most $2p$ vertices $v$. A vertex outside $P$ has at most three neighbours on $P$. So $P$ contains at most $3(f+p)+2p$ ordinary vertices of degree at least three, and $N'\le4f+5p$.
+\end{proof}
+
+\begin{lemma}\label{coarse}
+We have $p=2$, $|W_i|=\frac n3+O(\sqrt n)$, $N_0=\frac n3+O(\sqrt n)$, $N'=O(1)$, and $O(n)$ pairs of vertices of the same $W_i$ are not adjacent.
+\end{lemma}
+\begin{proof}
+Let $\Phi=N_0-\frac{N'}4+C$, which we may assume to be positive. In \eqref{K} the pairs $x,y$ in the same $W_i$ have $R_{xy}\le C$ and total weight at least $(2M_i)^2$. Hence
+\[\K(G)\le Cm+\Phi\cdot\frac{m^2-\sum M_i^2}{m}\le Cm+\Phi(F+2X),\qquad F=\frac1M\sum_{i\ne j}M_iM_j\]
+($F=0$ if $M=0$), because $m^2-\sum M_i^2=\sum_{i\ne j}M_iM_j+2MX+X^2$. Also $X\le\sum_{v\in O}d_v\le2n+\eps nN'$.
+
+Write $2M_i=\beta_i^2$, so $\beta_i\le|W_i|$, and let $\sum\beta_i=A'\le A$, $\beta_i=A'x_i$, $Z=\sum x_i^2$ and $Y=\sum x_i^4$. Then $F=\frac{A'^2}2\bigl(Z-\frac YZ\bigr)$. View the $x_i$ as probabilities: then $Z$ is the mean of the $x_i$ and $Y$ the mean of the $x_i^3$. From $x^3\ge Z^3+3Z^2(x-Z)+2Z(x-Z)^2$ for $x\ge0$ we get $Y\ge Z^3+2ZV$ with $V=\sum x_i(x_i-Z)^2$, so
+\begin{equation}\label{F}
+F\le\frac{A'^2}2\bigl(Z-Z^2-2V\bigr)\le\frac{A'^2}8\le\frac{A^2}8 .
+\end{equation}
+
+If $A<\frac n4$, then $\K(G)\le n\bigl(\frac{n^2}{128}+2\eps n^2\bigr)+O(n^2)$, which contradicts \eqref{low}. If $A\ge\frac n4$, then
+\[\K(G)\le\frac{N_0A^2}8-N'\Bigl(\frac{n^2}{512}-2\eps n^2\Bigr)+O(n^2).\]
+Since $\frac{N_0A^2}8\le\frac{n^3}{54}$, with a non-degenerate maximum at $A=\frac{2n}3$, \eqref{low} gives $N'=O(1)$ and $A=\frac{2n}3+O(\sqrt n)$. So $X=O(n)$, and \eqref{low} now gives $F\ge\frac{A^2}8-O(n)$. By \eqref{F}, $A'\ge A-O(1)$, $Z=\frac12+O(n^{-1/2})$ and $V=O(\frac1n)$. An index with $x_i\le\frac14$ contributes at least $\frac{x_i}{20}$ to $V$, so $x_i=O(\frac1n)$ and $\beta_i=O(1)$. But $W_i$ contains a big vertex with its neighbours, so $\beta_i^2\ge2\eps n$. Hence all $x_i>\frac14$, and then $V=O(\frac1n)$ gives $x_i=\frac12+O(n^{-1/2})$. So $p=2$. Finally $\sum(|W_i|-\beta_i)=A-A'=O(1)$ gives $|W_i|^2-2M_i=O(n)$.
+\end{proof}
+
+\paragraph{Cores.} Let $S_i$ be the set of the vertices of $W_i$ that have at least $\frac n{200}$ neighbours in $W_i$. A vertex of $W_i\setminus S_i$ is not adjacent to more than $\frac n4$ vertices of $W_i$, so by Lemma~\ref{coarse} there are $O(1)$ such vertices. Let $U$ be the set of all vertices outside $S_1\cup S_2$ and $N=|U|$. A vertex in $U$ has degree at most $\frac n{200}$: this is clear if it is not big, and a big vertex has all its neighbours in its $W_i$. Put $s_i=|S_i|$, $s=s_1+s_2=n-N$, $\Delta=s_1-s_2$, and let $\miss=\binom{s_1}2+\binom{s_2}2-e(S_1)-e(S_2)$ be the number of missing edges in the cores. So
+\[s_i=\tfrac n3+O(\sqrt n),\quad N=\tfrac n3+O(\sqrt n),\quad\Delta=O(\sqrt n),\quad\miss=O(n).\]
+There are no edges between $S_1$ and $S_2$.
+
+\begin{lemma}\label{core}
+$R_{xy}=O(\frac1n)$ if $x,y$ lie in the same $S_i$.
+\end{lemma}
+\begin{proof}
+All but $O(1)$ vertices of $S_i$ are adjacent to all but at most $\frac n{1000}$ vertices of $S_i$; call these full. Both $x$ and $y$ have at least $\frac n{300}$ full neighbours, and two full vertices have at least $\frac n4$ common neighbours in $S_i$. So we can choose greedily $cn$ edge-disjoint paths $x\,u_j\,z_j\,v_j\,y$ (some may be shorter), with a constant $c>0$ and full $u_j,v_j$. A unit flow that is divided equally among them has energy at most $\frac4{cn}$.
+\end{proof}
+
+\begin{proposition}\label{struct}
+For large $n$ the graph $G$ consists of $S_1$, $S_2$ and a path with the $N$ inner vertices $U$ that joins a vertex of $S_1$ to a vertex of $S_2$. Moreover $\miss=o(n)$, $\Delta=o(\sqrt n)$ and $N=\frac n3+o(\sqrt n)$.
+\end{proposition}
+\begin{proof}
+Contract $S_i$ to a vertex $\sigma_i$ and call the resulting multigraph $H$. Let $P$ be a shortest path in $H$ from $\sigma_1$ to $\sigma_2$, let $f$ be the number of vertices of $U$ outside $P$, and let $e'$ be the number of edges of $H$, that is, of edges of $G$ with an end in $U$. The path $P$ has $N-f$ inner vertices and $N-f+1$ edges. Note $e'=O(n)$, as all but $O(1)$ vertices of $U$ have degree at most two.
+
+\emph{Resistance.} Put $\tau=f$ if $f\ge1$. If $f=0$, then all vertices of $H$ are on the shortest path $P$, so $H$ is a path except that its first edge may have multiplicity $k_1$ and its last edge $k_2$; then put $\tau=2-\frac1{k_1}-\frac1{k_2}$. In both cases the resistance between $\sigma_1$ and $\sigma_2$ in $H$ is at most $N+1-\tau$. Lift the flow to $G$ with Lemma~\ref{core}: for $x\in S_1$, $y\in S_2$ we get $R_{xy}\le N+1-\tau+O(\frac1n)$. For $z\in U$ the distance in $H$ from $z$ to $\sigma_i$ is at most $N+1+f$, so $R_{xz}\le N+1+f+O(\frac1n)$ for $x\in S_1\cup S_2$.
+
+\emph{Edges.} We claim
+\begin{equation}\label{ed}
+e'\le N+1+\xi,\qquad\xi\le\begin{cases}k_1+k_2-2&(f=0),\\ f+(4f+2)\frac n{200}&(f\ge1).\end{cases}
+\end{equation}
+For $f=0$ this is an equality. Let $f\ge1$. The edges of $H$ outside $P$ either have an end among the $f$ vertices outside $P$, or are parallel to the first or the last edge of $P$. Vertices of $U$ of degree at most two outside $P$ account for at most $2f$ edges. By the argument in Lemma~\ref{res} (now the two special vertices are the ends of $P$), at most $4f+2$ vertices of $U$ have degree at least three, and they account for at most $(4f+2)\frac n{200}$ edges. This proves \eqref{ed}.
+
+\emph{Kemeny's constant.} Let $D_i=\sum_{x\in S_i}d_x$ and $D_0=\sum_{x\in U}d_x\le2e'=O(n)$, so $D_1+D_2=2m-D_0$. We have $D_i=s_i(s_i-1)+O(n)$, hence $D_1-D_2=\Delta(s-1)+O(n)=O(n^{3/2})$ and $\max D_i=m+O(n^{3/2})$. In \eqref{K} the pairs inside the same $S_i$, and the pairs inside $U$, contribute $O(n)$. Therefore
+\begin{align*}
+\K(G)&\le\frac1{4m}\Bigl(2D_1D_2(N+1-\tau)+2D_0\max(D_1,D_2)(N+1+f)\Bigr)+O(n)\\
+&\le\frac{N+1}{2m}\bigl(D_1D_2+D_0m\bigr)-\frac{\tau m}2+O(n^{3/2}+fn).
+\end{align*}
+As $D_1D_2=\bigl(m-\frac{D_0}2\bigr)^2-\frac14(D_1-D_2)^2$, the bracket is $m^2-\frac14\Delta^2(s-1)^2+O(n^{5/2})$. With $m=\frac{s^2+\Delta^2}4-\frac s2-\miss+e'=\frac{s^2}4+O(n)$ and \eqref{ed} we obtain
+\begin{equation}\label{fine}
+\K(G)\le g(N)-\tfrac38\Delta^2N-\tfrac12\miss N+\tfrac12(N+1)\xi-\tfrac12\tau m+O(n^{3/2}+fn),
+\end{equation}
+where $g(N)=\frac{N+1}2\bigl(\frac{(n-N)^2}4-\frac{n-N}2+N+1\bigr)$. Indeed $\Delta^2$ enters with $\frac N8$ from $m$ and with $-\frac{N}{8m}s^2=-\frac N2+O(1)$ from $D_1-D_2$. The maximum of $g$ over $0\le N\le n$ is $\frac{n^3}{54}+\frac{n^2}{18}+O(n)$, and for $N=\frac n3+O(\sqrt n)$ we have $g(N)\le\max g-\frac n{10}\bigl(N-\frac n3\bigr)^2+O(n)$.
+
+Now $m=\frac{n^2}9+O(n^{3/2})$. If $f\ge1$, then $\frac12\tau m\ge\frac{fn^2}{19}$, while $\frac12(N+1)\xi\le6f\cdot\frac n{200}\cdot\frac n{5.9}+O(fn)\le\frac{fn^2}{190}$. If $f=0$ and $k_1\ge2$, then $1-\frac1{k_1}\ge\frac12$ contributes at least $\frac{n^2}{38}$ to $\frac12\tau m$, while $k_1-1\le\frac n{200}$ contributes at most $\frac{n^2}{1100}$ to the gain; the same holds for $k_2$. In all these cases $\K(G)\le\max g-\frac{n^2}{100}$, contrary to \eqref{low}. So $f=0$ and $k_1=k_2=1$. This is the claimed structure, and $\tau=\xi=0$. Then \eqref{low} and \eqref{fine} give $\frac n{10}(N-\frac n3)^2+\frac38\Delta^2N+\frac12\miss N=O(n^{3/2})$, which is stronger than the last statement.
+\end{proof}
+
+\section{Exact comparison}
+Let $G$ be as in Proposition~\ref{struct}, with the path attached at $w_i\in S_i$. Let $D_i=\sum_{x\in S_i}d_x$, $a_i=\sum_{x\in S_i}d_xR_{xw_i}$ and $I_i=\sum_{x,y\in S_i}d_xd_yR_{xy}$. The vertices $w_i$ and those of the path are cut vertices, so resistances add up along the path, and \eqref{K} gives
+\begin{multline}\label{exact}
+4m\K(G)=2(N+1)D_1D_2+2N(N+1)(D_1+D_2)+\tfrac43(N-1)N(N+1)\\
++2a_1(D_2+2N)+2a_2(D_1+2N)+I_1+I_2,\qquad 2m=D_1+D_2+2N.
+\end{multline}
+
+\begin{proposition}\label{complete}
+For large $n$ both $S_1$ and $S_2$ are cliques.
+\end{proposition}
+\begin{proof}
+Let $G^*$ be the barbell that arises when all $\miss\ge1$ missing edges are added, and mark its quantities by a star. We show $\K(G^*)>\K(G)$.
+
+Let $q_x\le\miss=o(n)$ be the number of missing edges at $x$. For distinct $x,y\in S_i$ we have
+\begin{equation}\label{two}
+\frac2{s_i}=R^*_{xy}\le R_{xy}\le\frac2{s_i-q_x-q_y}\le\frac2{s_i}+\frac{3(q_x+q_y)}{s_i^2}.
+\end{equation}
+For the second inequality use only the paths of length at most two from $x$ to $y$. If $xy$ is an edge, there are at least $s_i-2-q_x-q_y$ common neighbours, and the conductance is at least $1+\frac12(s_i-2-q_x-q_y)$. If not, there are at least $s_i-2-(q_x-1)-(q_y-1)$, and the conductance is at least half of this. Since $d_x\le d_x^*\le s_i$, it follows that
+\[I_i-I_i^*\le\sum_{x,y}3(q_x+q_y)\le12s_i\miss,\qquad a_i-a_i^*\le\sum_{x}\frac{3(q_x+q_{w_i})}{s_i}\le9\miss .\]
+Divided by $4m$, the terms in the second line of \eqref{exact} therefore are larger for $G$ than for $G^*$ by at most $O(\miss)$: the change of $a_i$, $I_i$ gives $O(\miss)$, the factors $D_i$ are not larger for $G$, and replacing $\frac1{4m^*}$ by $\frac1{4m}$ changes a quantity of size $O(n)$ by the factor $1+O(\frac{\miss}{n^2})$.
+
+Let $J(D_1,D_2)$ be the first line of \eqref{exact} divided by $4m=2(D_1+D_2+2N)$. In the range $D_i=\frac{n^2}9(1+o(1))$, $N=\frac n3(1+o(1))$ we have
+\[\frac{\partial J}{\partial D_1}=\frac{2(N+1)(D_2+N)}{4m}-\frac{J}{2m}=\Bigl(\frac n6-\frac n{12}\Bigr)(1+o(1)),\]
+and the same for $D_2$. Since $\sum(D_i^*-D_i)=2\miss$, $J$ is larger for $G^*$ by $(\frac n6+o(n))\miss$. So $\K(G^*)-\K(G)\ge\bigl(\frac n6-o(n)-O(1)\bigr)\miss>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By the propositions, $G=B(a,b;N)$ with $a+b=s=n-N$, $\Delta=a-b=o(\sqrt n)$ and $z=N-\frac n3=o(\sqrt n)$; let $a\ge b$. For a barbell \eqref{exact} holds with
+\[D=a(a-1)+1,\qquad a_1=\frac{2(a-1)^2}a,\qquad I=\frac{2(a-1)}a\bigl((a-1)^2(a-2)+2a(a-1)\bigr)\]
+for the first clique, and similarly for the second. So $\K$ is a rational function of $N$, $s$ and $\Delta^2$. Its part of highest degree is
+\[\frac{N(s^2-\Delta^2)^2}{8(s^2+\Delta^2)}=\frac{Ns^2}8-\frac38N\Delta^2+\dots,\]
+and in our range the derivative of $\K$ with respect to $\Delta^2$ is $-\frac38N+o(n)<0$. So $\Delta\in\{0,1\}$, according to the parity of $n-N$. For these two values, expansion in $n$ gives
+\begin{equation}\label{exp}
+\K(G)=\frac{n^3}{54}+\frac{n^2}{18}+n\Bigl(\frac{10}9-\frac{z^2}8+\frac z{12}-\frac{\Delta^2}8\Bigr)+O(1+|z|^3).
+\end{equation}
+We have $z\in\mathbb Z-\frac n3$, and $\Delta$ is determined by $z$. As $z=o(\sqrt n)$, only bounded $z$ can be optimal, and we compare the brackets without the constant $\frac{10}9$.
+
+If $n=3k$, the value is $0$ for $z=0$, $\Delta=0$ and at most $-\frac16$ otherwise. If $n=3k+1$, it is $0$ for $N=k+1$ ($z=\frac23$, $\Delta=0$) and at most $-\frac16$ otherwise. If $n=3k+2$, the largest value $-\frac19$ occurs three times: for $(a,b;N)=(k+1,k+1;k)$, $(k+1,k;k+1)$ and $(k,k;k+2)$. The exact formulas give, for $k\to\infty$,
+\begin{align*}
+\K(B(k+1,k+1;k))-\K(B(k+1,k;k+1))&\to\tfrac76,\\
+\K(B(k+1,k+1;k))-\K(B(k,k;k+2))&\to\tfrac13 .
+\end{align*}
+So for large $n$ the maximizer is unique and has the stated form. The closed forms follow from \eqref{exact}.
+\end{proof}
+
+\paragraph{Graphs without large cliques.} Lemma~\ref{res} and the first half of the proof of Lemma~\ref{coarse} also work for graphs without $K_{r+1}$. By Tur\'an's theorem $2M_i\le(1-\frac1r)|W_i|^2$, so with $\beta_i^2=2M_i/(1-\frac1r)$ the bound for $F$ gets the factor $1-\frac1r$, and with a smaller $\eps$ we get $\K\le(1-\frac1r)\frac{n^3}{54}+O_r(n^2)$, instead of $O(n^{5/2})$ in \cite{sh2}. We have not determined the extremal graphs.
+
+\section{Minimum degree}
+Abdi and Ghorbani \cite[Theorem 5.3]{ag} proved a sharp resistance bound: if $H$ is a connected simple graph of order $h$ with minimum degree at least $\delta\ge2$ and $s\ne t$, then
+\begin{equation}\label{ag}
+R_H(s,t)\le\frac h{\delta-1}-1 .
+\end{equation}
+Together with the reduction above it gives the leading constants for graphs of given minimum degree.
+
+\begin{theorem}\label{deg}
+Fix $\delta\ge2$. Over the connected simple graphs of order $n$ and minimum degree at least $\delta$, the maximum of $\K$ is $\frac{n^3}{54(\delta-1)}+O_\delta(n^{5/2})$, and the maximum of the mean hitting time $\mathbb E_xT_y$ over all $x,y$ is $\frac{4n^3}{27(\delta-1)}+O_\delta(n^{5/2})$.
+\end{theorem}
+\begin{proof}
+\emph{Upper bounds.} Define the $W_i$ as in Section~2, now with big vertices of degree at least $\sqrt n$. So $p\le\sqrt n$, two vertices of the same $W_i$ have distance $O(\sqrt n)$, and shortest paths inside all the $W_i$ that a path meets have total length $O(\sqrt n)$, by the same count of disjoint closed neighbourhoods. Moreover $X\le\sum_{v\in O}d_v\le n^{3/2}$. Contract each $W_i$ to $\sigma_i$. If an ordinary vertex has more than $\delta$ parallel edges to some $\sigma_i$, delete all but $\delta$ of them. Replace each $\sigma_i$ by a clique of order $\delta+1$, and let the at most $\delta$ parallel edges at an ordinary vertex end at different vertices of the clique. The result $H'$ is a connected simple graph of minimum degree at least $\delta$ and order at most $N_0+(\delta+1)\sqrt n$. Contracting the new cliques and adding the deleted edges again does not increase resistances, so by \eqref{ag} the resistance between any two vertices of the contracted graph is at most $\frac{N_0}{\delta-1}+O_\delta(\sqrt n)$. The unit current flow is a combination of flows along simple paths. Lift each of these to $G$ by shortest paths inside the $W_i$. The edges inside the $W_i$ then carry at most one unit each, and we need the cost there to be $O(\sqrt n)$: it is at most $\sum_e\theta_e\le O(\sqrt n)$, the average length of the added paths. So $R_{xy}\le\frac{N_0}{\delta-1}+O_\delta(\sqrt n)$ for all $x,y$. As in the proof of Lemma~\ref{coarse},
+\[\K(G)\le O(\sqrt n)\,m+\Bigl(\frac{N_0}{\delta-1}+O_\delta(\sqrt n)\Bigr)\Bigl(\frac{A^2}8+2X\Bigr)\le\frac{n^3}{54(\delta-1)}+O_\delta(n^{5/2}).\]
+For hitting times, $\mathbb E_xT_y\le2mR_{xy}$ and $2m\le A^2+2X$, so the bound is $\frac{A^2N_0}{\delta-1}+O_\delta(n^{5/2})\le\frac{4n^3}{27(\delta-1)}+O_\delta(n^{5/2})$.
+
+\emph{Lower bounds.} Let $K_{\delta+1}^-$ be $K_{\delta+1}$ minus an edge, entered and left at the ends of this edge. With the edge that links it to the next copy it has resistance $1+\frac2{\delta-1}=\frac{\delta+1}{\delta-1}$. Join two cliques of order $\frac n3+O(1)$ by a chain of $\frac n{3(\delta+1)}+O(1)$ copies. The two cliques have resistance $\frac n{3(\delta-1)}+O(1)$ from each other, and by \eqref{K}, $\K\ge\frac{2D_1D_2}{4m}\cdot\frac{n}{3(\delta-1)}-O(n^2)=\frac{n^3}{54(\delta-1)}-O(n^2)$. For the hitting time take one clique of order $\frac{2n}3+O(1)$ and a chain of $\frac n{3(\delta+1)}+O(1)$ copies that ends in a copy of $K_{\delta+1}$. If $x$ is in the clique and $y$ in the last copy, then $\mathbb E_xT_y+\mathbb E_yT_x=2mR_{xy}=\frac{4n^3}{27(\delta-1)}+O(n^2)$. And $\mathbb E_yT_x=O(n^2)$, since the time to reach the clique only depends on the chain, which has $O_\delta(n)$ edges, and from there $x$ is reached in time at most $2m\cdot O(\frac1n)$.
+\end{proof}
+For $\delta\ge4$ the constant for the nonbacktracking walk is $\frac{\delta-2}{54\delta(\delta-1)}$ \cite{nb}, which is smaller by the factor $1-\frac2\delta$; the extremal chains are the same.
+
+\section{Checks}\label{sec:checks}
+The formula \eqref{exact} for barbells, the expansion \eqref{exp}, the three closed forms and the two limits were computed with a computer algebra system and compared with eigenvalue computations (\texttt{barbell.py}, \texttt{closed\_forms.py}). The exhaustive search (\texttt{exhaustive.cpp}) runs over all connected graphs from \texttt{geng} \cite{nauty}; for $n=11$ these are $1\,006\,700\,565$ graphs. The random tests are \texttt{attack.py} and \texttt{perturb.py}. The eigenvalues and the exhaustive search use floating point.
+
+\begin{thebibliography}{9}
+\bibitem{ag} M.~Abdi and E.~Ghorbani, Graphs with minimum algebraic connectivity I: proofs of Aldous--Fill and Guiduli--Mohar conjectures, arXiv:2609.26699 (2026).
+\bibitem{acTT} S.~G.~Aksoy, F.~Chung, M.~Tait and J.~Tobin, The maximum relaxation time of a random walk, \emph{Adv. in Appl. Math.} 101 (2018), 1--14.
+\bibitem{af} D.~Aldous and J.~A.~Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph, 2002 (recompiled 2014).
+\bibitem{breen} J.~Breen, S.~Butler, N.~Day, C.~DeArmond, K.~Lorenzen, H.~Qian and J.~Riesen, Computing Kemeny's constant for a barbell graph, \emph{Electron. J. Linear Algebra} 35 (2019), 583--598.
+\bibitem{fkk} N.~Faught, M.~Kempton and A.~Knudson, A 1-separation formula for the graph Kemeny constant and Braess edges, \emph{J. Math. Chem.} 60 (2022), 49--69, arXiv:2108.01061.
+\bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112.
+\bibitem{nb} J.~Nadeau, Sharp cubic growth of nonbacktracking Kemeny constants and hitting times, note, December 2026, \texttt{nb-kemeny-note/nb-kemeny-cubic-sharp.pdf} in the repository above.
+\bibitem{sh1} Y.~Shmalo, The largest Kemeny constant and the largest relaxation time of a graph, 2026, \url{https://github.com/yspennstate/largest-kemeny-constant}.
+\bibitem{sh2} Y.~Shmalo, The maximal Kemeny constant of an $n$-vertex graph, 2026, \url{https://github.com/yspennstate/maximal-kemeny-constant}.
+\end{thebibliography}
+\end{document}

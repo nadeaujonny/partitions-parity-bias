@@ -1,0 +1,14 @@
+25 (6, 9) edges 64 best barbell minus this graph 281.426267
+46 (16, 17) edges 270 best barbell minus this graph 39.998608
+51 (18, 17) edges 306 best barbell minus this graph 14.956051
+36 (10, 12) edges 125 best barbell minus this graph 9.760042
+44 (14, 14) edges 198 best barbell minus this graph 9.069235
+34 (12, 12) edges 143 best barbell minus this graph 8.787026
+42 (13, 14) edges 185 best barbell minus this graph 7.085979
+40 (13, 14) edges 183 best barbell minus this graph 5.805735
+26 (9, 8) edges 74 best barbell minus this graph 1.000834
+47 (15, 15) edges 228 best barbell minus this graph 0.428577
+39 (12, 14) edges 170 best barbell minus this graph 0.0
+26 (8, 10) edges 81 best barbell minus this graph 0.0
+40 (13, 13) edges 171 best barbell minus this graph -0.0
+connected graphs tested 13834 smallest gap -3.1013769330456853e-10 (0 up to rounding means an isomorphic copy)
