@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A sharp bound for effective resistance\\ in terms of edge-connectivity}
+\author{Jonny Nadeau\thanks{The proof, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-edge-connectivity}.}}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a simple $\lambda$-edge-connected graph of order $h$ in which every edge is a unit resistor. We show that the effective resistance between any two vertices is at most $\frac{h-1}{c_\lambda}$, where $c_\lambda$ is the sum of the $\lambda$ smallest terms of the sequence $1,2,2,3,3,3,4,4,4,4,\dots$. The order of magnitude $h\lambda^{-3/2}$ was known. For $\lambda\le6$ the constant $\frac1{c_\lambda}$ cannot be improved: $c_\lambda=1,3,5,8,11,14$.
+\end{abstract}
+
+\section{Results}
+All graphs are finite and simple. Every edge is a unit resistor, and $R_{xy}$ is the effective resistance between $x$ and $y$. Let $c_\lambda$ be the sum of the $\lambda$ smallest terms of the sequence $1,2,2,3,3,3,\dots$ that contains every $l\ge1$ exactly $l$ times. So $(c_1,c_2,\dots)=(1,3,5,8,11,14,18,22,\dots)$, and $c_\lambda\sim\frac{2\sqrt2}3\lambda^{3/2}$.
+
+\begin{theorem}\label{edge}
+Let $H$ be a $\lambda$-edge-connected graph of order $h$. Then $R_{xy}\le\dfrac{h-1}{c_\lambda}$ for all $x,y$.
+\end{theorem}
+By the commute time identity, the mean time that a random walk on $H$ with $m$ edges needs from $x$ to $y$ and back is at most $\frac{2m(h-1)}{c_\lambda}$.
+
+\begin{theorem}\label{sharp}
+For $1\le\lambda\le6$ there are $\lambda$-edge-connected graphs of every large order $h$ with two vertices of resistance $\frac h{c_\lambda}-O(1)$.
+\end{theorem}
+For $\lambda=1$ equality holds in Theorem~\ref{edge} for the ends of a path, and for $\lambda=2$ for the ends of a chain of triangles in which consecutive triangles share a vertex.
+
+\paragraph{What was known.} That $R_{xy}=O(h\lambda^{-3/2})$ was shown, in different forms, by Aldous and Fill \cite[Proposition 6.22]{af}, by Ahn, Guha and McGregor \cite{agm} for the ends of an edge, and by Sauerwald and Zanetti \cite{sz}. We have not found a sharp form in the literature. For minimum degree instead of edge-connectivity a sharp bound is due to Abdi and Ghorbani \cite{ag}. In \cite{barbell} we use Theorem~\ref{edge} to find the leading term of the largest Kemeny constant, relaxation time and hitting time of $\lambda$-edge-connected graphs for $\lambda\le6$.
+
+\section{An inequality for intervals}
+\begin{proposition}\label{intervals}
+Let $x_0\le x_1\le\dots\le x_M$ be real numbers and let $\mathcal F$ be a set of pairs $(a,b)$ with $0\le a<b\le M$, such that for each $k=1,\dots,M$ at least $\lambda$ pairs in $\mathcal F$ satisfy $a<k\le b$. Then
+\[\sum_{(a,b)\in\mathcal F}(x_b-x_a)^2\ge\frac{c_\lambda}M(x_M-x_0)^2 .\]
+\end{proposition}
+\begin{proof}
+Let $q\ge1$ be an integer with $\frac{q(q-1)}2\le\lambda\le\frac{q(q+1)}2$. Then $c_\lambda=\sum_{l<q}l^2+q\bigl(\lambda-\frac{q(q-1)}2\bigr)=q\lambda-\frac{q(q^2-1)}6$.
+
+\emph{The dual variable.} Put $\zeta_a=x_a-\frac a2$, and let $z_0\le z_1\le\dots\le z_M$ be the isotonic regression of $\zeta$, that is, the non-decreasing sequence with the least $\sum(z_a-\zeta_a)^2$. We use its well-known properties. The index set is divided into blocks of consecutive indices on which $z$ is constant, $z$ increases strictly from block to block, its value on a block is the mean of $\zeta$ over the block, and the mean of $\zeta$ over any initial part of a block is at least the mean over the block. Moreover $z_M\ge\zeta_M$ and $z_0\le\zeta_0$, so
+\begin{equation}\label{ends}
+z_M-z_0\ge x_M-x_0-\tfrac M2 .
+\end{equation}
+We claim that
+\begin{equation}\label{allpairs}
+\sum_{0\le a<b\le M}\bigl(2q(z_b-z_a)-(x_b-x_a)^2\bigr)_+\le\frac{q(q^2-1)}3\,(z_M-z_0).
+\end{equation}
+
+\emph{The claim implies the proposition.} As $z$ is non-decreasing, every $k$ is covered at least $\lambda$ times, and the terms of \eqref{allpairs} are not negative,
+\begin{align*}
+\sum_{\mathcal F}(x_b-x_a)^2&\ge\sum_{\mathcal F}2q(z_b-z_a)-\sum_{\mathcal F}\bigl(2q(z_b-z_a)-(x_b-x_a)^2\bigr)_+\\
+&\ge\Bigl(2q\lambda-\frac{q(q^2-1)}3\Bigr)(z_M-z_0)=2c_\lambda(z_M-z_0)\ge c_\lambda\bigl(2(x_M-x_0)-M\bigr).
+\end{align*}
+Both sides of the proposition are homogeneous of degree two in $x$, so we may assume $x_M-x_0=M$ (if $x_M=x_0$, there is nothing to prove). Then the right-hand side is $c_\lambda M$.
+
+\emph{Proof of the claim.} A pair in the same block contributes $0$. For $a\in A$, $b\in B$ in different blocks, $A$ before $B$, let $u=z_b-z_a>0$, which depends only on $A$ and $B$. The contribution is $u\bigl(2q-\frac1u(x_b-x_a)^2\bigr)_+$. Distribute it uniformly over the interval from $z_a$ to $z_b$. It is then enough to show that at any level between two consecutive values of $z$ the density is at most $\frac{q(q^2-1)}3$. We show for each pair of blocks
+\begin{equation}\label{blocks}
+\sum_{a\in A,\,b\in B}\Bigl(2q-\frac{(x_b-x_a)^2}u\Bigr)_+\le\sum_{a\in A,\,b\in B}\bigl(2q-2(b-a)\bigr)_+ .
+\end{equation}
+This suffices: a level between two blocks separates at most $l$ pairs with $b-a=l$, so the density is at most $\sum_{l<q}l(2q-2l)=\frac{q(q^2-1)}3$.
+
+To prove \eqref{blocks}, note that $(x_b-x_a)^2\ge4u(x_b-x_a)-4u^2$. So the left-hand side is at most $\sum\bigl(2q+4u-4(x_b-x_a)\bigr)_+$. Let $\bar x_A$, $\bar a$ be the means of $x$ and of the index over $A$, and $\bar x_B$, $\bar b$ those over $B$, so $u=\bar x_B-\bar x_A-\frac12(\bar b-\bar a)$. Write $\xi_a=x_a-\bar x_A$ and $\xi_b=x_b-\bar x_B$. The sequences $(\xi_a)_{a\in A}$ and $(\frac{a-\bar a}2)_{a\in A}$ are both non-decreasing with sum $0$, and by the property of initial parts each partial sum of the first is at least that of the second. So the first is majorized by the second, and the same holds in $B$. The function $\bigl(2q+4u-4(\bar x_B-\bar x_A+\xi_b-\xi_a)\bigr)_+$ is convex in $\xi_a$ and in $\xi_b$. By Karamata's inequality, applied first in $B$ for every fixed $a$ and then in $A$, its sum does not decrease if $\xi_a$ and $\xi_b$ are replaced by $\frac{a-\bar a}2$ and $\frac{b-\bar b}2$. After this replacement the expression in brackets is
+\[2q+4u-4(\bar x_B-\bar x_A)-2(b-\bar b)+2(a-\bar a)=2q-2(b-a),\]
+because $4u-4(\bar x_B-\bar x_A)=-2(\bar b-\bar a)$. This is \eqref{blocks}.
+\end{proof}
+
+The proposition is sharp up to lower order terms for every $\lambda$: take $x_a=a$, all pairs with $b-a<q$, and in addition the pairs $(a,a+q)$ for $a$ in $\lambda-\frac{q(q-1)}2$ residue classes modulo $q$.
+
+\section{Proofs of the theorems}
+\begin{proof}[Proof of Theorem~\ref{edge}]
+Let $f$ be the potential with $f(x)=0$, $f(y)=1$ that is harmonic elsewhere, and order the vertices such that $f$ is non-decreasing, $x$ is first and $y$ is last. Let $x_0\le\dots\le x_{h-1}$ be the values of $f$ in this order. The edges are different pairs, and at least $\lambda$ of them join the first $k$ vertices to the others. By Proposition~\ref{intervals}, $\frac1{R_{xy}}=\sum_{vw\in E}(f(v)-f(w))^2\ge\frac{c_\lambda}{h-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+We use an infinite chain with vertices $p_i$, $i\in\mathbb Z$, and a function $f(p_i)$:
+\begin{itemize}
+\item $\lambda=1,3,6$: all edges $p_ip_j$ with $0<j-i\le1,2,3$, respectively, and $f(p_i)=i$ (a path, its square, its cube);
+\item $\lambda=2$: the path with the additional edges $p_{2k}p_{2k+2}$, and $f(p_i)=i$ (a chain of triangles);
+\item $\lambda=4$: the square of the path with the additional edges $p_{3k}p_{3k+3}$, and $f(p_i)=i$;
+\item $\lambda=5$: $p_{4k}$, $p_{4k+1}$ and $p_{4k+3}$ are joined to the next three vertices and $p_{4k+2}$ to the next two, and $f$ takes the values $4k,4k+\frac32,4k+\frac32,4k+3$ at $p_{4k},\dots,p_{4k+3}$.
+\end{itemize}
+In each case $f$ grows by $1$ and the energy $\sum(f(v)-f(w))^2$ by $c_\lambda$ per vertex on average. For any two consecutive vertices there are $\lambda$ edge-disjoint paths between them that use only vertices at distance at most $10$ along the chain; as the chain is periodic, this is a finite check (\texttt{edge\_connectivity.py}). Now take $h$ consecutive vertices of the chain and add all edges between the first $20$ and between the last $20$ of them. The new graph is $\lambda$-edge-connected: any two vertices of one of the two cliques are joined by $19$ edge-disjoint paths, and the paths between two consecutive vertices that are not both in the same clique use only edges of the chain that are present. Make $f$ constant on each of the two cliques. This changes the total increase of $f$ and the energy by $O(1)$. So the resistance between the cliques is at least $\frac{(h-O(1))^2}{c_\lambda h+O(1)}=\frac h{c_\lambda}-O(1)$.
+\end{proof}
+
+\paragraph{Larger $\lambda$.} For $\lambda\ge7$ the powers of a path have vertices of degree less than $\lambda$. All periodic $\lambda$-edge-connected patterns that we found cost less than $\frac1{c_\lambda}$ per vertex. For $\lambda=7$, where $c_7=18$, the best pattern found had $21.26$ in place of $18$. So we do not know the best constant for $\lambda\ge7$.
+
+\paragraph{Checks.} The steps of the proof of Proposition~\ref{intervals} were tested in rational arithmetic at $3000$ random configurations, and Theorem~\ref{edge} on all connected graphs with at most seven vertices (\texttt{edge\_connectivity.py}). The chains for $\lambda=3,4,5$ were found by simulated annealing. This search, with up to $30$ vertices, found no resistance above the bound. Its code is \texttt{edge\_connectivity\_search.cpp}.
+
+\begin{thebibliography}{9}
+\bibitem{ag} M.~Abdi, E.~Ghorbani, Graphs with minimum algebraic connectivity I: proofs of Aldous--Fill and Guiduli--Mohar conjectures, arXiv:2609.26699 (2026).
+\bibitem{agm} K.~J.~Ahn, S.~Guha, A.~McGregor, Spectral sparsification in dynamic graph streams, in: \emph{APPROX-RANDOM 2013}, 1--10.
+\bibitem{af} D.~Aldous, J.~A.~Fill, \emph{Reversible Markov chains and random walks on graphs}, unfinished monograph, 2002.
+\bibitem{barbell} J.~Nadeau, Barbells have the largest Kemeny constant and the largest relaxation time, for large order, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{kemeny-barbell}.
+\bibitem{sz} T.~Sauerwald, L.~Zanetti, Random walks on dynamic graphs: mixing times, hitting times, and return probabilities, arXiv:1903.01342 (2019).
+\end{thebibliography}
+\end{document}
