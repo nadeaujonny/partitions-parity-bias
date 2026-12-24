@@ -1,0 +1,12 @@
+{'graphs': 8167, 'I1': 1557017, 'I2': 8167, 'I3': 198338, 'I4': 319976, 'seg': 12162, 'block': 8167, 'cap': 414672, 'split': 414672, 'capend': 17514, 'charge': 3339}
+{'graphs': -9.0, 'I1': np.float64(-0.066667), 'I2': np.float64(-0.043138), 'I3': np.float64(-0.11859), 'I4': np.float64(-0.134004), 'seg': np.float64(0.0), 'block': np.float64(0.0), 'cap': np.float64(-0.023711), 'split': np.float64(-0.023711), 'capend': np.float64(-0.009452), 'charge': np.float64(-0.005128)}
+disconnected skipped [385] segment maxima by delta {4: 0.0167, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 0.0}
+{'graphs': 8197, 'I1': 1565205, 'I2': 8197, 'I3': 200284, 'I4': 323332, 'seg': 12324, 'block': 8197, 'cap': 417412, 'split': 417412, 'capend': 17905, 'charge': 3297}
+{'graphs': -9.0, 'I1': np.float64(-0.043478), 'I2': np.float64(-0.043189), 'I3': np.float64(-0.114907), 'I4': np.float64(-0.121456), 'seg': np.float64(0.0), 'block': np.float64(0.0), 'cap': np.float64(-0.021713), 'split': np.float64(-0.021713), 'capend': np.float64(-0.009413), 'charge': np.float64(-0.005128)}
+disconnected skipped [330] segment maxima by delta {4: 0.0167, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 0.0}
+{'graphs': 8128, 'I1': 1539380, 'I2': 8128, 'I3': 196503, 'I4': 316764, 'seg': 12121, 'block': 8128, 'cap': 410788, 'split': 410788, 'capend': 17789, 'charge': 3161}
+{'graphs': -9.0, 'I1': np.float64(-0.071429), 'I2': np.float64(-0.045283), 'I3': np.float64(-0.120052), 'I4': np.float64(-0.12406), 'seg': np.float64(0.0), 'block': np.float64(0.0), 'cap': np.float64(-0.023711), 'split': np.float64(-0.023711), 'capend': np.float64(-0.007218), 'charge': np.float64(-0.006845)}
+disconnected skipped [398] segment maxima by delta {4: 0.0167, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 0.0}
+{'graphs': 8163, 'I1': 1557817, 'I2': 8163, 'I3': 198635, 'I4': 320410, 'seg': 12236, 'block': 8163, 'cap': 414644, 'split': 414644, 'capend': 17752, 'charge': 3271}
+{'graphs': -9.0, 'I1': np.float64(-0.06262), 'I2': np.float64(-0.043328), 'I3': np.float64(-0.093405), 'I4': np.float64(-0.110145), 'seg': np.float64(0.0), 'block': np.float64(0.0), 'cap': np.float64(-0.023711), 'split': np.float64(-0.023711), 'capend': np.float64(-0.006655), 'charge': np.float64(-0.005159)}
+disconnected skipped [349] segment maxima by delta {4: 0.0333, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 0.0}
