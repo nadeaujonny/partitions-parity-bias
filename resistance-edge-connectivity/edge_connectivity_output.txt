@@ -25,3 +25,5 @@ lambda 3 h 120 largest resistance 16.47 h/c - R = 7.53
 lambda 4 h 120 largest resistance 10.4176 h/c - R = 4.5824
 lambda 5 h 120 largest resistance 7.5997 h/c - R = 3.3094
 lambda 6 h 120 largest resistance 6.0086 h/c - R = 2.5628
+lambda 7: energy per vertex 20.0 net currents [0, 0, 0, 0, 0, 0, 0, 0]
+lambda 7, order 96: edge-connectivity 7

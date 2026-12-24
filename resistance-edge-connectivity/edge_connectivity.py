@@ -83,3 +83,12 @@ for lam, (p, S) in chains.items():                           # the graphs in the
         assert nx.edge_connectivity(G) == lam; R = resistance(nx.to_numpy_array(G, nodelist=range(h))).max()
         assert R <= (h-1)/c_of(lam); 
     print("lambda", lam, "h", h, "largest resistance", round(R, 4), "h/c - R =", round(h/c_of(lam)-R, 4))
+
+# lambda = 7: period 8, consecutive gaps of the potential 1, 0, 2, 0, 1, 2, 0, 2; energy 20 per vertex (the bound has 18)
+gaps = (1, 0, 2, 0, 1, 2, 0, 2); S7 = [(i, l) for i in range(8) for l in (1, 2, 3)]+[(0, 4), (1, 4), (3, 4), (6, 4)]
+pot = [0]
+for i in range(200): pot.append(pot[-1]+gaps[i % 8])
+print("lambda 7: energy per vertex", sum((pot[i+l]-pot[i])**2 for i, l in S7)/8, "net currents", [sum((pot[i+l]-pot[i])*((i % 8 == t)-((i+l) % 8 == t)) for i, l in S7) for t in range(8)])
+G = nx.Graph(); G.add_edges_from((i, i+l) for i in range(96) for t, l in S7 if i % 8 == t and i+l < 96)
+for B in (range(20), range(76, 96)): G.add_edges_from((i, j) for i in B for j in B if i < j)
+print("lambda 7, order 96: edge-connectivity", nx.edge_connectivity(G))
