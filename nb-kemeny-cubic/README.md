@@ -4,17 +4,17 @@
 
 [FlareZ123/sniper](https://github.com/FlareZ123/sniper/tree/main/problems/nonbacktracking-stationary-hitting/im-results) has a complete proof that the constant is 1/297, committed on **December 11, 2026** (`cubic-growth-coefficient-agent11.md`, `resistance-density-sharp-agent11.md`, commits d1d7eb7120 and 033fd0a15c). It includes the K₄ chain and the sharp resistance bound 2/11 per vertex. Our K₄ chain (December 22) and our proof (December 23) were found independently but came later. Earlier versions of this page said that no such result was known; that was wrong, because our search had missed those files.
 
-What we have not found elsewhere: the error term O(n^(5/2)), the maximum hitting time, the constants for clique-free graphs and for every minimum degree, and the conjecture on the exact maximizers.
+What we have not found elsewhere: the error term O(n²), the maximum hitting time, the constants for clique-free graphs and for every minimum degree, and the conjecture on the exact maximizers.
 
 ## Update, December 23, 2026: an independent proof, with extensions
 
-**Theorem.** M_E(n) and M_V(n) are both n³/297 + O(n^(5/2)). This answers the question about leading asymptotics in Section 6 of arXiv:2612.12817.
+**Theorem.** M_E(n) and M_V(n) are both n³/297 + O(n²). This answers the question about leading asymptotics in Section 6 of arXiv:2612.12817.
 
-15-page proof: [`../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf`](../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf). Not refereed. Done with Claude (Anthropic).
+16-page proof: [`../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf`](../nb-kemeny-note/nb-kemeny-cubic-sharp.pdf). Not refereed. Done with Claude (Anthropic).
 
 - **Sharp resistance bound (also in FlareZ123/sniper, December 11).** If N vertices of degree at least two lie between two non-adjacent terminals, the resistance is at most 1 + 2N/11, with equality for chains of K₄'s. Proof: cut the graph at its bridges and cut vertices, and send half of the current along each of two disjoint paths with as few vertices as possible. That costs at most 2/11 per vertex, except in blocks with at most 7 vertices, which are checked one by one in exact arithmetic.
-- **From resistance to the constant.** Contract the neighbourhoods of the vertices of degree at least √n. If the contracted sets have A vertices in total, then K_E ≤ (A²/8)·(2/11)(n − A) + O(n^(5/2)), and the maximum over A is n³/297.
-- **Hitting times.** The largest mean hitting time between two arcs is 8n³/297 + O(n^(5/2)).
+- **From resistance to the constant.** Contract the neighbourhoods of the vertices of degree at least √n. If the contracted sets have A vertices in total, then K_E ≤ (A²/8)·(2/11)(n − A) + O(n²), and the maximum over A is n³/297.
+- **Hitting times.** The largest mean hitting time between two arcs is 8n³/297 + O(n²).
 - **Graphs without large cliques.** Without K_{r+1} the constant is (1 − 1/r)·ρ/54, where ρ is the best resistance per vertex of the connecting chain:
 
   | class | constant | best chain | ρ |
@@ -24,6 +24,7 @@ What we have not found elsewhere: the error term O(n^(5/2)), the maximum hitting
   | no K_{r+1}, r ≥ 4 | (1 − 1/r)/297 | K₄ | 2/11 |
 
   This part uses floating-point enumeration of small blocks (up to 13 vertices for triangle-free graphs), with gaps far above rounding error.
+- **Error term (evening of December 23).** M_E(n) = n³/297 + O(n²), and the order n² is right: M_E(n) ≥ n³/297 + (113/396)n² − O(n), from two cliques joined by a K₄ chain (`second_term.py`). The first version of the note had O(n^(5/2)). The new point is that vertices of degree at least 50 cost definitely less than 2/11 each, so high-degree vertices can be cut off at a constant fraction of n (`attack_saving.py` tests this). The same error term holds for hitting times, clique-free classes and minimum degree (`mindeg_strict.py`). Open: is 113/396 the exact second coefficient?
 - **Minimum degree at least δ (evening of December 23).** The constant is unchanged for δ = 3, and is **(δ − 2)/(54δ(δ − 1)) for every δ ≥ 4** (chains of K_{δ+1} minus an edge). The first version of the note had this only for δ ≥ 264. The new idea is to order the vertices of a block by potential and to bound each potential gap by the edges crossing it. The prefix sums that come out are the Green function of a path, which gives closed bounds.
   - δ ≥ 11: by hand (`mindeg_large.py` checks the closed formulas).
   - 5 ≤ δ ≤ 10: `mindeg_proof.py`, branch and bound with linear programs. Every one of the roughly 117,000 leaves is re-checked in rational arithmetic, so the LP solver need not be trusted. About 5 minutes; output `mindeg_proof_output.txt`.
