@@ -20,7 +20,7 @@
 
 **Known before (Kemeny constant).** The asymptotics n³/54 were conjectured by Aldous and Fill (Open Problem 6.13) and proved by [Y. Shmalo](https://github.com/yspennstate/maximal-kemeny-constant) with error O(n^(5/2)); he left the exact maximizer and the true size of the error open. The best graph among barbells is due to Faught, Kempton and Knudson (arXiv:2108.01061) for n divisible by 3. That barbells are optimal among all graphs was believed from computations.
 
-**Small n.** Exhaustive search over all connected graphs: the same graph is the only maximizer for 3 ≤ n ≤ 11 except n = 7 (there two triangles and a path with one inner vertex win). For n = 11 these are 1,006,700,565 graphs.
+**Small n.** Exhaustive search over all connected graphs: the same graph is the only maximizer for 3 ≤ n ≤ 12 except n = 7 (there two triangles and a path with one inner vertex win). For n = 11 these are 1,006,700,565 graphs, for n = 12 they are 164,059,830,476 (all four indices, `exhaustive_n12_output.txt`).
 
 | file | what it does |
 | --- | --- |

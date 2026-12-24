@@ -1,0 +1,10 @@
+All connected graphs on 12 vertices, exhaustive_all4.cpp, 6000 slices, December 23-24, 2026.
+Total 164,059,830,476 graphs (= the known number of connected graphs of order 12); no errors. Floating point.
+index                       largest        graph      runner-up
+Kemeny constant             48.73529412    B(4,4;4)   46.93750000
+relaxation time             36.58920947    B(4,4;4)   35.91239710
+multiplicative index        2039.8         B(5,5;2)   2012.6
+additive index              1154           B(4,4;4)   1144.4
+Relaxation times were computed only for graphs whose Kemeny constant (an upper bound) exceeds 34.
+The winners were compared with the barbells by an isomorphism test. The two slices with the winners (3092, 2325) were
+run again on another machine with a counter for ties (within 1e-7): each maximum is attained once.
