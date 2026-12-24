@@ -1,0 +1,24 @@
+region (0, 0, 0, 0) pivots ['0.5', '0.575', '0.4913', '0.5728', '0.3909'] OK
+region (0, 0, 0, 1) pivots ['0.5', '0.5', '0.45', '0.4403', '0.2773', '0.3203'] OK
+region (0, 0, 1, 0) pivots ['0.5', '0.375', '0.5333', '0.225', '0.516', '0.3789'] OK
+region (0, 0, 1, 1) pivots ['1.0', '0.4375', '0.4143', '0.2034', '0.2508', '0.3514'] OK
+region (0, 1, 0, 0) pivots ['0.5', '0.5', '0.45', '0.4403', '0.2773', '0.3203'] OK
+region (0, 1, 1, 0) pivots ['1.0', '0.4375', '0.7', '0.225', '0.2556', '0.3687'] OK
+region (1, 0, 0, 0) pivots ['0.5', '0.375', '0.5333', '0.225', '0.516', '0.3789'] OK
+region (1, 0, 0, 1) pivots ['1.0', '0.4375', '0.4143', '0.2034', '0.4775', '0.3687'] OK
+identity and sign tested at 20000 rational points
+173 3-edge-connected graphs with at most 7 vertices, largest 5R/(h+3) = 0.5
+lambda 1 edge-connectivity of the graph with 54 vertices: 1
+lambda 2 edge-connectivity of the graph with 54 vertices: 2
+lambda 3 edge-connectivity of the graph with 54 vertices: 3
+lambda 4 edge-connectivity of the graph with 54 vertices: 4
+lambda 6 edge-connectivity of the graph with 54 vertices: 6
+600 lambda 3 ratios to the leading terms: 1.0136 1.0063 0.9727
+600 lambda 4 ratios to the leading terms: 1.0189 1.01 0.9781
+600 lambda 6 ratios to the leading terms: 1.0229 1.011 0.984
+1200 lambda 3 ratios to the leading terms: 1.0066 1.0031 0.9864
+1200 lambda 4 ratios to the leading terms: 1.0078 1.0037 0.9895
+1200 lambda 6 ratios to the leading terms: 1.0109 1.0054 0.9921
+1800 lambda 3 ratios to the leading terms: 1.0043 1.0021 0.9909
+1800 lambda 4 ratios to the leading terms: 1.0055 1.0027 0.9922
+1800 lambda 6 ratios to the leading terms: 1.0071 1.0036 0.9947
