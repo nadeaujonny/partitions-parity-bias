@@ -83,3 +83,21 @@ for n in (600, 1200, 1800):
     for lam in (3, 4, 6):
         N = n//3; a = (n-N)//2; K, t, _ = stats(power(a, N, n-N-a, lam)); hit = stats(power(n-N-8, N, 8, lam))[2]
         print(n, "lambda", lam, "ratios to the leading terms:", *(round(q, 4) for q in (K*54*c[lam]/n**3, t*54*c[lam]/n**3, hit*27*c[lam]/4/n**3)))
+
+# 5. Edge-connectivity 5: period-4 pattern with potentials 0, 3/2, 3/2, 3 (then + 4)
+S5 = ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4), (3, 5), (3, 6))
+pot = lambda i: 4*(i//4) + (0, 1.5, 1.5, 3)[i % 4]
+print("lambda 5: energy per period", sum((pot(j)-pot(i))**2 for i, j in S5), "(16/44 resistance per 4 vertices), net current at the vertices",
+      [sum((pot(j)-pot(i))*((i % 4 == t)-(j % 4 == t)) for i, j in S5) for t in range(4)],
+      "edges over the 4 gaps", [sum(sum(q % 4 == t for q in range(i, j)) for i, j in S5) for t in range(4)])
+def five(a, L, b):
+    n = a+4*L+b; A = np.zeros((n, n)); A[:a, :a] = 1; A[n-b:, n-b:] = 1
+    for k in range(-2, L+2):
+        for i, j in S5:
+            p, q = a+4*k+i, a+4*k+j
+            if q >= a and p < n-b and p >= 0 and q < n: A[p, q] = A[q, p] = 1
+    np.fill_diagonal(A, 0); return A
+print("lambda 5, order 56: edge-connectivity", nx.edge_connectivity(nx.from_numpy_array(five(12, 8, 12))))
+for n in (600, 1200, 1800):
+    L = n//12; a = (n-4*L)//2; K, t, _ = stats(five(a, L, n-4*L-a))
+    print(n, "lambda 5 ratios to the leading terms:", round(K*54*11/n**3, 4), round(t*54*11/n**3, 4))
