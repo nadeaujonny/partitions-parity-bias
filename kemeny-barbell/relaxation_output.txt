@@ -1,0 +1,6 @@
+largest relative difference to eigenvalue computation: 3.128386438788766e-12
+main part: -3*D**2*z/8 - 3*D**2/8 + n**3/54 + n**2/54 + n*(-D**2/8 - z**2/8 - 5*z/36 - 1/18) + z**3/8 + 13*z**2/24 + 7*z/12 + 1/6
+3000 constant c in the n-term for five barbells (38/135 = 0.281481): [0.280885 0.282025 0.281189 0.281067 0.281147]
+30001 constant c in the n-term for five barbells (38/135 = 0.281481): [0.281438 0.281434 0.281454 0.281431 0.281491]
+300002 constant c in the n-term for five barbells (38/135 = 0.281481): [0.281476 0.28148  0.281479 0.281476 0.28148 ]
+6<=n<=300, best barbell differs from a=b=ceil(n/3): [(6, [(np.float64(5.236067977499781), 1, 1), (np.float64(5.100907203654874), 3, 1)])]

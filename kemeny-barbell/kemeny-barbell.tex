@@ -9,16 +9,16 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\K}{\mathcal K}
 \newcommand{\miss}{\mu}
-\title{The graphs with the largest Kemeny constant are barbells, for large order}
+\title{Barbells have the largest Kemeny constant and\\ the largest relaxation time, for large order}
 \author{Jonny Nadeau\thanks{The proof, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{kemeny-barbell}.}}
 \date{December 23, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Kemeny's constant of the simple random walk on a connected graph of order $n$ is at most $(1+o(1))\frac{n^3}{54}$; this was conjectured by Aldous and Fill and proved recently by Shmalo with an error term $O(n^{5/2})$. We show that for all large $n$ there is exactly one graph with the largest Kemeny constant: two cliques of order $\lfloor\frac{n+1}3\rfloor$ joined by a path. This was expected from computations. The maximum is $\frac{n^3}{54}+\frac{n^2}{18}+O(n)$, and we give it in closed form. The proof is elementary and gives no explicit bound for ``large''. For minimum degree $\delta\ge2$, a resistance bound of Abdi and Ghorbani gives the constant $\frac1{54(\delta-1)}$. By an exhaustive search the barbell statement also holds for $3\le n\le11$, $n\ne7$.
+The Kemeny constant and the relaxation time of the simple random walk on a connected graph of order $n$ are at most $(1+o(1))\frac{n^3}{54}$. This was conjectured by Aldous and Fill and proved by Shmalo and by Aksoy, Chung, Tait and Tobin. We show that for all large $n$ there is exactly one graph with the largest Kemeny constant and exactly one with the largest relaxation time. Both consist of two cliques of the same order $k$ joined by a path, with $k=\lfloor\frac{n+1}3\rfloor$ for the Kemeny constant and $k=\lceil\frac n3\rceil$ for the relaxation time. So they are different if $n\equiv1$ (mod $3$). The maxima are $\frac{n^3}{54}+\frac{n^2}{18}+O(n)$, for which we give a closed form, and $\frac{n^3}{54}+\frac{n^2}{54}+O(n)$. The proofs are elementary and give no explicit bound for ``large''. By an exhaustive search the statements also hold for $3\le n\le11$, except that $n=7$ is an exception for the Kemeny constant. For minimum degree $\delta\ge2$, a resistance bound of Abdi and Ghorbani gives the constant $\frac1{54(\delta-1)}$ for the Kemeny constant.
 \end{abstract}
 
-\section{Result}
+\section{Results}
 Let $G$ be a connected simple graph with $n$ vertices, $m$ edges and degrees $d_x$, and let $R_{xy}$ be the effective resistance between $x$ and $y$ when every edge is a unit resistor. Kemeny's constant of the simple random walk is
 \begin{equation}\label{K}
 \K(G)=\frac1{4m}\sum_{x,y}d_xd_yR_{xy},
@@ -35,9 +35,15 @@ n=3k-1:&\quad\frac{3k^5+17k^3-30k^2+7k+6}{6k^2},
 and so it is $\frac{n^3}{54}+\frac{n^2}{18}+O(n)$.
 \end{theorem}
 
-\paragraph{What was known.} Aldous and Fill \cite[Open Problem 6.13]{af} conjectured that the maximum is asymptotic to $\frac{n^3}{54}$. Shmalo \cite{sh1,sh2} proved the bound $\frac{n^3}{54}+\frac{37}8n^{5/2}$; he remarks that the exact maximizer and the true size of the error term are left open, and that the error should be $O(n^2)$. (For the relaxation time, which is at most $\K$, the constant $\frac1{54}$ is due to Aksoy, Chung, Tait and Tobin \cite{acTT}.) Breen et al.\ \cite{breen} computed $\K$ for barbells. Faught, Kempton and Knudson \cite{fkk} simplified the formula, showed that for $3\mid n$ the barbell $B(\frac n3,\frac n3;\frac n3)$ is the best barbell, and noted that barbells are believed, from computations, to be optimal among all graphs. We have not found a proof of this, or the second term as an upper bound, elsewhere. The device of contracting the neighbourhoods of high-degree vertices is from \cite{sh1,sh2}. The rest of the argument follows our note \cite{nb} on the nonbacktracking walk, where the extremal graphs are chains of $K_4$'s between two cliques; here everything is simpler.
+The relaxation time is $\mathcal T(G)=\frac1{1-\lambda_2}$. So $\mathcal T\le\K$.
+\begin{theorem}\label{rel}
+There is an $n_1$ such that for every $n\ge n_1$ the graph $B(k,k;n-2k)$ with $k=\lceil\frac n3\rceil$ is the only connected simple graph of order $n$ with the largest relaxation time. The maximum is
+\[\frac{n^3}{54}+\frac{n^2}{54}+\Bigl(\frac{38}{135}+\kappa\Bigr)n+o(n),\qquad\kappa=0,\,-\tfrac1{27},\,\tfrac1{27}\quad\text{for }n\equiv0,1,2\pmod3.\]
+\end{theorem}
 
-\paragraph{Small orders.} By exhaustive computation over all connected graphs, the graph of Theorem~\ref{main} is the only maximizer for $3\le n\le11$, $n\ne7$. For $n=7$ the maximizer is $B(3,3;1)$ with $\K=\frac{293}{24}$, slightly more than the path $P_7=B(2,2;3)$ with $\frac{73}6$. Among barbells the graph of Theorem~\ref{main} is the best for all $n\le400$ except $n=7$. For each $n$ from $11$ to $18$, simulated annealing (twelve runs) found this barbell as the best graph. We also computed $\K$ for about $14{,}000$ connected graphs obtained by random changes of good barbells with $20\le n\le60$; none has a larger value. So we expect that the theorem holds for all $n\ge8$.
+\paragraph{What was known.} Aldous and Fill \cite[Open Problem 6.13]{af} conjectured that the maximum is asymptotic to $\frac{n^3}{54}$. Shmalo \cite{sh1,sh2} proved the bound $\frac{n^3}{54}+\frac{37}8n^{5/2}$; he remarks that the exact maximizer and the true size of the error term are left open, and that the error should be $O(n^2)$. For the relaxation time, the asymptotics $\frac{n^3}{54}$ are due to Aksoy, Chung, Tait and Tobin \cite{acTT}. For the gap between the two largest eigenvalues of the adjacency matrix, Liu, Tait and Wang \cite{ltw} proved that the extremal graphs are barbells (double kites) for large $n$; there the cliques have order about $\frac n{2\log n}$. Breen et al.\ \cite{breen} computed $\K$ for barbells. Faught, Kempton and Knudson \cite{fkk} simplified the formula, showed that for $3\mid n$ the barbell $B(\frac n3,\frac n3;\frac n3)$ is the best barbell, and noted that barbells are believed, from computations, to be optimal among all graphs. We have not found a proof of this, the second terms as upper bounds, or Theorem~\ref{rel} elsewhere. The device of contracting the neighbourhoods of high-degree vertices is from \cite{sh1,sh2}. The rest of the argument follows our note \cite{nb} on the nonbacktracking walk, where the extremal graphs are chains of $K_4$'s between two cliques; here everything is simpler.
+
+\paragraph{Small orders.} By exhaustive computation over all connected graphs, the graph of Theorem~\ref{main} is the only maximizer for $3\le n\le11$, $n\ne7$. For $n=7$ the maximizer is $B(3,3;1)$ with $\K=\frac{293}{24}$, slightly more than the path $P_7=B(2,2;3)$ with $\frac{73}6$. Among barbells the graph of Theorem~\ref{main} is the best for all $n\le400$ except $n=7$. For each $n$ from $11$ to $18$, simulated annealing (twelve runs) found this barbell as the best graph. We also computed $\K$ for about $14{,}000$ connected graphs obtained by random changes of good barbells with $20\le n\le60$; none has a larger value. So we expect that the theorem holds for all $n\ge8$. The graph of Theorem~\ref{rel} is the only maximizer of $\mathcal T$ for all $3\le n\le11$, and the best barbell for $7\le n\le300$. We expect that Theorem~\ref{rel} holds for all $n\ge3$.
 
 \section{Structure up to small errors}
 Let $G$ be a graph of order $n$ with the largest Kemeny constant. By \eqref{exact} below, applied to $B(k,k;n-2k)$,
@@ -163,6 +169,67 @@ So for large $n$ the maximizer is unique and has the stated form. The closed for
 
 \paragraph{Graphs without large cliques.} Lemma~\ref{res} and the first half of the proof of Lemma~\ref{coarse} also work for graphs without $K_{r+1}$. By Tur\'an's theorem $2M_i\le(1-\frac1r)|W_i|^2$, so with $\beta_i^2=2M_i/(1-\frac1r)$ the bound for $F$ gets the factor $1-\frac1r$, and with a smaller $\eps$ we get $\K\le(1-\frac1r)\frac{n^3}{54}+O_r(n^2)$, instead of $O(n^{5/2})$ in \cite{sh2}. We have not determined the extremal graphs.
 
+\section{Relaxation time}
+Let $G$ now have the largest relaxation time among the connected graphs of order $n$. Let $\theta=1-\lambda_2=\frac1{\mathcal T}$, and let $\varphi$ be an eigenfunction, so $\varphi-P\varphi=\theta\varphi$. With the energy $E=\sum_{xy\in E(G)}(\varphi_x-\varphi_y)^2$ we have $\sum d_x\varphi_x=0$ and $\sum d_x\varphi_x^2=\mathcal TE$, and $\mathcal T$ is the largest value of this quotient over all non-constant functions with $\sum d_x\varphi_x=0$. We also use $(\varphi_x-\varphi_y)^2\le R_{xy}E$.
+
+By \eqref{relexp} below, $\K(G)\ge\mathcal T(G)\ge\frac{n^3}{54}+\frac{n^2}{54}-O(n)$. The proofs of Lemma~\ref{coarse}, of Lemma~\ref{core} and of \eqref{ed} and \eqref{fine} only need $\K(G)\ge\frac{n^3}{54}-O(n^2)$. So all this holds for $G$, and we keep the notation.
+
+\begin{proposition}\label{relstruct}
+The conclusion of Proposition~\ref{struct} holds for $G$.
+\end{proposition}
+\begin{proof}
+If $f\ge1$, then \eqref{fine} gives $\K(G)\le\max g-\bigl(\frac1{19}-\frac1{190}\bigr)fn^2+O(n^{3/2}+fn)<\frac{n^3}{54}+\frac{n^2}{100}$, a contradiction. So $f=0$, and $H$ is a path $\sigma_1,p_1,\dots,p_N,\sigma_2$ with multiplicities $k_1,k_2\le\frac n{200}$ of the end edges, and $\xi=k_1+k_2-2$. We claim that in this case
+\begin{equation}\label{finer}
+\mathcal T(G)\le g(N)-\tfrac13N^2-\tfrac38\Delta^2N-\tfrac12\miss N+\tfrac12(N+1)\xi-\tfrac12\tau m+o(n^2).
+\end{equation}
+Since the maximum of $g(N)-\frac{N^2}3$ is $\frac{n^3}{54}+\frac{n^2}{54}+O(n)$, the proposition then follows as in the proof of Proposition~\ref{struct}.
+
+Normalize $E=1$. Let $c_i=\frac1{D_i}\sum_{x\in S_i}d_x\varphi_x$ and $\beta=c_1-c_2$. By Lemma~\ref{core}, $\varphi_x=c_i+O(n^{-1/2})$ on $S_i$, so $\sum_{S_i}d_x\varphi_x^2=D_ic_i^2+O(n)$. Averaging $(\varphi_x-\varphi_y)^2\le R_{xy}$ over $x\in S_1$, $y\in S_2$ gives
+\begin{equation}\label{beta}
+\beta^2\le N+1-\tau+O(\tfrac1n).
+\end{equation}
+Resistances are $O(n)$, so $\varphi=O(\sqrt n)$ everywhere, as $\varphi$ has mean zero. Hence $D_1c_1+D_2c_2=-\sum_Ud_x\varphi_x=O(n^{3/2})$. As $D_1-D_2=O(n^{3/2})$, this gives $c_1=\frac\beta2+O(1)$, $c_2=-\frac\beta2+O(1)$ and
+\[D_1c_1^2+D_2c_2^2=\frac{D_1D_2}{D_1+D_2}\beta^2+O(n).\]
+
+\emph{The path.} We have $\varphi(p_1)=c_1+O(1)$ and $\varphi(p_N)=c_2+O(1)$. Let $b_j$ be the difference between $\varphi(p_j)$ and the linear interpolation between $\varphi(p_1)$ and $\varphi(p_N)$, and $E_b=\sum_j(b_{j+1}-b_j)^2$. The path has energy $\frac{(\varphi(p_1)-\varphi(p_N))^2}{N-1}+E_b\le1$, so $\beta^2\le N(1-E_b)+O(\sqrt n)$. From $\mathcal T\ge\frac{n^3}{54}$ and $\mathcal T=\sum d_x\varphi_x^2=\bigl(\frac{n^2}{18}+O(n^{3/2})\bigr)\beta^2+O(n^2)$ we get $\beta^2\ge N-O(\sqrt n)$, so $E_b=O(n^{-1/2})$. As $\sum b_j^2\le N^2E_b$, Cauchy--Schwarz gives
+\[2\sum_j\varphi(p_j)^2=2N\,\frac{c_1^2+c_1c_2+c_2^2}3+O(n^{3/2})+O\bigl(\sqrt n\cdot\sqrt N\cdot NE_b^{1/2}\bigr)=\frac N6\beta^2+O(n^{7/4}).\]
+The remaining edges at $p_1$ and $p_N$ add $(k_1-1)\varphi(p_1)^2+(k_2-1)\varphi(p_N)^2=\frac\xi4\beta^2+O(n^{3/2})$ to $\sum d_x\varphi_x^2$.
+
+\emph{Sum.} We have $D_1+D_2=2m-2N-\xi$ and $\frac{D_1D_2}{D_1+D_2}=\frac{D_1+D_2}4-\frac{(D_1-D_2)^2}{4(D_1+D_2)}$. Together,
+\[\mathcal T\le\beta^2\Bigl(\frac m2-\frac N3-\frac{(D_1-D_2)^2}{4(D_1+D_2)}\Bigr)+o(n^2).\]
+Insert \eqref{beta}, $m=\frac{s^2+\Delta^2}4-\frac s2-\miss+N+1+\xi$ and $D_1-D_2=\Delta(s-1)+O(n)$ as in the proof of \eqref{fine}. This is \eqref{finer}.
+\end{proof}
+
+\begin{proposition}
+For large $n$ both $S_1$ and $S_2$ are cliques.
+\end{proposition}
+\begin{proof}
+Now normalize $\max|\varphi|=1$. As $d_x\varphi_x-\sum_{y\sim x}\varphi_y=\theta d_x\varphi_x$, $\varphi$ is the potential of a current with the source $\theta d_x\varphi_x$ at $x$. On the graph $G[S_i]$ the sources have total absolute value $O(\theta n^2)=O(\frac1n)$, including the current through $w_i$, and resistances are $O(\frac1n)$, so $\varphi$ varies by $O(n^{-2})$ on $S_i$. On the path the second differences of $\varphi$ are $O(\theta)$, so there $\varphi$ is linear up to $O(\frac1n)$. As $\sum d_x\varphi_x=0$ and $D_1=(1+o(1))D_2$, it follows that $\varphi=1+o(1)$ on one core and $-1+o(1)$ on the other. So $E=\theta\sum d_x\varphi_x^2=O(\frac1n)$.
+
+Let $G^*$ arise by adding the $\miss\ge1$ missing edges, and use $\varphi$ minus its mean as a test function. The energy grows by $O(\miss n^{-4})$, and $\sum d_x\varphi_x^2$ grows by $\sum q_x\varphi_x^2-\frac{(\sum q_x\varphi_x)^2}{2m^*}\ge2\miss(1-o(1))-O\bigl(\frac{\miss^2}{n^2}\bigr)=2\miss(1-o(1))$. So
+\[\mathcal T(G^*)\ge\frac{\mathcal TE+2\miss(1-o(1))}{E+O(\miss n^{-4})}>\mathcal T(G),\]
+because $\mathcal T\cdot O(\miss n^{-4})=O(\frac{\miss}n)$ is smaller than $2\miss(1-o(1))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rel}]
+Now $G=B(a,b;N)$ with $a+b=s$, $\Delta=a-b=o(\sqrt n)$, $z=N-\frac n3=o(\sqrt n)$. Let $\theta=1-\cos\omega$. On the path $\varphi$ has the form $\cos(\omega j+\psi)$, where $j=0$ and $j=N+1$ are the ends in the cliques. In $K_a$ the other $a-1$ vertices have a common value $u$ with $(1-\theta(a-1))u=\varphi(0)$, and the equation at the end vertex becomes $\varphi(0)-\varphi(1)=\theta Q_a\varphi(0)$ with $Q_a=a+\frac{(a-1)^2}{1-\theta(a-1)}$. (Eigenfunctions that vanish on the path have eigenvalues $\le0$.) This is $\tan\psi=(Q_a-1)\tan\frac\omega2$. So $\theta$ belongs to the smallest solution $\omega>0$ of
+\begin{equation}\label{freq}
+\omega(N+1)+\arctan\bigl(A\tan\tfrac\omega2\bigr)+\arctan\bigl(B\tan\tfrac\omega2\bigr)=\pi,\qquad A=Q_a-1,\ B=Q_b-1 .
+\end{equation}
+Here $\theta\sim\frac{54}{n^3}$, so $A=a^2-a+2+o(1)$, and similarly for $B$. Put $\ell=N+1$, $\eta=\tan\frac\omega2$ and $S_r=A^{-r}+B^{-r}$. Then $A\eta$ and $B\eta$ have order $\sqrt n$, and \eqref{freq} reads $\omega\ell=\frac{S_1}\eta-\frac{S_3}{3\eta^3}+\frac{S_5}{5\eta^5}-\dots$. Solving for $\frac1\theta=\frac2{\omega^2}+O(1)$ gives
+\[\mathcal T=\frac{\ell AB}{A+B}+\frac{\ell^2}6+\frac{\ell^3}{45(A+B)}+o(n)(1+\Delta^2),\]
+(for $A=B$ the last two terms are $\frac{\ell A}2$ times $\frac13\cdot\frac\ell A$ and $\frac1{45}\bigl(\frac\ell A\bigr)^2$). With $\frac{AB}{A+B}=\frac{A+B}4-\frac{(A-B)^2}{4(A+B)}$ this becomes
+\begin{equation}\label{relexp}
+\mathcal T=\frac{n^3}{54}+\frac{n^2}{54}+n\Bigl(\frac{38}{135}-\frac{z^2}8-\frac{5z}{36}-\frac{\Delta^2}8\Bigr)+o(n)(1+z^2+\Delta^2).
+\end{equation}
+So $z$ and $\Delta$ are bounded for the maximizer. We have $z\in\mathbb Z-\frac n3$ and $\Delta\equiv n-N$ (mod $2$). Without the constant $\frac{38}{135}$, the bracket is
+\begin{itemize}
+\item for $n=3k$: $0$ for $z=0$, $\Delta=0$, and at most $-\frac19$ otherwise;
+\item for $n=3k+1$: $-\frac1{27}$ for $z=-\frac43$, $\Delta=0$, that is $B(k+1,k+1;k-1)$, and at most $-\frac5{54}$ otherwise;
+\item for $n=3k+2$: $\frac1{27}$ for $z=-\frac23$, $\Delta=0$, that is $B(k+1,k+1;k)$, and at most $-\frac19$ otherwise.\qedhere
+\end{itemize}
+\end{proof}
+
 \section{Minimum degree}
 Abdi and Ghorbani \cite[Theorem 5.3]{ag} proved a sharp resistance bound: if $H$ is a connected simple graph of order $h$ with minimum degree at least $\delta\ge2$ and $s\ne t$, then
 \begin{equation}\label{ag}
@@ -183,7 +250,7 @@ For hitting times, $\mathbb E_xT_y\le2mR_{xy}$ and $2m\le A^2+2X$, so the bound 
 For $\delta\ge4$ the constant for the nonbacktracking walk is $\frac{\delta-2}{54\delta(\delta-1)}$ \cite{nb}, which is smaller by the factor $1-\frac2\delta$; the extremal chains are the same.
 
 \section{Checks}\label{sec:checks}
-The formula \eqref{exact} for barbells, the expansion \eqref{exp}, the three closed forms and the two limits were computed with a computer algebra system and compared with eigenvalue computations (\texttt{barbell.py}, \texttt{closed\_forms.py}). The exhaustive search (\texttt{exhaustive.cpp}) runs over all connected graphs from \texttt{geng} \cite{nauty}; for $n=11$ these are $1\,006\,700\,565$ graphs. The random tests are \texttt{attack.py} and \texttt{perturb.py}. The eigenvalues and the exhaustive search use floating point.
+The formula \eqref{exact} for barbells, the expansion \eqref{exp}, the three closed forms and the two limits were computed with a computer algebra system and compared with eigenvalue computations (\texttt{barbell.py}, \texttt{closed\_forms.py}). The exhaustive search (\texttt{exhaustive.cpp}) runs over all connected graphs from \texttt{geng} \cite{nauty}; for $n=11$ these are $1\,006\,700\,565$ graphs. The random tests are \texttt{attack.py} and \texttt{perturb.py}. For the relaxation time, \texttt{relaxation.py} compares \eqref{freq} with eigenvalue computations and \eqref{relexp} with solutions of \eqref{freq} for $n$ up to $300{,}002$, and \texttt{exhaustive\_relaxation.cpp} is the exhaustive search (graphs whose Kemeny constant is already too small are skipped). The eigenvalues and the exhaustive searches use floating point.
 
 \begin{thebibliography}{9}
 \bibitem{ag} M.~Abdi and E.~Ghorbani, Graphs with minimum algebraic connectivity I: proofs of Aldous--Fill and Guiduli--Mohar conjectures, arXiv:2609.26699 (2026).
@@ -191,6 +258,7 @@ The formula \eqref{exact} for barbells, the expansion \eqref{exp}, the three clo
 \bibitem{af} D.~Aldous and J.~A.~Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph, 2002 (recompiled 2014).
 \bibitem{breen} J.~Breen, S.~Butler, N.~Day, C.~DeArmond, K.~Lorenzen, H.~Qian and J.~Riesen, Computing Kemeny's constant for a barbell graph, \emph{Electron. J. Linear Algebra} 35 (2019), 583--598.
 \bibitem{fkk} N.~Faught, M.~Kempton and A.~Knudson, A 1-separation formula for the graph Kemeny constant and Braess edges, \emph{J. Math. Chem.} 60 (2022), 49--69, arXiv:2108.01061.
+\bibitem{ltw} L.~Liu, M.~Tait and Y.~Wang, Connected graphs with minimum adjacency spectral gap, arXiv:2609.37774 (2026).
 \bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112.
 \bibitem{nb} J.~Nadeau, Sharp cubic growth of nonbacktracking Kemeny constants and hitting times, note, December 2026, \texttt{nb-kemeny-note/nb-kemeny-cubic-sharp.pdf} in the repository above.
 \bibitem{sh1} Y.~Shmalo, The largest Kemeny constant and the largest relaxation time of a graph, 2026, \url{https://github.com/yspennstate/largest-kemeny-constant}.
