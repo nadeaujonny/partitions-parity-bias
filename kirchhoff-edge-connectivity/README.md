@@ -1,6 +1,6 @@
 # The largest Kirchhoff index for given edge-connectivity
 
-`kirchhoff-edge-connectivity.pdf` (4 pages, December 28, 2026; done with Claude; not refereed; the bound and the path example are checked in Lean).
+`kirchhoff-edge-connectivity.pdf` (5 pages, December 28, 2026; done with Claude; not refereed; the bound and the path example are checked in Lean).
 
 G has n vertices and positive edge weights (conductances), and every edge cut has weight at least λ. For unit weights: G is a λ-edge-connected multigraph. The Kirchhoff index Kf(G) is the sum of the effective resistances over all pairs of vertices.
 

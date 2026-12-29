@@ -95,7 +95,7 @@ The same question for large degrees. In a simple graph with h vertices, minimum 
 
 ## kirchhoff-edge-connectivity/
 
-The sum of all effective resistances (Kirchhoff index) of a λ-edge-connected multigraph with n vertices is at most (n³ − n)/(6λ), with equality only for the λ-fold path and the λ/2-fold cycle. Best constant in a bound of Cinkir (2016), who had 1/4 in place of 1/6. Proof: λ times the resistance between two vertices is at most their mean distance in a random spanning tree. 4-page note, not refereed; the bound is checked in Lean.
+The sum of all effective resistances (Kirchhoff index) of a λ-edge-connected multigraph with n vertices is at most (n³ − n)/(6λ), with equality only for the λ-fold path and the λ/2-fold cycle. Best constant in a bound of Cinkir (2016), who had 1/4 in place of 1/6. Proof: λ times the resistance between two vertices is at most their mean distance in a random spanning tree. 5-page note, not refereed; the bound is checked in Lean.
 
 ## resistance-forbidden-subgraphs/
 
