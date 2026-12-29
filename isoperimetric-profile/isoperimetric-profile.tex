@@ -55,7 +55,7 @@ If $F$ is non-decreasing on $\{1,\dots,\lfloor\frac n2\rfloor\}$ and $G$ has pro
 \end{conjecture}
 For constant $c$ this is a theorem \cite{path}. In the case of Corollary~\ref{sparse} it says that $\sum_{i=2}^m\frac1{\mu_i}\le\frac n\sigma\bigl(1-\frac1m\bigr)$. If it is true, then $\sum\mu_i^{-p}$ is largest for $P_c$ for every $p\ge1$. See Section~\ref{ev} for the evidence. If $F$ is not non-decreasing, the statement is false in general: for $c(s)=\varphi\min(s,n-s)$ it already fails for $m=n$ and the star with $n=5$.
 
-\paragraph{What was known.} That the spectral gap can be estimated by a one-dimensional problem that depends on the isoperimetric profile is a classical idea in geometry, and the proof of (1) is a standard argument with level sets. We found neither the statements (1), (3), (4) for general profiles nor Corollary~\ref{sparse} and Theorem~\ref{chain} (search of December 29, 2026), but (1) and (2) may well be known to experts.
+\paragraph{What was known.} That the spectral gap can be estimated by a one-dimensional problem that depends on the isoperimetric profile is a classical idea in geometry, and the proof of (1) is a standard argument with level sets. A bound for the spectral gap of a Markov chain that is linear in the conductance is also known up to a constant: Theorem~1.2 of Kwok, Lau, Lee, Oveis Gharan and Trevisan \cite{kll} with $k=n$ gives $\nu_2\ge\frac{ch}n$ with an absolute constant $c>0$, even for the best threshold cut of an eigenvector instead of $h$. New in Corollary~\ref{sparse} and Theorem~\ref{chain} are the best possible constants and the statement for all $k$. We found neither the statements (1), (3), (4) for general profiles nor the sharp forms in Corollary~\ref{sparse} and Theorem~\ref{chain} (search of December 29, 2026), but (1) and (2) may well be known to experts.
 
 \section{Proof of Theorem~\ref{main}}
 \begin{proof}[Proof of (1)]
@@ -118,6 +118,7 @@ and $\sigma\sum_lt_l(1-t_l)g_l^2$ is at most the energy $\frac12\sum_{u,v}\pi_uP
 \begin{thebibliography}{9}\small
 \bibitem{csikvari} P.~Csikv\'ari, On a poset of trees, Combinatorica 30 (2010), 125--137.
 \bibitem{fiedler} M.~Fiedler, Algebraic connectivity of graphs, Czechoslovak Math. J. 23 (1973), 298--305.
+\bibitem{kll} T.~C.~Kwok, L.~C.~Lau, Y.~T.~Lee, S.~Oveis Gharan, L.~Trevisan, Improved Cheeger's inequality: analysis of spectral partitioning algorithms through higher order spectral gap, STOC 2013, 11--20, arXiv:1301.5584.
 \bibitem{path} J.~Nadeau, The path is the worst network of given edge-connectivity, 2026, same repository, folder \texttt{kirchhoff-edge-connectivity}.
 \bibitem{cuts} J.~Nadeau, Cuts control Laplacians on average, 2026, same repository, folder \texttt{cuts-average-laplacian}.
 \end{thebibliography}

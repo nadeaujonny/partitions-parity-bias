@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## eigenvector-sweeps/
+
+Sweep every nontrivial eigenvector of the normalized Laplacian and keep the best threshold cut. Gunluk and Oliveira (arXiv 2612.36995) asked whether the conductance of this cut is within a sublinear factor of the optimum on simple unweighted graphs with n vertices. It is: the factor is O(n^(16/17) (log n)^(2/17)), and O((n log n)^(2/3)) if the optimal cut has volume of order n² on both sides. The second eigenvector alone can be off by a factor of about n/16. 6-page note, not refereed; `check.py` tests the lemmas numerically.
+
 ## isoperimetric-profile/
 
 If every cut that separates s of the n vertices has weight at least c(s), the path whose i-th edge has weight c(i) has the smallest spectral gap and the largest effective resistance, and, if s(n − s)/c(s) is non-decreasing for s ≤ n/2, the largest Kirchhoff index. Consequences: μ₂ ≥ 2σ/n for the uniform sparsest cut σ, and ν_{k+1} > kh/(n − 1) for reversible Markov chains with n states and conductance h, both sharp. A conjecture on all partial sums of 1/μᵢ, checked for all trees with n ≤ 18. 6-page note, not refereed; the bounds for μ₂ and ν₂ are checked in Lean 4 (`lean/`); checks in `check.py` and `trees.py`.
