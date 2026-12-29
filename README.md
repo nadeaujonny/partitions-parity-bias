@@ -91,7 +91,7 @@ A sharp bound: in a simple λ-edge-connected graph with h vertices every effecti
 
 ## resistance-connectivity-degree/
 
-The same question for large degrees. In a simple graph with h vertices, minimum degree δ and edge-connectivity λ, every effective resistance is at most (1 + o(1))·(h/δ)·(1/λ + 1/max(λ, δ − λ)) as δ → ∞, for every λ, and this is best possible. So for λ-edge-connected graphs the bound is 2h/λ². Also the sharp constants for regular graphs, for resistance and for the relaxation time of the random walk. Removes the logarithm of Sauerwald and Zanetti (2019) and extends a theorem of H. Zhu (2026) from fixed to growing edge-connectivity. 12-page note, not refereed; the main theorem and its sharpness are checked in Lean.
+The same question for large degrees. In a simple graph with h vertices, minimum degree δ and edge-connectivity λ, every effective resistance is at most (1 + o(1))·(h/δ)·(1/λ + 1/max(λ, δ − λ)) as δ → ∞, for every λ, and this is best possible. So for λ-edge-connected graphs the bound is 2h/λ². Also the sharp constants for regular graphs, for resistance and for the relaxation time of the random walk. Removes the logarithm of Sauerwald and Zanetti (2019) and extends a theorem of H. Zhu (2026) from fixed to growing edge-connectivity. 14-page note, not refereed; the main theorem and its sharpness are checked in Lean.
 
 ## kemeny-barbell/
 
