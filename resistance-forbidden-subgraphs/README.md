@@ -1,6 +1,6 @@
 # Effective resistance in graphs with forbidden subgraphs
 
-`resistance-forbidden-subgraphs.pdf` (8 pages, December 28, 2026; done with Claude; not refereed; checked in Lean: bound and sharpness for complete graphs, and the bound for C₄; the rest is not).
+`resistance-forbidden-subgraphs.pdf` (9 pages, December 28, 2026; done with Claude; not refereed; checked in Lean: bound and sharpness for complete graphs, and the bound for C₄; the rest is not).
 
 G is a simple graph with h vertices, minimum degree ≥ δ and edge-connectivity ≥ λ (1 ≤ λ ≤ δ). Every edge is a unit resistor. Put Φ = 1/λ + 1/max(λ, δ − λ).
 
@@ -21,7 +21,7 @@ So, as in the Erdős–Stone theorem, only the chromatic number of F matters. Fo
 
 The smallest positive Laplacian eigenvalue is at least (1 − o(1))·8M(δ)/(Φh²), also best possible.
 
-**Hitting times.** If F has chromatic number r + 1 ≥ 3 and n/δ → ∞, all mean hitting times of the simple random walk in F-free graphs with n vertices are at most (1 + o(1))·(4/27)·((r − 1)/r)²·(n³/δ)·Φ, best possible. Without a forbidden subgraph the factor ((r − 1)/r)² is 1.
+**Random walks.** If F has chromatic number r + 1 ≥ 3 and n/δ → ∞, all mean hitting times of the simple random walk in F-free graphs with n vertices are at most (1 + o(1))·(4/27)·((r − 1)/r)²·(n³/δ)·Φ, best possible. The relaxation time is at most the same expression with 1/54 in place of 4/27, also best possible. Without a forbidden subgraph the factor ((r − 1)/r)² is 1.
 
 **Proof idea.** A stretch of the potential with too few vertices cannot contain a cluster: a cluster would contain an F-free subgraph of average degree close to δ on fewer than M(δ) vertices. So only a few vertices lie inside, and the optimization problem from [`../resistance-connectivity-degree`](../resistance-connectivity-degree) applies. The extremal graphs are chains of extremal F-free graphs.
 
@@ -37,6 +37,6 @@ Folder [`lean`](lean): Lean 4.33.1 with Mathlib v4.33.1. No `sorry`, no `native_
 | `CliqueFreeSharp.lean` | `exists_large_resistance_cliqueFree`: for δ ≤ (r − 1)q and every n, an r-colourable graph with (n + 1)rq + n vertices, minimum degree ≥ δ and edge-connectivity ≥ λ that has a resistance of at least nΦ. |
 | the other files | copied from `../resistance-connectivity-degree/lean`. |
 
-Not formalized: general F (Erdős–Stone), the sharpness for C₄, the other rows of the table, the eigenvalue, hitting times.
+Not formalized: general F (Erdős–Stone), the sharpness for C₄, the other rows of the table, the eigenvalue, random walks.
 
-`check_chains.py` (numpy, networkx; seconds) builds the chains for small cases and checks degrees, connectivity, girth, codegrees, resistance and the eigenvalue; `check_output.txt`. `check_hitting.py` computes hitting times in the extremal graphs for δ = 10 and n ≤ 5000.
+`check_chains.py` (numpy, networkx; seconds) builds the chains for small cases and checks degrees, connectivity, girth, codegrees, resistance and the eigenvalue; `check_output.txt`. `check_hitting.py` computes hitting times in the extremal graphs for δ = 10 and n ≤ 5000, `check_relaxation.py` the relaxation times for n ≤ 3000.
