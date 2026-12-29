@@ -15,7 +15,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $G$ be a simple graph of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, with unit resistors as edges. Sauerwald and Zanetti proved that all effective resistances are $O\bigl(\frac h{\delta\lambda}+\frac{h\log\delta}{\delta^2}\bigr)$. We remove the logarithm and find the best constant: as $\delta\to\infty$, uniformly in $\lambda\le\delta$, the resistances are at most $(1+o(1))\frac h\delta\bigl(\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}\bigr)$. The extremal structure changes at $\lambda=\delta/2$. In particular the largest resistance in simple $\lambda$-edge-connected graphs is asymptotically $h/\gamma(\lambda)$ with $\gamma(\lambda)=\frac{\lambda^2}2+O(\lambda)$, and for even $\lambda$ the correction is negative and of order $\lambda$. For $d$-regular graphs we find the best constant too; it is different when $d/2<\lambda<d$. The same method bounds the relaxation time of the random walk on $d$-regular graphs for every edge-connectivity. For bounded edge-connectivity this is a theorem of Zhu.
+Let $G$ be a simple graph of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, with unit resistors as edges. Sauerwald and Zanetti proved that all effective resistances are $O\bigl(\frac h{\delta\lambda}+\frac{h\log\delta}{\delta^2}\bigr)$. We remove the logarithm and find the best constant: as $\delta\to\infty$, uniformly in $\lambda\le\delta$, the resistances are at most $(1+o(1))\frac h\delta\bigl(\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}\bigr)$. The extremal structure changes at $\lambda=\delta/2$. In particular the largest resistance in simple $\lambda$-edge-connected graphs is asymptotically $h/\gamma(\lambda)$ with $\gamma(\lambda)=\frac{\lambda^2}2-\Theta(\lambda)$. For $d$-regular graphs we find the best constant too; it is different when $d/2<\lambda<d$. The same method bounds the relaxation time of the random walk on $d$-regular graphs for every edge-connectivity. For bounded edge-connectivity this is a theorem of Zhu.
 \end{abstract}
 
 \section{Results}
@@ -40,7 +40,7 @@ Let $\delta\to\infty$, $1\le\lambda\le\delta$ and $h/\delta\to\rho$, where $\rho
 \begin{corollary}\label{lam}
 In a simple $\lambda$-edge-connected graph of order $h$ all resistances are at most $(2+o(1))\frac h{\lambda^2}$ as $\lambda\to\infty$, and the constant $2$ is best possible.
 \end{corollary}
-Indeed the minimum degree is at least $\lambda$, and $\Phi(\lambda,\lambda)=2/\lambda$. For $\lambda\le6$ the best constants are $1,\frac13,\frac15,\frac18,\frac1{11},\frac1{14}$ \cite{edge}; the general bound of \cite{edge} has the order $h\lambda^{-3/2}$ and is therefore far from the truth for large $\lambda$. In Section~\ref{sec:next} we show that the best bound has the form $h/\gamma(\lambda)$ up to $O_\lambda(1)$ with $\frac{\lambda^2}2-C\lambda\le\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$, the last inequality for even $\lambda\ge6$.
+Indeed the minimum degree is at least $\lambda$, and $\Phi(\lambda,\lambda)=2/\lambda$. For $\lambda\le6$ the best constants are $1,\frac13,\frac15,\frac18,\frac1{11},\frac1{14}$ \cite{edge}; the general bound of \cite{edge} has the order $h\lambda^{-3/2}$ and is therefore far from the truth for large $\lambda$. In Section~\ref{sec:next} we show that the best bound has the form $h/\gamma(\lambda)$ up to $O_\lambda(1)$ with $\frac{\lambda^2}2-C\lambda\le\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$, the last inequality for $\lambda\ge6$.
 
 By the commute time identity, the mean time for a walk from $x$ to $y$ and back is $2|E|R_{xy}$. For $d$-regular graphs of order $n$ and edge-connectivity at least $\lambda$ it is at most $(1+o(1))\,n^2\,\Phir(\lambda,d)$; for $\lambda=d$ this is $(2+o(1))n^2/d$.
 
@@ -158,14 +158,23 @@ This proves \eqref{path} and the lower bound for $\mu$. The regular case is the 
 Let $\gamma(\lambda)$ be the supremum of the numbers $\gamma$ such that $R_{xy}\le\frac h\gamma+O_\lambda(1)$ in all simple $\lambda$-edge-connected graphs. So $\gamma(\lambda)=1,3,5,8,11,14$ for $\lambda\le6$ \cite{edge}, and $\gamma(\lambda)\sim\frac{\lambda^2}2$ by Corollary~\ref{lam}.
 
 \begin{theorem}\label{next}
-There is a constant $C$ with $\gamma(\lambda)\ge\frac{\lambda^2}2-C\lambda$ for all $\lambda\ge1$, and $\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$ for all even $\lambda\ge6$.
+There is a constant $C$ with $\gamma(\lambda)\ge\frac{\lambda^2}2-C\lambda$ for all $\lambda\ge1$. Moreover
+$\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$ for even $\lambda\ge6$, and $\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2-\frac{m+1}{2m^2-1}$ with $m=\frac{\lambda+1}2$ for odd $\lambda\ge7$.
 \end{theorem}
-\begin{proof}[Proof of the upper bound for $\gamma$]
+\begin{proof}[Proof of the upper bound for even $\lambda$]
 Let $q=\frac\lambda2-1$. Take cliques $B_i$ of order $\lambda-1=2q+1$, divided into sets $L_i$, $R_i$ of order $q$ and a vertex $m_i$, and vertices $u_i,w_i$ that are both joined to $R_i\cup\{m_i\}\cup\{m_{i+1}\}\cup L_{i+1}$. All degrees are at least $\lambda$. A cut that splits no clique has at least $\lambda$ edges: $u_i$ and $w_i$ have $\frac\lambda2$ edges each to $B_i$ and to $B_{i+1}$. A cut that splits a clique into parts of $t\ge2$ and $\lambda-1-t\ge2$ vertices has at least $2(\lambda-3)\ge\lambda$ edges there. If $t=1$, the single vertex has $\lambda-2$ edges in the clique and at least two edges to vertices $u_j$ or $w_j$, and each of these either is in the cut or has an edge to another vertex of the clique that is in the cut. (At the two ends of the chain take larger cliques.) So the graph is $\lambda$-edge-connected.
 
 Let $f$ increase by $1$ per period, with the values $0$ at $u_{i-1},w_{i-1}$, then $\frac12-c$ on $L_i$, $\frac12$ at $m_i$, $\frac12+c$ on $R_i$ and $1$ at $u_i,w_i$. The energy per period is
 \[4q\bigl(\tfrac12-c\bigr)^2+1+4q^2c^2+2qc^2=q+1-4qc+(4q^2+6q)c^2 .\]
 For $c=\frac1{2q+3}$ this is $q+1-\frac{2q}{2q+3}=\frac\lambda2-1+\frac3{\lambda+1}$. A period has $\lambda+1$ vertices, so $k$ periods have $h=k(\lambda+1)+O_\lambda(1)$ vertices and a resistance of at least $k^2/\bigl(k(\frac\lambda2-1+\frac3{\lambda+1})\bigr)-O_\lambda(1)$, and $(\lambda+1)(\frac\lambda2-1)+3=\frac{\lambda^2-\lambda+4}2$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound for odd $\lambda$]
+Let $\lambda=2k+1$ and $m=k+1$. Take sets $B_i$ of $2k$ vertices, divided into $L_i$, $\{l_i\}$, $\{r_i\}$, $R_i$ with $|L_i|=|R_i|=k-1$, in which all pairs except $l_ir_i$ are joined, and vertices $u_i,w_i$. Join $u_i$ to $R_i,r_i,l_i,w_i,L_{i+1},l_{i+1}$ and $w_i$ to $R_i,r_i,L_{i+1},l_{i+1},r_{i+1}$. All degrees are at least $\lambda$. To the left $u_i$ and $w_i$ have $k+1$ and $k$ edges, to the right $k$ and $k+1$. So a cut that splits no $B_i$ has at least $2k+1$ edges at some pair $u_i,w_i$: if it separates $u_i$ from $w_i$, at least $k+k$ and the edge $u_iw_i$. A cut that splits $B_i$ into parts of at least two vertices has at least $2(2k-2)-1\ge2k+1$ edges in $B_i$, and a cut that separates a single vertex from the rest of $B_i$ is treated as before. So the graph is $\lambda$-edge-connected (with larger cliques at the ends).
+
+Put $Q=2m^2-1=2k^2+4k+1$, and let $f$ increase by $1$ per period, with $f(u_{i-1})=0$, $f(w_{i-1})=\frac{k+1}Q$, $f(l_i)=\frac{k(k+2)}Q$, $f(r_i)=\frac{(k+1)(k+2)}Q$, and on $L_i$ and $R_i$
+\[f=\frac{2k^3+5k^2+3k+1}{2(k+1)Q},\qquad f=\frac{(2k+3)(k^2+3k+1)}{2(k+1)Q}.\]
+The energy per period is $\frac{k(2k^3+5k^2+5k+4)}{(k+1)Q}$ (\texttt{odd\_chain.py} does this computation symbolically), and $\lambda+1$ times this is $\frac{\lambda^2-\lambda+4}2-\frac{m+1}{2m^2-1}$.
 \end{proof}
 
 \begin{proof}[Proof of the lower bound for $\gamma$]
@@ -199,14 +208,16 @@ By Step 2 there is a first such index with $x_i\le x_1+6$, if $x_h\ge x_1+6$, an
 
 Adding \eqref{rate} over all steps, $x_h-x_1\le(2+\frac{C_1}\lambda)\frac h{\lambda-C_0}+11$. The resistance is $\frac{x_h-x_1}\lambda\le\frac{2h}{\lambda^2}(1+O(\frac1\lambda))+O(1)$, so $\gamma(\lambda)\ge\frac{\lambda^2}2-C\lambda$. For small $\lambda$ the statement is trivial if $C$ is large.
 \end{proof}
-As $\gamma$ is non-decreasing, the two bounds give $\gamma(\lambda)=\frac{\lambda^2}2+O(\lambda)$ for all $\lambda$, and for even $\lambda$ the correction is between $-C\lambda$ and $-\frac\lambda2+2$.
+So $\gamma(\lambda)-\frac{\lambda^2}2$ is negative and of the exact order $\lambda$.
 
 \section{Remarks}
 \paragraph{Checks.} The script \texttt{check.py} solves the linear program behind Lemma~\ref{light} at $40000$ random sets of at most six positions (general and regular case; the minimum over the bound is $1$ up to rounding, and equality holds at the predicted positions). It also builds the extremal graphs for $8\le d\le200$, and checks their degrees, their edge-connectivity ($d\le20$), their resistance and $\mu$, and it tests \eqref{path}. For $d=200$, $k=2$ the ratio of $n^2\mu$ and $8dP$ is between $1.002$ and $1.016$.
 
-\paragraph{Search.} A computer search (\texttt{chain\_search.py}) over periodic chains gave the upper bounds $20,27,36,46$ for $\gamma(7),\dots,\gamma(10)$, less than Theorem~\ref{next} gives for $\lambda=8,10$, and nothing better than Theorem~\ref{next} for $\lambda=16,26,28,30$. The chains for $\lambda\le10$ and $\lambda=16$ were built and their edge-connectivity checked (\texttt{chain\_check.py}). None of this is a proof of optimality.
+\paragraph{Search, and a conjecture.} A computer search (\texttt{chain\_search.py}: annealing over periodic chains of cells, with linear programming for the numbers of edges) gave the upper bounds
+\begin{center}\begin{tabular}{c|cccccc}$\lambda$&7&8&9&10&11&12\\\hline $\gamma(\lambda)\le$&20&27&36&46&56&67.7947\end{tabular}\end{center}
+which are smaller than those of Theorem~\ref{next}. For all $\lambda$ from $13$ to $24$, and for $26$, $28$, $30$, $32$, $36$, $40$, $45$, $50$, $56$ and $64$, the best chains that it found have exactly the values in Theorem~\ref{next}, to six decimals. The graphs for the table (\texttt{record\_chains.jsonl}) were built and their edge-connectivity was checked (\texttt{chain\_check.py}). We conjecture that equality holds in Theorem~\ref{next} for all $\lambda\ge13$. The search is no proof of this: it is not exhaustive, it only sees periodic chains with few cells, and it gives equal potentials to the vertices of a cell (for $\lambda=12$ this costs a little: $67.8713$ instead of $67.7947$).
 
-\paragraph{Questions.} Is $\gamma(\lambda)=\frac{\lambda^2}2-\frac\lambda2+O(1)$? What are the constants for regular graphs of odd degree or odd edge-connectivity?
+\paragraph{Questions.} Besides the conjecture: what are the constants for regular graphs of odd degree or odd edge-connectivity?
 
 \begin{thebibliography}{9}
 \bibitem{ag} M.~Abdi, E.~Ghorbani, Graphs with minimum algebraic connectivity I: proofs of Aldous--Fill and Guiduli--Mohar conjectures, arXiv:2609.26699 (2026).

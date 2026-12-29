@@ -15,10 +15,11 @@ and the constant is best possible. The extremal graphs are chains of cliques wit
 - **d-regular graphs:** Φ is replaced by 1/(d·g(λ/d)), where g(u) = u(1 − u) for u ≤ 1/2 and 2u − u² − 1/2 for u ≥ 1/2. For 1/2 < λ/d < 1 the extremal chains have two vertices between consecutive cliques. Best possible for even d and λ (λ ≠ d/2 + 1).
 - **Relaxation time of d-regular graphs with n vertices:** at most (1 + o(1))·n²/(8d·g(λ/d)), same sharpness.
 - **Hitting times of d-regular graphs:** at most (1 + o(1))·n²/(2d·g(λ/d)) when d → ∞ and n/d → ∞, same sharpness.
-- **The next term for λ-edge-connected graphs:** if the best bound is R ≤ h/γ(λ), then γ(λ) ≥ λ²/2 − C·λ, and explicit chains show γ(λ) ≤ (λ² − λ + 4)/2 for even λ ≥ 6. A computer search has found nothing better for λ = 16, 26, 28, 30; for λ = 7, 8, 9, 10 it found chains with 20, 27, 36, 46.
+- **The next term for λ-edge-connected graphs:** if the best bound is R ≤ h/γ(λ), then γ(λ) = λ²/2 − Θ(λ). Explicit chains show γ(λ) ≤ (λ² − λ + 4)/2 for even λ ≥ 6, and the same minus (m + 1)/(2m² − 1), m = (λ + 1)/2, for odd λ ≥ 7.
+- **Conjecture:** equality for every λ ≥ 13. A search over periodic chains finds exactly these values for λ = 13, …, 24 and for ten larger λ up to 64. For λ = 7, …, 12 it finds better chains: 20, 27, 36, 46, 56, 67.7947 (the graphs are in `record_chains.jsonl`).
 
 **Known before.** Sauerwald and Zanetti (arXiv:1903.01342) have R = O(h/(δλ) + h·log δ/δ²). H. Zhu (arXiv:2609.06818, Theorem 1.6) has the sharp relaxation time bound for regular graphs of growing degree when the edge-connectivity is *fixed*. New here, as far as we can find: no logarithm, the constants, and connectivity that grows with the degree.
 
 **Limits.** Asymptotic: the error term O(δ^(−1/7)) says nothing useful for small degrees. For λ ≤ 6 the exact constants are in [`../resistance-edge-connectivity`](../resistance-edge-connectivity).
 
-Files: `check.py` (needs numpy, scipy, networkx; a few minutes) tests the main lemma by linear programming, the extremal graphs, and the inequality used for the relaxation time; `check_output.txt`. `chain_search.py` searches for periodic chains with large resistance, `chain_check.py` builds the graphs it finds and checks their edge-connectivity.
+Files: `check.py` (needs numpy, scipy, networkx; a few minutes) tests the main lemma by linear programming, the extremal graphs, and the inequality used for the relaxation time; `check_output.txt`. `chain_search.py` searches for periodic chains with large resistance, `chain_check.py` builds the graphs it finds and checks their edge-connectivity. `odd_chain.py` (needs sympy) is the computation for odd λ.
