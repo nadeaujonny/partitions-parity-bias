@@ -12,6 +12,8 @@ def P(l, d):            # general case: 1/Phi
 def G(u):               # regular case, P_reg = d G(l/d)
     return u*(1-u) if u <= .5 else .25+(u-.5)*(1.5-u)
 
+G_ = G
+
 def lp(p, l, regular):
     p = np.sort(p); k = len(p)
     c = np.r_[p**2, (1-p)**2, 1.]
@@ -128,6 +130,48 @@ def test_graphs():
                     "general" if f is chain else "regular", d, l, k, n, min(deg), max(deg), con,
                     r*p/(k-1), n/d/p/r, n2**2*mu(g2)/(8*d*p)))
 
+def regular_chain_any(d, l, k):
+    """Any parity (l even if d is even): cliques of order d+1 or d+2, chosen by parity."""
+    assert d % 2 or l % 2 == 0
+    full = d % 2 == 1 and l == d                        # then join the two gap vertices and add one direct edge
+    if 2*l <= d: Lf = [l]; Rt = [d-l]                   # edges to the right / left clique of each gap vertex
+    elif full: Lf = Rt = [d//2, d//2]
+    else: Lf = [l-d//2, d//2]; Rt = [d-Lf[0], d-Lf[1]]
+    g = nx.Graph(); q = len(Lf); start = 0; ends = []
+    for i in range(k):
+        port = []
+        if i > 0: port += [("v", i-1, j) for j in range(q) for _ in range(Lf[j])]
+        if i < k-1: port += [("v", i, j) for j in range(q) for _ in range(Rt[j])]
+        if full: port += [("c", i-1, 0)]*(i > 0) + [None]*(i < k-1)
+        N = d+1 if len(port) % 2 == 0 else d+2
+        if d % 2 == 0: assert len(port) % 2 == 0
+        need = [N-1-d]*N
+        clique(g, [("c", i, a) for a in range(N)])
+        for t, v in enumerate(port):
+            a = t % (N-1); need[a] += 1
+            if v is None: nxt = a
+            else:
+                if v[0] == "c": v = ("c", i-1, last)
+                assert not g.has_edge(v, ("c", i, a)); g.add_edge(v, ("c", i, a))
+        if full and i < k-1: last = nxt; g.add_edge(("v", i, 0), ("v", i, 1))
+        g.remove_edges_from((("c", i, a), ("c", i, b)) for a, b in nx.havel_hakimi_graph(need).edges())
+        ends.append(("c", i, N-1))
+    return g, ends[0], ends[-1]
+
+def test_parity():
+    for d in (13, 14, 15, 81):
+        for l in range(1 if d % 2 else 2, d+1, 1 if d % 2 else 2):
+            if d == 81 and l not in (1, 3, 20, 40, 45, 60, 81): continue
+            if 2*l > d and l-d//2 < 2: continue
+            g, x, y = regular_chain_any(d, l, 4)
+            assert set(v for _, v in g.degree()) == {d}
+            if d < 20: assert nx.edge_connectivity(g) == l, (d, l, nx.edge_connectivity(g))
+            else:
+                G = nx.convert_node_labels_to_integers(g, label_attribute="o")
+                o = {v: i for i, v in nx.get_node_attributes(G, "o").items()}
+                print("parity: d = 81, l = %2d, n = %d, R*P/(k-1) = %.4f" % (l, len(G), resistance(G, o[x], o[y])*d*G_(l/d)/3))
+    print("parity: regular graphs with edge-connectivity exactly l built for d = 13, 14, 15 and all possible l except l = floor(d/2)+1")
+
 def test_path(N=200000):
     w = 0
     for _ in range(N):
@@ -138,4 +182,4 @@ def test_path(N=200000):
     print("path inequality: largest ratio %.6f (must be <= 1)" % w); assert w <= 1+1e-9
 
 if __name__ == "__main__":
-    test_lemma(); test_graphs(); test_path(); test_two_light()
+    test_lemma(); test_graphs(); test_path(); test_two_light(); test_parity()

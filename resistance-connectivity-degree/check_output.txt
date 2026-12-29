@@ -56,3 +56,11 @@ two-vertex chain: l = 14, edge-connectivity 14, vertices per ohm 93.000000, (l^2
 two-vertex chain: l = 16, edge-connectivity 16, vertices per ohm 122.000000, (l^2-l+4)/2 = 122
 two-vertex chain: l = 18, edge-connectivity 18, vertices per ohm 155.000000, (l^2-l+4)/2 = 155
 two-vertex chain: l = 20, edge-connectivity 20, vertices per ohm 192.000000, (l^2-l+4)/2 = 192
+parity: d = 81, l =  1, n = 334, R*P/(k-1) = 1.0205
+parity: d = 81, l =  3, n = 334, R*P/(k-1) = 1.0355
+parity: d = 81, l = 20, n = 334, R*P/(k-1) = 1.1346
+parity: d = 81, l = 40, n = 334, R*P/(k-1) = 1.1767
+parity: d = 81, l = 45, n = 336, R*P/(k-1) = 1.1929
+parity: d = 81, l = 60, n = 334, R*P/(k-1) = 1.2865
+parity: d = 81, l = 81, n = 336, R*P/(k-1) = 1.3221
+parity: regular graphs with edge-connectivity exactly l built for d = 13, 14, 15 and all possible l except l = floor(d/2)+1
