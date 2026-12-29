@@ -15,7 +15,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $G$ be a simple graph of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, with unit resistors as edges. Sauerwald and Zanetti proved that all effective resistances are $O\bigl(\frac h{\delta\lambda}+\frac{h\log\delta}{\delta^2}\bigr)$. We remove the logarithm and find the best constant: as $\delta\to\infty$, uniformly in $\lambda\le\delta$, the resistances are at most $(1+o(1))\frac h\delta\bigl(\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}\bigr)$. The extremal structure changes at $\lambda=\delta/2$. In particular the largest resistance in simple $\lambda$-edge-connected graphs is asymptotically $2h/\lambda^2$. For $d$-regular graphs we find the best constant too; it is different when $d/2<\lambda<d$. The same method bounds the relaxation time of the random walk on $d$-regular graphs for every edge-connectivity. For bounded edge-connectivity this is a theorem of Zhu.
+Let $G$ be a simple graph of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, with unit resistors as edges. Sauerwald and Zanetti proved that all effective resistances are $O\bigl(\frac h{\delta\lambda}+\frac{h\log\delta}{\delta^2}\bigr)$. We remove the logarithm and find the best constant: as $\delta\to\infty$, uniformly in $\lambda\le\delta$, the resistances are at most $(1+o(1))\frac h\delta\bigl(\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}\bigr)$. The extremal structure changes at $\lambda=\delta/2$. In particular the largest resistance in simple $\lambda$-edge-connected graphs is asymptotically $h/\gamma(\lambda)$ with $\frac{\lambda^2}2-O(\lambda\log\lambda)\le\gamma(\lambda)$, and $\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$ for even $\lambda\ge6$. For $d$-regular graphs we find the best constant too; it is different when $d/2<\lambda<d$. The same method bounds the relaxation time of the random walk on $d$-regular graphs for every edge-connectivity. For bounded edge-connectivity this is a theorem of Zhu.
 \end{abstract}
 
 \section{Results}
@@ -40,7 +40,7 @@ Let $\delta\to\infty$, $1\le\lambda\le\delta$ and $h/\delta\to\rho$, where $\rho
 \begin{corollary}\label{lam}
 In a simple $\lambda$-edge-connected graph of order $h$ all resistances are at most $(2+o(1))\frac h{\lambda^2}$ as $\lambda\to\infty$, and the constant $2$ is best possible.
 \end{corollary}
-Indeed the minimum degree is at least $\lambda$, and $\Phi(\lambda,\lambda)=2/\lambda$. For $\lambda\le6$ the best constants are $1,\frac13,\frac15,\frac18,\frac1{11},\frac1{14}$ \cite{edge}; the general bound of \cite{edge} has the order $h\lambda^{-3/2}$ and is therefore far from the truth for large $\lambda$.
+Indeed the minimum degree is at least $\lambda$, and $\Phi(\lambda,\lambda)=2/\lambda$. For $\lambda\le6$ the best constants are $1,\frac13,\frac15,\frac18,\frac1{11},\frac1{14}$ \cite{edge}; the general bound of \cite{edge} has the order $h\lambda^{-3/2}$ and is therefore far from the truth for large $\lambda$. In Section~\ref{sec:next} we show that the best bound has the form $h/\gamma(\lambda)$ up to $O_\lambda(1)$ with $\frac{\lambda^2}2-C\lambda\log\lambda\le\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$, the last inequality for even $\lambda\ge6$. (As $\gamma$ is non-decreasing, $\gamma(\lambda)\le\gamma(\lambda+1)$ for odd $\lambda$.)
 
 By the commute time identity, the mean time for a walk from $x$ to $y$ and back is $2|E|R_{xy}$. For $d$-regular graphs of order $n$ and edge-connectivity at least $\lambda$ it is at most $(1+o(1))\,n^2\,\Phir(\lambda,d)$; for $\lambda=d$ this is $(2+o(1))n^2/d$.
 
@@ -154,22 +154,44 @@ This proves \eqref{path} and the lower bound for $\mu$. The regular case is the 
 
 \emph{Sharpness.} Take the extremal graphs of Theorem~\ref{main} with $k=2$; they have $n=2\delta+O(1)$ vertices. Let $f$ be $1$ on $A_1$, $-1$ on $A_2$ and harmonic at the vertices between them. Then $\cen(f)=4P$, the mean of $f$ is $O(1/\delta)$, and $\sum f^2\ge2\delta$. So $\mu\le(1+o(1))\frac{4P}{2\delta}=(1+o(1))\frac{8\delta P}{n^2}$.\qed
 
-\section{Remarks}
-\paragraph{Checks.} The script \texttt{check.py} solves the linear program behind Lemma~\ref{light} at $40000$ random sets of at most six positions (general and regular case; the minimum over the bound is $1$ up to rounding, and equality holds at the predicted positions). It also builds the extremal graphs for $8\le d\le200$, and checks their degrees, their edge-connectivity ($d\le20$), their resistance and $\mu$, and it tests \eqref{path}. For $d=200$, $k=2$ the ratio of $n^2\mu$ and $8dP$ is between $1.002$ and $1.016$.
-
-\paragraph{The next term.} Let $\gamma(\lambda)$ be the supremum of the numbers $\gamma$ such that $R_{xy}\le\frac h\gamma+O_\lambda(1)$ in all simple $\lambda$-edge-connected graphs. So $\gamma(\lambda)=1,3,5,8,11,14$ for $\lambda\le6$ \cite{edge}, and $\gamma(\lambda)\sim\frac{\lambda^2}2$ by Corollary~\ref{lam}.
+\section{The next term for edge-connectivity}\label{sec:next}
+Let $\gamma(\lambda)$ be the supremum of the numbers $\gamma$ such that $R_{xy}\le\frac h\gamma+O_\lambda(1)$ in all simple $\lambda$-edge-connected graphs. So $\gamma(\lambda)=1,3,5,8,11,14$ for $\lambda\le6$ \cite{edge}, and $\gamma(\lambda)\sim\frac{\lambda^2}2$ by Corollary~\ref{lam}.
 
 \begin{theorem}\label{next}
-$\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$ for all even $\lambda\ge6$.
+There is a constant $C$ with $\gamma(\lambda)\ge\frac{\lambda^2}2-C\lambda\log\lambda$ for all $\lambda\ge2$, and $\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$ for all even $\lambda\ge6$.
 \end{theorem}
-\begin{proof}
+\begin{proof}[Proof of the upper bound for $\gamma$]
 Let $q=\frac\lambda2-1$. Take cliques $B_i$ of order $\lambda-1=2q+1$, divided into sets $L_i$, $R_i$ of order $q$ and a vertex $m_i$, and vertices $u_i,w_i$ that are both joined to $R_i\cup\{m_i\}\cup\{m_{i+1}\}\cup L_{i+1}$. All degrees are at least $\lambda$. A cut that splits no clique has at least $\lambda$ edges: $u_i$ and $w_i$ have $\frac\lambda2$ edges each to $B_i$ and to $B_{i+1}$. A cut that splits a clique into parts of $t\ge2$ and $\lambda-1-t\ge2$ vertices has at least $2(\lambda-3)\ge\lambda$ edges there. If $t=1$, the single vertex has $\lambda-2$ edges in the clique and at least two edges to vertices $u_j$ or $w_j$, and each of these either is in the cut or has an edge to another vertex of the clique that is in the cut. (At the two ends of the chain take larger cliques.) So the graph is $\lambda$-edge-connected.
 
 Let $f$ increase by $1$ per period, with the values $0$ at $u_{i-1},w_{i-1}$, then $\frac12-c$ on $L_i$, $\frac12$ at $m_i$, $\frac12+c$ on $R_i$ and $1$ at $u_i,w_i$. The energy per period is
 \[4q\bigl(\tfrac12-c\bigr)^2+1+4q^2c^2+2qc^2=q+1-4qc+(4q^2+6q)c^2 .\]
 For $c=\frac1{2q+3}$ this is $q+1-\frac{2q}{2q+3}=\frac\lambda2-1+\frac3{\lambda+1}$. A period has $\lambda+1$ vertices, so $k$ periods have $h=k(\lambda+1)+O_\lambda(1)$ vertices and a resistance of at least $k^2/\bigl(k(\frac\lambda2-1+\frac3{\lambda+1})\bigr)-O_\lambda(1)$, and $(\lambda+1)(\frac\lambda2-1)+3=\frac{\lambda^2-\lambda+4}2$.
 \end{proof}
-A computer search (\texttt{chain\_search.py}) over periodic chains gave the upper bounds $20,27,36,46$ for $\gamma(7),\dots,\gamma(10)$, less than Theorem~\ref{next} gives for $\lambda=8,10$, and nothing better than Theorem~\ref{next} for $\lambda=16$ and $\lambda=26$. The chains for $\lambda\le10$ and $\lambda=16$ were built and their edge-connectivity checked (\texttt{chain\_check.py}). None of this is a proof of optimality.
+
+\begin{proof}[Proof of the lower bound for $\gamma$]
+Let $\lambda$ be large, and let $f$ be $\lambda$ times the potential for a unit current between two vertices, with the values $x_1\le\dots\le x_h$ in increasing order. For an interval $W\subset[x_1,x_h]$ now
+\begin{equation}\label{cur}\sum_{vw\in E}|W\cap[f(v),f(w)]|\,|f(v)-f(w)|=\lambda|W| .\end{equation}
+Let $\eta=\frac1{16}$, let $C_0$ and $K$ be constants to be chosen, and $s=\lambda-C_0$. By Section~4 (with $\varepsilon=\frac14$, say) $D_i:=x_{i+s}-x_i\le5$ for all $i\le h-s$. We first show that
+\begin{equation}\label{Di}D_i\ge2\quad\Longrightarrow\quad D_i\le2+C_1\Bigl(\frac1{y_i}+\frac1{y_i'}\Bigr),\end{equation}
+where $\lambda-y_i$ is the number of vertices with $x_i<f(v)\le x_i+2\eta$ and $\lambda-y'_i$ the number of vertices with $x_{i+s}-2\eta\le f(v)<x_{i+s}$.
+
+Let $D=D_i\ge2$ and $W=(x_i,x_{i+s})$; we may assume $x_i=0$. Fewer than $s$ vertices lie in $W$, so $y_i,y_i'>C_0$. A vertex in $W$ has more than $C_0$ neighbours outside $W$. If $m$ vertices lie in $[\eta,D-\eta]$, then \eqref{cur} gives $mC_0\eta^2\le5\lambda$, and $m\le\frac\lambda4$ if $C_0\ge20/\eta^2$. So a vertex in $(2\eta,D-2\eta)$ has at least $\frac{3\lambda}4$ neighbours at distance at least $\eta$ from it (those not in $[\eta,D-\eta]$), and by \eqref{cur} the set $M$ of these vertices has at most $K=7/\eta^2$ elements. We also take $C_0\ge2K$. Let $U$ and $U'$ be the sets of vertices with values in $(0,2\eta]$ and $[D-2\eta,D)$. For $u\in U$ put $a_u=f(u)$, for $u\in U'$ put $a_u=D-f(u)$.
+
+Contract $U$ and all vertices with $f\le0$ to a vertex at $0$, and $U'$ and all vertices with $f\ge D$ to a vertex at $D$. The contracted (multi)graph is $\lambda$-edge-connected. Let $H(t)=t^2$ for $t\le\frac D2$ and $H(t)=\frac{D^2}2-(D-t)^2$ for $t\ge\frac D2$. As every level in $(0,D)$ is crossed at least $\lambda$ times, $\sum|H(t)-H(t')|\ge\lambda\frac{D^2}2$, where the sum is over the edges of the contracted graph and $t,t'$ are the positions of their ends. For an edge between $0$ or $D$ and a vertex of $M$, $|H(t)-H(t')|\le(t-t')^2$. For an edge between $0$ and $D$ the difference is $\frac{D^2}2$, and the fewer than $K^2$ edges inside $M$ contribute $O(1)$.
+
+Now compare with \eqref{cur}. An edge from $u\in U\cup U'$ to $M$ contributes there at least $(|t-t'|-a_u)^2\ge(t-t')^2-10a_u$, and one from outside $W$ to $M$ at least $(t-t')^2$. An edge that becomes an edge between $0$ and $D$ contributes at least $(D-4\eta)^2\ge\frac{D^2}2+1$. An edge from $u\in U$ to a vertex with $f\le0$, or from $u\in U'$ to one with $f\ge D$, contributes at least $a_u^2$. So
+\begin{equation}\label{net}\lambda D\ge\lambda\frac{D^2}2-O(1)+\sum_{u\in U\cup U'}\Bigl(n_ua_u^2+\frac{\ell_u}2-10Ka_u\Bigr),\end{equation}
+where $n_u$ is the number of edges of the last kind at $u$, and $\ell_u$ the number of edges at $u$ that become edges between $0$ and $D$. For $u\in U$ all other neighbours are in $U\cup M$, so $n_u+\ell_u\ge\lambda-|U|-K=y_i-K\ge\frac{y_i}2$. As $a_u\le2\eta<\frac12$, the bracket is at least $\frac{y_i}2a_u^2-10Ka_u\ge-50K^2/y_i$. In the same way for $U'$. As $|U|,|U'|\le\lambda$, \eqref{net} gives $\lambda(\frac{D^2}2-D)\le O(1)+50K^2\lambda(\frac1{y_i}+\frac1{y'_i})$. As $\frac{D^2}2-D\ge D-2$ and $y_i\le\lambda$, this is \eqref{Di}.
+
+Next we sum over $i$. Let $D_i\ge2$ and let $i'\ge i$ be such that $x_{i'}<x_i+1$. All vertices with values in $(x_{i'},x_{i'}+2\eta]$ have an index between $i'$ and $i+s$, because $x_{i'}+2\eta<x_i+2\le x_{i+s}$. So $\lambda-y_{i'}<s-(i'-i)$, that is, $y_{i'}>i'-i$. Hence the sum of $\frac1{y_{i'}}$ over these $i'$ is $O(\log\lambda)$; there are at most $s$ of them. Let $i_1$ be the first index with $D_{i_1}\ge2$, and $i_{k+1}$ the first index with $D_{i_{k+1}}\ge2$ and $x_{i_{k+1}}\ge x_{i_k}+1$. With $X=x_h-x_1$ there are at most $X+1$ such indices, so
+\[\sum_{i:\,D_i\ge2}\frac1{y_i}=O\bigl((X+1)\log\lambda\bigr),\]
+and the same holds for $y'_i$ by symmetry. By \eqref{Di}, $\sum_{i\le h-s}D_i\le2h+O((X+1)\log\lambda)$. On the other hand this sum is the sum of the $s$ largest $x_j$ minus the sum of the $s$ smallest, which is at least $sX-10s$. So $X(1-O(\frac{\log\lambda}\lambda))\le\frac{2h}{\lambda-C_0}+O(1)$, and $R=\frac X\lambda\le\frac{2h}{\lambda^2}\bigl(1+O(\frac{\log\lambda}\lambda)\bigr)+O(1)$. For small $\lambda$ the statement is trivial if $C$ is large.
+\end{proof}
+
+\section{Remarks}
+\paragraph{Checks.} The script \texttt{check.py} solves the linear program behind Lemma~\ref{light} at $40000$ random sets of at most six positions (general and regular case; the minimum over the bound is $1$ up to rounding, and equality holds at the predicted positions). It also builds the extremal graphs for $8\le d\le200$, and checks their degrees, their edge-connectivity ($d\le20$), their resistance and $\mu$, and it tests \eqref{path}. For $d=200$, $k=2$ the ratio of $n^2\mu$ and $8dP$ is between $1.002$ and $1.016$.
+
+\paragraph{Search.} A computer search (\texttt{chain\_search.py}) over periodic chains gave the upper bounds $20,27,36,46$ for $\gamma(7),\dots,\gamma(10)$, less than Theorem~\ref{next} gives for $\lambda=8,10$, and nothing better than Theorem~\ref{next} for $\lambda=16,26,28,30$. The chains for $\lambda\le10$ and $\lambda=16$ were built and their edge-connectivity checked (\texttt{chain\_check.py}). None of this is a proof of optimality.
 
 \paragraph{Questions.} Is $\gamma(\lambda)=\frac{\lambda^2}2-\frac\lambda2+O(1)$? What are the constants for regular graphs of odd degree or odd edge-connectivity?
 
