@@ -1,6 +1,6 @@
 # Sharp resistance and relaxation time bounds for given minimum degree and edge-connectivity
 
-`resistance-connectivity-degree.pdf` (9 pages, December 28, 2026; done with Claude; not refereed, not formalized).
+`resistance-connectivity-degree.pdf` (10 pages, December 28, 2026; done with Claude; not refereed, not formalized).
 
 G is a simple graph with h vertices, minimum degree ≥ δ and edge-connectivity ≥ λ (1 ≤ λ ≤ δ). Every edge is a unit resistor.
 
@@ -15,7 +15,7 @@ and the constant is best possible. The extremal graphs are chains of cliques wit
 - **d-regular graphs:** Φ is replaced by 1/(d·g(λ/d)), where g(u) = u(1 − u) for u ≤ 1/2 and 2u − u² − 1/2 for u ≥ 1/2. For 1/2 < λ/d < 1 the extremal chains have two vertices between consecutive cliques. Best possible for even d and λ (λ ≠ d/2 + 1).
 - **Relaxation time of d-regular graphs with n vertices:** at most (1 + o(1))·n²/(8d·g(λ/d)), same sharpness.
 - **Hitting times of d-regular graphs:** at most (1 + o(1))·n²/(2d·g(λ/d)) when d → ∞ and n/d → ∞, same sharpness.
-- **The next term for λ-edge-connected graphs:** if the best bound is R ≤ h/γ(λ), then λ²/2 − C·λ·log λ ≤ γ(λ), and explicit chains show γ(λ) ≤ (λ² − λ + 4)/2 for even λ ≥ 6. A computer search has found nothing better for λ = 16, 26, 28, 30; for λ = 7, 8, 9, 10 it found chains with 20, 27, 36, 46.
+- **The next term for λ-edge-connected graphs:** if the best bound is R ≤ h/γ(λ), then γ(λ) ≥ λ²/2 − C·λ, and explicit chains show γ(λ) ≤ (λ² − λ + 4)/2 for even λ ≥ 6. A computer search has found nothing better for λ = 16, 26, 28, 30; for λ = 7, 8, 9, 10 it found chains with 20, 27, 36, 46.
 
 **Known before.** Sauerwald and Zanetti (arXiv:1903.01342) have R = O(h/(δλ) + h·log δ/δ²). H. Zhu (arXiv:2609.06818, Theorem 1.6) has the sharp relaxation time bound for regular graphs of growing degree when the edge-connectivity is *fixed*. New here, as far as we can find: no logarithm, the constants, and connectivity that grows with the degree.
 
