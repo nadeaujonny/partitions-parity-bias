@@ -14,6 +14,8 @@ G has n vertices and positive edge weights (conductances), and every edge cut ha
 
 **Proof in two steps.** (1) λL⁺ is at most the mean of L_T⁺ for a random spanning tree T: write both as sums over spanning forests with two components. (2) In a tree take a vertex with three branches and hang a random one of them onto the root of another one. On average this increases L_T⁺ by a square. The process ends in a path.
 
+**Update, December 29, 2026.** The conjecture below is now proved, see [`../cycle-laplacian-coefficients`](../cycle-laplacian-coefficients).
+
 **Conjecture.** For 0 < s < 1 the sum of μᵢ^(−s) is largest for the cycle. The limit s → 0 (number of spanning trees) is a theorem of Ok and Thomassen for even λ. A local search for n = 4, …, 7 (`search_powers.py`) agrees.
 
 **Known before.** Z. Cinkir (MATCH 75 (2016), 169–198) proved Kf(G) ≤ n²(n − 1)/(4λ). We found no earlier version of the theorem, not even for trees (search of December 28, 2026).

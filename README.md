@@ -97,6 +97,10 @@ The same question for large degrees. In a simple graph with h vertices, minimum 
 
 Among all networks with n vertices in which every cut has weight at least λ, the path with weights λ is the worst one in a strong sense: λ times the pseudoinverse of the Laplacian is at most a convex combination of the same matrix for unit paths. So the path maximizes every partial sum of the reciprocal eigenvalues and every sum of powers μ^(−s), s ≥ 1. For s = 1 (Kirchhoff index, at most (n³ − n)/(6λ)) the cycle with weights λ/2 is extremal too. Best constant in a bound of Cinkir (2016). 6-page note, not refereed; the bound for the Kirchhoff index is checked in Lean.
 
+## cycle-laplacian-coefficients/
+
+Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 5-page note, not refereed, not checked in Lean; exact checks in `check.py`.
+
 ## resistance-forbidden-subgraphs/
 
 An Erdős–Stone type theorem for resistance. If F has chromatic number r + 1 ≥ 3, the sharp bound for F-free graphs is (r − 1)/r times the bound of the previous folder, so only the chromatic number matters. Sharp constants also for C₄, K_{2,t}, K_{3,3} and girth at least 6, 8, 12, for the smallest positive Laplacian eigenvalue, and for the largest hitting time, relaxation time and Kemeny constant of the random walk. Asymptotic for δ → ∞. 9-page note, not refereed; the main theorem (every F with chromatic number at least 3, bound and sharpness) and the bound for C₄ are checked in Lean.

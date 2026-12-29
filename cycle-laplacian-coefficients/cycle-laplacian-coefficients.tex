@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The cycle has the smallest Laplacian coefficients for given edge-connectivity}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{cycle-laplacian-coefficients}.}}
+\date{December 29, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a graph with $n$ vertices and positive edge weights in which every edge cut has weight at least $\lambda$, and let $c_k$ be the weighted number of its rooted spanning forests with $k$ trees, that is, up to the sign a coefficient of the characteristic polynomial of the Laplacian. We prove $\lambda c_{k+1}\le\frac{n^2-k^2}{(k+1)(2k+1)}\,c_k$ for $1\le k\le n-1$, with equality for the cycle with weights $\frac\lambda2$. So this cycle minimizes all $c_k$ and all quotients $c_k/c_{k+1}$. For the positive eigenvalues $\mu_i$ of the Laplacian it follows that $\sum\frac1{\mu_i+\tau}$ is largest for the cycle for every $\tau\ge0$, that $\sum\mu_i^{-s}$ is largest for the cycle for $0<s<1$, and that $\sum\mu_i^{s}$ is smallest for the cycle for $0<s\le1$. This proves a conjecture of our previous note, where we showed that for $s\ge1$ the sum $\sum\mu_i^{-s}$ is largest for the path.
+\end{abstract}
+
+\section{Results}
+Let $G=(V,E)$ be a finite graph with $n\ge2$ vertices, without loops, and with positive weights $w_e$ on the edges. It is \emph{$\lambda$-connected}, for a real $\lambda>0$, if $w(\partial S)=\sum_{e\in\partial S}w_e\ge\lambda$ for every $S$ with $\emptyset\ne S\ne V$. For unit weights this means that the multigraph $G$ is $\lambda$-edge-connected. Let $L$ be the weighted Laplacian and $0=\mu_1<\mu_2\le\dots\le\mu_n$ its eigenvalues. For $1\le k\le n$ let $\mathcal F_k$ be the set of the spanning forests with exactly $k$ trees, $w(F)=\prod_{e\in F}w_e$, and let
+\[c_k=c_k(G)=\sum_{F\in\mathcal F_k}w(F)\prod_{T\text{ tree of }F}|T| .\]
+By the theorem of Kelmans and Chelnokov \cite{kc} $\det(xI+L)=\sum_{k=1}^nc_kx^k$, and so $c_k$ is the elementary symmetric function of degree $n-k$ of $\mu_2,\dots,\mu_n$. Let $C$ be the cycle on $n$ vertices with all weights $\frac\lambda2$ (for $n=2$: one edge of weight $\lambda$).
+
+\begin{theorem}\label{main}
+Let $G$ be $\lambda$-connected. Then for $1\le k\le n-1$
+\begin{equation}\label{ineq}\lambda\,c_{k+1}(G)\le\frac{n^2-k^2}{(k+1)(2k+1)}\,c_k(G),\end{equation}
+with equality for $G=C$.
+\end{theorem}
+
+\begin{corollary}\label{coeff}
+Let $G$ be $\lambda$-connected. Then $c_k(G)\ge c_k(C)=\bigl(\frac\lambda2\bigr)^{n-k}\frac nk\binom{n+k-1}{2k-1}$ for all $k$.
+\end{corollary}
+
+\begin{corollary}\label{sums}
+Let $G$ be $\lambda$-connected with $n\ge3$, and let $\nu_i=\lambda\bigl(1-\cos\frac{2\pi(i-1)}n\bigr)$ be the eigenvalues of $C$.
+\begin{enumerate}
+\item $\sum_{i\ge2}\frac1{\mu_i+\tau}\le\sum_{i\ge2}\frac1{\nu_i+\tau}$ for all $\tau\ge0$, and $\prod_{i\ge2}(\mu_i+\tau)\ge\prod_{i\ge2}(\nu_i+\tau)$.
+\item $\sum_{i\ge2}\mu_i^{-s}\le\sum_{i\ge2}\nu_i^{-s}$ for $0<s\le1$.
+\item $\sum_{i\ge2}\mu_i^{s}\ge\sum_{i\ge2}\nu_i^{s}$ for $0<s\le1$. In particular $\sum_{i\ge2}\sqrt{\mu_i}\ge\sqrt{2\lambda}\cot\frac\pi{2n}$.
+\end{enumerate}
+In (1) for $\tau>0$, and in (2) and (3) for $0<s<1$, there is equality only for $G=C$ (after parallel edges are merged).
+\end{corollary}
+For a random walk in continuous time with generator $-L$, that is killed at rate $\tau$, the number $\frac1n\sum_{i\ge1}\frac1{\mu_i+\tau}$ is the mean time that the walk spends at its starting point, averaged over the starting points. So (1) says that this time is largest for the cycle.
+
+\paragraph{What was known.} For the number $c_1/n$ of spanning trees the bound of Corollary~\ref{coeff} is due to Ok and Thomassen \cite{ot}. For the numbers $f_k=\sum_{F\in\mathcal F_k}w(F)$ of \emph{unrooted} forests Teranishi \cite[Prop.~2.1]{ter} proved $f_k\ge(\frac\lambda2)^{n-k}\binom nk$ (for simple graphs and unit weights); this is an equality for the cycle if $k\ge2$. The proof is short: a forest with $k+1$ trees can be extended by edges of total weight at least $\frac{(k+1)\lambda}2$, and a forest with $k$ trees has $n-k$ edges, so $\frac{(k+1)\lambda}2f_{k+1}\le(n-k)f_k$. We use the same double counting for rooted forests. Then the number of ways back is not constant, and the main point is to find weights that make it constant for the cycle. The case $k=1$ of \eqref{ineq} says that the Kirchhoff index is at most $\frac{n^3-n}{6\lambda}$. It was proved in \cite{path}, together with Corollary~\ref{sums}(2) for $s=1$ and the fact that for $s>1$ the largest value of $\sum\mu_i^{-s}$ belongs to the path with weights $\lambda$; at $s=1$ path and cycle are tied. Corollary~\ref{sums}(2) for $0<s<1$ was a conjecture there. We found no earlier version of Theorem~\ref{main} or Corollary~\ref{sums} (search of December 29, 2026).
+
+\section{The weights}
+For $a,b>0$ let
+\[g(a,b)=\begin{cases}\frac{2b}a&\text{if }a\ge b,\\[2pt]4-\frac{2a}b&\text{if }a\le b.\end{cases}\]
+Then $g(a,b)>0$ and $g(a,b)+g(b,a)=4$. For $m\ge2$ and positive integers $s_1,\dots,s_m$ let
+\[\alpha_i(s)=\frac1{m(2m-1)}\Bigl(1+\sum_{j\ne i}g(s_i,s_j)\Bigr).\]
+Then $\alpha_i(s)>0$ and $\sum_i\alpha_i(s)=\frac{m+4\binom m2}{m(2m-1)}=1$.
+
+\begin{lemma}\label{H}
+For positive integers $t,u$ let $H(t,u)=2\sum_{a=1}^{t-1}\frac{a(t-a)}t\,g(a,u)$. Then $H(t,u)+H(u,t)=2(tu-1)$.
+\end{lemma}
+\begin{proof}
+Let $t\le u$. With $\sum_{a<t}a(t-a)=\frac{t(t^2-1)}6$ and $\sum_{a<t}a^2(t-a)=\frac{t^2(t^2-1)}{12}$ we get
+\[H(t,u)=\frac2t\sum_{a=1}^{t-1}a(t-a)\Bigl(4-\frac{2a}u\Bigr)=\frac{4(t^2-1)}3-\frac{t(t^2-1)}{3u}.\]
+In $H(u,t)$ we have $a\,g(a,t)=4a-\frac{2a^2}t$ for $a\le t$ and $a\,g(a,t)=2t$ for $a\ge t$. So
+\begin{align*}\frac u2H(u,t)&=\sum_{a=1}^t(u-a)\Bigl(4a-\frac{2a^2}t\Bigr)+2t\sum_{a=t+1}^{u-1}(u-a)\\
+&=\Bigl(\tfrac{(t+1)(4t-1)}3\,u-\tfrac{t(t+1)(5t+1)}6\Bigr)+t(u-t)(u-t-1)
+=tu^2-\frac{2t^2+1}3u+\frac{t(t^2-1)}6,\end{align*}
+that is, $H(u,t)=2tu-\frac{4t^2+2}3+\frac{t(t^2-1)}{3u}$. The sum is $2tu+\frac{4t^2-4-4t^2-2}3=2tu-2$.
+\end{proof}
+
+For positive integers $t_1,\dots,t_k$, an index $i$ and $1\le a\le t_i-1$ let $s=s(t;i,a)$ be the sequence with $k+1$ terms that arises from $t$ if $t_i$ is replaced by the two terms $a$ and $b=t_i-a$, and let $\alpha_a,\alpha_b$ be the weights of these two terms. We put
+\[\psi_i(a)=\frac{ab}{t_i}\,(\alpha_a+\alpha_b).\]
+\begin{lemma}\label{mono}
+$\psi_i(a)=\psi_i(t_i-a)$, and $\psi_i(a)<\psi_i(a+1)$ for $1\le a$, $a+1\le\frac{t_i}2$.
+\end{lemma}
+\begin{proof}
+The symmetry is clear. As $g(a,b)+g(b,a)=4$, the number $(k+1)(2k+1)\,t_i\,\psi_i(a)$ is the sum of $6ab$ and of the terms
+\[ab\bigl(g(a,u)+g(b,u)\bigr)=b\,p(a)+a\,p(b),\qquad u=t_j,\ j\ne i,\]
+where $p(x)=x\,g(x,u)$ is $4x-\frac{2x^2}u$ for $x\le u$ and $2u$ for $x\ge u$. This function is non-decreasing, concave and has a continuous derivative for $x>0$. For real $0<a\le b=t_i-a$ the derivative of $b\,p(a)+a\,p(b)$ with respect to $a$ is
+\[\bigl(b\,p'(a)-a\,p'(b)\bigr)+\bigl(p(b)-p(a)\bigr)\ge0,\]
+since $p'(a)\ge p'(b)\ge0$ and $p(b)\ge p(a)$. The term $6ab$ is strictly increasing for $a<\frac{t_i}2$.
+\end{proof}
+
+\begin{lemma}\label{const}
+If $t_1+\dots+t_k=n$, then $\displaystyle\sum_{i=1}^k\sum_{a=1}^{t_i-1}\psi_i(a)=\frac{n^2-k^2}{(k+1)(2k+1)}$.
+\end{lemma}
+\begin{proof}
+We multiply by $(k+1)(2k+1)$. For fixed $i$ the terms $6ab$ give $\frac6{t_i}\cdot\frac{t_i(t_i^2-1)}6=t_i^2-1$. By the symmetry $a\leftrightarrow t_i-a$ the terms with $u=t_j$ give $\frac1{t_i}\sum_aab(g(a,t_j)+g(b,t_j))=H(t_i,t_j)$. So the sum is
+\[\sum_i(t_i^2-1)+\sum_{i<j}\bigl(H(t_i,t_j)+H(t_j,t_i)\bigr)=\sum_i(t_i^2-1)+\sum_{i<j}2(t_it_j-1)=n^2-k-k(k-1)=n^2-k^2.\qedhere\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+\begin{lemma}\label{tree}
+Let $T$ be a tree with $t$ vertices. For $1\le r\le\frac t2$ there are at most $t-2r+1$ edges $e$ for which both components of $T-e$ have at least $r$ vertices. If $T$ is a path, there are exactly that many.
+\end{lemma}
+\begin{proof}
+Let $M\ne\emptyset$ be the set of these edges. If $e,f\in M$, then the edges on the path between $e$ and $f$ belong to $M$, too. So $M$ is the edge set of a subtree $T'$, which has at least two leaves. If $\ell$ is a leaf of $T'$ and $e\in M$ the edge at $\ell$, then the component of $T-e$ that contains $\ell$ has at least $r$ vertices, and $\ell$ is its only vertex in $T'$. These components are disjoint for different leaves (for two leaves with the same edge, too). So at least $2(r-1)$ vertices do not belong to $T'$, and $|M|=|T'|-1\le t-2(r-1)-1$. The second statement is clear.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $m=k+1\ge2$. For a forest $F'\in\mathcal F_m$ with the trees $T_1,\dots,T_m$ let $s_i=|T_i|$ and $\alpha_i=\alpha_i(s_1,\dots,s_m)$. Every edge between two different trees of $F'$ belongs to two of the cuts $\partial T_i$. So
+\[\sum_{i<j}w(T_i,T_j)(\alpha_i+\alpha_j)=\sum_{i=1}^m\alpha_i\,w(\partial T_i)\ge\lambda\sum_i\alpha_i=\lambda,\]
+where $w(T_i,T_j)$ is the weight of all edges between $T_i$ and $T_j$. We multiply this by $w(F')\prod s_i$ and sum over all $F'$:
+\begin{equation}\label{double}\lambda\,c_{k+1}\le\sum_{F'\in\mathcal F_{k+1}}\ \sum_{e}w(F')\,w_e\,(\alpha_i+\alpha_j)\prod_ls_l ,\end{equation}
+where $e$ runs over the edges between different trees $T_i,T_j$ of $F'$. The pairs $(F',e)$ correspond to the pairs $(F,e)$ with $F\in\mathcal F_k$ and $e\in F$, by $F=F'+e$. Let $F$ have the trees $T^*_1,\dots,T^*_k$ with $t_i=|T_i^*|$. If $e\in T_i^*$, and the components of $T_i^*-e$ have $a$ and $b$ vertices, then $w(F')w_e=w(F)$, and the product of the orders of the trees of $F'$ is $\frac{ab}{t_i}\prod_lt_l$. So the right side of \eqref{double} is
+\[\sum_{F\in\mathcal F_k}w(F)\prod_lt_l\cdot\sum_{i=1}^k\sum_{e\in T_i^*}\psi_i(a_e).\]
+By Lemma~\ref{mono} $\psi_i(a_e)$ is an increasing function of $\min(a_e,b_e)$, and by Lemma~\ref{tree} for no $r$ there are more edges of $T_i^*$ with $\min(a_e,b_e)\ge r$ than in a path with $t_i$ vertices. All trees with $t_i$ vertices have the same number of edges, and so $\sum_{e\in T_i^*}\psi_i(a_e)\le\sum_{a=1}^{t_i-1}\psi_i(a)$, with equality if $T_i^*$ is a path. With Lemma~\ref{const} this proves \eqref{ineq}. For $G=C$ all proper subforests consist of paths, and all cuts $\partial T_i$ have the weight $\lambda$. So we have equality everywhere. (For $n=2$ the statement is clear.)
+\end{proof}
+
+\section{Proof of the corollaries}
+\begin{proof}[Proof of Corollary~\ref{coeff}]
+We have $c_n=1$ for all graphs, and \eqref{ineq} gives $\frac{c_k(G)}{c_{k+1}(G)}\ge\frac{c_k(C)}{c_{k+1}(C)}$. The formula for $c_k(C)$ follows from $\frac{c_k(C)}{c_{k+1}(C)}=\frac{\lambda(k+1)(2k+1)}{(n-k)(n+k)}$.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{sums}]
+(1) Let $D_G(\tau)=\prod_{i\ge2}(\mu_i+\tau)=\sum_{k=1}^nc_k(G)\tau^{k-1}$ and $r_k=\frac{c_k(C)}{c_k(G)}$. By \eqref{ineq} $r_1\le r_2\le\dots\le r_n=1$. For $\tau>0$ the quotient $D_C(\tau)/D_G(\tau)$ is the mean of the numbers $r_k$ with the weights $c_k(G)\tau^{k-1}$. If $\tau$ grows, the weights move to larger $k$; more exactly, the derivative of this mean with respect to $\log\tau$ is the covariance of $k$ and $r_k$ for the corresponding probabilities, and this is non-negative, and positive if the $r_k$ are not all equal. So $\log D_C-\log D_G$ is non-decreasing and at most $0$. This is (1), first for $\tau>0$ and then also for $\tau=0$.
+
+If there is equality for a $\tau>0$ in the first or in the second statement of (1), then all $r_k$ are equal to $1$. For $k=n-1$ this says that $\sum\mu_i$, the sum of all weighted degrees, is $n\lambda$. As all degrees are at least $\lambda$, they are equal to $\lambda$. So $\sum\mu_i^2=\sum_vd_v^2+2\sum w_{uv}^2=n\lambda^2+2\sum w_{uv}^2$, where the last sum is over the pairs of adjacent vertices and $w_{uv}$ is the total weight between $u$ and $v$. Since $c_{n-2}$ and $c_{n-1}$ determine $\sum\mu_i^2$, the sum $\sum w_{uv}^2$ is the same as for $C$, namely $\frac{n\lambda^2}4$. If $n\ge3$, then $\lambda\le w(\partial\{u,v\})=2\lambda-2w_{uv}$, that is, $w_{uv}\le\frac\lambda2$, and so $\sum w_{uv}^2\le\frac\lambda2\sum w_{uv}=\frac{n\lambda^2}4$. Equality means $w_{uv}=\frac\lambda2$ for all adjacent $u,v$. Then every vertex has two neighbours, and $G$, which is connected, is a cycle.
+
+(2) For $s=1$ this is (1) with $\tau=0$. For $0<s<1$ and $x>0$ we have $x^{-s}=\frac{\sin\pi s}\pi\int_0^\infty\frac{\tau^{-s}}{x+\tau}\,d\tau$. (3) For $s=1$ see above. For $0<s<1$ we have $x^s=\frac{\sin\pi s}\pi\int_0^\infty\frac{x}{x+\tau}\tau^{s-1}\,d\tau$ and $\sum_{i\ge2}\frac{\mu_i}{\mu_i+\tau}=n-1-\tau\sum_{i\ge2}\frac1{\mu_i+\tau}$. For the example note that $\sqrt{\nu_i}=\sqrt{2\lambda}\sin\frac{\pi(i-1)}n$ and $\sum_{j=1}^{n-1}\sin\frac{\pi j}n=\cot\frac\pi{2n}$. The statements about equality follow from (1).
+\end{proof}
+By the same argument $\sum_{i\ge2}\varphi(\mu_i)$ is smallest for $C$ for every complete Bernstein function $\varphi$, and largest for every Stieltjes function.
+
+\section{Remarks}
+\paragraph{Checks.} \texttt{check.py} verifies in exact arithmetic: $\alpha_i>0$ and $\sum\alpha_i=1$ for all $4485$ partitions of the numbers $n\le22$ into at least two parts, Lemma~\ref{const} for $1578$ partitions of the numbers $n\le18$, Lemma~\ref{mono} for these partitions, and \eqref{ineq} for $6000$ random multigraphs with at most $8$ vertices. In addition the quotients $c_{k+1}/c_k$ were computed in floating point arithmetic at about $27000$ random vertices of the polyhedron of all $\lambda$-connected weights for $n=4,\dots,7$; no value above that of the cycle was found.
+
+\paragraph{How the weights were found.} For given $n$ and $k$ the numbers $\alpha_i(s)$ that are needed in the proof are the solutions of a system of linear equations and inequalities. A computer found that it can be solved for all $n\le14$. For $k=n-2$ and $k=n-3$ one can solve it by hand, and the solutions suggest the formula for $\alpha_i$.
+
+\paragraph{Integers.} For unit weights and odd $\lambda$ the cycle $C$ is not a multigraph, and the bounds are not attained for $n\ge3$. For spanning trees Ok and Thomassen have better bounds in this case.
+
+\begin{thebibliography}{9}\small
+\bibitem{kc} A.~K.~Kelmans, V.~M.~Chelnokov, A certain polynomial of a graph and graphs with an extremal number of trees, J. Combin. Theory Ser. B 16 (1974), 197--214.
+\bibitem{path} J.~Nadeau, The path is the worst network of given edge-connectivity, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{kirchhoff-edge-connectivity}.
+\bibitem{ot} S.~Ok, C.~Thomassen, On the minimum number of spanning trees in $k$-edge-connected graphs, J. Graph Theory 84 (2017), 286--296.
+\bibitem{ter} Y.~Teranishi, The number of spanning forests of a graph, Discrete Math. 290 (2005), 259--267.
+\end{thebibliography}
+\end{document}
