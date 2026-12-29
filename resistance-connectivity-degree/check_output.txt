@@ -64,3 +64,21 @@ parity: d = 81, l = 45, n = 336, R*P/(k-1) = 1.1929
 parity: d = 81, l = 60, n = 334, R*P/(k-1) = 1.2865
 parity: d = 81, l = 81, n = 336, R*P/(k-1) = 1.3221
 parity: regular graphs with edge-connectivity exactly l built for d = 13, 14, 15 and all possible l except l = floor(d/2)+1
+vertex-connectivity: general d   8 kappa   2  R*kappa/3 = 1.3704  n^2 mu/(8 d kappa), 2 cliques: 0.9531
+vertex-connectivity: general d   8 kappa   4  R*kappa/3 = 1.5185  n^2 mu/(8 d kappa), 2 cliques: 0.9910
+vertex-connectivity: general d   8 kappa   6  R*kappa/3 = 1.5656  n^2 mu/(8 d kappa), 2 cliques: 1.0361
+vertex-connectivity: general d  12 kappa   4  R*kappa/3 = 1.3590  n^2 mu/(8 d kappa), 2 cliques: 0.9749
+vertex-connectivity: general d  12 kappa   8  R*kappa/3 = 1.5120  n^2 mu/(8 d kappa), 2 cliques: 1.0173
+vertex-connectivity: general d  12 kappa  10  R*kappa/3 = 1.5836  n^2 mu/(8 d kappa), 2 cliques: 1.0416
+vertex-connectivity: general d 100 kappa  10  R*kappa/3 = 1.0858  n^2 mu/(8 d kappa), 2 cliques: 0.9923
+vertex-connectivity: general d 100 kappa  50  R*kappa/3 = 1.3498  n^2 mu/(8 d kappa), 2 cliques: 0.9999
+vertex-connectivity: general d 100 kappa  98  R*kappa/3 = 1.6537  n^2 mu/(8 d kappa), 2 cliques: 1.0094
+vertex-connectivity: regular d   8 kappa   2  R*kappa/3 = 1.3704  n^2 mu/(8 d kappa), 2 cliques: 0.9531
+vertex-connectivity: regular d   8 kappa   4  R*kappa/3 = 1.5185  n^2 mu/(8 d kappa), 2 cliques: 0.9910
+vertex-connectivity: regular d   8 kappa   6  R*kappa/3 = 1.5656  n^2 mu/(8 d kappa), 2 cliques: 1.0361
+vertex-connectivity: regular d  12 kappa   4  R*kappa/3 = 1.3590  n^2 mu/(8 d kappa), 2 cliques: 0.9749
+vertex-connectivity: regular d  12 kappa   8  R*kappa/3 = 1.5120  n^2 mu/(8 d kappa), 2 cliques: 1.0173
+vertex-connectivity: regular d  12 kappa  10  R*kappa/3 = 1.5836  n^2 mu/(8 d kappa), 2 cliques: 1.0416
+vertex-connectivity: regular d 100 kappa  10  R*kappa/3 = 1.0858  n^2 mu/(8 d kappa), 2 cliques: 0.9923
+vertex-connectivity: regular d 100 kappa  50  R*kappa/3 = 1.3498  n^2 mu/(8 d kappa), 2 cliques: 0.9999
+vertex-connectivity: regular d 100 kappa  98  R*kappa/3 = 1.6537  n^2 mu/(8 d kappa), 2 cliques: 1.0094

@@ -1,6 +1,6 @@
 # Sharp resistance and relaxation time bounds for given minimum degree and edge-connectivity
 
-`resistance-connectivity-degree.pdf` (11 pages, December 28, 2026; done with Claude; not refereed; the main theorem is checked in Lean, see below).
+`resistance-connectivity-degree.pdf` (12 pages, December 28, 2026; done with Claude; not refereed; the main theorem is checked in Lean, see below).
 
 G is a simple graph with h vertices, minimum degree ≥ δ and edge-connectivity ≥ λ (1 ≤ λ ≤ δ). Every edge is a unit resistor.
 
@@ -14,10 +14,11 @@ and the constant is best possible. The extremal graphs are chains of cliques wit
 - **Bounded h/δ:** the largest resistance is a step function, (⌊h/δ⌋ − 1)Φ + 2/δ up to a factor 1 + o(1).
 - **d-regular graphs:** Φ is replaced by 1/(d·g(λ/d)), where g(u) = u(1 − u) for u ≤ 1/2 and 2u − u² − 1/2 for u ≥ 1/2. For 1/2 < λ/d < 1 the extremal chains have two vertices between consecutive cliques. Best possible as d → ∞ (if d is even, every cut is even, so round λ up to an even number).
 - **Relaxation time of d-regular graphs with n vertices:** at most (1 + o(1))·n²/(8d·g(λ/d)), same sharpness.
+- **κ-connected graphs (vertex-connectivity) with minimum degree δ:** at most (1 + o(1))(h/δ + 1)/κ, with no change at δ/2; the relaxation time of a κ-connected d-regular graph is at most (1 + o(1))·n²/(8κ).
 - **Hitting times of d-regular graphs:** at most (1 + o(1))·n²/(2d·g(λ/d)) when d → ∞ and n/d → ∞, same sharpness.
 - **The next term for λ-edge-connected graphs:** if the best bound is R ≤ h/γ(λ), then γ(λ) = λ²/2 − Θ(λ). Explicit chains show γ(λ) ≤ (λ² − λ + 4)/2 for even λ ≥ 6, and the same minus (m + 1)/(2m² − 1), m = (λ + 1)/2, for odd λ ≥ 7.
 - **Random walks on λ-edge-connected graphs with n vertices, for every fixed λ:** the largest Kemeny constant and relaxation time are (1 + o(1))·n³/(54γ(λ)), the largest hitting time is (1 + o(1))·4n³/(27γ(λ)). Before, we had this for λ ≤ 6 (`../kemeny-barbell`).
-- **Conjecture:** equality for every λ ≥ 13. A search over periodic chains finds exactly these values for λ = 13, …, 24 and for ten larger λ up to 64. For λ = 7, …, 12 it finds better chains: 20, 27, 36, 46, 56, 67.7947 (the graphs are in `record_chains.jsonl`).
+- **Conjecture:** equality for every λ ≥ 13. A search over periodic chains finds exactly these values for λ = 13, …, 24 and for ten larger λ up to 64, and a second search over the graphs themselves agrees for λ = 13, …, 19. For λ = 7, …, 12 it finds better chains: 20, 27, 36, 46, 56, 67.7947 (the graphs are in `record_chains.jsonl`).
 
 **Known before.** Sauerwald and Zanetti (arXiv:1903.01342) have R = O(h/(δλ) + h·log δ/δ²). H. Zhu (arXiv:2609.06818, Theorem 1.6) has the sharp relaxation time bound for regular graphs of growing degree when the edge-connectivity is *fixed*. New here, as far as we can find: no logarithm, the constants, and connectivity that grows with the degree.
 
@@ -35,4 +36,4 @@ Folder [`lean`](lean): Lean 4.33.1 with Mathlib v4.33.1. No `sorry`, no `native_
 
 Not formalized: the regular case, the step function, relaxation and hitting times, and the next term γ(λ).
 
-Files: `check.py` (needs numpy, scipy, networkx; a few minutes) tests the main lemma by linear programming, the extremal graphs, and the inequality used for the relaxation time; `check_output.txt`. `chain_search.py` searches for periodic chains with large resistance, `chain_check.py` builds the graphs it finds and checks their edge-connectivity. `odd_chain.py` (needs sympy) is the computation for odd λ.
+Files: `check.py` (needs numpy, scipy, networkx; a few minutes) tests the main lemma by linear programming, the extremal graphs, and the inequality used for the relaxation time; `check_output.txt`. `chain_search.py` searches for periodic chains with large resistance, `graph_search.cpp` searches over the graphs themselves. `chain_check.py` builds the graphs that the first search finds and checks their edge-connectivity. `odd_chain.py` (needs sympy) is the computation for odd λ.

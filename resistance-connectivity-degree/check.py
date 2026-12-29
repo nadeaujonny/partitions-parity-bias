@@ -172,6 +172,28 @@ def test_parity():
                 print("parity: d = 81, l = %2d, n = %d, R*P/(k-1) = %.4f" % (l, len(G), resistance(G, o[x], o[y])*d*G_(l/d)/3))
     print("parity: regular graphs with edge-connectivity exactly l built for d = 13, 14, 15 and all possible l except l = floor(d/2)+1")
 
+def matched_chain(d, kap, k, regular=False):
+    """k cliques K_{d+1}, consecutive ones joined by kap disjoint edges (regular: kap and d even)"""
+    g = nx.Graph(); m = d+1; need = [[0]*m for _ in range(k)]
+    for i in range(k): clique(g, range(i*m, i*m+m))
+    for i in range(k-1):
+        for a in range(kap):
+            b = (kap+a) % d if i > 0 else a             # right ports of clique i, after its left ports
+            g.add_edge(i*m+b, (i+1)*m+a); need[i][b] += 1; need[i+1][a] += 1
+    if regular:
+        for i in range(k): g.remove_edges_from((i*m+a, i*m+b) for a, b in nx.havel_hakimi_graph(need[i]).edges())
+    return g
+
+def test_vertex():
+    for reg in (False, True):
+        for d, kap in [(8, 2), (8, 4), (8, 6), (12, 4), (12, 8), (12, 10), (100, 10), (100, 50), (100, 98)]:
+            g = matched_chain(d, kap, 4, reg); deg = [x for _, x in g.degree()]
+            assert min(deg) >= d and (not reg or max(deg) == d)
+            if d <= 12: assert nx.node_connectivity(g) == kap
+            R = resistance(g, d, 3*(d+1)+d); g2 = matched_chain(d, kap, 2, reg)
+            print("vertex-connectivity: %s d %3d kappa %3d  R*kappa/3 = %.4f  n^2 mu/(8 d kappa), 2 cliques: %.4f" % (
+                "regular" if reg else "general", d, kap, R*kap/3, (2*d+2)**2*mu(g2)/(8*d*kap)))
+
 def test_path(N=200000):
     w = 0
     for _ in range(N):
@@ -182,4 +204,4 @@ def test_path(N=200000):
     print("path inequality: largest ratio %.6f (must be <= 1)" % w); assert w <= 1+1e-9
 
 if __name__ == "__main__":
-    test_lemma(); test_graphs(); test_path(); test_two_light(); test_parity()
+    test_lemma(); test_graphs(); test_path(); test_two_light(); test_parity(); test_vertex()
