@@ -49,7 +49,7 @@ for _ in range(200):                                             # Theorem 1
     assert tr == tree_mean(g, lambda S: cut(h, S) / cut(g, S))
 print("Theorem 1: 200 pairs of graphs, exact")
 
-for _ in range(150):                                             # Theorem 6, Kemeny constant, with loops
+for _ in range(150):                                             # sparsest cuts and Kemeny constant, with loops
     n = rnd.randint(2, 6); g = graph(n); loops = [Fr(rnd.choice([0, 0, 1, 5])) for _ in range(n)]
     d = [sum(g[i]) + loops[i] for i in range(n)]; D = sum(d)
     Z = inv([[int(i == j) - (g[i][j] + (loops[i] if i == j else 0)) / d[i] + d[j] / D for j in range(n)] for i in range(n)])
@@ -61,7 +61,7 @@ for _ in range(150):                                             # Theorem 6, Ke
     assert (n - 1) / max(sg) <= K <= (n - 1) / min(sg) < (n - 1) / h
 print("Kemeny's constant: 150 graphs, identity exact, K <= (n-1)/sigma_min < (n-1)/h")
 
-for _ in range(1500):                                            # Theorem 2, 4
+for _ in range(1500):                                            # means and monotonicity
     n = rnd.randint(2, 6); g, h = graph(n), graph(n); r = [cut(h, S) / cut(g, S) for S in subsets(n)]; a, b = float(min(r)), float(max(r))
     G, H = np.array(lap(g), float), np.array(lap(h), float)
     lam = np.sort(np.linalg.eigvals(np.linalg.pinv(G) @ H).real)[1:]; e = 1e-9
@@ -71,7 +71,7 @@ for _ in range(1500):                                            # Theorem 2, 4
     for S in subsets(n):
         S = sorted(S); assert np.linalg.det(H2[np.ix_(S, S)]) <= np.linalg.det(G[np.ix_(S, S)]) * (1 + 1e-9)
     for s in (.2, .5, .8, 1): assert (np.linalg.eigvalsh(H2)[1:] ** s).sum() <= (np.linalg.eigvalsh(G)[1:] ** s).sum() * (1 + 1e-9)
-print("Theorems 2 and 4: 1500 pairs")
+print("means and monotonicity: 1500 pairs")
 
 rg = np.random.default_rng(7); c = 0
 while c < 1500:                                                  # non-reversible chains

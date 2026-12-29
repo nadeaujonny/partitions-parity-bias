@@ -103,7 +103,7 @@ Counterpart of the previous folder. Among all networks with n vertices in which 
 
 ## cuts-average-laplacian/
 
-If every cut of a weighted graph H is between a and b times the same cut of G, then the harmonic, geometric and arithmetic mean of the generalized eigenvalues of the two Laplacians are between a and b, although single eigenvalues need not be. This follows from an exact formula with the fundamental cuts of a random spanning tree. Consequences: smaller cuts mean fewer spanning trees, and Kemeny's constant of a Markov chain with n states and conductance h is less than (n − 1)/h, with the best possible constant. 4-page note, not refereed; exact checks in `check.py`.
+If every cut of a weighted graph H is between a and b times the same cut of G, then the harmonic, geometric and arithmetic mean of the generalized eigenvalues of the two Laplacians are between a and b, although single eigenvalues need not be. This follows from an exact formula with the fundamental cuts of a random spanning tree. If the cuts agree within 1 ± ε, most eigenvalues agree within 1 ± O(√ε); this order and the constant are best possible. Smaller cuts mean a smaller Σμˢ exactly for the powers 0 < s ≤ 1. Other consequences: smaller cuts mean fewer spanning trees, and Kemeny's constant of a Markov chain with n states and conductance h is less than (n − 1)/h, with the best possible constant. 6-page note, not refereed; exact checks in `check.py` and `check_sharp.py`.
 
 ## ok-thomassen-small-cases/
 

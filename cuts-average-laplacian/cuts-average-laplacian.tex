@@ -12,10 +12,11 @@
 \author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{cuts-average-laplacian}.}}
 \date{December 29, 2026}
 \emergencystretch=3em
+\hbadness=2000
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $G$ and $H$ be weighted graphs on the same $n$ vertices. If every cut of $H$ is at most $b$ times the same cut of $G$, a generalized eigenvalue of the pair of Laplacians $(L_H,L_G)$ can still be much larger than $b$. We show that their arithmetic mean is at most $b$, and that their harmonic mean is at least $a$ if every cut of $H$ is at least $a$ times the same cut of $G$. So a cut sparsifier approximates the quadratic form of the Laplacian in most directions. This follows from an identity: $\tr(L_G^+L_H)$ is the expected value of the sum of the ratios $\cut_H/\cut_G$ over the fundamental cuts of a random spanning tree of $G$. Consequences: if $H$ has smaller cuts than $G$, it has fewer spanning trees, all principal minors of its Laplacian are smaller, and so is $\sum\mu_i^s$ for $0<s\le1$. For a reversible Markov chain the harmonic mean of the nontrivial eigenvalues of $I-P$ is at least the sparsest cut. Hence Kemeny's constant is at most $\frac{n-1}h$, where $h$ is the conductance; the bound is linear in $\frac1h$ and holds for all irreducible chains.
+Let $G$ and $H$ be weighted graphs on the same $n$ vertices. If every cut of $H$ is at most $b$ times the same cut of $G$, a generalized eigenvalue of the pair of Laplacians $(L_H,L_G)$ can still be much larger than $b$. We show that their arithmetic mean is at most $b$, and that their harmonic mean is at least $a$ if every cut of $H$ is at least $a$ times the same cut of $G$. So a cut sparsifier approximates the quadratic form of the Laplacian in most directions: if the cuts agree up to a factor $1\pm\varepsilon$, most generalized eigenvalues are $1\pm O(\sqrt\varepsilon)$. We show by examples that $\sqrt\varepsilon$ is the right order, even for all eigenvalues at the same time, and that the constant in the bound for the sum is best possible. This follows from an identity: $\tr(L_G^+L_H)$ is the expected value of the sum of the ratios $\cut_H/\cut_G$ over the fundamental cuts of a random spanning tree of $G$. Consequences: if $H$ has smaller cuts than $G$, it has fewer spanning trees, all principal minors of its Laplacian are smaller, and so is $\sum\mu_i^s$ for $0<s\le1$, but for no other power (with the sign changed for $s<0$). For a reversible Markov chain the harmonic mean of the nontrivial eigenvalues of $I-P$ is at least the sparsest cut. Hence Kemeny's constant is at most $\frac{n-1}h$, where $h$ is the conductance; the bound is linear in $\frac1h$ and holds for all irreducible chains.
 \end{abstract}
 
 \section{The identity}
@@ -45,6 +46,24 @@ Let $0<\varepsilon<1$, and let all ratios $\cut_H(S)/\cut_G(S)$ be in $[1-\varep
 \begin{proof}
 $\sum(\lambda_i+\frac1{\lambda_i}-2)\le(n-1)(1+\varepsilon+\frac1{1-\varepsilon}-2)\le(n-1)\frac{2\varepsilon}{1-\varepsilon}$. All terms are non-negative, and for $\lambda_i\notin[\frac1{1+\delta},1+\delta]$ the term is at least $1+\delta+\frac1{1+\delta}-2=\frac{\delta^2}{1+\delta}$.
 \end{proof}
+So most $\lambda_i$ differ from $1$ by at most a constant times $\sqrt\varepsilon$, although the cuts differ by $\varepsilon$. The next theorem says that $\sqrt\varepsilon$ is the right order, and that even the constant in the sum is right. It is convenient to use the symmetric condition $\alpha^{-1}\le\cut_H/\cut_G\le\alpha$; as above it implies
+\begin{equation}\label{sym}
+\frac1{n-1}\sum_i\Bigl(\sqrt{\lambda_i}-\frac1{\sqrt{\lambda_i}}\Bigr)^2\ \le\ 2(\alpha-1).
+\end{equation}
+\begin{theorem}\label{sharp}
+Let $0<\varepsilon<1$.
+\begin{enumerate}
+\item Let $V=\{0,1,2\}$, let $G$ have the edges $01,12$ and $H$ the edges $01,02$, in both cases with the weights $1,\varepsilon$ in this order. Then $\frac1{1+\varepsilon}\le\frac{\cut_H(S)}{\cut_G(S)}\le1+\varepsilon$ for all $S$, and $\lambda_{1,2}=1+\frac\varepsilon2\pm\sqrt{\varepsilon+\frac{\varepsilon^2}4}$. If $m$ copies of these pairs are glued together at one vertex, we get graphs with $n=2m+1$ vertices with the same bounds for the cuts, and each of the two numbers is an eigenvalue of multiplicity $m$. So \emph{all} $n-1$ eigenvalues differ from $1$ by $(1+o(1))\sqrt\varepsilon$ as $\varepsilon\to0$.
+\item Let $n\ge3$ and $V=\{0,\dots,n-1\}$. Let $G$ be the path with the edges $\{k-1,k\}$ of weight $\varepsilon^{k-1}$, $1\le k\le n-1$. Let $H$ have the edge $\{0,1\}$ of weight $1$ and the edges $\{k-2,k\}$ of weight $\varepsilon^{k-1}$, $2\le k\le n-1$. Then $1-\varepsilon\le\frac{\cut_H(S)}{\cut_G(S)}\le\frac1{1-\varepsilon}$ for all $S$, and
+\[\frac1{n-1}\sum_i\Bigl(\sqrt{\lambda_i}-\frac1{\sqrt{\lambda_i}}\Bigr)^2\ \ge\ 2\varepsilon\,\frac{n-2}{n-1}.\]
+Here $\alpha-1=\frac\varepsilon{1-\varepsilon}$. So the constant $2$ in \eqref{sym} is best possible.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Up to complements the cuts are $\{0\},\{1\},\{2\}$, with the values $1,1+\varepsilon,\varepsilon$ in $G$ and $1+\varepsilon,1,\varepsilon$ in $H$. Both graphs are trees with the same product of weights, so $\lambda_1\lambda_2=1$, and by Theorem~\ref{id} $\lambda_1+\lambda_2=\frac{\cut_H(\{0\})}{\cut_G(\{0\})}+\frac{\cut_H(\{2\})}{\cut_G(\{2\})}=2+\varepsilon$. If graphs are glued at a vertex, then, with the coordinate of this vertex equal to $0$, both quadratic forms are direct sums, and each cut is the sum of cuts of the parts.
+
+(2) We may assume $0\notin S$. Let $k$ be the smallest element of $S$. The edges that join two vertices $<k$ are not in the cut, and the edge that joins $k$ to a smaller vertex is in the cut, in both graphs. It has the weight $\varepsilon^{k-1}$, and the edges to the vertices $>k$ have the total weight $\varepsilon^k+\varepsilon^{k+1}+\cdots$. So $\cut_G(S)$ and $\cut_H(S)$ are both in $[\varepsilon^{k-1},\frac{\varepsilon^{k-1}}{1-\varepsilon})$. Now we use Theorem~\ref{id} for the tree $G$. The edge $\{k-1,k\}$ gives $S=\{k,\dots,n-1\}$. The edges of $H$ in this cut are those that join $k$ and $k+1$ to smaller vertices, and the ratio is $1+\varepsilon$, or $1$ for $k=n-1$. So $\sum\lambda_i=(n-1)+(n-2)\varepsilon$. For the tree $H$ the edge that joins $k$ to a smaller vertex gives $S=\{k,k+2,k+4,\dots\}$. This cut contains the edges $\{k-1,k\}$ and, for $k<n-1$, $\{k,k+1\}$ of $G$, and so the ratio $\cut_G(S)/\cut_H(S)$ is at least $1+\varepsilon$, or $1$ for $k=n-1$. So $\sum\frac1{\lambda_i}\ge(n-1)+(n-2)\varepsilon$.
+\end{proof}
 
 \section{Monotonicity}
 We write $H\le_{\cut}G$ if $\cut_H(S)\le\cut_G(S)$ for all $S$. This does not imply $h_e\le g_e$ for the edges.
@@ -59,7 +78,44 @@ Let $H\le_{\cut}G$, and let $\mu_i(\cdot)$ be the eigenvalues of the Laplacians.
 \begin{proof}
 (1) If $H$ is not connected, $\tau(H)=0$. Otherwise $G$ is connected, and $\frac{\tau(H)}{\tau(G)}\le b^{n-1}$ with $b\le1$ by Theorem~\ref{means}. For $D\ne0$ add a new vertex to both graphs and join it to every $v\in V$ by an edge of weight $D_{vv}$. All cuts grow by the same amount in both graphs, and by the matrix-tree theorem the new graphs have $\det(L_H+D)$ and $\det(L_G+D)$ spanning trees. For $D=0$ both sides are $0$. (2) Let $D_{vv}=t$ for $v\notin U$ and $D_{vv}=0$ for $v\in U$, divide by $t^{n-|U|}$ and let $t\to\infty$. (3) For $s=1$ note that $\sum\mu_i=\tr L=\sum_v\cut(\{v\})$. For $0<s<1$ and $\mu\ge0$ we have $\mu^s=\frac{s\sin\pi s}\pi\int_0^\infty\log\bigl(1+\frac\mu t\bigr)t^{s-1}dt$, and $\sum_i\log(1+\frac{\mu_i}t)=\log\det(L+tI)-n\log t$.
 \end{proof}
-The theorem ends here in the following sense. The spectral gap $\mu_2$ is not monotone for $\le_{\cut}$: the cycle with weights $1$ is $\le_{\cut}$ the path on the same vertices with weights $2$, but its $\mu_2$ is larger for $n\ge4$. Neither is $-\sum_{i\ge2}\mu_i^{-1}$, the negative Kirchhoff index up to a factor. Let $G$ be the path $v_1v_2v_3v_4$ with the weights $1,2,2$, and let $H$ be the triangle $v_2v_3v_4$ with the additional edge $v_1v_2$, all weights $1$. Then $H\le_{\cut}G$, but $\operatorname{Kf}(H)=\frac{19}3<\frac{13}2=\operatorname{Kf}(G)$.
+The interval in (3) cannot be extended.
+\begin{theorem}\label{powers}
+Let $s\ne0$ be real. The implication
+\[H\le_{\cut}G,\ \text{both connected}\quad\Longrightarrow\quad \operatorname{sgn}(s)\sum_{i\ge2}\mu_i(H)^s\le\operatorname{sgn}(s)\sum_{i\ge2}\mu_i(G)^s\]
+is true for all weighted graphs if and only if $0<s\le1$.
+\end{theorem}
+\begin{proof}
+Let $s<0$. Let $G$ be the path $1,2,3$ with weights $1$, and let $H_\varepsilon$ have the weights $1-\varepsilon$ on $12$ and $23$ and $\varepsilon$ on $13$. The cuts of $\{1\},\{2\},\{3\}$ are $1,2,1$ in $G$ and $1,2-2\varepsilon,1$ in $H_\varepsilon$. The eigenvalues are $1,3$ and $1+\varepsilon,3-3\varepsilon$. The derivative of $\sum\mu_i(H_\varepsilon)^s$ at $\varepsilon=0$ is $s(1-3^s)<0$, so that $\sum\mu_i^s$ is smaller for $H_\varepsilon$ than for $G$ if $\varepsilon$ is small. Let $s>1$. Let $G$ be $K_{2,m}$ with all weights $\frac1m$, and let $H$ be a single edge of weight $1$ between the two vertices $u,v$ of degree $m$. If $S$ separates $u$ and $v$, then each of the $m$ paths $uxv$ has an edge in the cut and $\cut_G(S)\ge1$; so $H\le_{\cut}G$. The nonzero eigenvalues are $1$, $1+\frac2m$ and $\frac2m$ ($m-1$ times) for $G$, and $2$ for $H$. For $m\to\infty$ the sums tend to $2$ and $2^s>2$. If we replace $H$ by $(1-\eta)H+\eta G$ with a small $\eta>0$, both graphs are connected.
+\end{proof}
+
+Which functions $f$ can take the place of $\mu^s$? If $f$ is continuously differentiable on $(0,\infty)$, then for connected $G$ and $H$ and $L_t=(1-t)L_H+tL_G$
+\begin{equation}\label{der}
+\sum_{i\ge2}f(\mu_i(G))-\sum_{i\ge2}f(\mu_i(H))=\int_0^1\tr\bigl(f'(L_t)(L_G-L_H)\bigr)dt=\int_0^1\sum_{u<v}(g_{uv}-h_{uv})\,d_t(u,v)\,dt,
+\end{equation}
+where $d_t(u,v)=(e_u-e_v)^{\mathsf T}f'(L_t)(e_u-e_v)$ and $f'(L)$ is defined on the complement of the constant vectors. If $d_t=\sum_S\beta_S\delta_S$ with $\beta_S\ge0$, that is, if $d_t$ is an $\ell_1$-metric, then the sum is $\sum_S\beta_S(\cut_G(S)-\cut_H(S))\ge0$.
+A Bernstein function is a function $\psi\ge0$ on $(0,\infty)$ of the form $\psi(\mu)=a+b\mu+\int_{(0,\infty)}(1-e^{-t\mu})\,\rho(dt)$ with $a,b\ge0$ and a measure $\rho\ge0$ with $\int\min(1,t)\rho(dt)<\infty$.
+\begin{theorem}\label{bern}
+Let $H\le_{\cut}G$, both connected. Then $\sum_{i\ge2}f(\mu_i(H))\le\sum_{i\ge2}f(\mu_i(G))$ if
+\begin{enumerate}
+\item $f'=\frac1\psi$ with a Bernstein function $\psi\ne0$, or
+\item $f'(\mu)=\rho(0,\infty)+\int_{(0,\infty)}e^{-t\mu}\rho(dt)$ with a finite measure $\rho\ge0$,
+\end{enumerate}
+and also if $f$ is a sum of such functions.
+\end{theorem}
+\begin{proof}
+We show that $d(u,v)=(e_u-e_v)^{\mathsf T}f'(L)(e_u-e_v)$ is an $\ell_1$-metric for the Laplacian $L$ of a connected graph. The matrices $e^{-tL}$ have non-negative entries and row sums $1$.
+
+(1) So $\psi(L)$ has off-diagonal entries $\le0$ and row sums $a$: it is $a$ times the identity plus the Laplacian of a weighted graph $G'$. If $a=0$, the graph $G'$ is connected since $\psi>0$ on $(0,\infty)$, and $d$ is its resistance metric. If $a>0$, $d$ is the resistance metric of the graph that we get from $G'$ if we join all vertices to a new vertex by edges of weight $a$, restricted to $V$. Resistance metrics are $\ell_1$-metrics by Kirchhoff's formula.
+
+(2) It is enough to consider $f'(L)=I+A$ with $A=e^{-tL}$. For $x\ne y$ let $\delta_{xy}$ be the cut metric of the set $\{x,y\}$ and $\delta_x$ that of $\{x\}$. Then for $u\ne v$
+\[\sum_{x<y}A_{xy}\delta_{xy}(u,v)=(1-A_{uu})+(1-A_{vv})-2A_{uv},\qquad \sum_x2A_{xx}\delta_x(u,v)=2A_{uu}+2A_{vv},\]
+and the sum of both is $2+A_{uu}+A_{vv}-2A_{uv}=d(u,v)$.
+\end{proof}
+For example $\frac1\mu$, $\frac1{\mu+t}$ and $\mu^{s-1}$ with $0<s\le1$ are of the form (1), which gives Theorem~\ref{mono} again. With $\psi=1-qe^{-t\mu}$, $0\le q\le1$, we get that $\prod_{i\ge2}(e^{t\mu_i}-q)$ is monotone for $\le_{\cut}$. The function $f(\mu)=\mu+\frac1t(1-e^{-t\mu})$ is of the form (2) and gives a bound for the heat trace: if $H\le_{\cut}G$, then
+\[\tr e^{-tL_G}-\tr e^{-tL_H}\ \le\ t\,(\tr L_G-\tr L_H)\qquad(t>0).\]
+The heat trace itself is not monotone, since for large $t$ it is determined by $\mu_2$. We do not know all functions $f$ with the property of Theorem~\ref{bern}.
+
+The spectral gap $\mu_2$ is not monotone for $\le_{\cut}$ either: the cycle with weights $1$ is $\le_{\cut}$ the path on the same vertices with weights $2$, but its $\mu_2$ is larger for $n\ge4$.
 
 \section{Sparsest cuts and Markov chains}
 Let $m$ be a positive measure on $V$, $m(V)=M$, and let $G$ be connected. Let $0=\nu_1<\nu_2\le\dots\le\nu_n$ be the eigenvalues of $\operatorname{diag}(m)^{-1}L_G$, and
@@ -90,7 +146,7 @@ where the last step is Foster's theorem \cite{foster}. So the last inequality in
 
 \paragraph{What was known.} The formula for Kemeny's constant as a sum over forests with two components is in \cite{pt} and \cite{cz}, and it has been used for sampling algorithms with random spanning trees \cite{li}. All ingredients are classical and the proofs are short, so we would not be surprised if parts of this are known to experts. We found neither Theorem~\ref{id} nor the inequalities for the means, nor a bound for $K$ that is linear in $\frac1h$ (search of December 29, 2026).
 
-\paragraph{Checks.} \texttt{check.py} verifies Theorems~\ref{id}, \ref{means}, \ref{sparse} and Corollary~\ref{kem} for random weighted graphs and chains with at most $6$ vertices, the identities in exact arithmetic with all spanning trees enumerated.
+\paragraph{Checks.} \texttt{check.py} verifies Theorems~\ref{id}, \ref{means}, \ref{sparse} and Corollary~\ref{kem} for random weighted graphs and chains with at most $6$ vertices, the identities in exact arithmetic with all spanning trees enumerated. \texttt{check\_sharp.py} verifies Theorem~\ref{sharp} in exact arithmetic for $n\le11$ and all cuts, and Theorems~\ref{powers} and~\ref{bern} numerically. The first example with $\sqrt\varepsilon$ was found by a computer search over pairs of graphs.
 
 \begin{thebibliography}{9}\small
 \bibitem{abiad} A.~Abiad, \'A.~Carmona, A.~M.~Encinas, E.~Ghorbani, M.~J.~Jim\'enez, \'A.~Samperio, Kemeny's constant via matrix compression and eigenvalue interlacing, arXiv:2609.17481, 2026.
