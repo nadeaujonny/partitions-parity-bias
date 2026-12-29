@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\E}{\mathbb E}
+\newcommand{\cut}{\partial}
+\title{Cuts control Laplacians on average}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{cuts-average-laplacian}.}}
+\date{December 29, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ and $H$ be weighted graphs on the same $n$ vertices. If every cut of $H$ is at most $b$ times the same cut of $G$, a generalized eigenvalue of the pair of Laplacians $(L_H,L_G)$ can still be much larger than $b$. We show that their arithmetic mean is at most $b$, and that their harmonic mean is at least $a$ if every cut of $H$ is at least $a$ times the same cut of $G$. So a cut sparsifier approximates the quadratic form of the Laplacian in most directions. This follows from an identity: $\tr(L_G^+L_H)$ is the expected value of the sum of the ratios $\cut_H/\cut_G$ over the fundamental cuts of a random spanning tree of $G$. Consequences: if $H$ has smaller cuts than $G$, it has fewer spanning trees, all principal minors of its Laplacian are smaller, and so is $\sum\mu_i^s$ for $0<s\le1$. For a reversible Markov chain the harmonic mean of the nontrivial eigenvalues of $I-P$ is at least the sparsest cut. Hence Kemeny's constant is at most $\frac{n-1}h$, where $h$ is the conductance; the bound is linear in $\frac1h$ and holds for all irreducible chains.
+\end{abstract}
+
+\section{The identity}
+All graphs have the finite vertex set $V$, $|V|=n\ge2$, no loops, and non-negative weights on the edges. For a graph $G$ with weights $g_{uv}$ and $S\subset V$ let $\cut_G(S)=\sum_{u\in S,v\notin S}g_{uv}$, and let $L_G$ be the Laplacian, $L_G^+$ its pseudoinverse and $\tau(G)=\sum_T\prod_{e\in T}g_e$ the weighted number of spanning trees. If $G$ is connected, let $T$ be a random spanning tree of $G$, with probability proportional to $\prod_{e\in T}g_e$. For $e\in T$ let $S_e$ be the vertex set of one of the two components of $T-e$.
+
+\begin{theorem}\label{id}
+Let $G$ be connected. For every graph $H$ on $V$
+\[\tr(L_G^+L_H)=\E\sum_{e\in T}\frac{\cut_H(S_e)}{\cut_G(S_e)} .\]
+\end{theorem}
+\begin{proof}
+Let $\mathcal F$ be the set of the spanning forests $F$ of $G$ with exactly two components, let $A_F$ be the vertex set of one of them, and $g(F)=\prod_{e\in F}g_e$. By Kirchhoff the effective resistance in $G$ is $R_{uv}=\frac1{\tau(G)}\sum g(F)$, where the sum is over the $F$ that separate $u$ and $v$. Hence
+\[\tr(L_G^+L_H)=\sum_{\{u,v\}}h_{uv}R_{uv}=\frac1{\tau(G)}\sum_{F\in\mathcal F}g(F)\,\cut_H(A_F).\]
+The pairs $(T,e)$ with $e\in T$ correspond to the pairs $(F,e)$ with $F\in\mathcal F$ and an edge $e$ of $G$ between the two components of $F$, by $F=T-e$. So $\sum_T\sum_{e\in T}g(T)\varphi(S_e)=\sum_Fg(F)\cut_G(A_F)\varphi(A_F)$ for every function $\varphi$ with $\varphi(S)=\varphi(V\setminus S)$. For $\varphi=\cut_H/\cut_G$ this gives the theorem.
+\end{proof}
+Let $\lambda_1,\dots,\lambda_{n-1}$ be the eigenvalues of the pair $(L_H,L_G)$ on the space $\{x:\sum x_v=0\}$, that is, the stationary values of $\frac{x^{\mathsf T}L_Hx}{x^{\mathsf T}L_Gx}$. Their sum is $\tr(L_G^+L_H)$ and their product is $\tau(H)/\tau(G)$.
+\begin{theorem}\label{means}
+Let $G$ and $H$ be connected, and $a\le\frac{\cut_H(S)}{\cut_G(S)}\le b$ for all $S$ with $\emptyset\ne S\ne V$, where $a>0$. Then
+\[a\ \le\ \frac{n-1}{\sum\frac1{\lambda_i}}\ \le\ \Bigl(\frac{\tau(H)}{\tau(G)}\Bigr)^{\frac1{n-1}}\ \le\ \frac{\sum\lambda_i}{n-1}\ \le\ b .\]
+\end{theorem}
+\begin{proof}
+The last inequality is Theorem~\ref{id}, as $T$ has $n-1$ edges. The first one is the last one with $G$ and $H$ exchanged, since the eigenvalues of $(L_G,L_H)$ are $\frac1{\lambda_i}$. The others are the inequalities between the means.
+\end{proof}
+A single eigenvalue can be far outside of $[a,b]$; this is the difference between cut sparsifiers and spectral sparsifiers. Theorem~\ref{means} says that few of them are.
+\begin{corollary}\label{spars}
+Let $0<\varepsilon<1$, and let all ratios $\cut_H(S)/\cut_G(S)$ be in $[1-\varepsilon,1+\varepsilon]$. Then for $\delta>0$ at most $\frac{2\varepsilon}{1-\varepsilon}\cdot\frac{1+\delta}{\delta^2}\,(n-1)$ of the $n-1$ numbers $\lambda_i$ are not in $[\frac1{1+\delta},1+\delta]$.
+\end{corollary}
+\begin{proof}
+$\sum(\lambda_i+\frac1{\lambda_i}-2)\le(n-1)(1+\varepsilon+\frac1{1-\varepsilon}-2)\le(n-1)\frac{2\varepsilon}{1-\varepsilon}$. All terms are non-negative, and for $\lambda_i\notin[\frac1{1+\delta},1+\delta]$ the term is at least $1+\delta+\frac1{1+\delta}-2=\frac{\delta^2}{1+\delta}$.
+\end{proof}
+
+\section{Monotonicity}
+We write $H\le_{\cut}G$ if $\cut_H(S)\le\cut_G(S)$ for all $S$. This does not imply $h_e\le g_e$ for the edges.
+\begin{theorem}\label{mono}
+Let $H\le_{\cut}G$, and let $\mu_i(\cdot)$ be the eigenvalues of the Laplacians.
+\begin{enumerate}
+\item $\tau(H)\le\tau(G)$, and $\det(L_H+D)\le\det(L_G+D)$ for every diagonal matrix $D\ge0$.
+\item $\det L_H[U]\le\det L_G[U]$ for all principal submatrices, $U\subseteq V$. So for every $U\ne V$ the graph $H$ has at most as many (in the weighted sense) spanning forests with the set of roots $V\setminus U$ as $G$, and every coefficient of $\det(x+L_H)$ is at most the same coefficient of $\det(x+L_G)$.
+\item $\sum\mu_i(H)^s\le\sum\mu_i(G)^s$ for $0<s\le1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) If $H$ is not connected, $\tau(H)=0$. Otherwise $G$ is connected, and $\frac{\tau(H)}{\tau(G)}\le b^{n-1}$ with $b\le1$ by Theorem~\ref{means}. For $D\ne0$ add a new vertex to both graphs and join it to every $v\in V$ by an edge of weight $D_{vv}$. All cuts grow by the same amount in both graphs, and by the matrix-tree theorem the new graphs have $\det(L_H+D)$ and $\det(L_G+D)$ spanning trees. For $D=0$ both sides are $0$. (2) Let $D_{vv}=t$ for $v\notin U$ and $D_{vv}=0$ for $v\in U$, divide by $t^{n-|U|}$ and let $t\to\infty$. (3) For $s=1$ note that $\sum\mu_i=\tr L=\sum_v\cut(\{v\})$. For $0<s<1$ and $\mu\ge0$ we have $\mu^s=\frac{s\sin\pi s}\pi\int_0^\infty\log\bigl(1+\frac\mu t\bigr)t^{s-1}dt$, and $\sum_i\log(1+\frac{\mu_i}t)=\log\det(L+tI)-n\log t$.
+\end{proof}
+The theorem ends here in the following sense. The spectral gap $\mu_2$ is not monotone for $\le_{\cut}$: the cycle with weights $1$ is $\le_{\cut}$ the path on the same vertices with weights $2$, but its $\mu_2$ is larger for $n\ge4$. Neither is $-\sum_{i\ge2}\mu_i^{-1}$, the negative Kirchhoff index up to a factor. Let $G$ be the path $v_1v_2v_3v_4$ with the weights $1,2,2$, and let $H$ be the triangle $v_2v_3v_4$ with the additional edge $v_1v_2$, all weights $1$. Then $H\le_{\cut}G$, but $\operatorname{Kf}(H)=\frac{19}3<\frac{13}2=\operatorname{Kf}(G)$.
+
+\section{Sparsest cuts and Markov chains}
+Let $m$ be a positive measure on $V$, $m(V)=M$, and let $G$ be connected. Let $0=\nu_1<\nu_2\le\dots\le\nu_n$ be the eigenvalues of $\operatorname{diag}(m)^{-1}L_G$, and
+\[\sigma(S)=\frac{M\,\cut_G(S)}{m(S)\,m(V\setminus S)},\qquad\sigma_{\min}=\min_S\sigma(S),\quad\sigma_{\max}=\max_S\sigma(S).\]
+For $m=1$ the $\nu_i$ are the eigenvalues of $L_G$. If $m(v)$ is the degree of $v$, where we allow loops that count for the degree, they are the eigenvalues of $I-P$ for the random walk on $G$.
+\begin{theorem}\label{sparse}
+\[\sum_{i\ge2}\frac1{\nu_i}=\E\sum_{e\in T}\frac1{\sigma(S_e)},\]
+\[\nu_2\ \le\ \sigma_{\min}\ \le\ \frac{n-1}{\sum_{i\ge2}\frac1{\nu_i}}\ \le\ \Bigl(\prod_{i\ge2}\nu_i\Bigr)^{\frac1{n-1}}\ \le\ \frac{\sum_{i\ge2}\nu_i}{n-1}\ \le\ \sigma_{\max}\ \le\ \nu_n .\]
+\end{theorem}
+\begin{proof}
+Let $H$ be the complete graph with the weights $h_{uv}=\frac{m(u)m(v)}M$. Then $L_H=\operatorname{diag}(m)-\frac1Mmm^{\mathsf T}$ and $\cut_H(S)=\frac{m(S)m(V\setminus S)}M=\frac{\cut_G(S)}{\sigma(S)}$. If $L_Gx=\nu\operatorname{diag}(m)x$ with $\nu\ne0$, then $m^{\mathsf T}x=0$ and $L_Hx=\operatorname{diag}(m)x=\frac1\nu L_Gx$. So the eigenvalues of the pair $(L_H,L_G)$ are the $\frac1{\nu_i}$, and the theorem follows from Theorems~\ref{id} and~\ref{means}. The first and the last inequality are the well-known ones: $\sigma(S)$ is the Rayleigh quotient of $1_S$ after projection.
+\end{proof}
+So the sparsest cut is between the smallest nontrivial eigenvalue and the \emph{harmonic mean} of all nontrivial eigenvalues. For the complete graph with $h_{uv}$ as above all numbers are equal.
+
+Now let $P$ be the transition matrix of an irreducible Markov chain on $V$ with the stationary distribution $\pi$. Its Kemeny constant is $K=\sum_v\pi_v\E_u(\text{hitting time of }v)$, which does not depend on $u$; it is the trace of the inverse of $I-P$ on the space $\{x:\pi^{\mathsf T}x=0\}$. The conductance is $h=\min\frac{Q(S,V\setminus S)}{\min(\pi(S),\pi(V\setminus S))}$ with $Q(S,S')=\sum_{u\in S,v\in S'}\pi_uP_{uv}$.
+\begin{corollary}\label{kem}
+$K\le\dfrac{n-1}{\sigma_{\min}}<\dfrac{n-1}h$ for every irreducible Markov chain with $n$ states, where $\sigma_{\min}=\min_S\dfrac{Q(S,V\setminus S)}{\pi(S)\pi(V\setminus S)}$.
+\end{corollary}
+\begin{proof}
+For a reversible chain take $g_{uv}=\pi_uP_{uv}$ and $m=\pi$ in Theorem~\ref{sparse}; also $\sigma(S)=\frac{Q(S,V\setminus S)}{\min(\pi(S),\pi(V\setminus S))}\cdot\frac1{\max(\pi(S),\pi(V\setminus S))}>h$. In general let $P^*$ be the time reversal of $P$, and $\bar P=\frac12(P+P^*)$. As $\pi$ is stationary, $Q(S,V\setminus S)=Q(V\setminus S,S)$, and so $\bar P$ has the same $\sigma$. Let $A$ and $\bar A$ be the operators $I-P$ and $I-\bar P$ on $\{x:\pi^{\mathsf T}x=0\}$ with the inner product of $\ell^2(\pi)$. Then $\bar A$ is the symmetric part of $A$ and positive definite, and with $A=\bar A+N$, $N^*=-N$, the symmetric part of $A^{-1}$ is $(\bar A+N^*\bar A^{-1}N)^{-1}\preceq\bar A^{-1}$. So $K(P)=\tr A^{-1}\le\tr\bar A^{-1}=K(\bar P)$.
+\end{proof}
+The bound that follows from $K\le\frac{n-1}{\nu_2}$ and Cheeger's inequality $\nu_2\ge\frac{h^2}2$ is $\frac{2(n-1)}{h^2}$. The constant in $K<\frac{n-1}h$ is best possible even for simple graphs: the star with $n$ vertices has $h=1$ and $K=n-\frac32$. A bound in the other direction, $K\ge\frac1{2h}+\frac{(n-2)^2}n$, was proved recently by Abiad et al.\ \cite{abiad}. For the Kirchhoff index $\operatorname{Kf}=n\sum_{i\ge2}\frac1{\mu_i}$ we get in the same way $\operatorname{Kf}(G)\le\max_S\frac{(n-1)|S|\,|V\setminus S|}{\cut_G(S)}$, with equality for complete graphs.
+
+\section{Remarks}
+\paragraph{A second proof.} Kirchhoff's formula says that the resistance metric of $G$ is a non-negative combination of cut metrics, $R=\sum_S\beta_S\delta_S$. If $\cut_H\le b\,\cut_G$, then
+\[\sum h_{uv}R_{uv}=\sum_S\beta_S\cut_H(S)\le b\sum_S\beta_S\cut_G(S)=b\sum g_{uv}R_{uv}=b(n-1),\]
+where the last step is Foster's theorem \cite{foster}. So the last inequality in Theorem~\ref{means} is Foster's theorem together with the fact that $R$ is an $\ell_1$-metric.
+
+\paragraph{What was known.} The formula for Kemeny's constant as a sum over forests with two components is in \cite{pt} and \cite{cz}, and it has been used for sampling algorithms with random spanning trees \cite{li}. All ingredients are classical and the proofs are short, so we would not be surprised if parts of this are known to experts. We found neither Theorem~\ref{id} nor the inequalities for the means, nor a bound for $K$ that is linear in $\frac1h$ (search of December 29, 2026).
+
+\paragraph{Checks.} \texttt{check.py} verifies Theorems~\ref{id}, \ref{means}, \ref{sparse} and Corollary~\ref{kem} for random weighted graphs and chains with at most $6$ vertices, the identities in exact arithmetic with all spanning trees enumerated.
+
+\begin{thebibliography}{9}\small
+\bibitem{abiad} A.~Abiad, \'A.~Carmona, A.~M.~Encinas, E.~Ghorbani, M.~J.~Jim\'enez, \'A.~Samperio, Kemeny's constant via matrix compression and eigenvalue interlacing, arXiv:2609.17481, 2026.
+\bibitem{cz} F.~Chung, J.~Zeng, Forest formulas of discrete Green's functions, arXiv:2109.01324, 2021.
+\bibitem{foster} R.~M.~Foster, The average impedance of an electrical network, in: Contributions to Applied Mechanics (Reissner Anniversary Volume), 1949, 333--340.
+\bibitem{li} C.~Li, M.~Liao, R.-H.~Li, G.~Wang, Scalable and provable Kemeny constant computation on static and dynamic graphs: a 2-forest sampling approach, arXiv:2511.16356, 2025.
+\bibitem{pt} J.~Pitman, W.~Tang, Tree formulas, mean first passage times and Kemeny's constant of a Markov chain, Bernoulli 24 (2018), 1942--1972.
+\end{thebibliography}
+\end{document}
