@@ -11,7 +11,7 @@ uniformly in `λ`, `h` and `G`, every effective resistance is at most
 
 * `resistance_mul_le_explicit`: an explicit inequality.
 * `effectiveResistance_le_asymptotic`: the statement above with `ε` and a threshold for `δ`.
-* `effectiveResistance_le_two_div_sq`: at most `(2 + ε) h / λ ^ 2` for `λ`-edge-connected graphs.
+* `effectiveResistance_le_two_div_sq`: at most `(1 + ε) * 2 h / λ ^ 2` for `λ`-edge-connected graphs.
 -/
 
 open Finset SimpleGraph Matrix

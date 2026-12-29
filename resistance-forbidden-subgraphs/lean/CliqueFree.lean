@@ -14,6 +14,8 @@ of the note `resistance-forbidden-subgraphs.pdf` for complete graphs: for `δ �
   not light has at least about `r / (r - 1) * δ` vertices.
 * `effectiveResistance_le_cliqueFree`: the bound for `K_(r+1)`-free graphs.
 * `effectiveResistance_le_triangleFree`: the case `r = 2`.
+* `effectiveResistance_le_fourCycleFree`: the bound with `δ ^ 2` in place of `r / (r - 1) * δ` for
+  graphs without a cycle of length four.
 -/
 
 open Finset SimpleGraph Matrix
@@ -143,27 +145,96 @@ lemma cluster {r δ : ℕ} (hG : G.CliqueFree (r + 1)) (hr : 1 ≤ r) (hδ : ∀
   obtain ⟨C, hC, _, hcl, _⟩ := hind (r + 1) (by omega) le_rfl
   exact hG C ⟨hcl, hC⟩
 
-/-- The whole graph is a cluster (a weak form of Turán's theorem). -/
-lemma card_gt {q δ : ℕ} (hG : G.CliqueFree (q + 1)) (hq : 2 ≤ q) (hδ : ∀ v, δ ≤ G.degree v)
-    {t A M : ℝ} (ht : 0 < t) (_ht1 : t < 1) (_hA0 : 0 ≤ A)
-    (hA : (q - 1) * A + M < q * (δ - t * δ)) (hM : 0 ≤ M) (x : V) : A < Fintype.card V := by
-  classical
+/-- Cluster property: if there are at most `M` light vertices, then every set that contains the
+`2η`-neighbourhood of a vertex that is not light has more than `A` vertices. -/
+def HasClusters (G : SimpleGraph V) [DecidableRel G.Adj] (s A M : ℝ) : Prop :=
+  ∀ (φ : V → ℝ) (η : ℝ) (v₀ : V) (S : Finset V), 0 < η → v₀ ∉ light G φ η s →
+    ((light G φ η s).card : ℝ) ≤ M → (∀ w, |φ w - φ v₀| < 2 * η → w ∈ S) → A < S.card
+
+/-- `K_(q+1)`-free graphs have clusters of about `q / (q - 1) * δ` vertices. -/
+lemma hasClusters_cliqueFree {q δ : ℕ} (hG : G.CliqueFree (q + 1)) (hq : 2 ≤ q)
+    (hδ : ∀ v, δ ≤ G.degree v) {t A M : ℝ} (hA : (q - 1) * A + M < q * (δ - t * δ)) :
+    HasClusters G (t * δ) A M := by
+  intro φ η v₀ S hη hv hL hS
   have hq' : (2 : ℝ) ≤ q := by exact_mod_cast hq
-  have hd : (0 : ℝ) ≤ δ := Nat.cast_nonneg _
-  rcases hd.eq_or_lt with h0 | h0
-  · rw [← h0] at hA; nlinarith
-  have hl : light G (fun _ => (0 : ℝ)) 1 (t * δ) = ∅ := by
+  have h := cluster hG (by omega) hδ φ hv hη S hS
+  by_contra hc; push Not at hc
+  have := mul_le_mul_of_nonneg_left hc (by linarith : (0 : ℝ) ≤ q - 1)
+  linarith
+
+/-- In a graph without a cycle of length four, two vertices have at most one common neighbour. -/
+def FourCycleFree (G : SimpleGraph V) : Prop :=
+  ∀ u v a b : V, u ≠ v → G.Adj u a → G.Adj v a → G.Adj u b → G.Adj v b → a = b
+
+/-- Graphs without a cycle of length four have clusters of about `δ ^ 2` vertices. -/
+lemma hasClusters_fourCycleFree {δ : ℕ} (hG : FourCycleFree G) (hδ : ∀ v, δ ≤ G.degree v)
+    {t A M : ℝ} (h1 : 1 ≤ (1 - t) * δ) (hA : A < ((1 - t) * δ - M) * ((1 - t) * δ - 1)) :
+    HasClusters G (t * δ) A M := by
+  classical
+  intro φ η v₀ S hη hv hL hS
+  have hnear : ∀ u, u ∉ light G φ η (t * δ) → (1 - t) * δ ≤ (near G φ η u).card := by
+    intro u hu
+    have h1 : ((far G φ η u).card : ℝ) < t * δ := by
+      by_contra h; exact hu (mem_filter.2 ⟨mem_univ _, not_lt.1 h⟩)
+    have h2 : ((near G φ η u).card : ℝ) + (far G φ η u).card = G.degree u := by
+      exact_mod_cast card_near_add_far φ η u
+    have h3 : (δ : ℝ) ≤ G.degree u := by exact_mod_cast hδ u
+    linarith
+  let N := near G φ η v₀ \ light G φ η (t * δ)
+  have hN : (1 - t) * δ - M ≤ N.card := by
+    have h2 : (near G φ η v₀).card ≤ N.card + (light G φ η (t * δ)).card := by
+      have := card_le_card (subset_union_left (s₁ := near G φ η v₀) (s₂ := light G φ η (t * δ)))
+      rw [← sdiff_union_self_eq_union] at this
+      exact this.trans (card_union_le _ _)
+    have h3 : ((near G φ η v₀).card : ℝ) ≤ N.card + (light G φ η (t * δ)).card := by
+      exact_mod_cast h2
+    linarith [hnear v₀ hv]
+  have hNv : ∀ u ∈ N, G.Adj v₀ u ∧ |φ v₀ - φ u| < η ∧ u ∉ light G φ η (t * δ) := fun u hu => by
+    have h2 := mem_sdiff.1 hu
+    exact ⟨(mem_filter.1 h2.1).2.1, (mem_filter.1 h2.1).2.2, h2.2⟩
+  have hdis : (N : Set V).PairwiseDisjoint fun u => (near G φ η u).erase v₀ := by
+    intro u hu u' hu' huu'
+    rw [Function.onFun, Finset.disjoint_left]
+    intro w hw hw'
+    have h2 := mem_erase.1 hw
+    have h3 := mem_erase.1 hw'
+    exact h2.1 (hG u u' w v₀ huu' (mem_filter.1 h2.2).2.1 (mem_filter.1 h3.2).2.1
+      (hNv u hu).1.symm (hNv u' hu').1.symm)
+  have hsub : (N.biUnion fun u => (near G φ η u).erase v₀) ⊆ S := by
+    intro w hw
+    obtain ⟨u, hu, hw⟩ := mem_biUnion.1 hw
+    refine hS w ?_
+    have h2 := (mem_filter.1 (mem_erase.1 hw).2).2.2
+    have h3 := (hNv u hu).2.1
+    rw [abs_lt] at h2 h3 ⊢
+    constructor <;> linarith [h2.1, h2.2, h3.1, h3.2]
+  have hcard : (N.card : ℝ) * ((1 - t) * δ - 1) ≤ S.card := by
+    calc (N.card : ℝ) * ((1 - t) * δ - 1) = ∑ u ∈ N, ((1 - t) * δ - 1) := by
+          rw [sum_const, nsmul_eq_mul]
+      _ ≤ ∑ u ∈ N, (((near G φ η u).erase v₀).card : ℝ) := sum_le_sum fun u hu => by
+          have h2 : (near G φ η u).card ≤ ((near G φ η u).erase v₀).card + 1 := by
+            have := pred_card_le_card_erase (s := near G φ η u) (a := v₀); omega
+          have h3 : ((near G φ η u).card : ℝ) ≤ ((near G φ η u).erase v₀).card + 1 := by
+            exact_mod_cast h2
+          linarith [hnear u (hNv u hu).2.2]
+      _ = ((N.biUnion fun u => (near G φ η u).erase v₀).card : ℝ) := by
+          rw [card_biUnion hdis]; push_cast; rfl
+      _ ≤ _ := by exact_mod_cast card_le_card hsub
+  exact hA.trans_le ((mul_le_mul_of_nonneg_right hN (by linarith)).trans hcard)
+
+/-- The whole graph is a cluster. -/
+lemma card_gt {s A M : ℝ} (hcl : HasClusters G s A M) (hs : 0 < s) (hM : 0 ≤ M) (x : V) :
+    A < Fintype.card V := by
+  classical
+  have hl : light G (fun _ => (0 : ℝ)) 1 s = ∅ := by
     ext u
     simp only [light, far, mem_filter, mem_univ, true_and, notMem_empty, iff_false, not_le]
     have : (univ.filter fun v => G.Adj u v ∧ (1 : ℝ) ≤ |(0 : ℝ) - 0|) = ∅ := by
       ext v; simp
-    rw [this]; simp; positivity
-  have h := cluster hG (by omega) hδ (fun _ => (0 : ℝ)) (η := 1) (s := t * δ) (v₀ := x)
-    (by rw [hl]; simp) one_pos univ (fun w _ => mem_univ w)
-  rw [hl, card_empty, card_univ, Nat.cast_zero, add_zero] at h
-  by_contra hc; push Not at hc
-  have := mul_le_mul_of_nonneg_left hc (by linarith : (0 : ℝ) ≤ q - 1)
-  linarith
+    rw [this]; simpa using hs
+  have h := hcl (fun _ => (0 : ℝ)) 1 x univ one_pos (by rw [hl]; simp) (by rw [hl]; simpa using hM)
+    (fun w _ => mem_univ w)
+  rwa [card_univ] at h
 
 /-- Few light vertices. -/
 lemma light_le {δ : ℕ} (hδ0 : (0 : ℝ) < δ) (φ : V → ℝ) {t η M E : ℝ} (hη : 0 < η) (hM0 : 0 ≤ M)
@@ -178,17 +249,16 @@ lemma light_le {δ : ℕ} (hδ0 : (0 : ℝ) < δ) (φ : V → ℝ) {t η M E : �
   rw [h3] at h2; linarith
 
 open Classical in
-/-- **Stretch lemma** for `K_(q+1)`-free graphs. -/
-lemma window' {lam δ q : ℕ} (hG : G.IsEdgeConnected lam) (hG' : G.CliqueFree (q + 1)) (hq : 2 ≤ q)
+/-- **Stretch lemma** for graphs with the cluster property. -/
+lemma window' {lam δ : ℕ} (hG : G.IsEdgeConnected lam)
     (hδ : ∀ v, δ ≤ G.degree v) (h1 : 1 ≤ lam) (h2 : lam ≤ δ) {t η M A : ℝ} (_ht : 0 < t)
     (_ht1 : t < 1) (hη : 0 < η) (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 8) (hM1 : 1 ≤ M)
-    (hMδ : 4 * M ^ 2 ≤ δ) (hA : (q - 1) * A + M < q * (δ - t * δ)) {φ : V → ℝ}
+    (hMδ : 4 * M ^ 2 ≤ δ) (hcl : HasClusters G (t * δ) A M) {φ : V → ℝ}
     (hφ : ∀ v, 0 ≤ φ v ∧ φ v ≤ 1) {x y : V} (hx : φ x = 1) (hy : φ y = 0)
     (hS : ((mid φ).card : ℝ) ≤ A) :
     (1 - 2 * η) ^ 2 * (1 - 4 * M ^ 2 / δ) * P lam δ ≤ energy G φ := by
   have h1' : (1 : ℝ) ≤ lam := by exact_mod_cast h1
   have h2' : (lam : ℝ) ≤ δ := by exact_mod_cast h2
-  have hq' : (2 : ℝ) ≤ q := by exact_mod_cast hq
   have hδ0 : (0 : ℝ) < δ := by linarith
   have hP := P_le (by linarith : (0 : ℝ) < lam) h2'
   have hP0 : 0 ≤ P lam δ := P_nonneg (by linarith)
@@ -206,11 +276,10 @@ lemma window' {lam δ q : ℕ} (hG : G.IsEdgeConnected lam) (hG' : G.CliqueFree 
   have hsub : mid ψ ⊆ light G φ (η / 2) (t * δ) := fun u hu => by
     by_contra hul
     have h3 := hin u hu
-    have h4 := cluster hG' (by omega) hδ φ hul (by positivity) (mid φ) (fun w hw => by
+    have h4 := hcl φ (η / 2) u (mid φ) (by positivity) hul hLM (fun w hw => by
       rw [abs_lt] at hw
       exact mem_filter.2 ⟨mem_univ _, by linarith [hw.1], by linarith [hw.2]⟩)
-    have h5 := mul_le_mul_of_nonneg_left hS (by linarith : (0 : ℝ) ≤ q - 1)
-    linarith
+    exact absurd hS (not_le.2 h4)
   have hK : ((mid ψ).card : ℝ) * δ ≤ M * lam := by
     have : ((mid ψ).card : ℝ) ≤ (light G φ (η / 2) (t * δ)).card := by
       exact_mod_cast card_le_card hsub
@@ -228,17 +297,16 @@ lemma window' {lam δ q : ℕ} (hG : G.IsEdgeConnected lam) (hG' : G.CliqueFree 
     _ ≤ _ := hc
 
 open Classical in
-/-- **End lemma** for `K_(q+1)`-free graphs. -/
-lemma window_end' {δ q : ℕ} (hG' : G.CliqueFree (q + 1)) (hq : 2 ≤ q)
+/-- **End lemma** for graphs with the cluster property. -/
+lemma window_end' {δ : ℕ}
     (hδ : ∀ v, δ ≤ G.degree v) {t η M A : ℝ} (_ht : 0 < t) (_ht1 : t < 1) (hη : 0 < η)
     (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 8) (hM1 : 1 ≤ M) (hMδ : 4 * M ^ 2 ≤ δ)
-    (hA : (q - 1) * A + M < q * (δ - t * δ)) {φ : V → ℝ}
+    (hcl : HasClusters G (t * δ) A M) {φ : V → ℝ}
     (hφ : ∀ v, 0 ≤ φ v ∧ φ v ≤ 1) {y : V} (hy : φ y = 0)
     (hS : ((univ.filter fun v => φ v < 1).card : ℝ) ≤ A) :
     (δ - M) * (1 - η) ^ 2 ≤ energy G φ := by
   have hMd : M ≤ δ := by nlinarith
   have hδ0 : (0 : ℝ) < δ := by linarith
-  have hq' : (2 : ℝ) ≤ q := by exact_mod_cast hq
   rcases le_or_gt (δ : ℝ) (energy G φ) with hE | hE
   · refine le_trans ?_ hE
     have : (1 - η) ^ 2 ≤ 1 := by nlinarith
@@ -250,12 +318,11 @@ lemma window_end' {δ q : ℕ} (hG' : G.CliqueFree (q + 1)) (hq : 2 ≤ q)
   have hsub : B ⊆ light G φ (η / 2) (t * δ) := fun u hu => by
     by_contra hul
     have h3 : φ u < 1 - η := (mem_filter.1 hu).2
-    have h4 := cluster hG' (by omega) hδ φ hul (by positivity) (univ.filter fun v => φ v < 1)
+    have h4 := hcl φ (η / 2) u (univ.filter fun v => φ v < 1) (by positivity) hul hLM
       (fun w hw => by
         rw [abs_lt] at hw
         exact mem_filter.2 ⟨mem_univ _, by linarith [hw.2]⟩)
-    have h5 := mul_le_mul_of_nonneg_left hS (by linarith : (0 : ℝ) ≤ q - 1)
-    linarith
+    exact absurd hS (not_le.2 h4)
   have hBM : (B.card : ℝ) ≤ M := le_trans (by exact_mod_cast card_le_card hsub) hLM
   have h2 := energy_ge_card (G := G) φ {y} Bᶜ
     (by
@@ -270,13 +337,12 @@ lemma window_end' {δ q : ℕ} (hG' : G.CliqueFree (q + 1)) (hq : 2 ≤ q)
 
 set_option maxHeartbeats 1000000 in
 open Classical in
-/-- **Explicit form.** If `(q - 1) A + M < q (1 - t) δ`, `M = 8 / (t η²)` and `4 M² ≤ δ`, then
+/-- **Explicit form.** If clusters have more than `A` vertices, `M = 8 / (t η²)` and `4 M² ≤ δ`, then
 `R (1 - 2η)² (1 - 4 M² / δ) A P(λ, δ) ≤ h`. -/
-theorem resistance_mul_le_cliqueFree {lam δ q : ℕ} (hG : G.IsEdgeConnected lam)
-    (hG' : G.CliqueFree (q + 1)) (hq : 2 ≤ q)
+theorem resistance_mul_le_of_clusters {lam δ : ℕ} (hG : G.IsEdgeConnected lam)
     (hδ : ∀ v, δ ≤ G.degree v) (h1 : 1 ≤ lam) (h2 : lam ≤ δ) {t η M A : ℝ} (ht : 0 < t)
     (ht1 : t < 1) (hη : 0 < η) (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 8) (hM1 : 1 ≤ M)
-    (hMδ : 4 * M ^ 2 ≤ δ) (hA0 : 0 ≤ A) (hA : (q - 1) * A + M < q * (δ - t * δ))
+    (hMδ : 4 * M ^ 2 ≤ δ) (hA0 : 0 ≤ A) (hcl : HasClusters G (t * δ) A M)
     {x y : V} {f : V → ℝ} (hf : IsUnitPotential G x y f) :
     (f x - f y) * (A * ((1 - 2 * η) ^ 2 * (1 - 4 * M ^ 2 / δ) * P lam δ)) ≤ Fintype.card V := by
   have h1' : (1 : ℝ) ≤ lam := by exact_mod_cast h1
@@ -304,7 +370,7 @@ theorem resistance_mul_le_cliqueFree {lam δ q : ℕ} (hG : G.IsEdgeConnected la
   have hrle : (r : ℝ) ≤ A := by rw [hr]; exact Nat.floor_le hA0
   have hrlt : A < r + 1 := by rw [hr]; exact Nat.lt_floor_add_one _
   have hcardA : r + 1 ≤ Fintype.card V := by
-    have h := card_gt hG' hq hδ ht ht1 hA0 hA (by linarith) x
+    have h := card_gt hcl (by positivity) (by linarith) x
     have : (r : ℝ) < Fintype.card V := hrle.trans_lt h
     exact_mod_cast this
   obtain ⟨N, hN⟩ : ∃ N, Fintype.card V = N + 1 := ⟨Fintype.card V - 1, by omega⟩
@@ -344,7 +410,7 @@ theorem resistance_mul_le_cliqueFree {lam δ q : ℕ} (hG : G.IsEdgeConnected la
           have h4 := clip_inner h (mem_filter.1 hv).2.1 (mem_filter.1 hv).2.2
           exact mem_coe.2 (mem_Ioo.2 ⟨hidx' v i h4.1, hidx v j h4.2⟩)) (hinj _)
       rw [Nat.card_Ioo] at h3; omega
-    have h5 := window' hG hG' hq hδ h1 h2 ht ht1 hη hη2 hM hM1 hMδ hA (φ := fun v => clip (X i) (X j) (f v))
+    have h5 := window' hG hδ h1 h2 ht ht1 hη hη2 hM hM1 hMδ hcl (φ := fun v => clip (X i) (X j) (f v))
       (fun v => clip_mem h _) (x := τ j) (y := τ i) (clip_top h le_rfl) (clip_bot le_rfl)
       (le_trans (by exact_mod_cast hc) hrle)
     exact (mul_le_mul_of_nonneg_left h5 (sub_pos.2 h).le).trans (current_clip hf h)
@@ -359,7 +425,7 @@ theorem resistance_mul_le_cliqueFree {lam δ q : ℕ} (hG : G.IsEdgeConnected la
           have h5 := (mem_filter.1 hv).2
           rw [clip_top h (not_lt.1 h4)] at h5; exact lt_irrefl _ h5) (hinj _)
       rwa [card_range] at h3
-    have h5 := window_end' hG' hq hδ ht ht1 hη hη2 hM hM1 hMδ hA (φ := fun v => clip (X 0) (X r) (f v))
+    have h5 := window_end' hδ ht ht1 hη hη2 hM hM1 hMδ hcl (φ := fun v => clip (X 0) (X r) (f v))
       (fun v => clip_mem h _) (y := τ 0) (clip_bot le_rfl) (le_trans (by exact_mod_cast hc) hrle)
     exact (mul_le_mul_of_nonneg_left (hWend.trans h5) (sub_pos.2 h).le).trans (current_clip hf h)
   have htop : (X N - X (N - r)) * (2 * W) ≤ 1 := by
@@ -374,7 +440,7 @@ theorem resistance_mul_le_cliqueFree {lam δ q : ℕ} (hG : G.IsEdgeConnected la
           have h5 := (mem_filter.1 hv).2
           rw [clip_bot (not_lt.1 h4)] at h5; linarith) (hinj _)
       rw [Nat.card_Ioc] at h3; omega
-    have h5 := window_end' hG' hq hδ ht ht1 hη hη2 hM hM1 hMδ hA
+    have h5 := window_end' hδ ht ht1 hη hη2 hM hM1 hMδ hcl
       (φ := fun v => 1 - clip (X (N - r)) (X N) (f v))
       (fun v => by have := clip_mem h (f v); constructor <;> linarith) (y := τ N)
       (by have := clip_top h (le_refl (X N)); simp only [X] at this ⊢; rw [this, sub_self])
@@ -484,8 +550,8 @@ theorem effectiveResistance_le_cliqueFree (r : ℕ) (hr : 2 ≤ r) (ε : ℝ) (h
   have hconn := hG.connected (by omega)
   obtain ⟨f, hf⟩ := exists_isUnitPotential hconn x y
   rw [effectiveResistance_eq hconn hf]
-  have key := resistance_mul_le_cliqueFree hG hG' hr hδ h1 h2 ht0 (by linarith) ht0 (by linarith)
-    hM hM1 hMδ hA0 hA hf
+  have key := resistance_mul_le_of_clusters hG hδ h1 h2 ht0 (by linarith) ht0 (by linarith)
+    hM hM1 hMδ hA0 (hasClusters_cliqueFree hG' hr hδ hA) hf
   have hPpos : 0 < P lam δ := by
     unfold P; exact mul_pos (by linarith) (lt_of_lt_of_le (by norm_num) (le_max_left _ _))
   have hbound : (1 - 7 * t) ≤ (1 - 2 * t) * ((1 - 2 * t) ^ 2 * (1 - 4 * M ^ 2 / δ)) := by
@@ -525,7 +591,87 @@ theorem effectiveResistance_le_triangleFree (ε : ℝ) (hε : 0 < ε) :
   refine (hD δ lam h0 h1 h2 V G h3 h4 h5 x y).trans (le_of_eq ?_)
   push_cast; ring
 
+open Classical in
+/-- **Graphs without a cycle of length four.** For every `ε > 0` there is `D` such that for all
+`δ ≥ D` and `1 ≤ λ ≤ δ`, in every such simple graph with `h` vertices, minimum degree at least `δ`
+and edge-connectivity at least `λ`, every effective resistance is at most
+`(1 + ε) (h / δ ^ 2) (1 / λ + 1 / max λ (δ - λ))`. -/
+theorem effectiveResistance_le_fourCycleFree (ε : ℝ) (hε : 0 < ε) :
+    ∃ D : ℕ, ∀ δ lam : ℕ, D ≤ δ → 1 ≤ lam → lam ≤ δ →
+      ∀ (V : Type u) [Fintype V] (G : SimpleGraph V), FourCycleFree G →
+        G.IsEdgeConnected lam → (∀ v, δ ≤ G.degree v) → ∀ x y : V,
+          effectiveResistance G x y
+            ≤ (1 + ε) * (Fintype.card V / (δ : ℝ) ^ 2)
+              * (1 / lam + 1 / max (lam : ℝ) (δ - lam)) := by
+  obtain ⟨t, ht⟩ : ∃ t, t = ε / (9 * (1 + ε)) := ⟨_, rfl⟩
+  have ht0 : 0 < t := by rw [ht]; positivity
+  have ht9 : (1 - 9 * t) * (1 + ε) = 1 := by rw [ht]; field_simp; ring
+  have ht1 : t < 1 / 9 := by nlinarith
+  let M : ℝ := 8 / (t * t ^ 2)
+  have hM : M * (t * t ^ 2) = 8 := by simp only [M]; field_simp
+  have hM0 : 0 < M := by simp only [M]; positivity
+  have hM1 : 1 ≤ M := by
+    have a1 : t * t ^ 2 ≤ 1 := by nlinarith [sq_nonneg t, mul_pos ht0 ht0]
+    have a2 : 0 < t * t ^ 2 := by positivity
+    by_contra h; push Not at h; nlinarith
+  obtain ⟨D, hD⟩ := exists_nat_ge (4 * M ^ 2 / t)
+  refine ⟨D, fun δ lam hδD h1 h2 V _ G hG' hG hδ x y => ?_⟩
+  have hδ1 : 4 * M ^ 2 / t ≤ δ := hD.trans (by exact_mod_cast hδD)
+  have h1' : (1 : ℝ) ≤ lam := by exact_mod_cast h1
+  have h2' : (lam : ℝ) ≤ δ := by exact_mod_cast h2
+  have hδ0 : (0 : ℝ) < δ := by linarith
+  have hsmall' : 4 * M ^ 2 ≤ δ * t := by rwa [div_le_iff₀ ht0] at hδ1
+  have hsmall : 4 * M ^ 2 / δ ≤ t := by rw [div_le_iff₀ hδ0]; linarith
+  have hMδ : 4 * M ^ 2 ≤ δ := by nlinarith
+  have hMt : M ≤ δ * t / 4 := by nlinarith
+  obtain ⟨A, hAdef⟩ : ∃ A : ℝ, A = (1 - 4 * t) * (δ : ℝ) ^ 2 := ⟨_, rfl⟩
+  have hA0 : 0 ≤ A := by rw [hAdef]; exact mul_nonneg (by linarith) (by positivity)
+  have hA : A < ((1 - t) * δ - M) * ((1 - t) * δ - 1) := by
+    have a1 : (1 - t - t / 4) * δ ≤ (1 - t) * δ - M := by linarith
+    have a2 : (1 - t - t / 4) * δ ≤ (1 - t) * δ - 1 := by linarith
+    have a3 : 0 ≤ (1 - t - t / 4) * δ := mul_nonneg (by linarith) hδ0.le
+    refine lt_of_lt_of_le ?_ (mul_le_mul a1 a2 a3 (a3.trans a1))
+    rw [hAdef]
+    have a4 : 1 - 4 * t < (1 - t - t / 4) ^ 2 := by nlinarith
+    have a5 : (0 : ℝ) < (δ : ℝ) ^ 2 := by positivity
+    calc (1 - 4 * t) * (δ : ℝ) ^ 2 < (1 - t - t / 4) ^ 2 * (δ : ℝ) ^ 2 :=
+          mul_lt_mul_of_pos_right a4 a5
+      _ = _ := by ring
+  have h1t : 1 ≤ (1 - t) * δ := by nlinarith
+  have : Nonempty V := ⟨x⟩
+  have hconn := hG.connected (by omega)
+  obtain ⟨f, hf⟩ := exists_isUnitPotential hconn x y
+  rw [effectiveResistance_eq hconn hf]
+  have key := resistance_mul_le_of_clusters hG hδ h1 h2 ht0 (by linarith) ht0 (by linarith)
+    hM hM1 hMδ hA0 (hasClusters_fourCycleFree hG' hδ h1t hA) hf
+  have hPpos : 0 < P lam δ := by
+    unfold P; exact mul_pos (by linarith) (lt_of_lt_of_le (by norm_num) (le_max_left _ _))
+  have hbound : (1 - 9 * t) ≤ (1 - 4 * t) * ((1 - 2 * t) ^ 2 * (1 - 4 * M ^ 2 / δ)) := by
+    have a1 : 1 - 4 * t ≤ (1 - 2 * t) ^ 2 := by nlinarith
+    have a2 : (1 - 4 * t) * (1 - t) ≤ (1 - 2 * t) ^ 2 * (1 - 4 * M ^ 2 / δ) :=
+      mul_le_mul a1 (by linarith) (by linarith) (sq_nonneg _)
+    have a3 := mul_le_mul_of_nonneg_left a2 (by linarith : (0 : ℝ) ≤ 1 - 4 * t)
+    refine le_trans ?_ a3
+    nlinarith [mul_pos ht0 ht0, mul_pos (mul_pos ht0 ht0) ht0]
+  rw [← one_div_P (by linarith) h2']
+  rcases le_or_gt (f x - f y) 0 with hneg | hpos
+  · refine hneg.trans ?_
+    positivity
+  have e1 : (1 + ε) * ((Fintype.card V : ℝ) / (δ : ℝ) ^ 2) * (1 / P lam δ)
+      = ((1 + ε) * Fintype.card V) / ((δ : ℝ) ^ 2 * P lam δ) := by field_simp
+  rw [e1, le_div_iff₀ (by positivity)]
+  have hQ : 0 ≤ (f x - f y) * ((δ : ℝ) ^ 2 * P lam δ) := by positivity
+  have a4 : (f x - f y) * ((δ : ℝ) ^ 2 * P lam δ) * (1 - 9 * t) ≤ Fintype.card V := by
+    refine le_trans (mul_le_mul_of_nonneg_left hbound hQ) (le_trans (le_of_eq ?_) key)
+    rw [hAdef]; ring
+  calc (f x - f y) * ((δ : ℝ) ^ 2 * P lam δ)
+      = ((f x - f y) * ((δ : ℝ) ^ 2 * P lam δ) * (1 - 9 * t)) * (1 + ε) := by
+        rw [mul_assoc _ (1 - 9 * t), ht9, mul_one]
+    _ ≤ Fintype.card V * (1 + ε) := by gcongr
+    _ = _ := by ring
+
 end CliqueFreeBound
 
 #print axioms CliqueFreeBound.effectiveResistance_le_cliqueFree
 #print axioms CliqueFreeBound.effectiveResistance_le_triangleFree
+#print axioms CliqueFreeBound.effectiveResistance_le_fourCycleFree

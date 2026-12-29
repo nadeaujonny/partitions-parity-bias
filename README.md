@@ -95,7 +95,7 @@ The same question for large degrees. In a simple graph with h vertices, minimum 
 
 ## resistance-forbidden-subgraphs/
 
-An Erdős–Stone type theorem for resistance. If F has chromatic number r + 1 ≥ 3, the sharp bound for F-free graphs is (r − 1)/r times the bound of the previous folder, so only the chromatic number matters. Sharp constants also for C₄, K_{2,t}, K_{3,3} and girth at least 6, 8, 12, and for the smallest positive Laplacian eigenvalue. Asymptotic for δ → ∞. 7-page note, not refereed; the case F = K_{r+1}, bound and sharpness, is checked in Lean.
+An Erdős–Stone type theorem for resistance. If F has chromatic number r + 1 ≥ 3, the sharp bound for F-free graphs is (r − 1)/r times the bound of the previous folder, so only the chromatic number matters. Sharp constants also for C₄, K_{2,t}, K_{3,3} and girth at least 6, 8, 12, and for the smallest positive Laplacian eigenvalue. Asymptotic for δ → ∞. 7-page note, not refereed; checked in Lean: bound and sharpness for F = K_{r+1}, and the bound for C₄.
 
 ## kemeny-barbell/
 
