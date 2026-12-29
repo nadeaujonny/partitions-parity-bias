@@ -77,6 +77,30 @@ def regular_chain(d, l, k):
         g.remove_edges_from((i*m+a, i*m+b) for a, b in H.edges())
     return g
 
+def two_light_chain(l, k, closed=False):
+    """Theorem on the next term: cliques of order l-1, two vertices between consecutive cliques (l even)."""
+    q = l//2-1; g = nx.Graph()
+    for i in range(k):
+        clique(g, [(i, a) for a in range(l-1)])       # L = 0..q-1, middle = q, R = q+1..2q
+        if i+1 < k or closed:
+            for s in "uw":
+                g.add_edges_from(((s, i), (i, a)) for a in range(q, 2*q+1))
+                g.add_edges_from(((s, i), ((i+1) % k, a)) for a in range(q+1))
+    return g
+
+def test_two_light():
+    for l in range(6, 21, 2):
+        g = two_light_chain(l, 5, closed=True)
+        assert min(x for _, x in g.degree()) == l and nx.edge_connectivity(g) == l
+        r = []
+        for k in (6, 7):
+            G = nx.convert_node_labels_to_integers(two_light_chain(l, k), label_attribute="o")
+            o = {v: x for x, v in nx.get_node_attributes(G, "o").items()}
+            r.append(resistance(G, o[(0, 0)], o[(k-1, l-2)]))
+        c = (l+1)/(r[1]-r[0])
+        print("two-vertex chain: l = %2d, edge-connectivity %2d, vertices per ohm %.6f, (l^2-l+4)/2 = %d" % (l, l, c, (l*l-l+4)//2))
+        assert abs(c-(l*l-l+4)/2) < 1e-6
+
 def resistance(g, s, t):
     n = g.number_of_nodes(); L = nx.laplacian_matrix(g, nodelist=range(n)).toarray().astype(float)
     b = np.zeros(n); b[s] = 1; b[t] = -1
@@ -114,4 +138,4 @@ def test_path(N=200000):
     print("path inequality: largest ratio %.6f (must be <= 1)" % w); assert w <= 1+1e-9
 
 if __name__ == "__main__":
-    test_lemma(); test_graphs(); test_path()
+    test_lemma(); test_graphs(); test_path(); test_two_light()

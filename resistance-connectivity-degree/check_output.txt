@@ -48,3 +48,11 @@ regular   200 100   4   807  200-200  None     1.1708     1.1488     1.0075
 regular   200 150   4   810  200-200  None     1.2938     1.0435     1.0130
 regular   200 200   4   810  200-200  None     1.3333     1.0125     1.0150
 path inequality: largest ratio 0.999993 (must be <= 1)
+two-vertex chain: l =  6, edge-connectivity  6, vertices per ohm 17.000000, (l^2-l+4)/2 = 17
+two-vertex chain: l =  8, edge-connectivity  8, vertices per ohm 30.000000, (l^2-l+4)/2 = 30
+two-vertex chain: l = 10, edge-connectivity 10, vertices per ohm 47.000000, (l^2-l+4)/2 = 47
+two-vertex chain: l = 12, edge-connectivity 12, vertices per ohm 68.000000, (l^2-l+4)/2 = 68
+two-vertex chain: l = 14, edge-connectivity 14, vertices per ohm 93.000000, (l^2-l+4)/2 = 93
+two-vertex chain: l = 16, edge-connectivity 16, vertices per ohm 122.000000, (l^2-l+4)/2 = 122
+two-vertex chain: l = 18, edge-connectivity 18, vertices per ohm 155.000000, (l^2-l+4)/2 = 155
+two-vertex chain: l = 20, edge-connectivity 20, vertices per ohm 192.000000, (l^2-l+4)/2 = 192

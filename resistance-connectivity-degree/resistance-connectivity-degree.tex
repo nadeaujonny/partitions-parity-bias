@@ -44,6 +44,10 @@ Indeed the minimum degree is at least $\lambda$, and $\Phi(\lambda,\lambda)=2/\l
 
 By the commute time identity, the mean time for a walk from $x$ to $y$ and back is $2|E|R_{xy}$. For $d$-regular graphs of order $n$ and edge-connectivity at least $\lambda$ it is at most $(1+o(1))\,n^2\,\Phir(\lambda,d)$; for $\lambda=d$ this is $(2+o(1))n^2/d$.
 
+\begin{corollary}\label{hit}
+Let $G$ be $d$-regular of order $n$ and edge-connectivity at least $\lambda$. If $d\to\infty$ and $n/d\to\infty$, all mean hitting times are at most $(1+o(1))\frac{n^2}2\Phir(\lambda,d)$. For even $d$ and $\lambda$ with $\lambda\ne d/2+1$ the constant is best possible.
+\end{corollary}
+
 \begin{theorem}\label{relax}
 Let $G$ have order $n$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$. As $\delta\to\infty$,
 \[\mu(G)\ge(1-o(1))\,\frac{8\,\delta\,P(\lambda,\delta)}{n^2},\]
@@ -126,6 +130,10 @@ Let $d\ge6$ and $\lambda$ be even. If $\lambda\le\frac d2$, use one vertex $v_i$
 \end{proof}
 The deleted subgraph exists: at an inner clique $d$ vertices get one new edge each if $\lambda\le\frac d2$ (delete a perfect matching on them) and two if $\lambda\ge\frac d2+2$ (delete a cycle through them); at $A_k$, and at $A_1$ if $\lambda\le\frac d2$ or $\lambda=d$, an even number of vertices get one each (delete a perfect matching on them); at $A_1$ in the remaining cases $d-\lambda$ vertices get two and $\lambda$ get one (delete a path whose inner vertices are the former, and a matching).
 
+\begin{proof}[Proof of Corollary~\ref{hit}]
+The mean time to reach $y$ from $x$ is $d\sum_v(f(v)-f(y))$, where $f$ is the potential for a unit current from $x$ to $y$. With the notation above $f(y)=x_1$, and for $js<i\le(j+1)s$ we have $x_i-x_1\le(1+o(1))(\frac1d+\frac jP)\le(1+o(1))\frac{j+1/2}P$. So the sum is at most $(1+o(1))\frac1P(\frac{n^2}{2s}+O(s))$, and $s\sim d$. In the regular extremal graphs with $k$ cliques, $x\in A_k$ and $y\in A_1$, every vertex of a clique other than $x$, $y$ exchanges a current $O(\frac1\lambda)$ with the vertices outside the clique. So the potentials in a clique, apart from $x$ and $y$, differ by $O(\frac1{d\lambda})=o(\frac1P)$, and the potentials of consecutive cliques differ by $(1+o(1))\frac1P$ as in the contracted graph. So the sum is at least $(1-o(1))\frac{d}P\cdot\frac{k^2}2$, and $n=(1+o(1))kd$.
+\end{proof}
+
 \section{Proof of Theorem~\ref{relax}}\label{sec:relax}
 Let a sequence of graphs with $\delta\to\infty$ be given such that $n^2\mu/(\delta P)\to L$. We show $L\ge8$. We may assume $L<9$ and that $n/\delta\to\rho\in[1,\infty]$. Let $x_1\le\dots\le x_n$ be the values of an eigenvector $f$ for $\mu$, so $\sum x_i=0$ and $\cen(f)=\mu\sum x_i^2$. Fix $\varepsilon>0$, let $s=\lfloor(1-\varepsilon)\delta\rfloor+1$ and $N=\lceil n/s\rceil$. By Lemma~\ref{window} (with a fixed small $\eta$, then $\eta\to0$)
 \begin{equation}\label{sums}\cen(f)\ge(1-o(1))P\sum_j(x_{i_{j+1}}-x_{i_j})^2\quad\text{for indices }i_1<i_2<\dots\text{ with }i_{j+1}-i_j\le s .\end{equation}
@@ -149,9 +157,21 @@ This proves \eqref{path} and the lower bound for $\mu$. The regular case is the 
 \section{Remarks}
 \paragraph{Checks.} The script \texttt{check.py} solves the linear program behind Lemma~\ref{light} at $40000$ random sets of at most six positions (general and regular case; the minimum over the bound is $1$ up to rounding, and equality holds at the predicted positions). It also builds the extremal graphs for $8\le d\le200$, and checks their degrees, their edge-connectivity ($d\le20$), their resistance and $\mu$, and it tests \eqref{path}. For $d=200$, $k=2$ the ratio of $n^2\mu$ and $8dP$ is between $1.002$ and $1.016$.
 
-\paragraph{Small degrees.} The error term is too large to be useful for small $\delta$. For $\lambda=7,8,9,10$ the largest resistance per vertex known to us in $\lambda$-edge-connected graphs is $\frac1{20},\frac1{27},\frac1{40},\frac1{52}$ (computer search, not proved to be best), compared with $\frac2{\lambda^2}=\frac1{24.5},\frac1{32},\frac1{40.5},\frac1{50}$.
+\paragraph{The next term.} Let $\gamma(\lambda)$ be the supremum of the numbers $\gamma$ such that $R_{xy}\le\frac h\gamma+O_\lambda(1)$ in all simple $\lambda$-edge-connected graphs. So $\gamma(\lambda)=1,3,5,8,11,14$ for $\lambda\le6$ \cite{edge}, and $\gamma(\lambda)\sim\frac{\lambda^2}2$ by Corollary~\ref{lam}.
 
-\paragraph{Questions.} What is the next term in Corollary~\ref{lam}? What are the constants for regular graphs of odd degree or odd edge-connectivity $\lambda=\frac d2+1$? What is the sharp bound for the largest hitting time (one direction) of regular graphs with growing edge-connectivity?
+\begin{theorem}\label{next}
+$\gamma(\lambda)\le\frac{\lambda^2-\lambda+4}2$ for all even $\lambda\ge6$.
+\end{theorem}
+\begin{proof}
+Let $q=\frac\lambda2-1$. Take cliques $B_i$ of order $\lambda-1=2q+1$, divided into sets $L_i$, $R_i$ of order $q$ and a vertex $m_i$, and vertices $u_i,w_i$ that are both joined to $R_i\cup\{m_i\}\cup\{m_{i+1}\}\cup L_{i+1}$. All degrees are at least $\lambda$. A cut that splits no clique has at least $\lambda$ edges: $u_i$ and $w_i$ have $\frac\lambda2$ edges each to $B_i$ and to $B_{i+1}$. A cut that splits a clique into parts of $t\ge2$ and $\lambda-1-t\ge2$ vertices has at least $2(\lambda-3)\ge\lambda$ edges there. If $t=1$, the single vertex has $\lambda-2$ edges in the clique and at least two edges to vertices $u_j$ or $w_j$, and each of these either is in the cut or has an edge to another vertex of the clique that is in the cut. (At the two ends of the chain take larger cliques.) So the graph is $\lambda$-edge-connected.
+
+Let $f$ increase by $1$ per period, with the values $0$ at $u_{i-1},w_{i-1}$, then $\frac12-c$ on $L_i$, $\frac12$ at $m_i$, $\frac12+c$ on $R_i$ and $1$ at $u_i,w_i$. The energy per period is
+\[4q\bigl(\tfrac12-c\bigr)^2+1+4q^2c^2+2qc^2=q+1-4qc+(4q^2+6q)c^2 .\]
+For $c=\frac1{2q+3}$ this is $q+1-\frac{2q}{2q+3}=\frac\lambda2-1+\frac3{\lambda+1}$. A period has $\lambda+1$ vertices, so $k$ periods have $h=k(\lambda+1)+O_\lambda(1)$ vertices and a resistance of at least $k^2/\bigl(k(\frac\lambda2-1+\frac3{\lambda+1})\bigr)-O_\lambda(1)$, and $(\lambda+1)(\frac\lambda2-1)+3=\frac{\lambda^2-\lambda+4}2$.
+\end{proof}
+A computer search (\texttt{chain\_search.py}) over periodic chains gave the upper bounds $20,27,36,46$ for $\gamma(7),\dots,\gamma(10)$, less than Theorem~\ref{next} gives for $\lambda=8,10$, and nothing better than Theorem~\ref{next} for $\lambda=16$ and $\lambda=26$. The chains for $\lambda\le10$ and $\lambda=16$ were built and their edge-connectivity checked (\texttt{chain\_check.py}). None of this is a proof of optimality.
+
+\paragraph{Questions.} Is $\gamma(\lambda)=\frac{\lambda^2}2-\frac\lambda2+O(1)$? What are the constants for regular graphs of odd degree or odd edge-connectivity?
 
 \begin{thebibliography}{9}
 \bibitem{ag} M.~Abdi, E.~Ghorbani, Graphs with minimum algebraic connectivity I: proofs of Aldous--Fill and Guiduli--Mohar conjectures, arXiv:2609.26699 (2026).
