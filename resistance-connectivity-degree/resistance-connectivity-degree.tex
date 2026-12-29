@@ -210,6 +210,14 @@ Adding \eqref{rate} over all steps, $x_h-x_1\le(2+\frac{C_1}\lambda)\frac h{\lam
 \end{proof}
 So $\gamma(\lambda)-\frac{\lambda^2}2$ is negative and of the exact order $\lambda$.
 
+\begin{corollary}\label{walk}
+Fix $\lambda\ge1$. Over the simple $\lambda$-edge-connected graphs of order $n$, as $n\to\infty$, the largest Kemeny constant $\sum_{i\ge2}\frac1{1-\lambda_i}$ and the largest relaxation time of the random walk are both $(1+o(1))\frac{n^3}{54\,\gamma(\lambda)}$, and the largest mean hitting time is $(1+o(1))\frac{4n^3}{27\,\gamma(\lambda)}$.
+\end{corollary}
+\begin{proof}
+The upper bounds are proved in \cite[section on edge-connectivity]{barbell} with $\frac1{c_\lambda}$ in place of $\frac1{\gamma(\lambda)}$. The only property of $c_\lambda$ used there is the bound $R_{xy}\le\frac h{c_\lambda}+O_\lambda(1)$ for simple $\lambda$-edge-connected graphs, so the proof gives this for every $\gamma<\gamma(\lambda)$ in place of $c_\lambda$. For the lower bounds let $\gamma'>\gamma(\lambda)$. There is a $\lambda$-edge-connected graph with two vertices $x,y$ and $R_{xy}\ge\frac{h_0}{\gamma'}$, where $h_0$ is its order. Take copies of it and identify $y$ in each copy with $x$ in the next one. The result is simple and $\lambda$-edge-connected, and resistances add up. With $\frac n3+O(1)$ vertices this gives a resistance of $\frac n{3\gamma'}-O(1)$ between its ends. Identify each end with a vertex of a clique of order $\frac n3+O(1)$, for the hitting time one end with a vertex of a clique of order $\frac{2n}3+O(1)$. The rest is as in \cite{barbell}.
+\end{proof}
+So the first constant is $\frac1{54}$, $\frac1{162}$, $\frac1{270}$, $\frac1{432}$, $\frac1{594}$, $\frac1{756}$ for $\lambda\le6$ \cite{barbell}, and $\frac1{27\lambda^2}\bigl(1+\Theta(\frac1\lambda)\bigr)$ for large $\lambda$.
+
 \section{Remarks}
 \paragraph{Formal proof.} The general case of Theorem~\ref{main} (the bound with $1+\varepsilon$ and a threshold for $\delta$, and the extremal graphs) and the bound of Corollary~\ref{lam} are proved in Lean~4 with Mathlib (folder \texttt{lean}), with only the standard axioms. There Lemma~\ref{light} is replaced by two simpler estimates, which suffice in this case. The regular case, Theorems~\ref{steps}, \ref{relax} and~\ref{next} and Corollary~\ref{hit} are not formalized.
 
@@ -224,6 +232,7 @@ which are smaller than those of Theorem~\ref{next}. For all $\lambda$ from $13$ 
 \begin{thebibliography}{9}
 \bibitem{ag} M.~Abdi, E.~Ghorbani, Graphs with minimum algebraic connectivity I: proofs of Aldous--Fill and Guiduli--Mohar conjectures, arXiv:2609.26699 (2026).
 \bibitem{af} D.~Aldous, J.~A.~Fill, \emph{Reversible Markov chains and random walks on graphs}, unfinished monograph, 2002.
+\bibitem{barbell} J.~Nadeau, Barbells have the largest Kemeny constant and the largest relaxation time, for large order, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{kemeny-barbell}.
 \bibitem{edge} J.~Nadeau, A sharp bound for effective resistance in terms of edge-connectivity, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-edge-connectivity}.
 \bibitem{sz} T.~Sauerwald, L.~Zanetti, Random walks on dynamic graphs: mixing times, hitting times, and return probabilities, ICALP 2019, arXiv:1903.01342.
 \bibitem{zhu} H.~Zhu, The maximum relaxation time of a random walk on regular graphs, arXiv:2609.06818 (2026).
