@@ -105,6 +105,14 @@ By Lemma~\ref{tree} and since the sum of the $m-1$ largest eigenvalues of a symm
 \section{Remarks}\label{rem}
 \paragraph{Edge expansion.} Let $c(s)=\min(s,n-s)$. We show that $\limsup n\,\mu_2(P_c)\le\frac{j_0^2}2$, so that the constant in $\mu_2\ge\mathrm{const}\cdot\frac\varphi n$ is at most $\frac{j_0^2}2$. Let $f(x)=J_0(j_0\sqrt{2x})$ for $0\le x\le\frac12$ and $f(1-x)=-f(x)$. This is a smooth function on $[0,\frac12]$ with $-(xf')'=\frac{j_0^2}2f$ and $f(\frac12)=0$, and it has the Rayleigh quotient $\int_0^1\min(x,1-x)f'^2/\int_0^1f^2=\frac{j_0^2}2$. The vector $f\bigl(\frac{2i-1}{2n}\bigr)$ has sum $0$ and the Rayleigh quotient $\frac1n\bigl(\frac{j_0^2}2+o(1)\bigr)$ for $P_c$. Numerically $n\,\mu_2(P_c)$ is $2.9155$, $2.8931$, $2.8917$ for $n=10,40,160$, so the bound seems to be the limit.
 
+\paragraph{Short proofs of two bounds.} The bounds $\mu_2\ge\frac{2\sigma}n$ and $\nu_2\ge\frac\sigma{n-1}$ do not need spanning trees or the spectrum of the path. Number the vertices such that $f(1)\le\dots\le f(n)$, and let $g_l=f(l+1)-f(l)\ge0$. In the first case let $\sum_vf(v)=0$. By the inequality of Cauchy and Schwarz $(f(j)-f(i))^2\le(j-i)\sum_{l=i}^{j-1}g_l^2$, and $\sum_{i\le l<j}(j-i)=\frac{l(n-l)n}2$. So
+\[n\sum_vf(v)^2=\sum_{i<j}(f(j)-f(i))^2\le\sum_{l=1}^{n-1}\frac{l(n-l)n}2\,g_l^2\le\frac{n^2}{2\sigma}\sum_l\cut_G(\{1,\dots,l\})\,g_l^2\le\frac{n^2}{2\sigma}f^{\mathsf T}Lf .\]
+In the second case let $\sum_v\pi_vf(v)=0$ and $t_l=\pi_1+\dots+\pi_l$. Then
+\[\sum_v\pi_vf(v)^2=\sum_{l,l'}\bigl(\min(t_l,t_{l'})-t_lt_{l'}\bigr)g_lg_{l'}\le\Bigl(\sum_{l=1}^{n-1}\sqrt{t_l(1-t_l)}\,g_l\Bigr)^2\le(n-1)\sum_lt_l(1-t_l)g_l^2,\]
+and $\sigma\sum_lt_l(1-t_l)g_l^2$ is at most the energy $\frac12\sum_{u,v}\pi_uP_{uv}(f(u)-f(v))^2$, by the argument for Theorem~\ref{main}(1).
+
+\paragraph{Lean.} These two proofs are checked in Lean 4 with Mathlib (\texttt{lean/SparsestCut.lean}): \texttt{spectral\_gap} is $\mu_2\ge\frac{2\sigma}n$, and \texttt{chain\_gap} is the statement that a reversible chain has $\nu_2\ge\frac h{n-1}$, both in the form of inequalities between quadratic forms. The other results are not in Lean.
+
 \paragraph{Checks.} \texttt{check.py} tests all inequalities of Theorem~\ref{main}, Corollary~\ref{sparse} and Theorem~\ref{chain} on random weighted graphs, each with its own exact profile, and the examples. \texttt{trees.py} does the computations of Section~\ref{ev}.
 
 \begin{thebibliography}{9}\small
