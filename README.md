@@ -103,7 +103,7 @@ Counterpart of the previous folder. Among all networks with n vertices in which 
 
 ## ok-thomassen-small-cases/
 
-Ok and Thomassen (2017) conjectured which k-edge-connected graph on n vertices has the fewest spanning trees for odd k ≥ 5. There are better graphs for n = 4, 5, 6 and every odd k, and for a few more small cases, for example k = 5 and all n from 4 to 16. The asymptotic form of the conjecture is not affected, and a search found no other exceptions. 3-page note, not refereed; `check.py` verifies all graphs exactly.
+Ok and Thomassen (2017) conjectured which k-edge-connected graph on n vertices has the fewest spanning trees for odd k ≥ 5. There are better graphs for n = 4, 5, 6 and every odd k, and for a few more small cases, for example k = 5 and all n from 4 to 16. For every fixed n ≥ 7 the conjecture is proved for all sufficiently large odd k. The question for n → ∞ is not affected, and a search found no other exceptions. 5-page note, not refereed; `check.py` verifies all graphs exactly.
 
 ## resistance-forbidden-subgraphs/
 

@@ -12,7 +12,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For odd $k\ge5$ Ok and Thomassen conjectured that among all $k$-edge-connected multigraphs with $n$ vertices the cycle with all multiplicities $\frac{k+1}2$, minus one edge, has the fewest spanning trees. We give graphs with fewer spanning trees for $n=4,5,6$ and every odd $k$, for $n=7,8,9$ and $k\le11,9,7$, and for $k=5$ and all $n$ with $4\le n\le16$. The asymptotic form of the conjecture is not affected, and in a computer search we found no further exceptions.
+For odd $k\ge5$ Ok and Thomassen conjectured that among all $k$-edge-connected multigraphs with $n$ vertices the cycle with all multiplicities $\frac{k+1}2$, minus one edge, has the fewest spanning trees. We give graphs with fewer spanning trees for $n=4,5,6$ and every odd $k$, for $n=7,8,9$ and $k\le11,9,7$, and for $k=5$ and all $n$ with $4\le n\le16$. On the other hand we prove that for every fixed $n\ge7$ the conjecture is true for all sufficiently large odd $k$. The question for $n\to\infty$ is not affected, and in a computer search we found no further exceptions.
 \end{abstract}
 
 \section{The exceptions}
@@ -80,10 +80,45 @@ $n$&$\tau(G_5(M))$&$\tau(Q_{n,5})$&quotient\\\midrule
 \section{Regular graphs}
 For even $n$ the graphs above are $k$-regular. So they are also small exceptions to the statement in Ok's thesis \cite[Conjecture 3.2.26]{thesis} that for odd $k\ge5$ every $k$-regular $k$-edge-connected graph with $n$ vertices has more spanning trees than the cycle with multiplicities $\frac{k+1}2$, that is, more than $n(\frac{k+1}2)^{n-1}$, if this is meant for every $n$: for $n=4$ we have $4a(a+1)^2<4(a+1)^3$. The thesis also states the conjecture in an asymptotic form, which is not affected.
 
+\section{Large $k$}
+\begin{theorem}\label{large}
+For every $n\ge7$ there is a number $k_0(n)$ such that for all odd $k\ge k_0(n)$ the graph $Q_{n,k}$ is the unique $k$-edge-connected graph with $n$ vertices and the smallest number of spanning trees.
+\end{theorem}
+So for large $k$ the exceptions are exactly $n=4,5,6$. The proof gives no useful value for $k_0(n)$.
+
+Let $C$ be the cycle $C_n$, and let $e_1,\dots,e_n$ be its edges in cyclic order. An \emph{integer perturbation} is a function $y$ from the pairs of vertices to the integers with $y_{uv}\ge0$ if $uv$ is not an edge of $C$. For $i\ne j$ let $c(i,j)=c_y(i,j)$ be the sum of $y$ over all pairs that are separated by the removal of $e_i$ and $e_j$ from $C$. Let $q$ be $1$ on $e_1,\dots,e_{n-1}$ and $0$ otherwise. Then $c_q(i,j)=2$ for $i,j<n$ and $c_q(i,n)=1$.
+\begin{lemma}\label{parity}
+Let $n\ge7$, and let $y$ be an integer perturbation with $c_y(i,j)\ge1$ for all $i\ne j$. Then $\sum_{i<j}c_y(i,j)\ge(n-1)^2$, with equality only if $y=q$ up to a rotation of $C$.
+\end{lemma}
+\begin{proof}
+If $e_i,e_j,e_l$ are removed, $C$ splits into three arcs, and $c(i,j)+c(j,l)+c(i,l)$ is twice the sum of $y$ over the pairs with ends in different arcs. So it is even. Hence the relation ``$i=j$ or $c(i,j)$ is even'' is an equivalence relation with at most two classes $A$ and $B$. Let $\alpha=|A|\le\beta=|B|$, $\alpha+\beta=n$. Then $c\ge2$ inside the classes, and between them $c$ is odd. Let $m$ be the number of pairs $i\in A$, $j\in B$ with $c(i,j)=1$; the other pairs between $A$ and $B$ have $c\ge3$. So
+\begin{equation}\label{cost}\sum_{i<j}c(i,j)\ge\alpha(\alpha-1)+\beta(\beta-1)+3\alpha\beta-2m=n^2-n+\alpha\beta-2m .\end{equation}
+Consider $1,\dots,n$ as the vertices of a convex polygon, and the $m$ pairs as its sides and diagonals. We claim that no two of them cross. Let $i,j,l,r$ be in this cyclic order, and let $c(i,l)=c(j,r)=1$. The removal of the four edges gives four arcs, and
+\begin{equation}\label{cross}c(i,l)+c(j,r)-c(i,j)-c(l,r)\end{equation}
+is twice the sum of $y$ over the pairs with one end in the arc between $e_j$ and $e_l$ and the other end in the arc between $e_r$ and $e_i$. No edge of $C$ is such a pair, so \eqref{cross} is non-negative, and $c(i,j)+c(l,r)\le2$. In the same way $c(j,l)+c(r,i)\le2$. So these four numbers are $1$. But then $c(i,j)+c(j,l)+c(i,l)=3$ is odd, a contradiction.
+
+So the $m$ pairs form a bipartite outerplanar graph with $n$ vertices, and $m\le\frac{3n-4}2$ by Euler's formula, since every bounded face has at least four edges.
+
+If $\alpha=0$, then the sum is at least $n(n-1)>(n-1)^2$. If $\alpha\ge3$, then $\alpha\beta\ge3(n-3)$, and by \eqref{cost} the sum is at least $n^2-n+3(n-3)-(3n-4)=n^2-n-5>(n-1)^2$, as $n\ge7$. If $\alpha=2$, $A=\{i,i'\}$, then on each of the two sides of the diagonal $ii'$ there is at most one $j\in B$ that is joined to both $i$ and $i'$, as otherwise two of the pairs cross. So $m\le\beta+2=n$, and the sum is at least $n^2-n+2(n-2)-2n=n^2-n-4>(n-1)^2$. If $\alpha=1$, then $m\le n-1$, and the sum is at least $n^2-n+(n-1)-2(n-1)=(n-1)^2$. Equality means that $c(i,j)=1$ if $i\in A$ or $j\in A$ and $c(i,j)=2$ otherwise. So $c_y=c_q$ up to a rotation. The values of $c_y$ determine $y$: for $u,v$ not adjacent on $C$ take in \eqref{cross} the four edges of $C$ at $u$ and $v$, and for the ends $u,v$ of $e_j$ use that $c(i,j)+c(j,l)-c(i,l)=2y_{uv}$ if $e_i$ and $e_l$ are the edges next to $e_j$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{large}]
+We regard a multigraph as a vector $w$ of non-negative weights on the pairs of vertices; $\tau$ is a polynomial in $w$, homogeneous of degree $n-1$. Let $K$ be the polyhedron of all $w\ge0$ for which all cuts have weight at least $1$. By \cite{ot} and continuity $\tau\ge n2^{-(n-1)}$ on $K$, with equality only for the Hamilton cycles with weights $\frac12$ (see Corollary~2 and the proof of Corollary~3 in \cite{coeff} for the uniqueness). Let $C$ be such a cycle, $w=\frac12C+z\in K$. The derivative of $\tau$ at $\frac12C$ in the direction $z$ is
+\[2^{-(n-2)}\sum_{uv}z_{uv}\,\ell_{uv}(n-\ell_{uv}),\]
+where $\ell_{uv}$ is the distance of $u$ and $v$ on $C$: adding a chord to a cycle of length $n$ gives $\ell(n-\ell)$ new spanning trees. Now $\ell_{uv}(n-\ell_{uv})$ is the number of pairs $e_i,e_j$ whose removal separates $u$ and $v$ (for $uv=e_i$ these are the $n-1$ pairs that contain $e_i$). So the derivative is $2^{-(n-2)}\sum_{i<j}c_z(i,j)$. Since $w\in K$, all $c_z(i,j)$ are non-negative, and $z\ge0$ outside $C$. As $c_z=0$ only for $z=0$, there is a $\kappa=\kappa(n)>0$ with $\sum_{i<j}c_z(i,j)\ge\kappa|z|$ on this cone. Hence there are $\varepsilon,\kappa'>0$ with $\tau(w)\ge n2^{-(n-1)}+\kappa'|z|$ for $w\in K$, $|z|\le\varepsilon$. Outside of the $\varepsilon$-neighbourhoods of the finitely many Hamilton cycles $\tau$ is on $K$ larger than $n2^{-(n-1)}$ by at least a positive constant, because $\tau$ is non-decreasing and $K$ is the sum of a compact polytope and the cone of the non-negative vectors.\footnote{If $w$ is far from all Hamilton cycles, write $w=w'+w''$ with $w'$ in the polytope and $w''\ge0$. If $w'$ is not close to a Hamilton cycle, use the compactness; if it is, then $w''$ is not small, and $\tau$ is strictly increasing near $w'$.}
+
+Let $k=2a+1$, and let $G$ be a $k$-edge-connected graph with the smallest $\tau$. Then $\frac Gk\in K$ and $\tau(\frac Gk)\le\tau(\frac1kQ_{n,k})=n2^{-(n-1)}+O(\frac1k)$. So for large $k$ there is a Hamilton cycle $C$ with $G=aC+y$, where $|y|\le r(n)$ for a number $r(n)$ that does not depend on $k$, and $y$ is an integer perturbation. The cuts of $G$ with two edges of $C$ give $c_y(i,j)\ge1$. As $|y|$ is bounded,
+\[\tau(G)=na^{n-1}+a^{n-2}\sum_{i<j}c_y(i,j)+O(a^{n-3}),\]
+where the constant depends only on $n$. For $Q_{n,k}$ the sum is $(n-1)^2$, and by Lemma~\ref{parity} it is at least $(n-1)^2+1$ for all other $y$. So $G=Q_{n,k}$ if $k$ is large.
+\end{proof}
+For $n=4$ the smallest sum in Lemma~\ref{parity} is $8<(n-1)^2$. For $n=5$ and $n=6$ it is $(n-1)^2$, but it is also attained by the graphs of Table~\ref{chords}, and these win in the next order. An integer program for $4\le n\le11$ (\texttt{second\_order.py}) agrees with these statements.
+
 \section{Is that all?}
 Every graph above was found by a computer search (\texttt{beam.cpp}): from good graphs with $n$ vertices we get graphs with $n+1$ or $n+2$ vertices by the inverse of splitting off, that is, by pinching $\frac{k+1}2$ or $\frac{k-1}2$ edges in a new vertex, and we remove superfluous edges. Only a limited number of graphs is kept for each $n$, so this is not a proof of minimality. For the pairs $(n,k)$ with $4\le n\le16$ for $k=5$, $n\le11$ for $k=7$, $n\le10$ for $k=9$, $n\le8$ for $k=11$ and $n\le9$ for $k=13$ it found nothing better than the graphs of the theorem, and nothing better than $Q_{n,k}$ for the pairs that are not in the theorem. So it seems possible that the conjecture is true with the exceptions of the theorem only. In particular we have no exception with $n\ge7$ and $k\ge13$.
 
+For the limits as $n\to\infty$ we made a similar search for infinite periodic graphs (\texttt{periodic.cpp}). The number of spanning trees of the finite rings that they give grows like $c^n$, and we looked for a small $c$. For $k=3$ and period at most $16$ the smallest value found is $\sqrt{2+\sqrt3}=1.9318\dots$, the value of the prisms, for every even period, and larger values for the odd periods from $5$ on. For $k=5$ (period at most $9$) and $k=7$ (period at most $6$) it is $\frac{k+1}2$. For $5$-regular graphs (period at most $12$) nothing is below $3.0955\dots$, the value of the multiprisms of \cite{ot}. This agrees with the values that Ok and Thomassen suggest in their Open Problems 1, 2 and 4. Again it is evidence, not a proof, and this search is not exhaustive: for some periods it did not find the best known graphs again.
+
 \begin{thebibliography}{9}\small
+\bibitem{coeff} J.~Nadeau, The cycle has the smallest Laplacian coefficients for given edge-connectivity, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{cycle-laplacian-coefficients}.
 \bibitem{thesis} S.~Ok, Aspects of the Tutte polynomial, PhD thesis (No.~384), Technical University of Denmark.
 \bibitem{ot} S.~Ok, C.~Thomassen, On the minimum number of spanning trees in $k$-edge-connected graphs, J. Graph Theory 84 (2017), 286--296.
 \end{thebibliography}
