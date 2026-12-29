@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\cen}{\mathcal E}
+\DeclareMathOperator{\ex}{ex}
+\newcommand{\F}{\mathcal F}
+\title{Effective resistance in graphs with forbidden subgraphs}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-forbidden-subgraphs}.}}
+\date{December 28, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F$ be a graph of chromatic number $r+1\ge3$. We show that in every $F$-free graph of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$ all effective resistances are at most
+\[(1+o(1))\,\frac{r-1}r\cdot\frac h\delta\Bigl(\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}\Bigr)\qquad(\delta\to\infty),\]
+uniformly in $\lambda\le\delta$, and that the constant is best possible. So, as in the Erd\H os--Stone theorem, only the chromatic number matters. For the diameter the corresponding question is open even for complete graphs $F$, and natural conjectures are false. The proof works for all forbidden families with a mild regularity condition: $\frac{r}{r-1}\delta$ is replaced by the smallest order $M(\delta)$ of an $\F$-free graph of average degree at least $\delta$. This gives sharp constants also for $C_4$, $K_{2,t}$, $K_{3,3}$ and for girth at least $6$, $8$ and $12$. We get sharp bounds for the smallest positive Laplacian eigenvalue in the same way.
+\end{abstract}
+
+\section{Results}
+Graphs are finite, simple and, unless we say otherwise, connected. Every edge is a unit resistor, $R_{xy}$ is the effective resistance, and $\mu(G)$ is the second smallest Laplacian eigenvalue. For $1\le\lambda\le\delta$ put
+\[P(\lambda,\delta)=\lambda\max\Bigl(\frac12,1-\frac\lambda\delta\Bigr),\qquad\Phi(\lambda,\delta)=\frac1{P(\lambda,\delta)}=\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)} .\]
+Without a forbidden subgraph, the sharp bound for order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$ is $R_{xy}\le(1+o(1))\frac h\delta\Phi(\lambda,\delta)$ \cite{main}. Up to a constant and a logarithm it is due to Sauerwald and Zanetti \cite{sz}.
+
+A graph is $\F$-free if it contains no member of the family $\F$ as a (not necessarily induced) subgraph. Let $M(\delta)$ be the smallest order of an $\F$-free graph, connected or not, of \emph{average} degree at least $\delta$, and $m(\delta)$ the smallest order of an $\F$-free graph of \emph{minimum} degree at least $\delta$. So $M(\delta)\le m(\delta)$, and $M(\delta)$ is the smallest $n$ with $2\ex(n,\F)\ge\delta n$. We use the following conditions.
+\begin{enumerate}
+\item[(A)] $M(\delta)\le\delta^C$ for a constant $C$ and all large $\delta$, and for every $\varepsilon>0$ there is $\varepsilon_1>0$ with $M((1-\varepsilon_1)\delta)\ge(1-\varepsilon)M(\delta)$ for all large $\delta$.
+\item[(B)] $m(\delta+2)\le(1+o(1))M(\delta)$, and all members of $\F$ are $2$-connected.
+\end{enumerate}
+Condition (A) holds if $\ex(n,\F)\sim cn^{1+\alpha}$ with $c>0$, $0<\alpha\le1$; then $M(\delta)\sim(\delta/2c)^{1/\alpha}$.
+
+\begin{theorem}\label{gen}
+Let $\F$ satisfy (A). Let $\delta\to\infty$ and $1\le\lambda\le\delta$. For all $\F$-free graphs $G$ of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, uniformly in $\lambda$, $h$ and $G$,
+\[R_{xy}\le(1+o(1))\frac h{M(\delta)}\Phi(\lambda,\delta)\ \text{ for all }x,y,\qquad\mu(G)\ge(1-o(1))\frac{8M(\delta)P(\lambda,\delta)}{h^2}.\]
+If (B) holds too, both constants are best possible for every choice of $\lambda=\lambda(\delta)$, the first one for $h/M(\delta)\to\infty$.
+\end{theorem}
+
+\begin{theorem}\label{es}
+Let $F$ be a graph with $\chi(F)=r+1\ge3$. Theorem~\ref{gen} holds for $\F=\{F\}$ with $M(\delta)\sim\frac r{r-1}\delta$, and both constants are best possible. The same is true for every family $\F$ with $\min_{F\in\F}\chi(F)=r+1\ge3$.
+\end{theorem}
+For example, in triangle-free graphs and also in bipartite graphs (forbid all odd cycles) $R_{xy}\le(1+o(1))\frac h{2\delta}\Phi(\lambda,\delta)$, and in graphs that are $r$-colourable or $K_{r+1}$-free the factor is $\frac{r-1}r$. Compare this with the diameter. In graphs of minimum degree $\delta$ it is at most $\frac{3h}{\delta+1}+O(1)$, and in triangle-free graphs asymptotically at most $\frac{2h}\delta$; both are results of Erd\H os, Pach, Pollack and Tuza \cite{eppt}. For $K_{r+1}$-free graphs with $r\ge3$ the best constant is not known in general, and conjectures from \cite{eppt} and later versions of them were disproved in \cite{css} and \cite{dce}. Large diameter needs small layers, and these can be combined in many ways. Large resistance needs small cuts between clusters, and a cluster cannot do better than a Tur\'an graph.
+
+\begin{corollary}\label{ex}
+As $\delta\to\infty$, Theorem~\ref{gen} holds with best possible constants for
+\begin{center}
+\begin{tabular}{l|l}
+forbidden&$M(\delta)\sim$\\\hline
+$K_{2,t+1}$, $t\ge1$ (for $t=1$ this is $C_4$)&$\delta^2/t$\\
+$K_{3,3}$&$\delta^{3/2}$\\
+cycles of length less than $2k$, $k\in\{3,4,6\}$&$2\delta^{k-1}$\\
+$C_4$ and all odd cycles&$2\delta^2$
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{corollary}\label{lam}
+Under the conditions (A) and (B), or for $\F$ as in Theorem~\ref{es}, the largest resistance in $\F$-free $\lambda$-edge-connected graphs of order $h$ is at most $(2+o(1))\frac h{\lambda M(\lambda)}$ as $\lambda\to\infty$, and this is best possible for $h/M(\lambda)\to\infty$.
+\end{corollary}
+\begin{proof}
+The minimum degree $\delta$ is at least $\lambda$, $M(\delta)\ge M(\lambda)$ and $P(\lambda,\delta)\ge\frac\lambda2=P(\lambda,\lambda)$.
+\end{proof}
+So the bound is $\frac{2h}{\lambda^2}$ for all graphs \cite{main}, $\frac h{\lambda^2}$ for triangle-free graphs and $\frac{2h}{\lambda^3}$ for $C_4$-free graphs. For $d$-regular graphs the commute time identity and $\mu(G)$ give bounds for random walks: the mean commute times are at most $(1+o(1))\frac{dn^2}{M(d)}\Phi(\lambda,d)$ and the relaxation time $d/\mu$ is at most $(1+o(1))\frac{dn^2}{8M(d)}\Phi(\lambda,d)$. We do not claim that these two are sharp. (For $\frac d2<\lambda<d$ they are not; in the proof one can use the better function $P^{\mathrm{reg}}$ of \cite{main}.)
+
+\paragraph{Priority.} We searched for earlier results of this kind (December 28, 2026) and found none, but such a search is never complete.
+
+\section{Stretches with few vertices}
+For $f:V\to\mathbb R$ and an interval $I$ let $\cen_I(f)=\sum_{vw\in E}|I\cap[f(v),f(w)]|^2$. For disjoint intervals the sum of the $\cen_I(f)$ is at most $\cen(f)=\sum_{vw\in E}(f(v)-f(w))^2$. We need the solution of a small optimization problem.
+
+\begin{lemma}[{\cite[Lemmas 6 and 7]{main}}]\label{opt}
+Let $0<\ell\le s$, $p_1,\dots,p_K\in(0,1)$, $z\ge0$ and $a_v,b_v\ge0$ with $a_v+b_v\ge s$ for $v\le K$. If $\sum_{p_v>t}a_v+\sum_{p_v<t}b_v+z\ge\ell$ for all $t\in(0,1)\setminus\{p_1,\dots,p_K\}$, then
+\[\sum_v\bigl(a_vp_v^2+b_v(1-p_v)^2\bigr)+z\ge P(\ell,s).\]
+\end{lemma}
+
+From now on let $\F$ satisfy (A), and let $G$ be an $\F$-free graph of minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, $1\le\lambda\le\delta$. The next lemma is the new step. The point is that the vertices of a cluster need not have the same potential, so we look for a subgraph of large average degree in which few edges leave.
+
+\begin{lemma}\label{few}
+For every $\varepsilon\in(0,1)$, $\eta\in(0,\frac14)$ and $C_2>0$ there are constants $C_1$, $\delta_0$ that depend only on $\varepsilon$, $\eta$, $C_2$ and $\F$, such that the following holds for $\delta\ge\delta_0$. Let $f:V\to\mathbb R$ and $\cen_{(0,1)}(f)\le C_2E$, where $0<E\le\delta$.
+\begin{enumerate}
+\item If at most $(1-\varepsilon)M(\delta)$ vertices have $0<f(v)<1$, then at most $C_1\frac E\delta\log^2\delta$ vertices have $\eta\le f(v)\le1-\eta$.
+\item If $\min f=0$ and at most $(1-\varepsilon)M(\delta)$ vertices have $f(v)<1$, then at most $C_1\frac E\delta\log^2\delta$ vertices have $f(v)\le1-\eta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose $\varepsilon_1<\frac14$ with $M((1-3\varepsilon_1)\delta)>(1-\varepsilon)M(\delta)$ for all large $\delta$; this is possible by (A). Let $J$ be the smallest integer with $(1+\varepsilon_1)^{J-1}(1-\varepsilon_1)\delta>M(\delta)$. By (A) $J=O(\log\delta)$. Let $\eta'=\frac\eta{J+1}$. Call a vertex $v$ \emph{light} if at least $\varepsilon_1\delta$ of its neighbours $w$ have $|f(w)-f(v)|\ge\eta'$.
+
+Let $K$ be the number of light vertices with $\eta'\le f(v)\le1-\eta'$, in case (2) with $f(v)\le1-\eta'$. For each of them and each of the $\varepsilon_1\delta$ neighbours, the edge $vw$ has a part of length at least $\eta'$ in $(0,1)$; in case (2) this is true for neighbours with $f(w)<f(v)$ because $f(w)\ge0$. No edge is counted more than twice, so
+\[K\le\frac{2C_2E}{\varepsilon_1\delta\eta'^2}\le C_1\frac E\delta\log^2\delta .\]
+We show that all vertices with $\eta\le f(v)\le1-\eta$, resp.\ $f(v)\le1-\eta$, are light. Suppose that $v_0$ is not, and let $t_0=f(v_0)$ and $T_j=\{v:|f(v)-t_0|<j\eta'\}$. For $j\le J+1$ all vertices of $T_j$ have $0<f(v)<1$, resp.\ $f(v)<1$, so $|T_j|\le(1-\varepsilon)M(\delta)$, and for $j\le J$ the light vertices in $T_j$ are among the $K$ vertices that we counted. As $v_0$ is not light, $|T_1|\ge(1-\varepsilon_1)\delta$. If $|T_{j+1}|>(1+\varepsilon_1)|T_j|$ for $j=1,\dots,J-1$, then $|T_J|>M(\delta)$, a contradiction. So $|T_{j+1}|\le(1+\varepsilon_1)|T_j|$ for some $j\le J-1$. Every vertex in $T_j$ that is not light has at least $(1-\varepsilon_1)\delta$ neighbours in $T_{j+1}$. As $K=O(\log^2\delta)\le\varepsilon_1|T_j|$ for large $\delta$, the average degree of $G[T_{j+1}]$ is at least
+\[\frac{(|T_j|-K)(1-\varepsilon_1)\delta}{|T_{j+1}|}\ge\frac{(1-\varepsilon_1)^2}{1+\varepsilon_1}\delta\ge(1-3\varepsilon_1)\delta .\]
+But $G[T_{j+1}]$ is $\F$-free, so $|T_{j+1}|\ge M((1-3\varepsilon_1)\delta)>(1-\varepsilon)M(\delta)$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{window}
+For every $\varepsilon\in(0,1)$ there is a $\delta_0$, depending only on $\varepsilon$ and $\F$, such that for $\delta\ge\delta_0$, $1\le\lambda\le\delta$ and all $f:V\to\mathbb R$:
+\begin{enumerate}
+\item If $\min f\le a<b\le\max f$ and at most $(1-\varepsilon)M(\delta)$ vertices have $a<f(v)<b$, then $\cen_{(a,b)}(f)\ge(1-\varepsilon)P(\lambda,\delta)(b-a)^2$.
+\item If $a=\min f<b$ and at most $(1-\varepsilon)M(\delta)$ vertices have $f(v)<b$, then $\cen_{(a,b)}(f)\ge(1-\varepsilon)\delta(b-a)^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $a=0$, $b=1$, and let $\eta$ be small.
+
+(1) We may assume $\cen_{(0,1)}(f)\le P\le\lambda$. By Lemma~\ref{few} with $E=\lambda$, $C_2=1$ the number $K$ of vertices with $\eta<f(v)<1-\eta$ is at most $C_1\frac\lambda\delta\log^2\delta$. So $\frac K\delta\to0$ and
+\[\frac{K^2}\lambda\le\frac{C_1^2\lambda\log^4\delta}{\delta^2}\le\frac{C_1^2\log^4\delta}\delta\to0 .\]
+Scale $J=(\eta,1-\eta)$ to $(0,1)$. For each of the $K$ vertices let $a_v$, $b_v$ be the numbers of neighbours $w$ with $f(w)\le\eta$ and $f(w)\ge1-\eta$, and let $z$ be the number of edges that cross $J$ completely. Then $a_v+b_v\ge s:=\delta-K$. At every level that is not a value of $f$ at least $\lambda$ edges cross, and at most $\frac{K^2}2$ of them join two of the $K$ vertices. So the condition of Lemma~\ref{opt} holds with $\ell=\min(s,\lambda-\frac{K^2}2)\ge\lambda-K^2$ (as $K$ is an integer and $\lambda-K\ge\lambda-K^2$), and $\cen_J(f)\ge(1-2\eta)^2P(\ell,s)$. As $P$ is non-decreasing in both variables and homogeneous of degree $1$, $P(\ell,s)\ge(1-o(1))P(\lambda,\delta)$.
+
+(2) We may assume $\cen_{(0,1)}(f)\le\delta$. By Lemma~\ref{few} with $E=\delta$, $C_2=1$ at most $K=C_1\log^2\delta$ vertices have $f(v)\le1-\eta$. A vertex with $f(v)=0$ has at least $\delta-K$ neighbours with $f(w)>1-\eta$, so $\cen_{(0,1)}(f)\ge(\delta-K)(1-\eta)^2$.
+\end{proof}
+
+\section{The upper bounds}
+\begin{proof}[Proof of the bound for $R_{xy}$ in Theorem~\ref{gen}]
+Let $f$ be the potential for a unit current between $x$ and $y$, with the values $x_1\le\dots\le x_h$, so $x_h-x_1=R_{xy}$. The current through each level is $1$, so $\cen_I(f)\le\sum_{vw}|I\cap[f(v),f(w)]||f(v)-f(w)|=|I|$ for $I\subset[x_1,x_h]$. Let $\varepsilon>0$, $P=P(\lambda,\delta)$ and $s=\lfloor(1-\varepsilon)M(\delta)\rfloor+1$. Fewer than $s$ vertices have values strictly between $x_i$ and $x_{i+j}$ for $j\le s$, or below $x_s$, or above $x_{h-s+1}$. With Lemma~\ref{window} we get
+\[x_{i+j}-x_i\le\frac1{(1-\varepsilon)P}\quad(j\le s),\qquad x_s-x_1,\ x_h-x_{h-s+1}\le\frac1{(1-\varepsilon)\delta}.\]
+($G$ itself shows $h\ge M(\delta)\ge s$.) We cover $[x_s,x_{h-s+1}]$ by $\max(0,\lceil\frac{h+1}s\rceil-2)$ intervals. As $\frac2\delta\le\frac1P$ and $\lceil\frac{h+1}s\rceil-1\le\frac{h+1}s$, and if $h+1\le 2s$ already $\frac2\delta\le\frac1P\le\frac{h+1}{sP}$, we get $R_{xy}\le\frac{h+1}{(1-\varepsilon)sP}$ for large $\delta$. Here $\varepsilon$ is arbitrary.
+\end{proof}
+
+\begin{proof}[Proof of the bound for $\mu$ in Theorem~\ref{gen}]
+This is the proof of \cite[Theorem 5]{main} with $M=M(\delta)$ in place of $\delta$ as the unit for numbers of vertices. We repeat the steps. Let a sequence of graphs be given such that $\frac{h^2\mu}{MP}\to L$ and $h/M\to\rho\in[1,\infty]$, and suppose $L<9$. Let $x_1\le\dots\le x_h$ be the values of an eigenvector $f$ for $\mu$.
+
+If $\rho=\infty$, Lemma~\ref{window} gives $\cen(f)\ge(1-\varepsilon)P\sum_j(x_{i_{j+1}}-x_{i_j})^2$ for indices with $i_{j+1}-i_j\le s$, $s=\lfloor(1-\varepsilon)M\rfloor+1$. The computation in \cite[Section 5]{main}, with the eigenvalues of a path, uses only this and gives $L\ge\pi^2>9$, a contradiction.
+
+If $\rho<\infty$, scale $f$ such that $\sum x_i^2=M$. Then $\cen(f)=\mu M\le9P$ for large $\delta$, since $h\ge M$. By Lemma~\ref{window} $x_h-x_1$ is bounded. Let $\nu$ be a weak limit of $\frac1M\sum_i\delta_{x_i}$ along a subsequence with $\cen(f)/P\to e$. It has mass $\rho$, mean $0$, second moment $1$, and $L=\rho^2e$. Let $I$ be an open interval with $\nu(I)<1$ and $[a,b]\subset I$. For large $\delta$ at most $(1-\varepsilon)M$ vertices have values in $[a,b]$, for some $\varepsilon>0$. By Lemma~\ref{few}, applied to $(f-a)/(b-a)$ with $E=P$ and $C_2=9/(b-a)^2$, all but $O(\log^2\delta)=o(M)$ of them have distance at most $\eta(b-a)$ from $a$ or $b$. So $\nu(I)=0$. Hence $\nu$ consists of atoms $t_1<\dots<t_k$ of masses $w_j\ge1$, $k\ge2$. By Lemma~\ref{window} $e\ge\sum_j(t_{j+1}-t_j)^2$. By \cite[(5)]{main} $1=\sum w_jt_j^2\le\frac{\rho^2}8\sum(t_{j+1}-t_j)^2$ for all masses $w_j\ge1$ with sum $\rho$ and mean $\sum w_jt_j=0$. So $L=\rho^2e\ge8$.
+\end{proof}
+
+\section{Extremal graphs}
+\begin{proof}[Proof of the sharpness in Theorem~\ref{gen}]
+Let (A) and (B) hold. Let $H$ be an $\F$-free graph of minimum degree at least $\delta+2$ and order $m(\delta+2)\sim M(\delta)$. As $M(\delta-1)\sim M(\delta)$, for large $\delta$ we have $M(\delta-1)>\frac{|H|}2$. Let $D$ be a set of at most two vertices of $H$.
+
+\emph{$H-D$ is $\delta$-edge-connected.} The minimum degree of $H-D$ is at least $\delta$. Suppose that fewer than $\delta$ edges leave a set $A$ of at most half of the vertices of $H-D$. If $|A|\le\delta$, then every vertex of $A$ has at least $\delta-|A|+1$ neighbours outside $A$, and at least $|A|(\delta-|A|+1)\ge\delta$ edges leave $A$. So $|A|>\delta$, and the average degree in $A$ is larger than $\delta-1$. Hence $|A|\ge M(\delta-1)>\frac{|H|}2$, a contradiction.
+
+\emph{The chain.} Fix two vertices $u\ne u'$ of $H$. Take copies $H_1,\dots,H_k$ of $H$. Delete $u$ from $H_2,\dots,H_k$ and $u'$ from $H_1,\dots,H_{k-1}$, and call the rest $A_1,\dots,A_k$. Add vertices $v_1,\dots,v_{k-1}$. Join $v_i$ to $\max(\lambda,\delta-\lambda)$ vertices of $A_i$ that were neighbours of $u'$ and to $\lambda$ vertices of $A_{i+1}$ that were neighbours of $u$. This is possible, since $u$ and $u'$ have at least $\delta+1$ neighbours other than each other. The minimum degree is at least $\delta$. A cut that splits some $A_i$ has at least $\delta$ edges there. A cut that splits none of them and separates two of them separates $A_i$ and $A_{i+1}$ for some $i$ and has at least $\lambda$ edges at $v_i$; any other cut has all edges at some $v_i$, at least $\lambda$. So the edge-connectivity is at least $\lambda$.
+
+\emph{The chain is $\F$-free.} A member of $\F$ is $2$-connected, so if it is contained in the chain, it is contained in a block. Each $v_i$ is a cut vertex, so each block is contained in the subgraph induced by some $A_i$ and $v_{i-1},v_i$. This is isomorphic to a subgraph of $H$: let $v_{i-1}$ play the role of $u$ and $v_i$ that of $u'$.
+
+\emph{Resistance and eigenvalue.} The order is $h\le k|H|=(1+o(1))kM(\delta)$. If all $A_i$ are contracted, the ends have resistance $(k-1)\Phi(\lambda,\delta)$, and by Rayleigh's principle the resistance between a vertex of $A_1$ and one of $A_k$ is at least this. For $k\to\infty$ this is $(1-o(1))\frac h{M(\delta)}\Phi(\lambda,\delta)$. For $k=2$ let $f$ be $1$ on $A_1$, $-1$ on $A_2$ and harmonic at $v_1$. Then $\cen(f)=4P$, the mean of $f$ is $O(\frac1{M(\delta)})$ and $\sum f^2\ge h-1$. So $\mu\le(1+o(1))\frac{4P}h=(1+o(1))\frac{8M(\delta)P}{h^2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{es}]
+By the Erd\H os--Stone--Simonovits theorem \cite{es,esi} $\ex(n,\F)=(1-\frac1r+o(1))\frac{n^2}2$, so $M(\delta)\sim\frac r{r-1}\delta$ and (A) holds. For the sharpness use the same chain with the complete $r$-partite graph $H$ with parts of order $q=\lceil\frac\delta{r-1}\rceil$, but delete no vertex. Join $v_i$ to $\max(\lambda,\delta-\lambda)\le\delta\le(r-1)q$ vertices in the first $r-1$ parts of $H_i$ and to $\lambda$ vertices in the first $r-1$ parts of $H_{i+1}$. The chain is $r$-colourable, so it contains no graph of chromatic number at least $r+1$. $H$ has diameter $2$, hence its edge-connectivity is its minimum degree $(r-1)q\ge\delta$ \cite{plesnik}. The rest is as before, with $|H|=rq\sim M(\delta)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{ex}]
+All forbidden graphs in the table are $2$-connected. In each case we give a lower bound for $M$ and near-regular graphs for an infinite sequence of degrees. As consecutive degrees in the sequence have ratio $1+o(1)$ (by the prime number theorem, also in arithmetic progressions) and $m$ is monotone, this gives (A) and (B).
+
+\emph{$K_{2,t+1}$.} Counting paths of length $2$ gives $n\binom d2\le t\binom n2$ for the average degree $d$, so $M(\delta)\ge(1-o(1))\delta^2/t$. F\"uredi \cite{fu} constructed $K_{2,t+1}$-free graphs of order $(q^2-1)/t$ with degrees $q$ and $q-1$ for all prime powers $q\equiv1$ (mod $t$).
+
+\emph{$K_{3,3}$.} F\"uredi \cite{fu2} proved $\ex(n,K_{3,3})\le(\frac12+o(1))n^{5/3}$. Brown's graphs \cite{br} have order $q^3$ and all degrees $(1+o(1))q^2$.
+
+\emph{Girth at least $2k$.} A graph of average degree $d\ge2$ and girth at least $2k$ has order at least $2\sum_{i<k}(d-1)^i$ by Alon, Hoory and Linial \cite{ahl}. For $k=3,4,6$ and every prime power $q$ the incidence graph of a generalized $k$-gon of order $(q,q)$ is $(q+1)$-regular of girth $2k$ and has exactly $2\sum_{i<k}q^i$ vertices.
+
+\emph{$C_4$ and all odd cycles.} The shortest cycle has length at least $6$, and the incidence graphs of projective planes are bipartite.
+\end{proof}
+
+\section{Remarks}
+\paragraph{Checks.} The script \texttt{check\_chains.py} builds the chains for polarity graphs ($C_4$), incidence graphs of projective planes, F\"uredi's graphs and complete multipartite graphs, and checks the minimum degree, the edge-connectivity, the codegrees (which show that $C_4$ or $K_{2,t+1}$ is absent), the girth, the resistance and $\mu$. For $k=2$ the ratio of $\mu$ and $2P/|H|$, which should tend to $1$, grows from $0.85$ to about $0.94$ for the polarity graphs of order $31$ to $183$.
+
+\paragraph{Limits.} The results are asymptotic for $\delta\to\infty$ with $\F$ fixed, and the error terms depend on $\F$. The proofs were audited only by Claude. If the order of magnitude of $\ex(n,\F)$ is not known, as for $C_8$ or $K_{4,4}$, the upper bound still holds with $M(\delta)$ under condition (A), but it is not explicit. For graphs without triangles and $C_4$ we only get the order of magnitude: $M(\delta)$ is between $(1-o(1))\delta^2$ and $(2+o(1))\delta^2$, and the exact asymptotics is an old problem of Erd\H os.
+
+\begin{thebibliography}{99}\small
+\bibitem{ahl} N.~Alon, S.~Hoory, N.~Linial, The Moore bound for irregular graphs, Graphs Combin. 18 (2002), 53--57.
+\bibitem{br} W.~G.~Brown, On graphs that do not contain a Thomsen graph, Canad. Math. Bull. 9 (1966), 281--285.
+\bibitem{css} \'E.~Czabarka, I.~Singgih, L.~A.~Sz\'ekely, Counterexamples to a conjecture of Erd\H os, Pach, Pollack and Tuza, J. Combin. Theory Ser. B 151 (2021), 38--45.
+\bibitem{dce} Counterexamples to two conjectures on the diameter of clique-free graphs, arXiv:2609.03346 (2026).
+\bibitem{eppt} P.~Erd\H os, J.~Pach, R.~Pollack, Zs.~Tuza, Radius, diameter, and minimum degree, J. Combin. Theory Ser. B 47 (1989), 73--79.
+\bibitem{esi} P.~Erd\H os, M.~Simonovits, A limit theorem in graph theory, Studia Sci. Math. Hungar. 1 (1966), 51--57.
+\bibitem{es} P.~Erd\H os, A.~H.~Stone, On the structure of linear graphs, Bull. Amer. Math. Soc. 52 (1946), 1087--1091.
+\bibitem{fu} Z.~F\"uredi, New asymptotics for bipartite Tur\'an numbers, J. Combin. Theory Ser. A 75 (1996), 141--144.
+\bibitem{fu2} Z.~F\"uredi, An upper bound on Zarankiewicz' problem, Combin. Probab. Comput. 5 (1996), 29--33.
+\bibitem{main} J.~Nadeau, Sharp resistance and relaxation time bounds for given minimum degree and edge-connectivity, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-connectivity-degree}.
+\bibitem{plesnik} J.~Plesn\'ik, Critical graphs of given diameter, Acta Fac. Rerum Natur. Univ. Comenian. Math. 30 (1975), 71--93.
+\bibitem{sz} T.~Sauerwald, L.~Zanetti, Random walks on dynamic graphs: mixing times, hitting times, and return probabilities, ICALP 2019, arXiv:1903.01342.
+\end{thebibliography}
+\end{document}

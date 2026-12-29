@@ -1,0 +1,38 @@
+C4-free q=5            |H|=31 delta=3 lam=1 k=2 n=61 codegree 1 girth 3 conn 1  R/((k-1)Phi)=1.598  mu|H|Phi/2=0.849
+C4-free q=5            |H|=31 delta=3 lam=3 k=2 n=61 codegree 1 girth 3 conn 3  R/((k-1)Phi)=2.067  mu|H|Phi/2=0.858
+C4-free q=7            |H|=57 delta=5 lam=1 k=2 n=113 codegree 1 girth 3 conn 1  R/((k-1)Phi)=1.428  mu|H|Phi/2=0.879
+C4-free q=7            |H|=57 delta=5 lam=2 k=2 n=113 codegree 1 girth 3 conn 2  R/((k-1)Phi)=1.557  mu|H|Phi/2=0.889
+C4-free q=7            |H|=57 delta=5 lam=5 k=2 n=113 codegree 1 girth 3 conn 5  R/((k-1)Phi)=1.949  mu|H|Phi/2=0.898
+C4-free q=11           |H|=133 delta=9 lam=1 k=2 n=265 codegree 1 girth 3 conn 1  R/((k-1)Phi)=1.274  mu|H|Phi/2=0.917
+C4-free q=11           |H|=133 delta=9 lam=4 k=2 n=265 codegree 1 girth 3 conn 4  R/((k-1)Phi)=1.561  mu|H|Phi/2=0.924
+C4-free q=11           |H|=133 delta=9 lam=9 k=2 n=265 codegree 1 girth 3 conn 9  R/((k-1)Phi)=1.980  mu|H|Phi/2=0.927
+C4-free q=13           |H|=183 delta=11 lam=1 k=2 n=365 codegree 1 girth 3 conn 1  R/((k-1)Phi)=1.240  mu|H|Phi/2=0.928
+C4-free q=13           |H|=183 delta=11 lam=5 k=2 n=365 codegree 1 girth 3 conn 5  R/((k-1)Phi)=1.555  mu|H|Phi/2=0.932
+C4-free q=13           |H|=183 delta=11 lam=11 k=2 n=365 codegree 1 girth 3 conn 11  R/((k-1)Phi)=1.986  mu|H|Phi/2=0.937
+C4-free q=7            |H|=57 delta=5 lam=1 k=4 n=225 codegree 1 girth 3 conn 1  R/((k-1)Phi)=1.206  mu|H|Phi/2=0.266
+C4-free q=7            |H|=57 delta=5 lam=2 k=4 n=225 codegree 1 girth 3 conn 2  R/((k-1)Phi)=1.246  mu|H|Phi/2=0.268
+C4-free q=7            |H|=57 delta=5 lam=5 k=4 n=225 codegree 1 girth 3 conn 5  R/((k-1)Phi)=1.395  mu|H|Phi/2=0.264
+girth 6 q=5            |H|=62 delta=4 lam=1 k=2 n=123 codegree 1 girth 6 conn 1  R/((k-1)Phi)=1.600  mu|H|Phi/2=0.829
+girth 6 q=5            |H|=62 delta=4 lam=2 k=2 n=123 codegree 1 girth 6 conn 2  R/((k-1)Phi)=1.720  mu|H|Phi/2=0.835
+girth 6 q=5            |H|=62 delta=4 lam=4 k=2 n=123 codegree 1 girth 6 conn 4  R/((k-1)Phi)=2.200  mu|H|Phi/2=0.850
+girth 6 q=7            |H|=114 delta=6 lam=1 k=2 n=227 codegree 1 girth 6 conn 1  R/((k-1)Phi)=1.435  mu|H|Phi/2=0.871
+girth 6 q=7            |H|=114 delta=6 lam=3 k=2 n=227 codegree 1 girth 6 conn 3  R/((k-1)Phi)=1.653  mu|H|Phi/2=0.877
+girth 6 q=7            |H|=114 delta=6 lam=6 k=2 n=227 codegree 1 girth 6 conn 6  R/((k-1)Phi)=2.143  mu|H|Phi/2=0.887
+girth 6 q=11           |H|=266 delta=10 lam=1 k=2 n=531 codegree 1 girth 6 conn 1  R/((k-1)Phi)=1.278  mu|H|Phi/2=0.914
+girth 6 q=11           |H|=266 delta=10 lam=5 k=2 n=531 codegree 1 girth 6 conn 5  R/((k-1)Phi)=1.595  mu|H|Phi/2=0.918
+girth 6 q=11           |H|=266 delta=10 lam=10 k=2 n=531 codegree 1 girth 6 conn 10  R/((k-1)Phi)=2.091  mu|H|Phi/2=0.923
+K_2,3-free q=7         |H|=24 delta=4 lam=1 k=2 n=47 codegree 2 girth 3 conn 1  R/((k-1)Phi)=1.513  mu|H|Phi/2=0.887
+K_2,3-free q=7         |H|=24 delta=4 lam=2 k=2 n=47 codegree 2 girth 3 conn 2  R/((k-1)Phi)=1.608  mu|H|Phi/2=0.902
+K_2,3-free q=7         |H|=24 delta=4 lam=4 k=2 n=47 codegree 2 girth 3 conn 4  R/((k-1)Phi)=2.051  mu|H|Phi/2=0.907
+K_2,4-free q=13        |H|=56 delta=10 lam=1 k=2 n=111 codegree 3 girth 3 conn 1  R/((k-1)Phi)=1.257  mu|H|Phi/2=0.933
+K_2,4-free q=13        |H|=56 delta=10 lam=5 k=2 n=111 codegree 3 girth 3 conn 5  R/((k-1)Phi)=1.560  mu|H|Phi/2=0.945
+K_2,4-free q=13        |H|=56 delta=10 lam=10 k=2 n=111 codegree 3 girth 3 conn 10  R/((k-1)Phi)=2.018  mu|H|Phi/2=0.951
+K_2,3-free q=17        |H|=144 delta=14 lam=1 k=2 n=287 codegree 2 girth 3 conn 1  R/((k-1)Phi)=1.193  mu|H|Phi/2=0.943
+K_2,3-free q=17        |H|=144 delta=14 lam=7 k=2 n=287 codegree 2 girth 3 conn 7  R/((k-1)Phi)=1.547  mu|H|Phi/2=0.949
+K_2,3-free q=17        |H|=144 delta=14 lam=14 k=2 n=287 codegree 2 girth 3 conn 14  R/((k-1)Phi)=1.989  mu|H|Phi/2=0.953
+2-partite              |H|=40 delta=18 lam=1 k=3 n=118 codegree 20 girth 4 conn 1  R/((k-1)Phi)=1.099  mu|H|Phi/2=0.484
+2-partite              |H|=40 delta=18 lam=9 k=3 n=118 codegree 20 girth 4 conn 9  R/((k-1)Phi)=1.263  mu|H|Phi/2=0.501
+2-partite              |H|=40 delta=18 lam=18 k=3 n=118 codegree 20 girth 4 conn 18  R/((k-1)Phi)=1.500  mu|H|Phi/2=0.505
+3-partite              |H|=36 delta=22 lam=1 k=3 n=106 codegree 24 girth 3 conn 1  R/((k-1)Phi)=1.082  mu|H|Phi/2=0.488
+3-partite              |H|=36 delta=22 lam=11 k=3 n=106 codegree 24 girth 3 conn 11  R/((k-1)Phi)=1.261  mu|H|Phi/2=0.505
+3-partite              |H|=36 delta=22 lam=22 k=3 n=106 codegree 24 girth 3 conn 22  R/((k-1)Phi)=1.492  mu|H|Phi/2=0.508
