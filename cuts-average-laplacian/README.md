@@ -1,6 +1,6 @@
 # Cuts control Laplacians on average
 
-`cuts-average-laplacian.pdf` (6 pages, December 29, 2026; done with Claude; not refereed; not checked in Lean).
+`cuts-average-laplacian.pdf` (7 pages, December 29, 2026; done with Claude; not refereed; the trace inequality and the bound for Kemeny's constant are checked in Lean 4).
 
 G and H are weighted graphs on the same n vertices, ∂(S) is the weight of the cut S, T is a random spanning tree of G, and S_e is one side of T − e.
 
@@ -13,6 +13,13 @@ G and H are weighted graphs on the same n vertices, ∂(S) is the weight of the 
 - More generally Σ f(μᵢ) is monotone if f′ = 1/ψ with a Bernstein function ψ, or if f′ is c plus the Laplace transform of a positive measure of mass c. For the heat trace this gives tr e^(−tL_G) − tr e^(−tL_H) ≤ t (tr L_G − tr L_H). We do not know all such f.
 - For a reversible Markov chain the sparsest cut is at most the harmonic mean of the nontrivial eigenvalues of I − P.
 - **Kemeny's constant is less than (n − 1)/h** for every irreducible Markov chain with n states and conductance h. Cheeger's inequality gives 2(n − 1)/h². The constant is best possible: the star has h = 1 and K = n − 3/2.
+
+**Lean.** `lean/CutTrace.lean` (Lean 4.33.1, Mathlib v4.33.1, no `sorry`, standard axioms only; build with `lake build` in `lean/`):
+- `trace_nonneg`: if M is symmetric and invertible with off-diagonal entries ≤ 0 and row sums ≥ 0, and X is symmetric with 1_Sᵀ X 1_S ≥ 0 for all sets S, then tr(M⁻¹X) ≥ 0. The proof is elementary, by elimination of one vertex, without spanning trees.
+- `trace_le`: the bound tr(M⁻¹H) ≤ b·n for two Laplacians with one vertex deleted.
+- `kemeny_le_conductance`: Σ_v π_v h(u, v) ≤ (n − 1)/c for every finite Markov chain with a positive stationary distribution and conductance at least c > 0, where h(u, v) are the hitting times. Reversibility is not needed.
+
+The identity, the sharpness examples and the results on powers and other functions are not in Lean.
 
 **Known before.** The formula for Kemeny's constant by forests with two components (Pitman and Tang, Chung and Zeng); Kirchhoff's formula; Foster's theorem. The proofs are short, and parts may be known to experts. We found no earlier version (search of December 29, 2026).
 

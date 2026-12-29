@@ -144,6 +144,19 @@ The bound that follows from $K\le\frac{n-1}{\nu_2}$ and Cheeger's inequality $\n
 \[\sum h_{uv}R_{uv}=\sum_S\beta_S\cut_H(S)\le b\sum_S\beta_S\cut_G(S)=b\sum g_{uv}R_{uv}=b(n-1),\]
 where the last step is Foster's theorem \cite{foster}. So the last inequality in Theorem~\ref{means} is Foster's theorem together with the fact that $R$ is an $\ell_1$-metric.
 
+\paragraph{A third proof, without spanning trees.} The following proof uses neither Kirchhoff's formula nor the matrix-tree theorem.
+\begin{theorem}\label{elim}
+Let $M$ be a symmetric invertible matrix with off-diagonal entries $\le0$ and row sums $\ge0$, and $X$ a symmetric matrix of the same size with $q_X(S)=1_S^{\mathsf T}X1_S\ge0$ for all sets $S$ of indices. Then $\tr(M^{-1}X)\ge0$.
+\end{theorem}
+If we delete the row and the column of one vertex from $L_G$ and from $X=bL_G-L_H$, the theorem gives $\tr(L_G^+L_H)\le b(n-1)$ for connected $G$, that is, the last inequality in Theorem~\ref{means}.
+\begin{proof}
+Let $\Gamma=M^{-1}$ and let $r_v\ge0$ be the row sums of $M$. As $x^{\mathsf T}Mx=\sum_vr_vx_v^2+\sum_{u<v}(-M_{uv})(x_u-x_v)^2\ge0$, we have $\Gamma_{vv}\ge0$. Let $c_i=\sum_vM_{iv}\Gamma_{vv}$. Then $\sum_ic_i=\sum_vr_v\Gamma_{vv}\ge0$, and so there is an $i$ with $c_i\ge0$. We eliminate $i$. Let $a=M_{ii}>0$, $b_v=-M_{iv}\ge0$ for $v\ne i$, and for $u,v\ne i$
+\[M'_{uv}=M_{uv}-\frac{b_ub_v}a,\qquad X'_{uv}=X_{uv}+\frac{b_uX_{iv}+X_{ui}b_v}a+[u=v]\,\frac{X_{ii}b_u}a .\]
+$M'$ is the Schur complement; it has the same properties as $M$, and its inverse is the submatrix of $\Gamma$. Two identities complete the induction. First, for $i\notin S$ and $p=\frac1a\sum_{v\in S}b_v\in[0,1]$ we have $q_{X'}(S)=p\,q_X(S\cup\{i\})+(1-p)\,q_X(S)\ge0$. Second, $\tr(\Gamma X)=\tr(M'^{-1}X')+\frac{X_{ii}}a\,c_i$, which follows from $\sum_{u\ne i}b_u\Gamma_{uv}=a\Gamma_{iv}$ for $v\ne i$. Here $X_{ii}=q_X(\{i\})\ge0$, $c_i\ge0$, and $\tr(M'^{-1}X')\ge0$ by induction.
+\end{proof}
+
+\paragraph{Lean.} Theorem~\ref{elim}, the inequality $\tr(M^{-1}H)\le bn$ that follows from it, and the bound $K\le\frac{n-1}h$ of Corollary~\ref{kem} for all finite Markov chains with a positive stationary distribution, reversible or not, are checked in Lean 4 with Mathlib (\texttt{lean/CutTrace.lean}). There $K=\sum_v\pi_v\E_u(\text{hitting time of }v)$ is defined by the first-step equations for the hitting times.
+
 \paragraph{What was known.} The formula for Kemeny's constant as a sum over forests with two components is in \cite{pt} and \cite{cz}, and it has been used for sampling algorithms with random spanning trees \cite{li}. All ingredients are classical and the proofs are short, so we would not be surprised if parts of this are known to experts. We found neither Theorem~\ref{id} nor the inequalities for the means, nor a bound for $K$ that is linear in $\frac1h$ (search of December 29, 2026).
 
 \paragraph{Checks.} \texttt{check.py} verifies Theorems~\ref{id}, \ref{means}, \ref{sparse} and Corollary~\ref{kem} for random weighted graphs and chains with at most $6$ vertices, the identities in exact arithmetic with all spanning trees enumerated. \texttt{check\_sharp.py} verifies Theorem~\ref{sharp} in exact arithmetic for $n\le11$ and all cuts, and Theorems~\ref{powers} and~\ref{bern} numerically. The first example with $\sqrt\varepsilon$ was found by a computer search over pairs of graphs.
