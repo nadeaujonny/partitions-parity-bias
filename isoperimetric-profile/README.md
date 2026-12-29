@@ -1,0 +1,17 @@
+# The worst network for a given isoperimetric profile
+
+`isoperimetric-profile.pdf` (5 pages, December 29, 2026; done with Claude; not refereed; not checked in Lean).
+
+In a weighted graph on n vertices let every cut that separates s vertices from the other n − s have weight at least c(s). Compare the graph with the path P whose i-th edge has weight c(i).
+
+**Proved.**
+- P has the smallest spectral gap μ₂ and the largest effective resistance, for every profile c.
+- If s(n − s)/c(s) is non-decreasing for s ≤ n/2, then P also has the largest Kirchhoff index. If it is non-increasing, the star has it.
+- Between the two cases lies c(s) = σ·s(n − s)/n, the uniform sparsest cut. There the path has the eigenvalues σ·k(k + 1)/n, and so **μ₂ ≥ 2σ/n**, which is sharp.
+- For a reversible Markov chain with n states and conductance h: **ν_{k+1} > k·h/(n − 1)** for all k, for the eigenvalues 0 = ν₁ < ν₂ ≤ … of I − P. This is linear in h, and the constant is best possible for every k. The relaxation time is less than (n − 1)/h; Cheeger's inequality gives 2/h².
+
+**Conjecture.** In the first case P has the largest partial sums 1/μ₂ + … + 1/μ_m for every m. For constant c this is proved in [`../kirchhoff-edge-connectivity`](../kirchhoff-edge-connectivity). For general c it reduces to trees, and it holds in all 1,079,194 computed cases (all trees with n ≤ 18, some profiles each). It would follow if generalized tree shifts never increase a partial sum; no exception was found.
+
+**Known before.** Constant c: Fiedler (1973) for μ₂. The comparison with a one-dimensional problem is a classical idea, and the first statement may be known to experts. We found no earlier version of the rest (search of December 29, 2026).
+
+`check.py` (numpy) tests all proved inequalities on random graphs and chains, and the extremal examples. `trees.py N` (numpy, networkx) tests the conjecture for all trees with at most N vertices, with fewer random profiles than in the runs described in the note.

@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## isoperimetric-profile/
+
+If every cut that separates s of the n vertices has weight at least c(s), the path whose i-th edge has weight c(i) has the smallest spectral gap and the largest effective resistance, and, if s(n − s)/c(s) is non-decreasing for s ≤ n/2, the largest Kirchhoff index. Consequences: μ₂ ≥ 2σ/n for the uniform sparsest cut σ, and ν_{k+1} > kh/(n − 1) for reversible Markov chains with n states and conductance h, both sharp. A conjecture on all partial sums of 1/μᵢ, checked for all trees with n ≤ 18. 5-page note, not refereed; checks in `check.py` and `trees.py`.
+
 ## cuts-average-laplacian/
 
 If every cut of a weighted graph H is between a and b times the same cut of G, then the harmonic, geometric and arithmetic mean of the generalized eigenvalues of the two Laplacians are between a and b, although single eigenvalues need not be. This follows from an exact formula with the fundamental cuts of a random spanning tree. If the cuts agree within 1 ± ε, most eigenvalues agree within 1 ± O(√ε); this order and the constant are best possible. Smaller cuts mean a smaller Σμˢ exactly for the powers 0 < s ≤ 1. Other consequences: smaller cuts mean fewer spanning trees, and Kemeny's constant of a Markov chain with n states and conductance h is less than (n − 1)/h, with the best possible constant. 7-page note, not refereed; the main inequality and the bound for Kemeny's constant are checked in Lean 4 (`lean/`); exact checks in `check.py` and `check_sharp.py`.
