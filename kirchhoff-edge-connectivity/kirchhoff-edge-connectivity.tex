@@ -8,62 +8,98 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \DeclareMathOperator{\Kf}{Kf}
 \DeclareMathOperator{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
 \newcommand{\dist}{d}
-\title{The largest Kirchhoff index for given edge-connectivity}
+\title{The path is the worst network of given edge-connectivity}
 \author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{kirchhoff-edge-connectivity}.}}
 \date{December 28, 2026}
 \emergencystretch=3em
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $G$ be a graph with $n$ vertices and positive edge weights (conductances) in which every edge cut has weight at least $\lambda$. We show that the sum of all effective resistances is at most $\frac{n^3-n}{6\lambda}$, with equality only for the path with weights $\lambda$ and the cycle with weights $\frac\lambda2$. This gives the best constant in a bound of Cinkir. The proof is short: for all vertices $u,v$ the number $\lambda R_{uv}$ is at most the mean distance of $u$ and $v$ in a random spanning tree.
+Let $L$ be the Laplacian of a graph with $n$ vertices and positive edge weights in which every edge cut has weight at least $\lambda$. We show that its pseudoinverse satisfies $L^+\preceq\frac1\lambda\sum_Pp_PL_P^+$, where $P$ runs over the paths on the same $n$ vertices with unit weights and the $p_P$ are the weights of a convex combination. So for the eigenvalues $\mu_i$ of $L$ all partial sums of $\frac1{\mu_2}\ge\frac1{\mu_3}\ge\cdots$, and all sums $\sum\mu_i^{-s}$ with $s\ge1$, are largest for the path with weights $\lambda$. For the sum of the reciprocals this means that the Kirchhoff index is at most $\frac{n^3-n}{6\lambda}$, which gives the best constant in a bound of Cinkir. In this case, and only for $s=1$, there is a second extremal graph, the cycle with weights $\frac\lambda2$. The proof uses random spanning trees and a random walk on the set of trees.
 \end{abstract}
 
 \section{Results}
-Let $G=(V,E)$ be a finite connected graph with $n\ge2$ vertices, without loops, and with positive weights $c_e$ on the edges; parallel edges are allowed. We regard it as an electrical network with the conductances $c_e$. $R_{uv}$ is the effective resistance and $\Kf(G)=\sum_{\{u,v\}}R_{uv}$ the Kirchhoff index. We say that $G$ is \emph{$\lambda$-connected}, for a real number $\lambda>0$, if $c(\partial S)=\sum_{e\in\partial S}c_e\ge\lambda$ for every $S$ with $\emptyset\ne S\ne V$. For unit weights and integers $\lambda$ this means that the multigraph $G$ is $\lambda$-edge-connected.
+Let $G=(V,E)$ be a finite connected graph with $n\ge2$ vertices, without loops, and with positive weights $c_e$ on the edges; parallel edges are allowed. $L=L_G$ is the weighted Laplacian, $0=\mu_1<\mu_2\le\dots\le\mu_n$ are its eigenvalues and $L^+$ is its pseudoinverse. We regard $G$ as an electrical network with the conductances $c_e$. For $y\in\mathbb R^V$ with $\sum_vy_v=0$ the number $y^{\mathsf T}L^+y$ is the energy of the current with the sources and sinks $y$; for $y=\one_u-\one_v$ it is the effective resistance $R_{uv}$. The Kirchhoff index is $\Kf(G)=\sum_{\{u,v\}}R_{uv}=n\sum_{i\ge2}\frac1{\mu_i}$.
 
-Let $T$ be a random spanning tree of $G$, where a tree has a probability proportional to $\prod_{e\in T}c_e$, and let $\dist_T(u,v)$ be the number of edges of the path from $u$ to $v$ in $T$. For a tree the Kirchhoff index with unit weights is the Wiener index $W(T)=\sum_{\{u,v\}}\dist_T(u,v)$.
+We say that $G$ is \emph{$\lambda$-connected}, for a real number $\lambda>0$, if $c(\partial S)=\sum_{e\in\partial S}c_e\ge\lambda$ for every $S$ with $\emptyset\ne S\ne V$. For unit weights and integers $\lambda$ this means that the multigraph $G$ is $\lambda$-edge-connected. We write $A\preceq B$ if $B-A$ is positive semidefinite. Trees have unit weights, unless we say otherwise. Let $T$ be a random spanning tree of $G$, where a tree has a probability proportional to $\prod_{e\in T}c_e$, and let $\dist_T(u,v)$ be the number of edges between $u$ and $v$ in $T$.
 
-\begin{theorem}\label{main}
-Let $G$ be $\lambda$-connected. Then
-\begin{equation}\label{pair}\lambda R_{uv}\le\E\dist_T(u,v)\qquad\text{for all }u,v\in V,\end{equation}
-and
-\begin{equation}\label{kf}\Kf(G)\le\frac{\E W(T)}\lambda\le\frac{n^3-n}{6\lambda}.\end{equation}
-$\Kf(G)=\frac{n^3-n}{6\lambda}$ holds if and only if, after parallel edges are merged, $G$ is a path in which all weights are $\lambda$, or $n\ge3$ and $G$ is a cycle in which all weights are $\frac\lambda2$.
+\begin{theorem}\label{psd}
+\begin{enumerate}
+\item If $G$ is $\lambda$-connected, then $L_G^+\preceq\frac1\lambda\E L_T^+$.
+\item For every tree $T$ on the vertex set $V$ there are paths $P_1,P_2,\dots$ on the vertex set $V$ and numbers $p_j\ge0$ with $\sum p_j=1$ and $L_T^+\preceq\sum_jp_jL_{P_j}^+$.
+\end{enumerate}
+So for every $\lambda$-connected $G$ the matrix $\lambda L_G^+$ is at most a convex combination of matrices $L_P^+$ for paths $P$ on $V$.
 \end{theorem}
-So among the $\lambda$-edge-connected multigraphs of order $n\ge3$ the maximum is attained by the path in which every edge is replaced by $\lambda$ parallel edges, for even $\lambda$ also by the cycle in which every edge is replaced by $\frac\lambda2$ parallel edges, and by no other graph. For simple graphs there is equality only for the path ($\lambda=1$) and the cycle ($\lambda=2$). That the path is extremal among all connected graphs is well known.
 
-In terms of the eigenvalues $0=\mu_1<\mu_2\le\dots\le\mu_n$ of the weighted Laplacian, $\Kf(G)=n\sum_{i\ge2}\frac1{\mu_i}$, so
-\[\sum_{i=2}^n\frac1{\mu_i}\le\frac{n^2-1}{6\lambda}.\]
-This is an analogue for the trace of the bound $\mu_2\ge2\lambda(1-\cos\frac\pi n)$ of Fiedler \cite{fiedler}, in which only the path is extremal.
+Let $\pi_i=2-2\cos\frac{(i-1)\pi}n$ be the eigenvalues of the path with $n$ vertices and unit weights.
+\begin{corollary}\label{sums}
+Let $G$ be $\lambda$-connected.
+\begin{enumerate}
+\item $\sum_{i=2}^m\frac1{\mu_i}\le\frac1\lambda\sum_{i=2}^m\frac1{\pi_i}$ for $m=2,\dots,n$.
+\item $\sum_{i\ge2}\varphi(\frac\lambda{\mu_i})\le\sum_{i\ge2}\varphi(\frac1{\pi_i})$ for every non-decreasing convex function $\varphi$ on $(0,\infty)$. In particular $\sum_{i\ge2}\mu_i^{-s}\le\lambda^{-s}\sum_{i\ge2}\pi_i^{-s}$ for all $s\ge1$. For $s>1$ there is equality only for the path with all weights $\lambda$.
+\item For every $y$ with $\sum y_v=0$ the energy $y^{\mathsf T}L^+y$ is at most $\frac1\lambda$ times the largest value of $\sum_{k=1}^{n-1}(y_{v_1}+\dots+y_{v_k})^2$ over all orders $v_1,\dots,v_n$ of the vertices.
+\end{enumerate}
+\end{corollary}
+For $m=2$ the first part is Fiedler's bound $\mu_2\ge2\lambda(1-\cos\frac\pi n)$ \cite{fiedler}. For $m=n$ it is the following.
+
+\begin{corollary}\label{main}
+Let $G$ be $\lambda$-connected. Then $\lambda R_{uv}\le\E\dist_T(u,v)$ for all $u,v$, and
+\begin{equation}\label{kf}\Kf(G)\le\frac{n^3-n}{6\lambda}.\end{equation}
+There is equality in \eqref{kf} if and only if, after parallel edges are merged, $G$ is a path in which all weights are $\lambda$, or $n\ge3$ and $G$ is a cycle in which all weights are $\frac\lambda2$.
+\end{corollary}
+So among the $\lambda$-edge-connected multigraphs of order $n\ge3$ the maximum is attained by the path in which every edge is replaced by $\lambda$ parallel edges, for even $\lambda$ also by the cycle in which every edge is replaced by $\frac\lambda2$ parallel edges, and by no other graph.
 
 \begin{corollary}\label{kemeny}
 Let $G$ be a $\lambda$-edge-connected multigraph with $n$ vertices and $m$ edges, where loops are allowed. The Kemeny constant of the simple random walk on $G$ is at most $\frac{m(n-1)}{2\lambda}$. For fixed $n$ and $\lambda$ the constant is best possible as $m\to\infty$.
 \end{corollary}
 
-\paragraph{What was known.} Cinkir \cite{cinkir} proved $\Kf(G)\le\frac{n^2(n-1)}{4\lambda}$ for unit weights, where $\lambda$ is the edge-connectivity; for regular graphs this was known before. He also has a bound with the constant $\frac14$ for metrized graphs. We found no better bound in the literature (search of December 28, 2026). The three ingredients of the proof, namely Kirchhoff's theorem on spanning trees, level sets of the potential, and the extremality of the path for the Wiener index, are all standard.
+\paragraph{What was known.} Cinkir \cite{cinkir} proved $\Kf(G)\le\frac{n^2(n-1)}{4\lambda}$ for unit weights, where $\lambda$ is the edge-connectivity; for regular graphs this was known before. He also has a bound with the constant $\frac14$ for metrized graphs. That the path has the largest Kirchhoff index and the smallest $\mu_2$ among all connected graphs with unit weights is well known. We found no better bound for given edge-connectivity, and no result like Theorem~\ref{psd} or Corollary~\ref{sums}, not even for trees (search of December 28, 2026).
 
-\section{Proof}
-\begin{lemma}\label{flow}
-Let $G$ be $\lambda$-connected and let $i$ be the unit current from $u$ to $v$, $u\ne v$. Then $\lambda R_{uv}\le\sum_e|i_e|$. There is equality if and only if $c(\partial\{f>t\})=\lambda$ for almost all $t\in[0,R_{uv}]$, where $f$ is the potential with $f(v)=0$.
+\section{Proof of Theorem~\ref{psd}}
+\begin{lemma}\label{forest}
+Let $Z$ be the sum of the weights $w(T)=\prod_{e\in T}c_e$ of all spanning trees, and let $\mathcal F$ be the set of all spanning forests $F$ of $G$ with exactly two components $A_F$ and $B_F$, with the weights $w(F)=\prod_{e\in F}c_e$. For all $y$ with $\sum y_v=0$, and with $y(A)=\sum_{v\in A}y_v$,
+\[y^{\mathsf T}L_G^+y=\frac1Z\sum_{F\in\mathcal F}w(F)\,y(A_F)^2,\qquad y^{\mathsf T}(\E L_T^+)y=\frac1Z\sum_{F\in\mathcal F}w(F)\,c(\partial A_F)\,y(A_F)^2 .\]
 \end{lemma}
 \begin{proof}
-The potential has the values $f(u)=R_{uv}$ and $f(v)=0$, and all other values are between them. For $0\le t<R_{uv}$ the set $S_t=\{f>t\}$ contains $u$ and not $v$, so $c(\partial S_t)\ge\lambda$. An edge $e=xy$ belongs to $\partial S_t$ for a set of $t$ of measure $|f(x)-f(y)|$. Hence
-\[\lambda R_{uv}\le\int_0^{R_{uv}}c(\partial S_t)\,dt=\sum_{e=xy}c_e|f(x)-f(y)|=\sum_e|i_e| .\qedhere\]
+By Kirchhoff's theorem \cite{kirchhoff,lp} $R_{uv}=\frac1Z\sum_Fw(F)$, where the sum is over the $F\in\mathcal F$ that separate $u$ from $v$. As $\sum y_v=0$, we have $y^{\mathsf T}L_G^+y=-\sum_{\{u,v\}}y_uy_vR_{uv}$. A forest $F$ occurs here for the pairs with one vertex in $A_F$ and one in $B_F$, and contributes $-y(A_F)y(B_F)=y(A_F)^2$. This is the first formula.
+
+In a tree the current in an edge $e$ is determined by the two components $A,B$ of $T-e$, and so $y^{\mathsf T}L_T^+y=\sum_{e\in T}y(A)^2$. The pairs $(T,e)$ with $e\in T$ correspond to the pairs $(F,e)$ with $F\in\mathcal F$ and $e\in\partial A_F$, by $F=T-e$, and $w(T)=w(F)c_e$. This gives the second formula.
+\end{proof}
+Since $c(\partial A_F)\ge\lambda$ for all $F$, and since both matrices vanish on the constant vectors, the first part of Theorem~\ref{psd} follows.
+
+Now let $T$ be a tree on $V$ with unit weights. Suppose that a vertex $v$ has two neighbours $a\ne b$. Let $T_{a\to b}$ be the tree $T-va+ba$: the branch at $v$ that begins with $a$ is moved from $v$ to $b$.
+\begin{lemma}\label{rot}
+Let $v$ be a vertex of $T$ with (at least) three different neighbours $a_1,a_2,a_3$, let $A_i$ be the component of $T-v$ that contains $a_i$, and let $\sum y_v=0$. Then
+\[\frac16\sum_{i\ne j}y^{\mathsf T}L_{T_{a_i\to a_j}}^+y=y^{\mathsf T}L_T^+y+\frac13\bigl(y(A_1)+y(A_2)+y(A_3)\bigr)^2 .\]
+\end{lemma}
+\begin{proof}
+Let $x_i=y(A_i)$. The energy of a tree is the sum of the squares of the currents in its edges. If $T$ is replaced by $T_{a_i\to a_j}$, the current $x_i$ of the moved edge does not change, the current in $va_j$ changes from $x_j$ to $x_i+x_j$, and all other currents stay the same. So the energy grows by $x_i^2+2x_ix_j$. The sum over the six pairs $(i,j)$ is $2\sum x_i^2+4\sum_{i<j}x_ix_j=2(x_1+x_2+x_3)^2$.
+\end{proof}
+Consider the following Markov chain on the finite set of all trees on $V$. If $T$ is not a path, choose a vertex $v$ of degree at least $3$, three of its neighbours, and an ordered pair of these, all uniformly at random, and go to $T_{a_i\to a_j}$. Paths are absorbing. Let $T_0=T,T_1,T_2,\dots$ be the chain. By Lemma~\ref{rot} $L_{T_k}^+\preceq\E(L_{T_{k+1}}^+\mid T_k)$, and hence $L_T^+\preceq\E L_{T_k}^+$ for all $k$.
+
+It remains to show that the chain reaches a path with probability $1$. As the set of trees is finite, it is enough that a path can be reached from every tree. Let $T$ not be a path. Fix a leaf $\ell$ and let $v$ be a vertex of degree at least $3$ with the largest distance from $\ell$. All branches at $v$ except the one that contains $\ell$ are paths that begin at $v$. Let $a$ and $b=b_1$ be the first vertices of two of them, and let $b_1,\dots,b_r$ be the second one. The moves that take the branch of $a$ from $v$ to $b_1$, then to $b_2$, and so on, up to $b_r$ are possible: when the branch is at $b_i$, $i<r$, this vertex has degree $3$, and $a$ and $b_{i+1}$ are two of its neighbours. At the end the branch is at the former leaf $b_r$, and the tree has one leaf less. After finitely many such steps there are only two leaves. This completes the proof of Theorem~\ref{psd}. \qed
+
+\section{Proof of the corollaries}
+\begin{proof}[Proof of Corollary~\ref{sums}]
+Let $M=\sum p_jL_{P_j}^+$ be a matrix with $\lambda L_G^+\preceq M$. All $L_{P_j}^+$ have the eigenvalues $0$ and $\frac1{\pi_i}$, $i\ge2$. The sum of the $k$ largest eigenvalues of a symmetric matrix is monotone for $\preceq$ and convex (Ky Fan). This gives (1), and (2) follows from (1) by a well-known property of weak majorization \cite[Chapter 3]{mo}. For (3) note that $y^{\mathsf T}L_P^+y=\sum_k(y_{v_1}+\dots+y_{v_k})^2$ for the path $v_1,\dots,v_n$.
+
+Let $s>1$, and suppose that there is equality for $\varphi(x)=x^s$. On the space of all vectors with sum $0$ the matrices $L_G^+$ and $L_{P_j}^+$ are positive definite. The function $A\mapsto\operatorname{tr}A^s$ is strictly monotone for $\preceq$ and strictly convex on positive semidefinite matrices. So $\lambda L_G^+=M$, and all $P_j$ with $p_j>0$ are the same path $P$. Hence $L_G=\lambda L_P$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{main}]
-By Kirchhoff's theorem \cite{kirchhoff} (see \cite[Section 4.2]{lp}) the current $i_e$ in the edge $e$, oriented from $x$ to $y$, is the probability that the path from $u$ to $v$ in $T$ runs through $e$ from $x$ to $y$ minus the probability that it runs through $e$ from $y$ to $x$. So $|i_e|$ is at most the probability that $e$ belongs to this path, and $\sum_e|i_e|\le\E\dist_T(u,v)$. With Lemma~\ref{flow} this is \eqref{pair}. The sum over all pairs is the first inequality in \eqref{kf}. The second one holds because the path has the largest Wiener index, $\binom{n+1}3$, among all trees with $n$ vertices, and it is the only such tree \cite{ejs}.
+\begin{proof}[Proof of Corollary~\ref{main}]
+The first statement is Theorem~\ref{psd}(1) for $y=\one_u-\one_v$, and \eqref{kf} is Corollary~\ref{sums}(1) for $m=n$, as the path has the Kirchhoff index $\binom{n+1}3$. (It also follows from the first statement and the well-known fact that the path has the largest Wiener index among all trees with $n$ vertices, and is the only such tree \cite{ejs}.)
 
-\emph{Equality.} Suppose that $\Kf(G)=\frac{n^3-n}{6\lambda}$. Then every spanning tree of $G$ is a path. Merge parallel edges. If a vertex had three neighbours, the three edges would be contained in a spanning tree, which is not a path. So $G$ is a path or a cycle. Moreover there is equality in Lemma~\ref{flow} for all $u,v$. In a path all weights must be $\lambda$. In a cycle let $u,v$ be the ends of an edge $e$. The cuts $\partial S_t$ consist of $e$ and one of the other edges, and each other edge occurs for a set of $t$ of positive measure. So $c_e+c_{e'}=\lambda$ for all $e\ne e'$, and as $n\ge3$, all weights are $\frac\lambda2$. Conversely, for the path $R_{uv}=\frac{\dist(u,v)}\lambda$, and for the cycle with weights $\frac\lambda2$ and vertices at distance $\ell$ we have $R_{uv}=\frac2\lambda\cdot\frac{\ell(n-\ell)}n$ and $\Kf=\frac n2\sum_{\ell=1}^{n-1}\frac{2\ell(n-\ell)}{\lambda n}=\frac{n^3-n}{6\lambda}$.
+Suppose that there is equality in \eqref{kf}. Then every spanning tree of $G$ has the Wiener index $\binom{n+1}3$ and is a path, and by Lemma~\ref{forest} $c(\partial A_F)=\lambda$ for all $F\in\mathcal F$. Merge parallel edges. If a vertex had three neighbours, the three edges would be contained in a spanning tree, which is not a path. So $G$ is a path or a cycle. In a path every edge is a cut $\partial A_F$, so all weights are $\lambda$. In a cycle every pair of edges is such a cut, so $c_e+c_{e'}=\lambda$ for all $e\ne e'$, and as $n\ge3$, all weights are $\frac\lambda2$. Conversely, for the path $\Kf=\frac1\lambda\binom{n+1}3$, and for the cycle with weights $\frac\lambda2$ and vertices at distance $\ell$ we have $R_{uv}=\frac2\lambda\cdot\frac{\ell(n-\ell)}n$ and $\Kf=\frac n2\sum_{\ell=1}^{n-1}\frac{2\ell(n-\ell)}{\lambda n}=\frac{n^3-n}{6\lambda}$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{kemeny}]
-The Kemeny constant is $\frac1{2m}\sum_{\{u,v\}}\deg(u)\deg(v)R_{uv}$. By \eqref{pair} it is at most $\frac1{2m\lambda}\E\sum_{\{u,v\}}\deg(u)\deg(v)\dist_T(u,v)$. For a tree $T$ the last sum is $\sum_{e\in T}D_e(2m-D_e)$, where $D_e$ is the sum of the degrees on one side of $e$, and this is at most $(n-1)m^2$. For the sharpness take the path with $\lambda$-fold edges and add $\frac{m-(n-1)\lambda}2$ loops at each of its ends. A loop adds $2$ to the degree of its vertex and does not change the resistances. All $D_e$ are $m-O(1)$ or $m+O(1)$, and the bound is attained up to a factor $1-O(\frac1m)$.
+The Kemeny constant is $\frac1{2m}\sum_{\{u,v\}}\deg(u)\deg(v)R_{uv}$. By Corollary~\ref{main} it is at most $\frac1{2m\lambda}\E\sum_{\{u,v\}}\deg(u)\deg(v)\dist_T(u,v)$. For a tree $T$ the last sum is $\sum_{e\in T}D_e(2m-D_e)$, where $D_e$ is the sum of the degrees on one side of $e$, and this is at most $(n-1)m^2$. For the sharpness take the path with $\lambda$-fold edges and add $\frac{m-(n-1)\lambda}2$ loops at each of its ends. A loop adds $2$ to the degree of its vertex and does not change the resistances. All $D_e$ are $m-O(1)$ or $m+O(1)$, and the bound is attained up to a factor $1-O(\frac1m)$.
 \end{proof}
 
-\section{A proof without trees}
-The bound \eqref{kf} also follows from a pointwise inequality that involves only resistances. For three different vertices let
+\section{A proof of \eqref{kf} without trees}
+The bound \eqref{kf} also follows from a pointwise inequality that involves only resistances, and with less machinery. For three different vertices let
 \[x_u=\tfrac12(R_{uv}+R_{uw}-R_{vw}),\qquad x_v=\tfrac12(R_{uv}+R_{vw}-R_{uw}),\qquad x_w=\tfrac12(R_{uw}+R_{vw}-R_{uv})\]
 be the resistances of the equivalent star, and
 \[a_w(u,v)=\frac{x_ux_v}{x_ux_v+x_vx_w+x_wx_u}.\]
@@ -72,8 +108,16 @@ These numbers are non-negative, and $a_w(u,v)+a_u(v,w)+a_v(w,u)=1$.
 \begin{theorem}\label{point}
 If $G$ is $\lambda$-connected, then $\lambda R_{uv}\le1+\sum_{w\ne u,v}a_w(u,v)$ for all $u\ne v$.
 \end{theorem}
-The sum over all pairs gives $\lambda\Kf(G)\le\binom n2+\binom n3=\binom{n+1}3$ again. For paths and cycles with the weights of Theorem~\ref{main} there is equality for all $u,v$.
+The sum over all pairs gives $\lambda\Kf(G)\le\binom n2+\binom n3=\binom{n+1}3$ again. For paths and cycles with the weights of Corollary~\ref{main} there is equality for all $u,v$.
+\begin{lemma}\label{flow}
+Let $G$ be $\lambda$-connected and let $i$ be the unit current from $u$ to $v$, $u\ne v$. Then $\lambda R_{uv}\le\sum_e|i_e|$.
+\end{lemma}
 \begin{proof}
+Let $f$ be the potential with $f(v)=0$. It has the values $f(u)=R_{uv}$ and $f(v)=0$, and all other values are between them. For $0\le t<R_{uv}$ the set $S_t=\{f>t\}$ contains $u$ and not $v$, so $c(\partial S_t)\ge\lambda$. An edge $e=xy$ belongs to $\partial S_t$ for a set of $t$ of measure $|f(x)-f(y)|$. Hence
+\[\lambda R_{uv}\le\int_0^{R_{uv}}c(\partial S_t)\,dt=\sum_{e=xy}c_e|f(x)-f(y)|=\sum_e|i_e| .\qedhere\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{point}]
 Every edge with $i_e\ne0$ has one end from which the current leaves. The current that leaves $u$ is $1$, no current leaves $v$, and the current that leaves another vertex $w$ is the throughput $\theta_w=\frac12\sum_{e\ni w}|i_e|$. So $\sum_e|i_e|=1+\sum_{w\ne u,v}\theta_w$, and by Lemma~\ref{flow} it is enough to show $\theta_w\le a_w(u,v)$.
 
 Let $p$ and $q$ be the potentials for a unit current from $u$ to $w$ and from $v$ to $w$, with $p(w)=q(w)=0$. Then $f-f(w)=p-q$ for the potential $f$ of the unit current from $u$ to $v$. We have $p(u)=R_{uw}=x_u+x_w$, $q(v)=x_v+x_w$ and $p(v)=q(u)=x_w$. Let $D=x_ux_v+x_vx_w+x_wx_u$; this is positive, as at most one of the three numbers is $0$. Put
@@ -84,11 +128,11 @@ Then $A-B=p-q$, and $A(v)=A(w)=B(u)=B(w)=0$, $A(u)=x_u\ge0$, $B(v)=x_v\ge0$. $A$
 In terms of the random walk $a_w(u,v)$ is the probability that a walk from $u$ to $v$ visits $w$ between the last visit to $u$ and the first visit to $v$. So Theorem~\ref{point} says that $\lambda R_{uv}+1$ is at most the mean number of different vertices on this last part of the walk.
 
 \section{Remarks}
-\paragraph{Formal proof.} Theorem~\ref{point}, the bound $\Kf(G)\le\frac{n^3-n}{6\lambda}$ for weighted graphs, and the fact that the path attains it are proved in Lean~4 with Mathlib (folder \texttt{lean}), with only the standard axioms. The formal proof follows Section~3. The comparison \eqref{pair} with spanning trees, the uniqueness of the extremal graphs, the cycle, and Corollary~\ref{kemeny} are not formalized.
+\paragraph{Formal proof.} Theorem~\ref{point}, the bound \eqref{kf} for weighted graphs, and the fact that the path attains it are proved in Lean~4 with Mathlib (folder \texttt{lean}), with only the standard axioms. The formal proof follows Section~4. Theorem~\ref{psd}, Corollary~\ref{sums}, the uniqueness of the extremal graphs, the cycle, and Corollary~\ref{kemeny} are not formalized.
 
-\paragraph{Checks.} The script \texttt{check\_trees.py} checks $\lambda R_{uv}\le\sum_e|i_e|\le\E\dist_T(u,v)$ and \eqref{kf} in exact arithmetic on $383$ random weighted graphs with $3$ to $6$ vertices, with all spanning trees enumerated, and it finds equality in \eqref{kf} for the path and cycle cases. Before we had a proof, a local search over the vertices of the polyhedron of all $\lambda$-connected weights for $n=3,\dots,7$ (\texttt{search.py}) found no larger value than $\frac{n^3-n}{6\lambda}$.
+\paragraph{Checks.} All in exact arithmetic: \texttt{check\_domination.py} checks Lemma~\ref{rot} on $1162$ random trees and Lemma~\ref{forest} on $147$ random weighted graphs with all spanning trees and forests enumerated, and runs the Markov chain; \texttt{check\_trees.py} checks $\lambda R_{uv}\le\E\dist_T(u,v)$ and \eqref{kf} on $383$ random weighted graphs.
 
-\paragraph{Other powers.} For $s>0$ let $Z_s(G)=\sum_{i\ge2}\mu_i^{-s}$, and let $P$ and $C$ be the path with weights $\lambda$ and the cycle with weights $\frac\lambda2$. Theorem~\ref{main} says that $P$ and $C$ both have the largest $Z_1$ among all $\lambda$-connected graphs with $n$ vertices. For other $s$ we conjecture that the maximum is $Z_s(C)$ if $s<1$, and $Z_s(P)$ if $s>1$. Two limits are known: for $s\to\infty$ the bound of Fiedler \cite{fiedler} says that $\mu_2$ is smallest for $P$, and for $s\to0$ one gets the smallest value of $\prod_{i\ge2}\mu_i$, that is, of the number of spanning trees, which for integer weights and even $\lambda$ is attained by $C$ by a theorem of Ok and Thomassen \cite{ot}. As $\mu\mapsto\mu^{-s}$ is convex, $Z_s$ is a convex function of the weights, and its maximum is attained at a vertex of the polyhedron of all $\lambda$-connected weights. A local search over these vertices (\texttt{search\_powers.py}) for $n=4,\dots,7$ and $s=\frac14,\frac12,0.9,1.1,1.5,2,4$ found nothing better than $P$ and $C$. This is evidence, not a proof.
+\paragraph{Smaller powers.} For $0<s<1$ we conjecture that $\sum_{i\ge2}\mu_i^{-s}$ is largest for the cycle with weights $\frac\lambda2$, not for the path. So $s=1$ would be the point where the extremal graph changes, and there both are extremal. In the limit $s\to0$ one asks for the smallest value of $\prod_{i\ge2}\mu_i$, that is, of the number of spanning trees. For integer weights and even $\lambda$ it is attained by the cycle, by a theorem of Ok and Thomassen \cite{ot}. The function $\sum\mu_i^{-s}$ is a convex function of the weights, so its maximum is attained at a vertex of the polyhedron of all $\lambda$-connected weights. A local search over these vertices (\texttt{search\_powers.py}) for $n=4,\dots,7$ and $s=\frac14,\frac12,0.9$ found nothing better than the cycle. This is evidence, not a proof.
 
 \paragraph{Simple graphs.} For simple graphs and large $\lambda$ the bound \eqref{kf} is far from the truth, because then the minimum degree is at least $\lambda$. The largest single resistance in a simple graph with minimum degree $\delta$ and edge-connectivity $\lambda$ is $(1+o(1))\frac n\delta\Phi$, $\Phi=\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}$, for $\delta\to\infty$, $\frac n\delta\to\infty$ \cite{degree}. We expect that the largest Kirchhoff index is $(1+o(1))\frac{n^3}{6\delta}\Phi$, but we have not proved it.
 
@@ -98,6 +142,7 @@ In terms of the random walk $a_w(u,v)$ is the probability that a walk from $u$ t
 \bibitem{fiedler} M.~Fiedler, Algebraic connectivity of graphs, Czechoslovak Math. J. 23 (1973), 298--305.
 \bibitem{kirchhoff} G.~Kirchhoff, Ueber die Aufl\"osung der Gleichungen, auf welche man bei der Untersuchung der linearen Vertheilung galvanischer Str\"ome gef\"uhrt wird, Ann. Phys. Chem. 72 (1847), 497--508.
 \bibitem{lp} R.~Lyons, Y.~Peres, Probability on trees and networks, Cambridge University Press, 2016.
+\bibitem{mo} A.~W.~Marshall, I.~Olkin, B.~C.~Arnold, Inequalities: theory of majorization and its applications, 2nd ed., Springer, 2011.
 \bibitem{ot} S.~Ok, C.~Thomassen, On the minimum number of spanning trees in $k$-edge-connected graphs, J. Graph Theory 84 (2017), 286--296.
 \bibitem{degree} J.~Nadeau, Sharp resistance and relaxation time bounds for given minimum degree and edge-connectivity, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-connectivity-degree}.
 \end{thebibliography}
