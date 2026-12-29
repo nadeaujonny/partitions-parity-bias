@@ -88,6 +88,8 @@ In terms of the random walk $a_w(u,v)$ is the probability that a walk from $u$ t
 
 \paragraph{Checks.} The script \texttt{check\_trees.py} checks $\lambda R_{uv}\le\sum_e|i_e|\le\E\dist_T(u,v)$ and \eqref{kf} in exact arithmetic on $383$ random weighted graphs with $3$ to $6$ vertices, with all spanning trees enumerated, and it finds equality in \eqref{kf} for the path and cycle cases. Before we had a proof, a local search over the vertices of the polyhedron of all $\lambda$-connected weights for $n=3,\dots,7$ (\texttt{search.py}) found no larger value than $\frac{n^3-n}{6\lambda}$.
 
+\paragraph{Other powers.} For $s>0$ let $Z_s(G)=\sum_{i\ge2}\mu_i^{-s}$, and let $P$ and $C$ be the path with weights $\lambda$ and the cycle with weights $\frac\lambda2$. Theorem~\ref{main} says that $P$ and $C$ both have the largest $Z_1$ among all $\lambda$-connected graphs with $n$ vertices. For other $s$ we conjecture that the maximum is $Z_s(C)$ if $s<1$, and $Z_s(P)$ if $s>1$. Two limits are known: for $s\to\infty$ the bound of Fiedler \cite{fiedler} says that $\mu_2$ is smallest for $P$, and for $s\to0$ one gets the smallest value of $\prod_{i\ge2}\mu_i$, that is, of the number of spanning trees, which for integer weights and even $\lambda$ is attained by $C$ by a theorem of Ok and Thomassen \cite{ot}. As $\mu\mapsto\mu^{-s}$ is convex, $Z_s$ is a convex function of the weights, and its maximum is attained at a vertex of the polyhedron of all $\lambda$-connected weights. A local search over these vertices (\texttt{search\_powers.py}) for $n=4,\dots,7$ and $s=\frac14,\frac12,0.9,1.1,1.5,2,4$ found nothing better than $P$ and $C$. This is evidence, not a proof.
+
 \paragraph{Simple graphs.} For simple graphs and large $\lambda$ the bound \eqref{kf} is far from the truth, because then the minimum degree is at least $\lambda$. The largest single resistance in a simple graph with minimum degree $\delta$ and edge-connectivity $\lambda$ is $(1+o(1))\frac n\delta\Phi$, $\Phi=\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}$, for $\delta\to\infty$, $\frac n\delta\to\infty$ \cite{degree}. We expect that the largest Kirchhoff index is $(1+o(1))\frac{n^3}{6\delta}\Phi$, but we have not proved it.
 
 \begin{thebibliography}{9}\small
@@ -96,6 +98,7 @@ In terms of the random walk $a_w(u,v)$ is the probability that a walk from $u$ t
 \bibitem{fiedler} M.~Fiedler, Algebraic connectivity of graphs, Czechoslovak Math. J. 23 (1973), 298--305.
 \bibitem{kirchhoff} G.~Kirchhoff, Ueber die Aufl\"osung der Gleichungen, auf welche man bei der Untersuchung der linearen Vertheilung galvanischer Str\"ome gef\"uhrt wird, Ann. Phys. Chem. 72 (1847), 497--508.
 \bibitem{lp} R.~Lyons, Y.~Peres, Probability on trees and networks, Cambridge University Press, 2016.
+\bibitem{ot} S.~Ok, C.~Thomassen, On the minimum number of spanning trees in $k$-edge-connected graphs, J. Graph Theory 84 (2017), 286--296.
 \bibitem{degree} J.~Nadeau, Sharp resistance and relaxation time bounds for given minimum degree and edge-connectivity, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-connectivity-degree}.
 \end{thebibliography}
 \end{document}

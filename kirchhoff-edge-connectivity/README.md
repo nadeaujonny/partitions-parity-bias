@@ -10,6 +10,8 @@ G has n vertices and positive edge weights (conductances), and every edge cut ha
 
 **Also:** the sum of the reciprocals of the nonzero Laplacian eigenvalues is at most (n² − 1)/(6λ); the Kemeny constant of a λ-edge-connected multigraph with m edges is at most m(n − 1)/(2λ).
 
+**Conjecture.** For the sum of the powers μ^(−s) of the nonzero Laplacian eigenvalues the maximum is the cycle for s < 1 and the path for s > 1; the theorem is the tie at s = 1. The limits s → 0 (Ok and Thomassen, number of spanning trees) and s → ∞ (Fiedler) are known. A local search for n = 4, …, 7 (`search_powers.py`) agrees.
+
 **Known before.** Z. Cinkir (MATCH 75 (2016), 169–198) proved Kf(G) ≤ n²(n − 1)/(4λ). New here, as far as we can find: the best constant, the equality cases, and the comparison with spanning trees.
 
 ## Lean proof
