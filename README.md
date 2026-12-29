@@ -99,7 +99,11 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 ## cycle-laplacian-coefficients/
 
-Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 5-page note, not refereed, not checked in Lean; exact checks in `check.py`.
+Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
+
+## ok-thomassen-small-cases/
+
+Ok and Thomassen (2017) conjectured which k-edge-connected graph on n vertices has the fewest spanning trees for odd k ≥ 5. There are better graphs for n = 4, 5, 6 and every odd k, and for a few more small cases, for example k = 5 and all n from 4 to 16. The asymptotic form of the conjecture is not affected, and a search found no other exceptions. 3-page note, not refereed; `check.py` verifies all graphs exactly.
 
 ## resistance-forbidden-subgraphs/
 

@@ -1,6 +1,6 @@
 # The cycle has the smallest Laplacian coefficients for given edge-connectivity
 
-`cycle-laplacian-coefficients.pdf` (5 pages, December 29, 2026; done with Claude; not refereed; not checked in Lean).
+`cycle-laplacian-coefficients.pdf` (6 pages, December 29, 2026; done with Claude; not refereed; not checked in Lean).
 
 G has n vertices and positive edge weights, and every edge cut has weight at least λ (unit weights: a λ-edge-connected multigraph). c_k is the weighted number of rooted spanning forests with k trees, which is up to sign a coefficient of the characteristic polynomial of the Laplacian. μ₂, …, μₙ are the positive eigenvalues.
 
@@ -14,6 +14,8 @@ G has n vertices and positive edge weights, and every edge cut has weight at lea
 
 **Proof idea.** Count pairs (forest with k + 1 trees, edge that joins two of them) in two ways, with weights that depend only on the orders of the trees. The weights have a closed form that makes the count constant for the cycle.
 
-**Known before.** Ok and Thomassen (2017): the case of spanning trees. Teranishi (2005): the analogous bound for unrooted forests, with the same double counting but without the need for weights. We found no earlier version for rooted forests or for the eigenvalue sums (search of December 29, 2026).
+**Heat kernel.** The note also has a conjecture for the sum of e^(−tμᵢ): for each fixed t the path or the cycle is extremal. Proved for large t (path) and for small t depending on n (cycle), searched for n ≤ 8. The analogous statement for all completely monotone functions is false.
+
+**Known before.** Ok and Thomassen (2017): the case of spanning trees (real weights: Gutekunst and Williamson 2020). Teranishi (2005): the analogous bound for unrooted forests, with the same double counting but without the need for weights. We found no earlier version for rooted forests or for the eigenvalue sums (search of December 29, 2026).
 
 `check.py` (standard library only) checks the weights, the identities and the theorem in exact arithmetic.

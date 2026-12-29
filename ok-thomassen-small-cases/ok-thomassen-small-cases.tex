@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Spanning trees in $k$-edge-connected graphs, $k$ odd:\\small exceptions to a conjecture of Ok and Thomassen}
+\author{Jonny Nadeau\thanks{The computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{ok-thomassen-small-cases}.}}
+\date{December 29, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+For odd $k\ge5$ Ok and Thomassen conjectured that among all $k$-edge-connected multigraphs with $n$ vertices the cycle with all multiplicities $\frac{k+1}2$, minus one edge, has the fewest spanning trees. We give graphs with fewer spanning trees for $n=4,5,6$ and every odd $k$, for $n=7,8,9$ and $k\le11,9,7$, and for $k=5$ and all $n$ with $4\le n\le16$. The asymptotic form of the conjecture is not affected, and in a computer search we found no further exceptions.
+\end{abstract}
+
+\section{The exceptions}
+Graphs are finite and loopless and may have parallel edges; $\tau(G)$ is the number of spanning trees. For even $k$ Ok and Thomassen \cite{ot} proved that the minimum of $\tau$ over all $k$-edge-connected graphs with $n$ vertices is $n(\frac k2)^{n-1}$, attained by the cycle with multiplicities $\frac k2$. Let $k=2a+1$ be odd and let $Q_{n,k}$ be the cycle $C_n$ with all multiplicities $a+1$, minus one edge. It is $k$-edge-connected, and
+\[\tau(Q_{n,k})=(a+1)^{n-1}+(n-1)a(a+1)^{n-2}.\]
+In \cite[Section~6]{ot} it is conjectured for odd $k>3$ that this is the minimum and that $Q_{n,k}$ is the unique extremal graph; as far as we can see, no condition on $n$ is stated. (For $k=3$ prisms are better.) Section~7 of \cite{ot} asks for the asymptotic version: whether the $\liminf$ of $\tau^{1/n}$ is $\frac{k+1}2$.
+
+Let $M$ be a set of chords of the cycle $C_n$ with the vertices $0,1,\dots,n-1$ in this order, no two with a common vertex. For even $n$ let $M$ be a perfect matching, and let $G_k(M)$ be the graph that consists of the edges of $C_n$ with multiplicity $a$ and the chords in $M$ with multiplicity $1$. For odd $n$ one vertex $v$ is not covered by $M$; then we also add one more copy of an edge $vv'$ of $C_n$.
+
+\begin{lemma}\label{conn}
+Suppose that for every set $S$ of consecutive vertices of $C_n$ with $1\le|S|\le n-1$ at least one of the added edges (chords, or the additional copy of $vv'$) has exactly one end in $S$. Then $G_k(M)$ is $k$-edge-connected for every odd $k\ge3$.
+\end{lemma}
+\begin{proof}
+Let $\emptyset\ne S\ne V$. If $C_n$ has at least four edges in $\partial S$, then $|\partial S|\ge4a\ge2a+1$. Otherwise it has two, $S$ is a set of consecutive vertices, and $|\partial S|\ge2a+1$ by the assumption.
+\end{proof}
+
+\begin{theorem}
+For the following pairs $(n,k)$ with $k$ odd there is a $k$-edge-connected graph with $n$ vertices and fewer than $\tau(Q_{n,k})$ spanning trees:
+\begin{enumerate}
+\item $n\in\{4,5,6\}$ and all $k\ge3$;
+\item $n=7$, $k\le11$; $n=8$, $k\le9$; $n=9$, $k\le7$;
+\item $k=5$ and $4\le n\le16$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $a=\frac{k-1}2$. We use the graphs $G_k(M)$ with the chords of Table~\ref{chords}. The condition of Lemma~\ref{conn} is easy to check for them. The difference $\tau(Q_{n,k})-\tau(G_k(M))$ is a polynomial in $a$:
+\begin{align*}
+n=4:&\quad(a+1)^2, \qquad n=5:\quad(a+1)(3a+1), \qquad n=6:\quad8a^3+18a^2+10a+1,\\
+n=7:&\quad(a+1)(-2a^4+6a^3+22a^2+11a+1),\\
+n=8:&\quad(a+1)(-5a^5+7a^4+54a^3+50a^2+13a+1),\\
+n=9:&\quad(a+1)(-8a^6-8a^5+60a^4+119a^3+69a^2+15a+1).
+\end{align*}
+The first three are positive for all $a\ge1$. The others are positive for $a\le5$, $a\le4$ and $a\le3$, respectively, and negative for all larger integers $a$. For $k=5$ and $n\ge10$ the numbers are in Table~\ref{five}. All values are integer determinants, computed exactly; \texttt{check.py} repeats the computation and checks the edge-connectivity by going through all cuts.
+\end{proof}
+For $n=4$ the graph is the cycle with multiplicities $a$ and both diagonals. The eigenvalues of its Laplacian are $0,2a+2,2a+2,4a$, so $\tau=4a(a+1)^2$, while $\tau(Q_{4,k})=(4a+1)(a+1)^2$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rl}\toprule
+$n$&added edges\\\midrule
+4&02, 13\\
+5&03, 14; 23\\
+6&04, 13, 25\\
+7&04, 16, 35; 23\\
+8&05, 17, 24, 36\\
+9&03, 17, 24, 68; 45\\
+10&0--7, 1--9, 2--4, 3--6, 5--8\\
+11&0--3, 1--9, 2--4, 6--8, 7--10; 4--5\\
+12&0--6, 1--11, 2--4, 3--9, 5--7, 8--10\\
+13&0--3, 1--11, 2--4, 6--8, 7--10, 9--12; 4--5\\
+14&0--11, 1--3, 2--13, 4--6, 5--8, 7--10, 9--12\\
+15&0--3, 1--13, 2--5, 4--7, 6--8, 10--12, 11--14; 9--10\\
+16&0--13, 1--3, 2--15, 4--6, 5--8, 7--10, 9--12, 11--14\\\bottomrule
+\end{tabular}
+\caption{The edges that are added to the cycle $0,1,\dots,n-1$ with multiplicities $\frac{k-1}2$. For odd $n$ the last edge is the additional copy of an edge of the cycle.}\label{chords}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrl}\toprule
+$n$&$\tau(G_5(M))$&$\tau(Q_{n,5})$&quotient\\\midrule
+4&72&81&0.889\\5&276&297&0.929\\6&896&1053&0.851\\7&3264&3645&0.895\\8&10560&12393&0.852\\9&37200&41553&0.895\\10&120080&137781&0.872\\11&413136&452709&0.913\\12&1327104&1476225&0.899\\13&4502016&4782969&0.941\\14&14495936&15411789&0.941\\15&48345024&49424013&0.978\\16&155531520&157837977&0.985\\\bottomrule
+\end{tabular}
+\caption{$k=5$.}\label{five}
+\end{table}
+
+\section{Regular graphs}
+For even $n$ the graphs above are $k$-regular. So they are also small exceptions to the statement in Ok's thesis \cite[Conjecture 3.2.26]{thesis} that for odd $k\ge5$ every $k$-regular $k$-edge-connected graph with $n$ vertices has more spanning trees than the cycle with multiplicities $\frac{k+1}2$, that is, more than $n(\frac{k+1}2)^{n-1}$, if this is meant for every $n$: for $n=4$ we have $4a(a+1)^2<4(a+1)^3$. The thesis also states the conjecture in an asymptotic form, which is not affected.
+
+\section{Is that all?}
+Every graph above was found by a computer search (\texttt{beam.cpp}): from good graphs with $n$ vertices we get graphs with $n+1$ or $n+2$ vertices by the inverse of splitting off, that is, by pinching $\frac{k+1}2$ or $\frac{k-1}2$ edges in a new vertex, and we remove superfluous edges. Only a limited number of graphs is kept for each $n$, so this is not a proof of minimality. For the pairs $(n,k)$ with $4\le n\le16$ for $k=5$, $n\le11$ for $k=7$, $n\le10$ for $k=9$, $n\le8$ for $k=11$ and $n\le9$ for $k=13$ it found nothing better than the graphs of the theorem, and nothing better than $Q_{n,k}$ for the pairs that are not in the theorem. So it seems possible that the conjecture is true with the exceptions of the theorem only. In particular we have no exception with $n\ge7$ and $k\ge13$.
+
+\begin{thebibliography}{9}\small
+\bibitem{thesis} S.~Ok, Aspects of the Tutte polynomial, PhD thesis (No.~384), Technical University of Denmark.
+\bibitem{ot} S.~Ok, C.~Thomassen, On the minimum number of spanning trees in $k$-edge-connected graphs, J. Graph Theory 84 (2017), 286--296.
+\end{thebibliography}
+\end{document}
