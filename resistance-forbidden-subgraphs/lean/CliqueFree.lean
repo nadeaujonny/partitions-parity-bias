@@ -146,15 +146,15 @@ lemma cluster {r δ : ℕ} (hG : G.CliqueFree (r + 1)) (hr : 1 ≤ r) (hδ : ∀
   exact hG C ⟨hcl, hC⟩
 
 /-- Cluster property: if there are at most `M` light vertices, then every set that contains the
-`2η`-neighbourhood of a vertex that is not light has more than `A` vertices. -/
-def HasClusters (G : SimpleGraph V) [DecidableRel G.Adj] (s A M : ℝ) : Prop :=
+`L η`-neighbourhood of a vertex that is not light has more than `A` vertices. -/
+def HasClusters (G : SimpleGraph V) [DecidableRel G.Adj] (L s A M : ℝ) : Prop :=
   ∀ (φ : V → ℝ) (η : ℝ) (v₀ : V) (S : Finset V), 0 < η → v₀ ∉ light G φ η s →
-    ((light G φ η s).card : ℝ) ≤ M → (∀ w, |φ w - φ v₀| < 2 * η → w ∈ S) → A < S.card
+    ((light G φ η s).card : ℝ) ≤ M → (∀ w, |φ w - φ v₀| < L * η → w ∈ S) → A < S.card
 
 /-- `K_(q+1)`-free graphs have clusters of about `q / (q - 1) * δ` vertices. -/
 lemma hasClusters_cliqueFree {q δ : ℕ} (hG : G.CliqueFree (q + 1)) (hq : 2 ≤ q)
     (hδ : ∀ v, δ ≤ G.degree v) {t A M : ℝ} (hA : (q - 1) * A + M < q * (δ - t * δ)) :
-    HasClusters G (t * δ) A M := by
+    HasClusters G 2 (t * δ) A M := by
   intro φ η v₀ S hη hv hL hS
   have hq' : (2 : ℝ) ≤ q := by exact_mod_cast hq
   have h := cluster hG (by omega) hδ φ hv hη S hS
@@ -169,7 +169,7 @@ def FourCycleFree (G : SimpleGraph V) : Prop :=
 /-- Graphs without a cycle of length four have clusters of about `δ ^ 2` vertices. -/
 lemma hasClusters_fourCycleFree {δ : ℕ} (hG : FourCycleFree G) (hδ : ∀ v, δ ≤ G.degree v)
     {t A M : ℝ} (h1 : 1 ≤ (1 - t) * δ) (hA : A < ((1 - t) * δ - M) * ((1 - t) * δ - 1)) :
-    HasClusters G (t * δ) A M := by
+    HasClusters G 2 (t * δ) A M := by
   classical
   intro φ η v₀ S hη hv hL hS
   have hnear : ∀ u, u ∉ light G φ η (t * δ) → (1 - t) * δ ≤ (near G φ η u).card := by
@@ -223,7 +223,7 @@ lemma hasClusters_fourCycleFree {δ : ℕ} (hG : FourCycleFree G) (hδ : ∀ v, 
   exact hA.trans_le ((mul_le_mul_of_nonneg_right hN (by linarith)).trans hcard)
 
 /-- The whole graph is a cluster. -/
-lemma card_gt {s A M : ℝ} (hcl : HasClusters G s A M) (hs : 0 < s) (hM : 0 ≤ M) (x : V) :
+lemma card_gt {L s A M : ℝ} (hcl : HasClusters G L s A M) (hs : 0 < s) (hM : 0 ≤ M) (x : V) :
     A < Fintype.card V := by
   classical
   have hl : light G (fun _ => (0 : ℝ)) 1 s = ∅ := by
@@ -237,23 +237,24 @@ lemma card_gt {s A M : ℝ} (hcl : HasClusters G s A M) (hs : 0 < s) (hM : 0 ≤
   rwa [card_univ] at h
 
 /-- Few light vertices. -/
-lemma light_le {δ : ℕ} (hδ0 : (0 : ℝ) < δ) (φ : V → ℝ) {t η M E : ℝ} (hη : 0 < η) (hM0 : 0 ≤ M)
-    (hM : M * (t * η ^ 2) = 8) (hE : energy G φ ≤ E) :
-    ((light G φ (η / 2) (t * δ)).card : ℝ) * δ ≤ M * E := by
-  have h1 := light_card (G := G) φ (η := η / 2) (s := t * δ) (by positivity)
+lemma light_le {δ : ℕ} (hδ0 : (0 : ℝ) < δ) (φ : V → ℝ) {t η M E : ℝ} {L : ℝ} (hL0 : 0 < L) (hη : 0 < η) (hM0 : 0 ≤ M)
+    (hM : M * (t * η ^ 2) = 2 * L ^ 2) (hE : energy G φ ≤ E) :
+    ((light G φ (η / L) (t * δ)).card : ℝ) * δ ≤ M * E := by
+  have h1 := light_card (G := G) φ (η := η / L) (s := t * δ) (by positivity)
   have h2 := mul_le_mul_of_nonneg_left (h1.trans (by linarith : 2 * energy G φ ≤ 2 * E)) hM0
-  have h3 : M * ((light G φ (η / 2) (t * δ)).card * (t * δ * (η / 2) ^ 2))
-      = 2 * ((light G φ (η / 2) (t * δ)).card * δ) := by
-    calc _ = (M * (t * η ^ 2)) / 4 * ((light G φ (η / 2) (t * δ)).card * δ) := by ring
-      _ = _ := by rw [hM]; ring
+  have h3 : M * ((light G φ (η / L) (t * δ)).card * (t * δ * (η / L) ^ 2))
+      = 2 * ((light G φ (η / L) (t * δ)).card * δ) := by
+    calc _ = (M * (t * η ^ 2)) / L ^ 2 * ((light G φ (η / L) (t * δ)).card * δ) := by
+          rw [div_pow]; ring
+      _ = _ := by rw [hM]; field_simp
   rw [h3] at h2; linarith
 
 open Classical in
 /-- **Stretch lemma** for graphs with the cluster property. -/
 lemma window' {lam δ : ℕ} (hG : G.IsEdgeConnected lam)
-    (hδ : ∀ v, δ ≤ G.degree v) (h1 : 1 ≤ lam) (h2 : lam ≤ δ) {t η M A : ℝ} (_ht : 0 < t)
-    (_ht1 : t < 1) (hη : 0 < η) (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 8) (hM1 : 1 ≤ M)
-    (hMδ : 4 * M ^ 2 ≤ δ) (hcl : HasClusters G (t * δ) A M) {φ : V → ℝ}
+    (hδ : ∀ v, δ ≤ G.degree v) (h1 : 1 ≤ lam) (h2 : lam ≤ δ) {L t η M A : ℝ} (hL0 : 0 < L) (_ht : 0 < t)
+    (_ht1 : t < 1) (hη : 0 < η) (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 2 * L ^ 2) (hM1 : 1 ≤ M)
+    (hMδ : 4 * M ^ 2 ≤ δ) (hcl : HasClusters G L (t * δ) A M) {φ : V → ℝ}
     (hφ : ∀ v, 0 ≤ φ v ∧ φ v ≤ 1) {x y : V} (hx : φ x = 1) (hy : φ y = 0)
     (hS : ((mid φ).card : ℝ) ≤ A) :
     (1 - 2 * η) ^ 2 * (1 - 4 * M ^ 2 / δ) * P lam δ ≤ energy G φ := by
@@ -267,21 +268,22 @@ lemma window' {lam δ : ℕ} (hG : G.IsEdgeConnected lam)
   rcases le_or_gt (P lam δ) (energy G φ) with hE | hE
   · exact (mul_le_of_le_one_left hP0 hf.2).trans hE
   have hab : η < 1 - η := by linarith
+  have hLη : L * (η / L) = η := by field_simp
   let ψ : V → ℝ := fun v => clip η (1 - η) (φ v)
   have hin : ∀ u ∈ mid ψ, η < φ u ∧ φ u < 1 - η := fun u hu =>
     clip_inner hab (mem_filter.1 hu).2.1 (mem_filter.1 hu).2.2
-  have hL := light_le (G := G) hδ0 φ hη (by linarith) hM (hE.le.trans hP.1)
-  have hLM : ((light G φ (η / 2) (t * δ)).card : ℝ) ≤ M :=
+  have hL := light_le (G := G) hδ0 φ hL0 hη (by linarith) hM (hE.le.trans hP.1)
+  have hLM : ((light G φ (η / L) (t * δ)).card : ℝ) ≤ M :=
     le_of_mul_le_mul_right (hL.trans (by gcongr)) hδ0
-  have hsub : mid ψ ⊆ light G φ (η / 2) (t * δ) := fun u hu => by
+  have hsub : mid ψ ⊆ light G φ (η / L) (t * δ) := fun u hu => by
     by_contra hul
     have h3 := hin u hu
-    have h4 := hcl φ (η / 2) u (mid φ) (by positivity) hul hLM (fun w hw => by
-      rw [abs_lt] at hw
+    have h4 := hcl φ (η / L) u (mid φ) (by positivity) hul hLM (fun w hw => by
+      rw [hLη, abs_lt] at hw
       exact mem_filter.2 ⟨mem_univ _, by linarith [hw.1], by linarith [hw.2]⟩)
     exact absurd hS (not_le.2 h4)
   have hK : ((mid ψ).card : ℝ) * δ ≤ M * lam := by
-    have : ((mid ψ).card : ℝ) ≤ (light G φ (η / 2) (t * δ)).card := by
+    have : ((mid ψ).card : ℝ) ≤ (light G φ (η / L) (t * δ)).card := by
       exact_mod_cast card_le_card hsub
     exact (mul_le_mul_of_nonneg_right this hδ0.le).trans hL
   have hψ : ∀ v, 0 ≤ ψ v ∧ ψ v ≤ 1 := fun v => clip_mem hab _
@@ -299,9 +301,9 @@ lemma window' {lam δ : ℕ} (hG : G.IsEdgeConnected lam)
 open Classical in
 /-- **End lemma** for graphs with the cluster property. -/
 lemma window_end' {δ : ℕ}
-    (hδ : ∀ v, δ ≤ G.degree v) {t η M A : ℝ} (_ht : 0 < t) (_ht1 : t < 1) (hη : 0 < η)
-    (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 8) (hM1 : 1 ≤ M) (hMδ : 4 * M ^ 2 ≤ δ)
-    (hcl : HasClusters G (t * δ) A M) {φ : V → ℝ}
+    (hδ : ∀ v, δ ≤ G.degree v) {L t η M A : ℝ} (hL0 : 0 < L) (_ht : 0 < t) (_ht1 : t < 1) (hη : 0 < η)
+    (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 2 * L ^ 2) (hM1 : 1 ≤ M) (hMδ : 4 * M ^ 2 ≤ δ)
+    (hcl : HasClusters G L (t * δ) A M) {φ : V → ℝ}
     (hφ : ∀ v, 0 ≤ φ v ∧ φ v ≤ 1) {y : V} (hy : φ y = 0)
     (hS : ((univ.filter fun v => φ v < 1).card : ℝ) ≤ A) :
     (δ - M) * (1 - η) ^ 2 ≤ energy G φ := by
@@ -312,15 +314,15 @@ lemma window_end' {δ : ℕ}
     have : (1 - η) ^ 2 ≤ 1 := by nlinarith
     calc (δ - M) * (1 - η) ^ 2 ≤ (δ - M) * 1 := by gcongr
       _ ≤ _ := by linarith
-  have hL := light_le (G := G) hδ0 φ hη (by linarith) hM hE.le
-  have hLM : ((light G φ (η / 2) (t * δ)).card : ℝ) ≤ M := le_of_mul_le_mul_right hL hδ0
+  have hL := light_le (G := G) hδ0 φ hL0 hη (by linarith) hM hE.le
+  have hLM : ((light G φ (η / L) (t * δ)).card : ℝ) ≤ M := le_of_mul_le_mul_right hL hδ0
   set B := univ.filter fun v => φ v < 1 - η with hB
-  have hsub : B ⊆ light G φ (η / 2) (t * δ) := fun u hu => by
+  have hsub : B ⊆ light G φ (η / L) (t * δ) := fun u hu => by
     by_contra hul
     have h3 : φ u < 1 - η := (mem_filter.1 hu).2
-    have h4 := hcl φ (η / 2) u (univ.filter fun v => φ v < 1) (by positivity) hul hLM
+    have h4 := hcl φ (η / L) u (univ.filter fun v => φ v < 1) (by positivity) hul hLM
       (fun w hw => by
-        rw [abs_lt] at hw
+        rw [show L * (η / L) = η by field_simp, abs_lt] at hw
         exact mem_filter.2 ⟨mem_univ _, by linarith [hw.2]⟩)
     exact absurd hS (not_le.2 h4)
   have hBM : (B.card : ℝ) ≤ M := le_trans (by exact_mod_cast card_le_card hsub) hLM
@@ -337,12 +339,12 @@ lemma window_end' {δ : ℕ}
 
 set_option maxHeartbeats 1000000 in
 open Classical in
-/-- **Explicit form.** If clusters have more than `A` vertices, `M = 8 / (t η²)` and `4 M² ≤ δ`, then
+/-- **Explicit form.** If clusters have more than `A` vertices, `M = 2 L² / (t η²)` and `4 M² ≤ δ`, then
 `R (1 - 2η)² (1 - 4 M² / δ) A P(λ, δ) ≤ h`. -/
 theorem resistance_mul_le_of_clusters {lam δ : ℕ} (hG : G.IsEdgeConnected lam)
-    (hδ : ∀ v, δ ≤ G.degree v) (h1 : 1 ≤ lam) (h2 : lam ≤ δ) {t η M A : ℝ} (ht : 0 < t)
-    (ht1 : t < 1) (hη : 0 < η) (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 8) (hM1 : 1 ≤ M)
-    (hMδ : 4 * M ^ 2 ≤ δ) (hA0 : 0 ≤ A) (hcl : HasClusters G (t * δ) A M)
+    (hδ : ∀ v, δ ≤ G.degree v) (h1 : 1 ≤ lam) (h2 : lam ≤ δ) {L t η M A : ℝ} (hL0 : 0 < L) (ht : 0 < t)
+    (ht1 : t < 1) (hη : 0 < η) (hη2 : η < 1 / 2) (hM : M * (t * η ^ 2) = 2 * L ^ 2) (hM1 : 1 ≤ M)
+    (hMδ : 4 * M ^ 2 ≤ δ) (hA0 : 0 ≤ A) (hcl : HasClusters G L (t * δ) A M)
     {x y : V} {f : V → ℝ} (hf : IsUnitPotential G x y f) :
     (f x - f y) * (A * ((1 - 2 * η) ^ 2 * (1 - 4 * M ^ 2 / δ) * P lam δ)) ≤ Fintype.card V := by
   have h1' : (1 : ℝ) ≤ lam := by exact_mod_cast h1
@@ -410,7 +412,7 @@ theorem resistance_mul_le_of_clusters {lam δ : ℕ} (hG : G.IsEdgeConnected lam
           have h4 := clip_inner h (mem_filter.1 hv).2.1 (mem_filter.1 hv).2.2
           exact mem_coe.2 (mem_Ioo.2 ⟨hidx' v i h4.1, hidx v j h4.2⟩)) (hinj _)
       rw [Nat.card_Ioo] at h3; omega
-    have h5 := window' hG hδ h1 h2 ht ht1 hη hη2 hM hM1 hMδ hcl (φ := fun v => clip (X i) (X j) (f v))
+    have h5 := window' hG hδ h1 h2 hL0 ht ht1 hη hη2 hM hM1 hMδ hcl (φ := fun v => clip (X i) (X j) (f v))
       (fun v => clip_mem h _) (x := τ j) (y := τ i) (clip_top h le_rfl) (clip_bot le_rfl)
       (le_trans (by exact_mod_cast hc) hrle)
     exact (mul_le_mul_of_nonneg_left h5 (sub_pos.2 h).le).trans (current_clip hf h)
@@ -425,7 +427,7 @@ theorem resistance_mul_le_of_clusters {lam δ : ℕ} (hG : G.IsEdgeConnected lam
           have h5 := (mem_filter.1 hv).2
           rw [clip_top h (not_lt.1 h4)] at h5; exact lt_irrefl _ h5) (hinj _)
       rwa [card_range] at h3
-    have h5 := window_end' hδ ht ht1 hη hη2 hM hM1 hMδ hcl (φ := fun v => clip (X 0) (X r) (f v))
+    have h5 := window_end' hδ hL0 ht ht1 hη hη2 hM hM1 hMδ hcl (φ := fun v => clip (X 0) (X r) (f v))
       (fun v => clip_mem h _) (y := τ 0) (clip_bot le_rfl) (le_trans (by exact_mod_cast hc) hrle)
     exact (mul_le_mul_of_nonneg_left (hWend.trans h5) (sub_pos.2 h).le).trans (current_clip hf h)
   have htop : (X N - X (N - r)) * (2 * W) ≤ 1 := by
@@ -440,7 +442,7 @@ theorem resistance_mul_le_of_clusters {lam δ : ℕ} (hG : G.IsEdgeConnected lam
           have h5 := (mem_filter.1 hv).2
           rw [clip_bot (not_lt.1 h4)] at h5; linarith) (hinj _)
       rw [Nat.card_Ioc] at h3; omega
-    have h5 := window_end' hδ ht ht1 hη hη2 hM hM1 hMδ hcl
+    have h5 := window_end' hδ hL0 ht ht1 hη hη2 hM hM1 hMδ hcl
       (φ := fun v => 1 - clip (X (N - r)) (X N) (f v))
       (fun v => by have := clip_mem h (f v); constructor <;> linarith) (y := τ N)
       (by have := clip_top h (le_refl (X N)); simp only [X] at this ⊢; rw [this, sub_self])
@@ -550,8 +552,8 @@ theorem effectiveResistance_le_cliqueFree (r : ℕ) (hr : 2 ≤ r) (ε : ℝ) (h
   have hconn := hG.connected (by omega)
   obtain ⟨f, hf⟩ := exists_isUnitPotential hconn x y
   rw [effectiveResistance_eq hconn hf]
-  have key := resistance_mul_le_of_clusters hG hδ h1 h2 ht0 (by linarith) ht0 (by linarith)
-    hM hM1 hMδ hA0 (hasClusters_cliqueFree hG' hr hδ hA) hf
+  have key := resistance_mul_le_of_clusters hG hδ h1 h2 two_pos ht0 (by linarith) ht0 (by linarith)
+    (by rw [hM]; norm_num) hM1 hMδ hA0 (hasClusters_cliqueFree hG' hr hδ hA) hf
   have hPpos : 0 < P lam δ := by
     unfold P; exact mul_pos (by linarith) (lt_of_lt_of_le (by norm_num) (le_max_left _ _))
   have hbound : (1 - 7 * t) ≤ (1 - 2 * t) * ((1 - 2 * t) ^ 2 * (1 - 4 * M ^ 2 / δ)) := by
@@ -642,8 +644,8 @@ theorem effectiveResistance_le_fourCycleFree (ε : ℝ) (hε : 0 < ε) :
   have hconn := hG.connected (by omega)
   obtain ⟨f, hf⟩ := exists_isUnitPotential hconn x y
   rw [effectiveResistance_eq hconn hf]
-  have key := resistance_mul_le_of_clusters hG hδ h1 h2 ht0 (by linarith) ht0 (by linarith)
-    hM hM1 hMδ hA0 (hasClusters_fourCycleFree hG' hδ h1t hA) hf
+  have key := resistance_mul_le_of_clusters hG hδ h1 h2 two_pos ht0 (by linarith) ht0 (by linarith)
+    (by rw [hM]; norm_num) hM1 hMδ hA0 (hasClusters_fourCycleFree hG' hδ h1t hA) hf
   have hPpos : 0 < P lam δ := by
     unfold P; exact mul_pos (by linarith) (lt_of_lt_of_le (by norm_num) (le_max_left _ _))
   have hbound : (1 - 9 * t) ≤ (1 - 4 * t) * ((1 - 2 * t) ^ 2 * (1 - 4 * M ^ 2 / δ)) := by

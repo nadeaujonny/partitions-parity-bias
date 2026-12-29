@@ -1,5 +1,5 @@
 name = "resistance-degree"
-defaultTargets = ["ResistanceBound", "DegreeBound", "DegreeSharp", "CliqueFree", "CliqueFreeSharp"]
+defaultTargets = ["ResistanceBound", "DegreeBound", "DegreeSharp", "CliqueFree", "CliqueFreeSharp", "ErdosStone"]
 
 [[require]]
 name = "mathlib"
@@ -20,3 +20,6 @@ name = "CliqueFree"
 
 [[lean_lib]]
 name = "CliqueFreeSharp"
+
+[[lean_lib]]
+name = "ErdosStone"
