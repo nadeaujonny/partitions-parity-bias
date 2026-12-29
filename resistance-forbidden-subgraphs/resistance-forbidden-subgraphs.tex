@@ -18,7 +18,7 @@
 \begin{abstract}
 Let $F$ be a graph of chromatic number $r+1\ge3$. We show that in every $F$-free graph of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$ all effective resistances are at most
 \[(1+o(1))\,\frac{r-1}r\cdot\frac h\delta\Bigl(\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}\Bigr)\qquad(\delta\to\infty),\]
-uniformly in $\lambda\le\delta$, and that the constant is best possible. So, as in the Erd\H os--Stone theorem, only the chromatic number matters. For the diameter the corresponding question is open even for complete graphs $F$, and natural conjectures are false. The proof works for all forbidden families with a mild regularity condition: $\frac{r}{r-1}\delta$ is replaced by the smallest order $M(\delta)$ of an $\F$-free graph of average degree at least $\delta$. This gives sharp constants also for $C_4$, $K_{2,t}$, $K_{3,3}$ and for girth at least $6$, $8$ and $12$. We get sharp bounds for the smallest positive Laplacian eigenvalue in the same way, and we find the largest hitting time and relaxation time of the random walk in $F$-free graphs with these parameters.
+uniformly in $\lambda\le\delta$, and that the constant is best possible. So, as in the Erd\H os--Stone theorem, only the chromatic number matters. For the diameter the corresponding question is open even for complete graphs $F$, and natural conjectures are false. The proof works for all forbidden families with a mild regularity condition: $\frac{r}{r-1}\delta$ is replaced by the smallest order $M(\delta)$ of an $\F$-free graph of average degree at least $\delta$. This gives sharp constants also for $C_4$, $K_{2,t}$, $K_{3,3}$ and for girth at least $6$, $8$ and $12$. We get sharp bounds for the smallest positive Laplacian eigenvalue in the same way, and we find the largest hitting time, relaxation time and Kemeny constant of the random walk in $F$-free graphs with these parameters.
 \end{abstract}
 
 \section{Results}
@@ -68,11 +68,11 @@ So the bound is $\frac{2h}{\lambda^2}$ for all graphs \cite{main}, $\frac h{\lam
 \begin{theorem}\label{hit}
 Let $\F$ be a family with $\min_{F\in\F}\chi(F)=r+1\ge3$. Let $\delta\to\infty$, $1\le\lambda\le\delta$ and $\frac n\delta\to\infty$. In every $\F$-free graph of order $n$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$ all mean commute times of the simple random walk, and so all mean hitting times, are at most
 \[(1+o(1))\,\frac4{27}\Bigl(\frac{r-1}r\Bigr)^2\frac{n^3}\delta\,\Phi(\lambda,\delta),\]
-and the constant is best possible in both cases. The relaxation time of the walk is at most
+and the constant is best possible in both cases. The relaxation time of the walk, and also its Kemeny constant $\sum_{i\ge2}\frac1{1-\lambda_i}$, where $1=\lambda_1>\lambda_2\ge\dots$ are the eigenvalues of the transition matrix, is at most
 \[(1+o(1))\,\frac1{54}\Bigl(\frac{r-1}r\Bigr)^2\frac{n^3}\delta\,\Phi(\lambda,\delta),\]
-and this is best possible too. Without a forbidden subgraph the same holds with the factor $1$ in place of $(\frac{r-1}r)^2$.
+and this is best possible for both. Without a forbidden subgraph the same holds with the factor $1$ in place of $(\frac{r-1}r)^2$.
 \end{theorem}
-For comparison, the largest hitting time in all connected graphs is asymptotically $\frac4{27}n^3$ by Brightwell and Winkler \cite{bw}.
+For comparison, in the class of all connected graphs the largest hitting time is asymptotically $\frac4{27}n^3$ by Brightwell and Winkler \cite{bw}, and the largest relaxation time and Kemeny constant are asymptotically $\frac1{54}n^3$; see \cite{barbell} for the history of these two.
 
 \paragraph{Priority.} We searched for earlier results of this kind (December 28, 2026) and found none, but such a search is never complete.
 
@@ -164,7 +164,7 @@ All forbidden graphs in the table are $2$-connected. In each case we give a lowe
 \emph{$C_4$ and all odd cycles.} The shortest cycle has length at least $6$, and the incidence graphs of projective planes are bipartite.
 \end{proof}
 
-\section{Hitting times and relaxation time}
+\section{Random walks}
 \begin{proof}[Proof of Theorem~\ref{hit}, hitting times]
 Put $\alpha=\frac{r-1}r$, or $\alpha=1$ if no graph is forbidden; then $M(\delta)\sim\delta/\alpha$ and $\F$-free graphs of order $N$ have at most $(\alpha+o(1))\frac{N^2}2$ edges. Without a forbidden subgraph we use the lemmas of \cite{main} in place of Lemma~\ref{window}, with $M(\delta)=\delta+1$.
 
@@ -178,22 +178,34 @@ Since $\sum_{vw\in E}(f(v)-f(w))^2=R$, at most $\frac1{\eta^2R}$ edges have $|f(
 \emph{Sharpness.} In the chain of the proof of Theorem~\ref{es}, or in the chain of cliques of \cite{main}, let the first cluster be a complete $r$-partite graph, or a clique, on $(\frac23+o(1))n$ vertices, and let the other clusters have together $(\frac13+o(1))n$ vertices. The edge-connectivity is still at least $\lambda$. Let $x$ be in the first and $y$ in the last cluster. The mean time to reach $y$ from $x$ is $\sum_z\deg(z)(f(z)-f(y))$ with the potential $f$ for a unit current from $x$ to $y$. By Rayleigh's principle, as before, $f(x)-f(y)\ge(1-o(1))\frac{n\Phi}{3M(\delta)}$, and $f(x)-f(z)\le R_{xz}=O(\frac1n)$ for all $z$ in the first cluster. The sum over the first cluster is therefore at least $(1-o(1))\alpha(\frac{2n}3)^2\frac{n\Phi}{3M(\delta)}=(1-o(1))\frac{4\alpha^2}{27}\cdot\frac{n^3}\delta\Phi$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{hit}, relaxation time]
-\emph{Upper bound.} The relaxation time is \[\tau=\sup_g\min_c\frac{\sum_v\deg(v)(g(v)-c)^2}{\cen(g)}.\] Let $g$ attain the supremum, scaled such that $\min g=0$, $\max g=1$. We may assume that $\tau\ge c_0\frac{n^3}\delta\Phi$ for a constant $c_0>0$. As $\Phi\ge\frac1\delta$ and $\frac n\delta\to\infty$, we have $\frac\tau n\to\infty$, and $\cen(g)\le\frac{n^2}\tau$. So for fixed $\eta>0$ at most $\frac{\cen(g)}{\eta^2}=o(n^2)$ edges have $|g(v)-g(w)|\ge\eta$. Let $\nu$ be a weak limit of $\frac1n\sum_v\delta_{g(v)}$ and $\mu_i$ the masses of its atoms $t_i$. As in the first part, the numerator is at most
-\[(\alpha+o(1))\,n^2\min_c\sum_i\mu_i^2(t_i-c)^2 .\]
-If this is $o(n^2)$, we use Lemma~\ref{window} for the whole interval $[0,1]$: cut the sorted values into groups of $\lfloor(1-\varepsilon)M(\delta)\rfloor+1$; with the Cauchy--Schwarz inequality $\cen(g)\ge(1-o(1))\frac{M(\delta)}{n\Phi}$, so $\tau=o(\frac{n^3}\delta\Phi)$, a contradiction. Otherwise there are at least two atoms, and up to an arbitrarily small error it is enough to take finitely many, $t_1<\dots<t_k$. Let $\beta_in$ be the number of vertices with values between $t_i+\eta$ and $t_{i+1}-\eta$. In the limit $\sum\mu_i+\sum\beta_i\le1$. With groups as before in each of these intervals
-\[\cen(g)\ge(1-o(1))\sum_i\frac{(t_{i+1}-t_i-2\eta)^2M(\delta)}{(\beta_i+o(1))n\,\Phi}\ge(1-o(1))\frac{(t_k-t_1-2k\eta)^2M(\delta)}{(\beta+o(1))n\,\Phi},\qquad\beta=\sum_i\beta_i .\]
-It remains to bound the numerator. Let $s=\sum\mu_i\le1-\beta$, and scale such that $t_1=0$, $t_k=1$. For $c\in[0,1]$ let $B(c)$ be the sum of the $\mu_i$ with $t_i>c$. It is non-increasing, $B(0)\ge0$ and $B(1)=0$, so there is a $c$ with $B(c)\le cs$ and $B(c')\ge c's$ for all $c'<c$. Then the atoms above $c$ have total mass at most $cs$, and those below $c$ at most $(1-c)s$. The atom at $c$ contributes nothing. So
-\[\sum_i\mu_i^2(t_i-c)^2\le(cs)^2(1-c)^2+((1-c)s)^2c^2=2s^2c^2(1-c)^2\le\frac{s^2}8 .\]
-Hence $\tau\le(1+o(1))\frac{\alpha\beta(1-\beta)^2}8\cdot\frac{n^3\Phi}{M(\delta)}\le(1+o(1))\frac{\alpha^2}{54}\cdot\frac{n^3}\delta\Phi$.
+\begin{proof}[Proof of Theorem~\ref{hit}, Kemeny constant and relaxation time]
+\emph{Upper bound.} Let $1=\lambda_1>\lambda_2\ge\dots\ge\lambda_n$ be the eigenvalues of the walk. The relaxation time $\tau=\frac1{1-\lambda_2}$ is at most the Kemeny constant $\mathcal K=\sum_{i\ge2}\frac1{1-\lambda_i}$, so it is enough to bound $\mathcal K$. We use the known formula
+\begin{equation}\label{kem}\mathcal K=\frac1{4m}\sum_{u,v}\deg(u)\deg(v)R_{uv} .\end{equation}
+Put $L=\frac{n\Phi}{M(\delta)}$ and $\rho(u,v)=R_{uv}/L$. This is a metric, and $\rho\le1+o(1)$ by Theorem~\ref{gen}. By \eqref{kem} $\mathcal K\le(1+o(1))mL$, so we may assume $m\ge c_0n^2$ for a constant $c_0>0$. For fixed $\tau_0>0$ at most
+\begin{equation}\label{foster}\frac{n-1}{\tau_0L}=O\Bigl(\frac{M(\delta)}\Phi\Bigr)=O(\delta^2)=o(n^2)\end{equation}
+edges $uv$ have $\rho(u,v)\ge\tau_0$, because $\sum_{uv\in E}R_{uv}=n-1$ (Foster's theorem).
 
-\emph{Sharpness.} Take the chain with complete $r$-partite graphs, or cliques, on $(\frac13+o(1))n$ vertices at both ends and clusters with together $(\frac13+o(1))n$ vertices between them. Let $g$ be the potential with the values $0$ on the first and $1$ on the last cluster after the contraction of all clusters. Then $\cen(g)\le(1+o(1))\frac{3M(\delta)}{n\Phi}$ and $\min_c\sum\deg(v)(g(v)-c)^2\ge(1-o(1))\frac\alpha2(\frac n3)^2$. The quotient is $(1-o(1))\frac{\alpha^2}{54}\cdot\frac{n^3}\delta\Phi$.
+\emph{Clusters.} Let $\varepsilon>0$ be small, $\eta_0=\varepsilon^3$, $\eta_{j+1}=\frac{\eta_j}2$. Let $H_j$ be the set of all $v$ for which the ball $\{w:\rho(v,w)\le\eta_j\}$ has at least $\varepsilon n$ elements. As $H_0\supseteq H_1\supseteq\dots$, there is a $j\le\frac1\varepsilon$ with $|H_j\setminus H_{j+1}|\le\varepsilon n$. Put $\eta=\eta_{j+1}$, and let $\tau_0\le\eta$ be the smallest $\eta_i$ with $i\le\frac1\varepsilon+1$. Choose a maximal set of centres in $H_{j+1}$ with disjoint balls of radius $\eta$. There are at most $\frac1\varepsilon$ of them, and every $v\in H_{j+1}$ has a distance of at most $2\eta$ to a centre. Join two centres if their distance is at most $5\eta$, and let the components of this graph define a partition of $H_{j+1}$ into clusters $A_1,\dots,A_k$, $k\le\frac1\varepsilon$, of diameter at most $\frac{5\eta}\varepsilon+4\eta\le9\varepsilon^2$. If $v,w\in H_{j+1}$ and $\rho(v,w)\le\tau_0$, they are in the same cluster. If $v\in H_{j+1}$, $w\notin H_{j+1}$ and $\rho(v,w)\le\tau_0$, then $w\in H_j$, as $\eta+\tau_0\le\eta_j$. And a vertex outside $H_{j+1}$ has fewer than $\varepsilon n$ vertices at distance at most $\tau_0$. With \eqref{foster} we see that all but at most $(3\varepsilon+o(1))n^2$ edges have both ends in the same cluster.
+
+\emph{Resistances.} Let $u\in A_i$, $v\in A_{i'}$, and let $f$ be the potential for a unit current from $u$ to $v$. As $|f(w)-f(w')|\le R_{ww'}$, the values of $f$ on each cluster are in an interval of length $9\varepsilon^2L$. The rest of $[f(v),f(u)]$ consists of at most $k+1$ intervals which contain only values of vertices that are not in a cluster. Let $bn$ be the number of these vertices. By Lemma~\ref{window}, as in the first part,
+\[R_{uv}\le(b+9\varepsilon^2k+o(1))L\le(b+9\varepsilon+o(1))L .\]
+
+\emph{Conclusion.} Let $\mu_in=|A_i|$, so $\sum\mu_i=1-b$, let $D_i$ be twice the number of edges inside $A_i$ and $S=\sum D_i$. Then $S\le2m\le S+O(\varepsilon n^2)$. In \eqref{kem} the pairs with an end outside of the clusters contribute $O(\varepsilon)n^2L$, and so do the pairs in the same cluster. Hence
+\[\frac{\mathcal K}L\le\frac{b}{2S}\Bigl(S^2-\sum D_i^2\Bigr)+O(\varepsilon)n^2=\frac b2\,g(D_1,\dots,D_k)+O(\varepsilon)n^2,\qquad g=S-\frac1S\sum D_i^2 .\]
+We have $\frac{\partial g}{\partial D_i}=\frac1{S^2}\bigl((S-D_i)^2+\sum_{l\ne i}D_l^2\bigr)\ge0$, and $D_i\le\alpha\mu_i^2n^2+o(n^2)$, since the graph induced by $A_i$ is $\F$-free. So we may replace $D_i$ by $\alpha\mu_i^2n^2$, and
+\[g\le\alpha n^2\Bigl(p-\frac{\sum\mu_i^4}p\Bigr)+o(n^2),\qquad p=\sum\mu_i^2 .\]
+Let $s=\sum\mu_i=1-b$. By the Cauchy--Schwarz inequality $p^2\le s\sum\mu_i^3$ and $(\sum\mu_i^3)^2\le p\sum\mu_i^4$, so $\sum\mu_i^4\ge\frac{p^3}{s^2}$. Hence
+\[p-\frac{\sum\mu_i^4}p\le p-\frac{p^2}{s^2}\le\frac{s^2}4 .\]
+Together, and with $\varepsilon\to0$,
+\[\mathcal K\le(1+o(1))\frac{\alpha b(1-b)^2}8\cdot\frac{n^3\Phi}{M(\delta)}\le(1+o(1))\frac{\alpha^2}{54}\cdot\frac{n^3}\delta\Phi .\]
+
+\emph{Sharpness.} Take the chain with complete $r$-partite graphs, or cliques, on $(\frac13+o(1))n$ vertices at both ends and clusters with together $(\frac13+o(1))n$ vertices between them. Let $g$ be the potential with the values $0$ on the first and $1$ on the last cluster after the contraction of all clusters. Then $\cen(g)\le(1+o(1))\frac{3M(\delta)}{n\Phi}$ and $\min_c\sum\deg(v)(g(v)-c)^2\ge(1-o(1))\frac\alpha2(\frac n3)^2$. The relaxation time is at least the quotient, $(1-o(1))\frac{\alpha^2}{54}\cdot\frac{n^3}\delta\Phi$, and $\mathcal K\ge\tau$.
 \end{proof}
 
 \section{Remarks}
 \paragraph{Formal proof.} Theorem~\ref{es} for resistances and a single finite graph $F$ is proved in Lean~4 with Mathlib (folder \texttt{lean}), with only the standard axioms: \texttt{effectiveResistance\_le\_free} is the upper bound for $(r+1)$-colourable $F$, with $1+\varepsilon$ and a threshold for $\delta$ that depends on $F$ and $\varepsilon$, and \texttt{exists\_large\_resistance\_free} gives the $r$-colourable chains, which are $F$-free if $F$ is not $r$-colourable. Mathlib contains the minimum degree version of the Erd\H os--Stone theorem. To use it, the cluster step is changed a little: as $M(\delta)=O(\delta)$, a neighbourhood $T_j$ stops growing, up to $t\delta$ vertices, after at most $\frac2t$ steps, and then $T_j$ without the light vertices induces a graph of minimum degree at least $(1-3t)\delta$. For $C_4$ the upper bound $(1+\varepsilon)\frac h{\delta^2}\Phi(\lambda,\delta)$ is proved in Lean too, but not the sharpness. The general Theorem~\ref{gen}, the bounds for $\mu$, Theorem~\ref{hit} and the rest of Corollary~\ref{ex} are not formalized.
 
-\paragraph{Checks.} The script \texttt{check\_chains.py} builds the chains for polarity graphs ($C_4$), incidence graphs of projective planes, F\"uredi's graphs and complete multipartite graphs, and checks the minimum degree, the edge-connectivity, the codegrees (which show that $C_4$ or $K_{2,t+1}$ is absent), the girth, the resistance and $\mu$. For $k=2$ the ratio of $\mu$ and $2P/|H|$, which should tend to $1$, grows from $0.85$ to about $0.94$ for the polarity graphs of order $31$ to $183$. The script \texttt{check\_hitting.py} computes hitting times in the graphs of Theorem~\ref{hit} for $\delta=10$, $r=2,3$ and $n\le5000$; the ratio to the bound is between $0.94$ and $1.05$. The script \texttt{check\_relaxation.py} does the same for relaxation times, and the ratios at $n=3000$ are in the same range.
+\paragraph{Checks.} The script \texttt{check\_chains.py} builds the chains for polarity graphs ($C_4$), incidence graphs of projective planes, F\"uredi's graphs and complete multipartite graphs, and checks the minimum degree, the edge-connectivity, the codegrees (which show that $C_4$ or $K_{2,t+1}$ is absent), the girth, the resistance and $\mu$. For $k=2$ the ratio of $\mu$ and $2P/|H|$, which should tend to $1$, grows from $0.85$ to about $0.94$ for the polarity graphs of order $31$ to $183$. The script \texttt{check\_hitting.py} computes hitting times in the graphs of Theorem~\ref{hit} for $\delta=10$, $r=2,3$ and $n\le5000$; the ratio to the bound is between $0.94$ and $1.05$. The script \texttt{check\_relaxation.py} does the same for relaxation times and Kemeny constants, and the ratios at $n=3000$ are between $0.95$ and $1.06$.
 
 \paragraph{Limits.} The results are asymptotic for $\delta\to\infty$ with $\F$ fixed, and the error terms depend on $\F$. Apart from the formalized cases, the proofs were audited only by Claude. If the order of magnitude of $\ex(n,\F)$ is not known, as for $C_8$ or $K_{4,4}$, the upper bound still holds with $M(\delta)$ under condition (A), but it is not explicit. For graphs without triangles and $C_4$ we only get the order of magnitude: $M(\delta)$ is between $(1-o(1))\delta^2$ and $(2+o(1))\delta^2$, and the exact asymptotics is an old problem of Erd\H os.
 
@@ -209,6 +221,7 @@ Hence $\tau\le(1+o(1))\frac{\alpha\beta(1-\beta)^2}8\cdot\frac{n^3\Phi}{M(\delta
 \bibitem{fu} Z.~F\"uredi, New asymptotics for bipartite Tur\'an numbers, J. Combin. Theory Ser. A 75 (1996), 141--144.
 \bibitem{fu2} Z.~F\"uredi, An upper bound on Zarankiewicz' problem, Combin. Probab. Comput. 5 (1996), 29--33.
 \bibitem{main} J.~Nadeau, Sharp resistance and relaxation time bounds for given minimum degree and edge-connectivity, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-connectivity-degree}.
+\bibitem{barbell} J.~Nadeau, Barbells have the largest Kemeny constant and the largest relaxation time, for large order, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{kemeny-barbell}.
 \bibitem{plesnik} J.~Plesn\'ik, Critical graphs of given diameter, Acta Fac. Rerum Natur. Univ. Comenian. Math. 30 (1975), 71--93.
 \bibitem{sz} T.~Sauerwald, L.~Zanetti, Random walks on dynamic graphs: mixing times, hitting times, and return probabilities, ICALP 2019, arXiv:1903.01342.
 \end{thebibliography}
