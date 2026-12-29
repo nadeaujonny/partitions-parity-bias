@@ -156,9 +156,11 @@ All forbidden graphs in the table are $2$-connected. In each case we give a lowe
 \end{proof}
 
 \section{Remarks}
+\paragraph{Formal proof.} The case $\F=\{K_{r+1}\}$ of the bound for $R_{xy}$ and its sharpness are proved in Lean~4 with Mathlib (folder \texttt{lean}), with only the standard axioms: \texttt{effectiveResistance\_le\_cliqueFree} is the upper bound with $1+\varepsilon$ and a threshold for $\delta$ that depends on $r$ and $\varepsilon$, and \texttt{exists\_large\_resistance\_cliqueFree} gives the $r$-colourable chains. There the cluster step is simpler: in a stretch with too few vertices, a clique with $r+1$ vertices can be built greedily from a vertex that is not light. The general Theorems~\ref{gen} and~\ref{es}, the bounds for $\mu$ and Corollary~\ref{ex} are not formalized.
+
 \paragraph{Checks.} The script \texttt{check\_chains.py} builds the chains for polarity graphs ($C_4$), incidence graphs of projective planes, F\"uredi's graphs and complete multipartite graphs, and checks the minimum degree, the edge-connectivity, the codegrees (which show that $C_4$ or $K_{2,t+1}$ is absent), the girth, the resistance and $\mu$. For $k=2$ the ratio of $\mu$ and $2P/|H|$, which should tend to $1$, grows from $0.85$ to about $0.94$ for the polarity graphs of order $31$ to $183$.
 
-\paragraph{Limits.} The results are asymptotic for $\delta\to\infty$ with $\F$ fixed, and the error terms depend on $\F$. The proofs were audited only by Claude. If the order of magnitude of $\ex(n,\F)$ is not known, as for $C_8$ or $K_{4,4}$, the upper bound still holds with $M(\delta)$ under condition (A), but it is not explicit. For graphs without triangles and $C_4$ we only get the order of magnitude: $M(\delta)$ is between $(1-o(1))\delta^2$ and $(2+o(1))\delta^2$, and the exact asymptotics is an old problem of Erd\H os.
+\paragraph{Limits.} The results are asymptotic for $\delta\to\infty$ with $\F$ fixed, and the error terms depend on $\F$. Apart from the formalized case, the proofs were audited only by Claude. If the order of magnitude of $\ex(n,\F)$ is not known, as for $C_8$ or $K_{4,4}$, the upper bound still holds with $M(\delta)$ under condition (A), but it is not explicit. For graphs without triangles and $C_4$ we only get the order of magnitude: $M(\delta)$ is between $(1-o(1))\delta^2$ and $(2+o(1))\delta^2$, and the exact asymptotics is an old problem of Erd\H os.
 
 \begin{thebibliography}{99}\small
 \bibitem{ahl} N.~Alon, S.~Hoory, N.~Linial, The Moore bound for irregular graphs, Graphs Combin. 18 (2002), 53--57.

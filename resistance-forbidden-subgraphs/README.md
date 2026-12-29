@@ -1,6 +1,6 @@
 # Effective resistance in graphs with forbidden subgraphs
 
-`resistance-forbidden-subgraphs.pdf` (7 pages, December 28, 2026; done with Claude; not refereed; nothing here is checked in Lean).
+`resistance-forbidden-subgraphs.pdf` (7 pages, December 28, 2026; done with Claude; not refereed; the case of complete graphs, bound and sharpness, is checked in Lean, the rest is not).
 
 G is a simple graph with h vertices, minimum degree ≥ δ and edge-connectivity ≥ λ (1 ≤ λ ≤ δ). Every edge is a unit resistor. Put Φ = 1/λ + 1/max(λ, δ − λ).
 
@@ -24,5 +24,17 @@ The smallest positive Laplacian eigenvalue is at least (1 − o(1))·8M(δ)/(Φh
 **Proof idea.** A stretch of the potential with too few vertices cannot contain a cluster: a cluster would contain an F-free subgraph of average degree close to δ on fewer than M(δ) vertices. So only a few vertices lie inside, and the optimization problem from [`../resistance-connectivity-degree`](../resistance-connectivity-degree) applies. The extremal graphs are chains of extremal F-free graphs.
 
 **Priority.** A search on December 28, 2026 found no earlier result of this kind. For the diameter the corresponding problem goes back to Erdős, Pach, Pollack and Tuza (1989) and is open for K_r with r ≥ 4 in general.
+
+## Lean proof
+
+Folder [`lean`](lean): Lean 4.33.1 with Mathlib v4.33.1. No `sorry`, no `native_decide`; the only axioms are `propext`, `Classical.choice` and `Quot.sound`. Build with `lake exe cache get` and `lake build`.
+
+| file | what is proved |
+| --- | --- |
+| `CliqueFree.lean` | `effectiveResistance_le_cliqueFree`: for r ≥ 2 and ε > 0 there is D such that for all δ ≥ D and 1 ≤ λ ≤ δ every effective resistance in a K_{r+1}-free graph is at most (1 + ε)((r − 1)/r)(h/δ)Φ. `effectiveResistance_le_triangleFree`: the case r = 2. |
+| `CliqueFreeSharp.lean` | `exists_large_resistance_cliqueFree`: for δ ≤ (r − 1)q and every n, an r-colourable graph with (n + 1)rq + n vertices, minimum degree ≥ δ and edge-connectivity ≥ λ that has a resistance of at least nΦ. |
+| the other files | copied from `../resistance-connectivity-degree/lean`. |
+
+Not formalized: general F (Erdős–Stone), C₄ and the other rows of the table, the eigenvalue.
 
 `check_chains.py` (numpy, networkx; seconds) builds the chains for small cases and checks degrees, connectivity, girth, codegrees, resistance and the eigenvalue; `check_output.txt`.

@@ -1,0 +1,22 @@
+name = "resistance-degree"
+defaultTargets = ["ResistanceBound", "DegreeBound", "DegreeSharp", "CliqueFree", "CliqueFreeSharp"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "ResistanceBound"
+
+[[lean_lib]]
+name = "DegreeBound"
+
+[[lean_lib]]
+name = "DegreeSharp"
+
+[[lean_lib]]
+name = "CliqueFree"
+
+[[lean_lib]]
+name = "CliqueFreeSharp"
