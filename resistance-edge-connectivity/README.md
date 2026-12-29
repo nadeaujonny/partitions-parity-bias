@@ -1,11 +1,11 @@
 # A sharp bound for effective resistance in terms of edge-connectivity
 
-`resistance-edge-connectivity.pdf` (December 23, 2026, revised December 24 with a shorter proof; done with Claude; not refereed, but the theorem is checked in Lean, see below).
+`resistance-edge-connectivity.pdf` (December 23, 2026, revised December 24 with a shorter proof and December 28 with a corrected credit; done with Claude; not refereed, but the theorem is checked in Lean, see below).
 
 **Theorem.** In a simple λ-edge-connected graph with h vertices, where every edge is a unit resistor, the effective resistance between any two vertices is at most (h − 1)/c_λ. Here c_λ is the sum of the λ smallest terms of 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, …, so c = 1, 3, 5, 8, 11, 14, 18, 22, …
 
-- The constant is best possible for λ ≤ 6 (path, chain of triangles, square of a path, and three more chains). For λ ≥ 7 we do not know.
-- Known before: the order of magnitude h·λ^(−3/2) (Aldous and Fill; Ahn, Guha and McGregor 2013; Sauerwald and Zanetti 2019). We have not found the sharp form elsewhere.
+- The constant is best possible for λ ≤ 6 (path, chain of triangles, square of a path, and three more chains). For λ ≥ 7 we do not know. For λ → ∞ the bound is far from the truth: the best bound is (2 + o(1))h/λ², see [`../resistance-connectivity-degree`](../resistance-connectivity-degree).
+- Known before: the order of magnitude h·λ^(−3/2) (Aldous and Fill; Ahn, Guha and McGregor 2013). Sauerwald and Zanetti (2019) have the better order h·log λ/λ² for large λ; we had missed that until December 28. We have not found the sharp form elsewhere.
 - Proof: order the vertices by potential; linear programming duality; the dual variable is a projection onto the monotone sequences, and its variational inequality is used once. (The first version used isotonic regression and Karamata's inequality.)
 
 ## Lean proof

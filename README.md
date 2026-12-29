@@ -87,7 +87,11 @@ The other open problem of arXiv:2612.12817: the leading constant of the cubic gr
 
 ## resistance-edge-connectivity/
 
-A sharp bound: in a simple λ-edge-connected graph with h vertices every effective resistance is at most (h − 1)/c, where c is the sum of the λ smallest terms of 1, 2, 2, 3, 3, 3, … Best possible for λ ≤ 6. The order h·λ^(−3/2) was known. 4-page note, not refereed.
+A sharp bound: in a simple λ-edge-connected graph with h vertices every effective resistance is at most (h − 1)/c, where c is the sum of the λ smallest terms of 1, 2, 2, 3, 3, 3, … Best possible for λ ≤ 6. The order h·λ^(−3/2) was known, and for large λ a better one, h·log λ/λ² (Sauerwald and Zanetti 2019). 4-page note, not refereed; the theorem is checked in Lean.
+
+## resistance-connectivity-degree/
+
+The same question for large degrees. In a simple graph with h vertices, minimum degree δ and edge-connectivity λ, every effective resistance is at most (1 + o(1))·(h/δ)·(1/λ + 1/max(λ, δ − λ)) as δ → ∞, for every λ, and this is best possible. So for λ-edge-connected graphs the bound is 2h/λ². Also the sharp constants for regular graphs, for resistance and for the relaxation time of the random walk. Removes the logarithm of Sauerwald and Zanetti (2019) and extends a theorem of H. Zhu (2026) from fixed to growing edge-connectivity. 7-page note, not refereed.
 
 ## kemeny-barbell/
 

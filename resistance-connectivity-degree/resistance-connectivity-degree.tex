@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Phir}{\Phi^{\mathrm{reg}}}
+\DeclareMathOperator{\cen}{\mathcal E}
+\title{Sharp resistance and relaxation time bounds\\ for given minimum degree and edge-connectivity}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-connectivity-degree}.}}
+\date{December 28, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a simple graph of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, with unit resistors as edges. Sauerwald and Zanetti proved that all effective resistances are $O\bigl(\frac h{\delta\lambda}+\frac{h\log\delta}{\delta^2}\bigr)$. We remove the logarithm and find the best constant: as $\delta\to\infty$, uniformly in $\lambda\le\delta$, the resistances are at most $(1+o(1))\frac h\delta\bigl(\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)}\bigr)$. The extremal structure changes at $\lambda=\delta/2$. In particular the largest resistance in simple $\lambda$-edge-connected graphs is asymptotically $2h/\lambda^2$. For $d$-regular graphs we find the best constant too; it is different when $d/2<\lambda<d$. The same method bounds the relaxation time of the random walk on $d$-regular graphs for every edge-connectivity. For bounded edge-connectivity this is a theorem of Zhu.
+\end{abstract}
+
+\section{Results}
+Graphs are finite, simple and connected, and every edge is a unit resistor. $R_{xy}$ is the effective resistance and $\mu(G)$ the second smallest Laplacian eigenvalue. For $1\le\lambda\le\delta$ put
+\[P(\lambda,\delta)=\lambda\max\Bigl(\frac12,1-\frac\lambda\delta\Bigr),\qquad \Phi(\lambda,\delta)=\frac1{P(\lambda,\delta)}=\frac1\lambda+\frac1{\max(\lambda,\delta-\lambda)} .\]
+For regular graphs put
+\[P^{\mathrm{reg}}(\lambda,d)=d\,g\Bigl(\frac\lambda d\Bigr),\quad g(u)=\begin{cases}u(1-u),&0\le u\le\frac12,\\ 2u-u^2-\frac12,&\frac12\le u\le1,\end{cases}\qquad \Phir=\frac1{P^{\mathrm{reg}}} .\]
+Then $\Phir=\Phi$ for $\lambda\le d/2$ and for $\lambda=d$, and $\Phir<\Phi$ in between. All $o(1)$ below are for $\delta\to\infty$ (or $d\to\infty$) and are uniform in $\lambda$, in the order and in the graph.
+
+\begin{theorem}\label{main}
+Let $G$ have order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, where $1\le\lambda\le\delta$. Then for all $x,y$
+\[R_{xy}\le\bigl(1+O(\delta^{-1/7})\bigr)\,\frac h\delta\,\Phi(\lambda,\delta).\]
+If $G$ is $d$-regular, then $R_{xy}\le(1+O(d^{-1/7}))\frac hd\Phir(\lambda,d)$. For every $k\ge2$ and all $\lambda\le\delta$ there is such a graph with $h=k(\delta+2)-1$ and a resistance larger than $(k-1)\Phi(\lambda,\delta)$. If $d\ge6$ and $\lambda$ are even and $\lambda\ne d/2+1$, there is a $d$-regular graph of edge-connectivity $\lambda$ with $h\le k(d+3)-2$ and a resistance larger than $(k-1)\Phir(\lambda,d)$.
+\end{theorem}
+So the constants are best possible when $h/\delta\to\infty$. The parity condition on $\lambda$ is natural: in a regular graph of even degree every edge cut is even. When $h/\delta$ is bounded we get the precise answer, a step function.
+
+\begin{theorem}\label{steps}
+Let $\delta\to\infty$, $1\le\lambda\le\delta$ and $h/\delta\to\rho$, where $\rho>1$ is not an integer. The largest resistance in graphs of order $h$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$ is
+\[(1+o(1))\Bigl((\lfloor\rho\rfloor-1)\Phi(\lambda,\delta)+\frac2\delta\Bigr).\]
+\end{theorem}
+
+\begin{corollary}\label{lam}
+In a simple $\lambda$-edge-connected graph of order $h$ all resistances are at most $(2+o(1))\frac h{\lambda^2}$ as $\lambda\to\infty$, and the constant $2$ is best possible.
+\end{corollary}
+Indeed the minimum degree is at least $\lambda$, and $\Phi(\lambda,\lambda)=2/\lambda$. For $\lambda\le6$ the best constants are $1,\frac13,\frac15,\frac18,\frac1{11},\frac1{14}$ \cite{edge}; the general bound of \cite{edge} has the order $h\lambda^{-3/2}$ and is therefore far from the truth for large $\lambda$.
+
+By the commute time identity, the mean time for a walk from $x$ to $y$ and back is $2|E|R_{xy}$. For $d$-regular graphs of order $n$ and edge-connectivity at least $\lambda$ it is at most $(1+o(1))\,n^2\,\Phir(\lambda,d)$; for $\lambda=d$ this is $(2+o(1))n^2/d$.
+
+\begin{theorem}\label{relax}
+Let $G$ have order $n$, minimum degree at least $\delta$ and edge-connectivity at least $\lambda$. As $\delta\to\infty$,
+\[\mu(G)\ge(1-o(1))\,\frac{8\,\delta\,P(\lambda,\delta)}{n^2},\]
+and if $G$ is $d$-regular, its relaxation time $d/\mu(G)$ is at most $(1+o(1))\frac{n^2}{8}\Phir(\lambda,d)$. The constants are best possible, in the regular case for even $d$ and $\lambda$ with $\lambda\neq d/2+1$.
+\end{theorem}
+
+\paragraph{What was known.} Aldous and Fill \cite[Proposition 6.22]{af} have $R_{xy}=O(h\lambda^{-3/2})$. Sauerwald and Zanetti \cite[Lemmas 6.1 and 6.3, Theorem 6.4]{sz} have $R_{xy}=O(\frac h{\delta\lambda}+\frac{h\log\delta}{\delta^2})$, and examples which show that this is sharp up to the constant and the logarithm. For fixed degree and no condition on the connectivity, sharp bounds are due to Abdi and Ghorbani \cite{ag} and Zhu \cite{zhu}. For regular graphs of growing degree and \emph{fixed} edge-connectivity $\kappa$, Zhu \cite[Theorem 1.6]{zhu} proved that $n^2\mu/d\ge8\kappa-o(1)$, with a description of the case of equality; as $d\,g(\kappa/d)\to\kappa$, Theorem~\ref{relax} contains the inequality. The bound for path-like sums at the end of Section~\ref{sec:relax} is close to \cite[Lemma 4.3]{zhu}. We have not found the results for growing edge-connectivity in the literature.
+
+\paragraph{Idea.} Order the vertices by potential. A stretch of the potential that contains fewer than $(1-\varepsilon)\delta$ vertices contains, away from its ends, only boundedly many: each of them has many edges that leave the stretch, and these cost energy. The few remaining vertices have almost no edges among themselves. So the energy of such a stretch is at least the value of a small optimization problem (Lemma~\ref{light}), which has an exact solution: one vertex, or in the regular case up to two, between two clusters.
+
+\section{A few vertices between two clusters}
+\begin{lemma}\label{light}
+Let $K\ge0$, $p_1,\dots,p_K\in(0,1)$, and let $a_v,b_v,z\ge0$ with $s_v=a_v+b_v>0$. Suppose that for every $t\in(0,1)$ different from all $p_v$
+\begin{equation}\label{cover}\sum_{v:\,p_v>t}a_v+\sum_{v:\,p_v<t}b_v+z\ge\ell .\end{equation}
+Then there are $q_v\in[0,s_v/2]$ with $\sum_vq_v+z\ge\ell$ and
+\[\sum_v\bigl(a_vp_v^2+b_v(1-p_v)^2\bigr)+z\ \ge\ \sum_vq_v\Bigl(1-\frac{q_v}{s_v}\Bigr)+z .\]
+\end{lemma}
+\begin{proof}
+Put $u_v=b_v/s_v$. Then $a_vp^2+b_v(1-p)^2=s_v\bigl((p-u_v)^2+u_v(1-u_v)\bigr)$. Number the vertices such that $p_1\le\dots\le p_K$ and such that $u_v$ is non-increasing among vertices with equal $p_v$. Let $\bar u_1\le\dots\le\bar u_K$ be the non-decreasing sequence that minimizes $\sum s_v(\bar u_v-u_v)^2$ (isotonic regression). It is constant on consecutive blocks, on each block it is the average of the $u_v$ with weights $s_v$, and $\bar u_v=\bar u_{v+1}$ if $u_v\ge u_{v+1}$. As $(p_v)$ is non-decreasing,
+\[\sum_vs_v\bigl((p_v-u_v)^2+u_v(1-u_v)\bigr)\ge\sum_vs_v\bigl((\bar u_v-u_v)^2+u_v(1-u_v)\bigr)=\sum_vs_v\bar u_v(1-\bar u_v),\]
+where the last step holds in each block. Put $q_v=s_v\min(\bar u_v,1-\bar u_v)$. Then $q_v\le s_v/2$ and the right-hand side is $\sum q_v(1-q_v/s_v)$. Let the first $j$ vertices be those with $\bar u_v\le\frac12$. If $0<j<K$, then $\bar u_j<\bar u_{j+1}$, so $p_j<p_{j+1}$ by the choice of the numbering, and we take $t$ between them. If $j=0$ or $j=K$, take $t$ close to $0$ or $1$. As $j$ is at the end of a block, $\sum_{v\le j}b_v=\sum_{v\le j}s_v\bar u_v$ and $\sum_{v>j}a_v=\sum_{v>j}s_v(1-\bar u_v)$. So the left-hand side of \eqref{cover} is $\sum q_v+z$.
+\end{proof}
+
+\begin{lemma}\label{opt}
+Let $0<\ell\le s$, $q_v\in[0,s_v/2]$, $z\ge0$ and $\sum_{v\le K}q_v+z\ge\ell$, and let $C=\sum_vq_v(1-q_v/s_v)+z$.
+\begin{enumerate}
+\item If $s_v\ge s$ for all $v$, then $C\ge P(\ell,s)$.
+\item If $s\le s_v\le s+r$ for all $v$ and $\ell'=\ell-\frac{Kr}2>0$, then $C\ge s\,g(\ell'/s)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) We have $q_v(1-q_v/s_v)\ge P(q_v,s)$, where $P(q,s)=q\max(\frac12,1-\frac qs)$ for all $q\ge0$. This function is non-decreasing in $q$, and $P(q,s)/q$ is non-increasing. If some $q_v\ge\ell$, then $C\ge P(\ell,s)$. Otherwise $P(q_v,s)\ge q_vP(\ell,s)/\ell$, also $z\ge zP(\ell,s)/\ell$, and we sum.
+
+(2) Let $\hat q_v=\min(q_v,s/2)\ge q_v-\frac r2$. As $q(1-q/s_v)$ increases with $q\le s_v/2$ and with $s_v$, $C\ge\sum\hat q_v(1-\hat q_v/s)+z$ and $\sum\hat q_v+z\ge\ell'$. We minimize the last expression over all $K$, $\hat q_v\in[0,\frac s2]$ and $z\ge0$ with $\sum\hat q_v+z=\ell'$; equality is allowed as the terms are non-decreasing. As $q(1-q/s)\le q$, we may replace $z$ by further variables $\hat q_v$. As $q(1-q/s)$ is concave, there is a minimum with at most one $\hat q_v$ in the open interval $(0,\frac s2)$. As $\ell'\le s$, the minimum is $\ell'(1-\frac{\ell'}s)$ for $\ell'\le\frac s2$ and $\frac s4+(\ell'-\frac s2)(\frac32-\frac{\ell'}s)$ for $\ell'\ge\frac s2$. This is $s\,g(\ell'/s)$.
+\end{proof}
+
+\section{Stretches with few vertices}
+For $f:V\to\mathbb R$ and an interval $I$ let $\cen_I(f)=\sum_{vw\in E}\bigl|I\cap[f(v),f(w)]\bigr|^2$, where $|\cdot|$ is the length and $[f(v),f(w)]$ is the interval between the two values in either order. For disjoint intervals $I_j$ we have $\sum_j\cen_{I_j}(f)\le\cen(f):=\sum_{vw\in E}(f(v)-f(w))^2$. From now on $P$ is $P(\lambda,\delta)$, or $P^{\mathrm{reg}}(\lambda,d)$ if $G$ is $d$-regular, where $\delta=d$. Note $\frac\lambda2\le P\le\lambda$.
+
+\begin{lemma}\label{window}
+There is a constant $C$ such that the following holds for $0<\varepsilon<1$ and $0<\eta<\frac14$. Let $G$ have minimum degree at least $\delta$ and edge-connectivity at least $\lambda$, let $f:V\to\mathbb R$ and $\min f\le a<b\le\max f$, and let at most $(1-\varepsilon)\delta$ vertices have $a<f(v)<b$. Then
+\[\cen_{(a,b)}(f)\ge\Bigl(1-4\eta-\frac{C}{\varepsilon^2\eta^4\delta}\Bigr)P\,(b-a)^2 .\]
+\end{lemma}
+\begin{proof}
+We may assume $a=0$, $b=1$, and $\cen_{(0,1)}(f)<P\le\lambda$. A vertex with $f(v)\in(0,1)$ has at least $\varepsilon\delta$ neighbours $w$ with $f(w)\notin(0,1)$. If $f(v)\in[\eta,1-\eta]$, each of these edges contributes at least $\eta^2$, and no edge is counted twice. So the number $K$ of vertices with $f(v)\in(\eta,1-\eta)$ satisfies
+\begin{equation}\label{K}K\le\frac{\lambda}{\varepsilon\delta\eta^2},\qquad\text{hence}\quad\frac{K^2}\lambda\le\frac{\lambda}{\varepsilon^2\delta^2\eta^4}\le\frac1{\varepsilon^2\eta^4\delta}=:\theta .\end{equation}
+We may assume that $\theta$ is small. If $K=0$, then at least $\lambda$ edges cross $J=(\eta,1-\eta)$ completely and $\cen_J(f)\ge\lambda(1-2\eta)^2$. Let $K\ge1$. Scale $J$ to $(0,1)$ and let $p_v$ be the scaled values of the $K$ vertices. Let $a_v$ and $b_v$ be the numbers of neighbours $w$ of $v$ with $f(w)\le\eta$ and $f(w)\ge1-\eta$, and $z$ the number of edges that cross $J$ completely. At every level $t$ that is not a value of $f$ at least $\lambda$ edges cross, and at most $K^2/2$ of them join two of the $K$ vertices. So \eqref{cover} holds with $\ell=\lambda-\frac{K^2}2$. Moreover $s_v=a_v+b_v\ge s:=\delta-K$, as $G$ is simple, and $s_v\le d$ if $G$ is $d$-regular. Lemma~\ref{light} and Lemma~\ref{opt} give a lower bound for $\cen_J(f)/(1-2\eta)^2$.
+
+In general it is $P(\ell,s)$ (if $\ell>s$, replace $\ell$ by $s\ge\lambda-K$). $P$ is non-decreasing in both variables and homogeneous of degree $1$, and $\ell\ge\lambda-K^2\ge(1-\theta)\lambda$, $s\ge(1-\theta')\delta$ with $\theta'=\frac K\delta\le\frac{K^2}{\lambda}\le\theta$. So the bound is at least $(1-\theta)P(\lambda,\delta)$. In the regular case it is $s\,g(\ell'/s)$ with $r=K$ and $\ell'=\lambda-K^2\le s$. The function $(\ell,s)\mapsto s\,g(\ell/s)$ has partial derivatives of absolute value at most $1$ for $0<\ell\le s$. So the bound is at least $d\,g(\lambda/d)-K^2-K\ge(1-4\theta)P$, because $K^2\le\theta\lambda\le2\theta P$. As $(1-2\eta)^2\ge1-4\eta$, the lemma follows.
+\end{proof}
+
+\begin{lemma}\label{end}
+Let $f:V\to\mathbb R$, $a=\min f<b$, $0<\varepsilon,\eta<1$, and let at most $(1-\varepsilon)\delta$ vertices have $f(v)<b$. Then $\cen_{(a,b)}(f)\ge(1-2\eta-\frac1{\varepsilon\eta^2\delta})\,\delta\,(b-a)^2$.
+\end{lemma}
+\begin{proof}
+Let $a=0$, $b=1$ and $\cen_{(0,1)}(f)<\delta$. Every vertex with $f(v)<1-\eta$ has at least $\varepsilon\delta$ neighbours $w$ with $f(w)\ge1$, so there are at most $N=\frac1{\varepsilon\eta^2}$ such vertices. A vertex with $f(v)=0$ has at least $\delta-N$ neighbours $w$ with $f(w)\ge1-\eta$. So $\cen_{(0,1)}(f)\ge(\delta-N)(1-\eta)^2$.
+\end{proof}
+
+\section{Proof of the resistance bounds}
+\begin{proof}[Proof of the upper bounds in Theorems~\ref{main} and~\ref{steps}]
+Let $f$ be the potential for a unit current between $x$ and $y$, let $x_1\le\dots\le x_h$ be its values, so $x_h-x_1=R_{xy}$. For an interval $I\subset[x_1,x_h]$ the current through each level is $1$, and the current in an edge is the difference of the potentials, so $\sum_{vw}\bigl|I\cap[f(v),f(w)]\bigr||f(v)-f(w)|=|I|$. Hence $\cen_I(f)\le|I|$.
+
+Take $\varepsilon=\eta=\delta^{-1/7}$, so that all error terms in Lemmas~\ref{window} and~\ref{end} are $O(\delta^{-1/7})$, and $s=\lfloor(1-\varepsilon)\delta\rfloor+1$. Fewer than $s$ vertices have values strictly between $x_i$ and $x_{i+s}$, or below $x_s$, or above $x_{h-s+1}$. With the inequality $\cen_I(f)\le|I|$ the lemmas give
+\[x_{i+j}-x_i\le\frac{1+O(\delta^{-1/7})}P\quad(j\le s),\qquad x_s-x_1,\ x_h-x_{h-s+1}\le\frac{1+O(\delta^{-1/7})}\delta .\]
+We cover $[x_s,x_{h-s+1}]$ by $\bigl\lceil\frac{h+1-2s}s\bigr\rceil$ intervals (none if $h+1\le2s$) and obtain
+\begin{equation}\label{fine}R_{xy}\le(1+O(\delta^{-1/7}))\Bigl(\frac2\delta+\max\Bigl(0,\Bigl\lceil\frac{h+1}s\Bigr\rceil-2\Bigr)\frac1P\Bigr).\end{equation}
+As $\frac2\delta\le\frac1P$ (in the regular case because $g\le\frac12$) and $\lceil\frac{h+1}s\rceil-2\le\frac{h+1}s-1$, this is at most $(1+O(\delta^{-1/7}))\frac{h}{\delta P}$, which is Theorem~\ref{main}. If $h/\delta\to\rho\notin\mathbb Z$, then $\lceil\frac{h+1}s\rceil=\lfloor\rho\rfloor+1$ for large $\delta$, and \eqref{fine} is the upper bound of Theorem~\ref{steps}.
+\end{proof}
+
+\begin{proof}[Extremal graphs, general case]
+Take cliques $A_1,\dots,A_k$ of order $\delta+1$ and vertices $v_1,\dots,v_{k-1}$. Join $v_i$ to $\max(\lambda,\delta-\lambda)$ vertices of $A_i$ and to $\lambda$ vertices of $A_{i+1}$. The minimum degree is at least $\delta$. A cut that splits a clique has at least $\delta\ge\lambda$ edges; a cut that separates two cliques but splits none separates $A_i$ and $A_{i+1}$ for some $i$ and has at least $\lambda$ edges at $v_i$; any other cut separates some $v_i$ from all cliques. So the edge-connectivity is at least $\lambda$. By Rayleigh's principle resistances do not increase if every clique is contracted, and then the ends have resistance $(k-1)\Phi(\lambda,\delta)$. The resistance of two vertices $x\in A_1$, $y\in A_k$ that are not joined to any $v_i$ is larger: contract $A_1-x$, $A_k-y$ and the other cliques. This gives the lower bound $(k-1)\Phi+\frac2\delta$. (If the wanted order is larger than $k(\delta+2)-1$, enlarge the clique $A_1-x$ and keep $x$ at degree $\delta$. This changes none of the arguments.) With $k=\lfloor\rho\rfloor$ we get the lower bound of Theorem~\ref{steps}.
+\end{proof}
+
+\begin{proof}[Extremal graphs, regular case]
+Let $d\ge6$ and $\lambda$ be even. If $\lambda\le\frac d2$, use one vertex $v_i$ between $A_i$ and $A_{i+1}$ as before, with $d-\lambda$ and $\lambda$ edges. If $\lambda\ge\frac d2+2$, use two vertices: $v_i$ with $\frac{3d}2-\lambda$ edges to $A_i$ and $\lambda-\frac d2$ edges to $A_{i+1}$, and $w_i$ with $\frac d2$ edges to each. Let every vertex of a clique $K_{d+1}$ get at most two of these edges, from different vertices, and at least one vertex none; there are at most $2d$ such edges at each clique, and their number at each clique is even. Delete from each clique a subgraph in which every vertex has degree equal to the number of new edges at it. The graph is $d$-regular.
+
+\emph{Edge-connectivity.} A cut that splits no clique either separates $A_i$ and $A_{i+1}$ for some $i$, and then has at least $\lambda$ resp.\ $(\lambda-\frac d2)+\frac d2=\lambda$ edges at $v_i$ and $w_i$, or it separates some of the vertices $v_i,w_i$ from all cliques and has at least $d$ edges. If a cut splits a clique into parts of $t\le\frac{d+1}2$ and $d+1-t$ vertices with $t\ge2$, it has at least $t(d+1-t)-2t\ge d$ edges there. If $t=1$, let $u$ be the single vertex. It has $d-c$ neighbours in its clique $A$ and $c\le2$ outside. For each outside neighbour $v$ either $uv$ is in the cut, or $v$ is on the side of $u$ and one of its edges to $A-u$ is in the cut, since $v$ has at least two edges to $A$. So the cut has at least $d$ edges.
+
+\emph{Resistance.} After the contraction of all cliques a gap has the conductance $\frac{(d-\lambda)\lambda}d=P^{\mathrm{reg}}$, or $\frac{(\frac{3d}2-\lambda)(\lambda-\frac d2)}d+\frac d4=P^{\mathrm{reg}}$. So the resistance is larger than $(k-1)\Phir$.
+\end{proof}
+The deleted subgraph exists: at an inner clique $d$ vertices get one new edge each if $\lambda\le\frac d2$ (delete a perfect matching on them) and two if $\lambda\ge\frac d2+2$ (delete a cycle through them); at $A_k$, and at $A_1$ if $\lambda\le\frac d2$ or $\lambda=d$, an even number of vertices get one each (delete a perfect matching on them); at $A_1$ in the remaining cases $d-\lambda$ vertices get two and $\lambda$ get one (delete a path whose inner vertices are the former, and a matching).
+
+\section{Proof of Theorem~\ref{relax}}\label{sec:relax}
+Let a sequence of graphs with $\delta\to\infty$ be given such that $n^2\mu/(\delta P)\to L$. We show $L\ge8$. We may assume $L<9$ and that $n/\delta\to\rho\in[1,\infty]$. Let $x_1\le\dots\le x_n$ be the values of an eigenvector $f$ for $\mu$, so $\sum x_i=0$ and $\cen(f)=\mu\sum x_i^2$. Fix $\varepsilon>0$, let $s=\lfloor(1-\varepsilon)\delta\rfloor+1$ and $N=\lceil n/s\rceil$. By Lemma~\ref{window} (with a fixed small $\eta$, then $\eta\to0$)
+\begin{equation}\label{sums}\cen(f)\ge(1-o(1))P\sum_j(x_{i_{j+1}}-x_{i_j})^2\quad\text{for indices }i_1<i_2<\dots\text{ with }i_{j+1}-i_j\le s .\end{equation}
+
+\emph{Case $\rho=\infty$.} For $1\le r\le s$ let $m_r$ be the average of the $x_{r+js}$, $j\ge0$. The path on at most $N$ vertices has second Laplacian eigenvalue at least $2-2\cos\frac\pi N$, so \eqref{sums} gives $\sum_j(x_{r+js}-m_r)^2\le(1+o(1))\frac{N^2}{\pi^2}\frac{\cen(f)}P$. Let $D=x_n-x_1$. By \eqref{sums} and the Cauchy--Schwarz inequality $D^2\le(1+o(1))N\frac{\cen(f)}P$. As $x_{r+js}\le x_{r'+js}\le x_{r+(j+1)s}$ for $r<r'$, any two of the $m_r$ differ by $O(D/N)$. A weighted average of the $m_r$ is $0$, so $m_r=O(D/N)$ and $\sum_{r,j}m_r^2=O(nD^2/N^2)=O(s\,\cen(f)/P)$. Together
+\[\sum_ix_i^2\le(1+o(1))\Bigl(\frac{sN^2}{\pi^2}+O(s)\Bigr)\frac{\cen(f)}P=(1+o(1))\frac{n^2}{\pi^2s}\cdot\frac{\cen(f)}P .\]
+So $n^2\mu/(\delta P)\ge(1-\varepsilon-o(1))\pi^2$ for every $\varepsilon>0$, and $L\ge\pi^2>9$, a contradiction.
+
+\emph{Case $\rho<\infty$.} Scale $f$ such that $\sum x_i^2=\delta$. Then $\cen(f)=\mu\delta\le9P$ for large $\delta$, as $n>\delta$. By \eqref{sums} $x_n-x_1$ is bounded. Let $\nu$ be a weak limit of the measures $\frac1\delta\sum_i\delta_{x_i}$ along a subsequence such that also $\cen(f)/P$ converges to a number $e$. The supports are bounded, so $\nu$ has total mass $\rho$, mean $0$ and second moment $1$, and $L=\rho^2e$.
+
+We claim that $\nu$ consists of atoms of mass at least $1$. Let $I$ be an open interval with $\nu(I)<1$ and $[a,b]\subset I$. For large $\delta$ at most $(1-\varepsilon)\delta$ vertices have values in $[a,b]$, for some $\varepsilon>0$. Those with values in $[a+\eta,b-\eta]$ have at least $\varepsilon\delta$ neighbours each with values outside $[a,b]$, so their number is at most $\frac{\cen(f)}{\varepsilon\delta\eta^2}\le\frac9{\varepsilon\eta^2}$. Hence $\nu((a+\eta,b-\eta))=0$, and so $\nu(I)=0$. If $\nu(\{t\})<1$, then $t$ has a neighbourhood of measure less than $1$, hence of measure $0$.
+
+Let $t_1<\dots<t_k$ be the atoms, $w_j\ge1$ their masses, and $g_j=t_{j+1}-t_j$. As the mean is $0$ and the second moment is $1$, $k\ge2$. The interval $[t_j+\eta,t_{j+1}-\eta]$ contains only $o(\delta)$ values, so Lemma~\ref{window} gives $e\ge\sum_jg_j^2$. It remains to show
+\begin{equation}\label{path}\sum_jw_jt_j^2\le\frac{\rho^2}8\sum_{j=1}^{k-1}g_j^2 ,\end{equation}
+since then $L=\rho^2e\ge8$. Let $m_j=w_1+\dots+w_j$. As the mean is $0$, the left-hand side is $\sum_{i,j}g_ig_jB_{ij}$ with $B_{ij}=\frac{m_{\min(i,j)}(\rho-m_{\max(i,j)})}\rho\ge0$. The largest eigenvalue of $B$ is at most its largest row sum. For the row $j$ let $x=m_j$ and $y=\rho-x$. As $w_i\ge1$, we have $m_i\le x-(j-i)$ for $i\le j$ and $j\le x$, so $\sum_{i\le j}m_i\le\sum_{i=0}^{j-1}(x-i)=\frac{j(2x+1-j)}2\le\frac{x(x+1)}2$. In the same way $\sum_{i>j}(\rho-m_i)\le\frac{y(y-1)}2$. The row sum is at most
+\[\frac1\rho\Bigl(y\,\frac{x(x+1)}2+x\,\frac{y(y-1)}2\Bigr)=\frac{xy}2\le\frac{\rho^2}8 .\]
+This proves \eqref{path} and the lower bound for $\mu$. The regular case is the same with $P=P^{\mathrm{reg}}$.
+
+\emph{Sharpness.} Take the extremal graphs of Theorem~\ref{main} with $k=2$; they have $n=2\delta+O(1)$ vertices. Let $f$ be $1$ on $A_1$, $-1$ on $A_2$ and harmonic at the vertices between them. Then $\cen(f)=4P$, the mean of $f$ is $O(1/\delta)$, and $\sum f^2\ge2\delta$. So $\mu\le(1+o(1))\frac{4P}{2\delta}=(1+o(1))\frac{8\delta P}{n^2}$.\qed
+
+\section{Remarks}
+\paragraph{Checks.} The script \texttt{check.py} solves the linear program behind Lemma~\ref{light} at $40000$ random sets of at most six positions (general and regular case; the minimum over the bound is $1$ up to rounding, and equality holds at the predicted positions). It also builds the extremal graphs for $8\le d\le200$, and checks their degrees, their edge-connectivity ($d\le20$), their resistance and $\mu$, and it tests \eqref{path}. For $d=200$, $k=2$ the ratio of $n^2\mu$ and $8dP$ is between $1.002$ and $1.016$.
+
+\paragraph{Small degrees.} The error term is too large to be useful for small $\delta$. For $\lambda=7,8,9,10$ the largest resistance per vertex known to us in $\lambda$-edge-connected graphs is $\frac1{20},\frac1{27},\frac1{40},\frac1{52}$ (computer search, not proved to be best), compared with $\frac2{\lambda^2}=\frac1{24.5},\frac1{32},\frac1{40.5},\frac1{50}$.
+
+\paragraph{Questions.} What is the next term in Corollary~\ref{lam}? What are the constants for regular graphs of odd degree or odd edge-connectivity $\lambda=\frac d2+1$? What is the sharp bound for the largest hitting time (one direction) of regular graphs with growing edge-connectivity?
+
+\begin{thebibliography}{9}
+\bibitem{ag} M.~Abdi, E.~Ghorbani, Graphs with minimum algebraic connectivity I: proofs of Aldous--Fill and Guiduli--Mohar conjectures, arXiv:2609.26699 (2026).
+\bibitem{af} D.~Aldous, J.~A.~Fill, \emph{Reversible Markov chains and random walks on graphs}, unfinished monograph, 2002.
+\bibitem{edge} J.~Nadeau, A sharp bound for effective resistance in terms of edge-connectivity, 2026, \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{resistance-edge-connectivity}.
+\bibitem{sz} T.~Sauerwald, L.~Zanetti, Random walks on dynamic graphs: mixing times, hitting times, and return probabilities, ICALP 2019, arXiv:1903.01342.
+\bibitem{zhu} H.~Zhu, The maximum relaxation time of a random walk on regular graphs, arXiv:2609.06818 (2026).
+\end{thebibliography}
+\end{document}
