@@ -1,12 +1,14 @@
 # Pairs of eigenvalues of the random walk on a graph
 
-`random-walk-eigenvalue-pairs.pdf` (3 pages, December 30, 2026; done with Claude; not refereed).
+`random-walk-eigenvalue-pairs.pdf` (3 pages, December 30, 2026; done with Claude; not refereed; both theorems are checked in Lean 4).
 
 Let 1 = θ₁ ≥ … ≥ θₙ ≥ −1 be the eigenvalues of the simple random walk on a graph with n vertices, minimum degree δ ≥ 1 and maximum degree Δ.
 
 **Theorem 1.** If θ_k > 1 − 1/Δ, then **θ_k + θ_{n+1−k} ≤ 1 − 1/Δ**. So a walk with m eigenvalues above 1 − 1/Δ has at least m negative eigenvalues.
 
 **Theorem 2.** If δ ≥ 6, then θ_k + θ_{n+1−k} ≤ 1 − 1/Δ for every k.
+
+**Lean.** `../laplacian-eigenvalue-pairs/lean/RandomWalkPairs.lean`: `walk_pair` (Theorem 1), `walk_pair_all` (Theorem 2). No `sorry`, standard axioms only.
 
 **Conjecture.** The same for every k and every connected graph except the 5-cycle. No other exception among all 273,192 connected graphs with 2 to 9 vertices.
 

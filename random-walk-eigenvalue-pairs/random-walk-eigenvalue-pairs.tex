@@ -7,7 +7,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \DeclareMathOperator{\tr}{tr}
 \title{Pairs of eigenvalues of the random walk on a graph}
-\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{random-walk-eigenvalue-pairs}.}}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Both theorems are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{random-walk-eigenvalue-pairs}.}}
 \date{December 30, 2026}
 \emergencystretch=3em
 \begin{document}
@@ -68,6 +68,8 @@ The function $g$ is concave, because $\frac{1.865}{d+1}<1.366$. For $d\ge6$ we h
 
 \section{Checks and remarks}
 \paragraph{Small graphs.} For all $273\,192$ connected graphs with $2$ to $9$ vertices the only pair with a sum above $1-\frac1\Delta$ is the one of $C_5$ (\texttt{check.py}). Besides complete graphs there are other cases of equality, for example a graph with $9$ vertices of degree $2$ and $3$ for $k=5$, where $\theta_5=\frac13$. A random search with up to $21$ vertices found no counterexample. The construction in the proof of Theorem~\ref{slow} was tested in $90\,014$ cases. These are tests and not parts of the proofs.
+
+\paragraph{Lean.} The file \texttt{RandomWalkPairs.lean} in the folder \texttt{laplacian-eigenvalue-pairs/lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of both theorems.
 
 \paragraph{Open cases.} By the theorems the conjecture is open only for $2\le\Delta$, $\delta\le5$ and $\theta_k\le1-\frac1\Delta$.
 
