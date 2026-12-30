@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## second-eigenvalue-gap/
+
+For a connected graph whose second largest adjacency eigenvalue λ is larger than 2, the second largest Laplacian eigenvalue is at least λ + 1 + (k + 2 − √(k² + 4k))/2 with k = ⌈λ⌉, with equality only for two complete graphs K_{k+1} joined by one edge. This is the sharp form of bounds of Cazenave (λ + 1) and Gupta (λ + 1 + 1/(2k)), both from late 2026. 4-page note, not refereed, not checked in Lean; `check.py` checks all connected graphs with at most 10 vertices.
+
 ## eigenvector-sweeps/
 
 Sweep every nontrivial eigenvector of the normalized Laplacian and keep the best threshold cut. Gunluk and Oliveira (arXiv 2612.36995) asked whether the conductance of this cut is within a sublinear factor of the optimum on simple unweighted graphs with n vertices. It is: the factor is O(n^(21/26)), and O(n^(2/3) r^(1/3)) if r nonzero eigenvalues are at most 16 times the optimal conductance. There are simple graphs with bounded r and the factor c·n^(2/3) (the lower bound in that paper is n^(1/6)). The second eigenvector alone can be off by a factor of about n/16. 10-page note, not refereed; the bound with r is checked in Lean 4 (`lean/`); `check.py` tests the lemmas numerically.

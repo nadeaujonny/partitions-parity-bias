@@ -1,0 +1,13 @@
+# The sharp gap between the second largest adjacency and Laplacian eigenvalues
+
+`second-eigenvalue-gap.pdf` (4 pages, December 29, 2026; done with Claude; not refereed; not checked in Lean).
+
+Let λ and μ be the second largest eigenvalues of the adjacency matrix and of the Laplacian of a connected graph, and k = ⌈λ⌉.
+
+**Theorem.** If λ > 2, then **μ ≥ λ + 1 + (k + 2 − √(k² + 4k))/2**, with equality only for two complete graphs K_{k+1} joined by one edge.
+
+**Consequence.** For every k ≥ 3 the smallest possible μ, given that λ ≥ t, is exactly k + 1 for k − 1 < t ≤ k − g, where g is the last term of the bound, and it jumps by at least g after that.
+
+**Known before.** μ ≥ λ + 1: T. Cazenave (arXiv 2611.03879). μ ≥ λ + 1 + 1/(2k) for λ > 2: N. Gupta (alphaXiv, December 20, 2026), with a method that we follow. The case λ ≤ 2, and the eigenvalues of the extremal graph: Q. Zhu and J. Wang (Hexagon 2611.01220). The constant here is about twice the one of Gupta and cannot be improved for any k. We found no earlier proof of it (search of December 29, 2026).
+
+`check.py` (numpy, needs `geng` from nauty) checks all 11,989,733 connected graphs with 6 to 10 vertices. `python3 check.py 9 geng` takes a few seconds.

@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{The sharp gap between the second largest adjacency\\ and Laplacian eigenvalues of a connected graph}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{second-eigenvalue-gap}.}}
+\date{December 29, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\lambda$ and $\mu$ be the second largest eigenvalues of the adjacency matrix and of the Laplacian of a connected graph. Cazenave proved $\mu\ge\lambda+1$. For $\lambda>2$ Gupta improved this to $\mu\ge\lambda+1+\frac1{2k}$ with $k=\lceil\lambda\rceil$, and noted that the order $\frac1k$ is right. We prove the sharp bound $\mu\ge\lambda+1+\frac12\bigl(k+2-\sqrt{k^2+4k}\bigr)$ for $\lambda>2$. Equality holds only for two complete graphs $K_{k+1}$ joined by one edge.
+\end{abstract}
+
+\section{Result}
+All graphs are finite and simple. For a connected graph $G$ with at least two vertices let $\lambda=\lambda_2(G)$ and $\mu=\mu_2(G)$ be the second largest eigenvalues of the adjacency matrix $A$ and of the Laplacian $L=D-A$, counted with multiplicity. For $k\ge1$ let
+\[g_k=\frac{k+2-\sqrt{k^2+4k}}2,\qquad\text{the smaller root of }x^2-(k+2)x+1=0 .\]
+So $\frac1{k+2}<g_k<\frac1{k+1}$. Let $B_k$ be the graph that consists of two disjoint complete graphs $K_{k+1}$ and one edge between them. It has $\lambda_2(B_k)=k-g_k$ and $\mu_2(B_k)=k+1$ \cite[Proposition 9.2]{zw}.
+\begin{theorem}\label{main}
+Let $G$ be a connected graph with $\lambda>2$, and $k=\lceil\lambda\rceil$. Then
+\[\mu\ge\lambda+1+g_k,\]
+with equality only for $G=B_k$. Moreover, if $\lambda>k-g_k$, then $\mu>k+1+g_k$.
+\end{theorem}
+Cazenave \cite[Theorem 1]{ca} proved $\mu\ge\lambda+1$, and his proof gives $\mu\ge k+1$ for $\lambda>0$. Gupta \cite{gu} proved $\mu\ge\lambda+1+\frac1{2k}$ for $\lambda>2$. Zhu and Wang \cite{zw} determined $F(t)=\inf\{\mu_2(G):\lambda_2(G)\ge t\}$ for $0\le t\le2$. For larger $t$ we get infinitely many intervals.
+\begin{corollary}
+Let $k\ge3$. Then $F(t)=k+1$ for $k-1<t\le k-g_k$, and $F(t)\ge k+1+g_k$ for $t>k-g_k$. For $t=k-g_k$ the graph $B_k$ is the only one that attains $F(t)$.
+\end{corollary}
+\begin{proof}
+If $\lambda_2(G)\ge t>k-1$, then $\mu_2(G)\ge k+1$, and $B_k$ has equality. The other statements follow from Theorem~\ref{main}; if $\lambda>k$, then $\mu\ge k+2$.
+\end{proof}
+For $k=2$ the first statement is also true: $F(t)=3$ for $1<t\le\sqrt3=2-g_2$ \cite{zw}. The infimum over all connected graphs of $\mu-\lambda-1$ on $\{k-1<\lambda\le k\}$ is therefore attained and equal to $g_k$ for every $k\ge3$.
+
+The proof follows the method of Gupta: two sets of vertices on which an eigenvector is positive or negative, and test vectors on them. We use a better test vector for a set that does not span a complete graph, and we compute the case of two complete graphs without loss.
+
+\section{Proof}
+For a graph $H$ and a vector $x$ on its vertices let $Q_H(x)=\sum_{uv\in E(H)}(x_u-x_v)^2$. By the principle of Courant and Fischer $\mu$ is at least the minimum of $Q_G(x)/\norm x^2$ over the nonzero $x$ in any plane.
+
+Let $G$, $\lambda$, $k$ be as in the theorem, so $k\ge3$, and write $g=g_k$. If $\lambda<k-g$, then $\mu\ge k+1>\lambda+1+g$. So let
+\begin{equation}\label{as}k-g\le\lambda\le k .\end{equation}
+Let $y$ be an eigenvector of $A$ for $\lambda$ that is orthogonal to a positive eigenvector for the largest eigenvalue. It has positive and negative entries. Let $H_+$ be the component of the subgraph induced by $\{y>0\}$ that contains a vertex with the largest entry of $y$, and $H_-$ the same for $-y$. Let $H$ be one of them and $p_v=\abs{y_v}$ on $H$. The neighbours of $H$ outside of $H$ have entries of the other sign or $0$. So
+\begin{equation}\label{sub}\lambda p_v\le\sum_{w\in H,\,w\sim v}p_w\qquad(v\in H).\end{equation}
+
+\begin{lemma}\label{three}
+For $H=H_+$ or $H_-$ one of the following holds.
+\begin{enumerate}
+\item $H=K_{k+1}$.
+\item There is a unit vector $z$ on $H$ with $Q_H(z)=k+1+\eta$ or more, where $\eta=1$ and $\max z_v^2\le1$, or $\eta=\sqrt2-1$ and $\max z_v^2=\frac12$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A vertex $v$ with $m$ neighbours in $H$ gives the vector with $m$ at $v$ and $-1$ at the neighbours, for which $Q_H$ is at least $m+1$ times the square of the norm. So we have the first possibility in 2 if $H$ has a vertex of degree at least $k+1$ in $H$. Let all these degrees be at most $k$. Let $u\in H$ have the largest $p_u$, and scale to $p_u=1$. By \eqref{sub} $u$ has at least $\lambda>k-1$ neighbours in $H$, hence exactly $k$. If one of them, $w$, has at most $k-1$ neighbours in $H$, then $p_w\le\frac{k-1}\lambda$, and \eqref{sub} for $u$ gives $\lambda\le k-1+\frac{k-1}\lambda$, that is, $\lambda^2-(k-1)\lambda-(k-1)\le0$. The left side is increasing for $\lambda\ge k-g$, and for $\lambda=k-g$ it is $g^2-(k+1)g+1=g>0$. This is a contradiction. So $u$ and its neighbours all have the degree $k$ in $H$.
+
+If the neighbours of $u$ are pairwise adjacent, then $u$ and its neighbours form a $K_{k+1}$ without edges to the rest of $H$, and $H=K_{k+1}$. Otherwise let $a,b$ be two neighbours of $u$ that are not adjacent, and let $z_u=\frac{\sqrt2}2$, $z_a=z_b=-\frac12$ and $z=0$ elsewhere. Then $\norm z=1$ and
+\[Q_H(z)=2\Bigl(\frac{\sqrt2}2+\frac12\Bigr)^2+(k-2)\cdot\frac12+2(k-1)\cdot\frac14=k+\sqrt2 .\qedhere\]
+\end{proof}
+
+We always extend vectors on $H_\pm$ by $0$. Let $b=\frac k{k+1}$. If $H=K_{k+1}$ and $v\in H$, the \emph{star vector} at $v$ is $f$ with $f_v=\sqrt b$ and $f_w=-\frac1{\sqrt{k(k+1)}}$ for the other $w\in H$. Then $\norm f=1$ and $Q_H(f)=k+1$. We show that in all cases but one there is a plane on which $Q_G$ is larger than $(k+1+g)\norm x^2$. Note that $g\le g_3=\frac{5-\sqrt{21}}2<0.2088$.
+
+\emph{Case 1: neither $H_+$ nor $H_-$ is complete.} The unit vectors of Lemma~\ref{three} on $H_+$ and $H_-$ have disjoint supports, and $Q_G\ge Q_{H_+}+Q_{H_-}$. So the quotient is at least $k+\sqrt2>k+1+g$ on their plane.
+
+\emph{Case 2: exactly one of them is complete,} say $H_+$. As $G$ is connected, there is an edge $vw$ with $v\in H_+$, $w\notin H_+$. Let $f$ be the star vector at $v$, $z$ the unit vector of Lemma~\ref{three} on $H_-$ and $t=z_w$, where $t=0$ if $w\notin H_-$. The edges in $H_+$, in $H_-$ and the edge $vw$ give for all real $\alpha,\beta$
+\[Q_G(\alpha f+\beta z)-(k+1)(\alpha^2+\beta^2)\ge\eta\beta^2+(\sqrt b\,\alpha-t\beta)^2 .\]
+The right side is larger than $g(\alpha^2+\beta^2)$ for $(\alpha,\beta)\ne0$, if $b>g$ and
+\[(b-g)(\eta+t^2-g)-bt^2=(b-g)(\eta-g)-gt^2>0 .\]
+Since $b$ increases and $g$ decreases with $k$, it is enough to check $k=3$, where $b=\frac34$. For $\eta=1$, $t^2\le1$ the left side is more than $0.54\cdot0.79-0.21>0$, and for $\eta=\sqrt2-1$, $t^2\le\frac12$ it is more than $0.541\cdot0.205-0.1044>0$.
+
+\emph{Case 3: both are complete, and there is no edge between them.} As $G$ is connected, there are edges $v_+w_+$ and $v_-w_-$ with $v_\pm\in H_\pm$ and $w_\pm$ outside of $H_+\cup H_-$. For the star vectors $f_\pm$ at $v_\pm$ we get $Q_G(\alpha f_++\beta f_-)\ge(k+1+b)(\alpha^2+\beta^2)$, and $b>g$.
+
+\emph{Case 4: both are complete, and there are $m\ge1$ edges between them.} Let $S_\pm=\sum_{v\in H_\pm}p_v$. In $H_\pm$ \eqref{sub} says $\lambda p_v\le S_\pm-p_v$, so $p_v\le\frac{S_\pm}{\lambda+1}$ for all $v$, and we subtract this for the $k$ other vertices to get
+\[p_v\ge\frac{\lambda+1-k}{\lambda+1}\,S_\pm\qquad(v\in H_\pm).\]
+We add the equations $\lambda y_v=\sum_{w\sim v}y_w$ over $v\in H_+$. The neighbours outside of $H_+$ have entries $\le0$, and the $m$ edges to $H_-$ contribute at most $-m$ times the smallest $p_v$ on $H_-$. We do the same for $H_-$ and get
+\begin{equation}\label{two}(k-\lambda)S_+\ge m\,\frac{\lambda+1-k}{\lambda+1}\,S_-,\qquad(k-\lambda)S_-\ge m\,\frac{\lambda+1-k}{\lambda+1}\,S_+ .\end{equation}
+We multiply these. With $\delta=k-\lambda\ge0$ this gives $\delta\ge m\,\frac{1-\delta}{k+1-\delta}$, and so $\delta^2-(k+1+m)\delta+m\le0$. By \eqref{as} $\delta\le g$. For $m=1$ the inequality is $\delta^2-(k+2)\delta+1\le0$, hence $\delta=g$. For $m\ge2$ the left side is $\delta^2-(k+2)\delta+1+(m-1)(1-\delta)>0$ for $0\le\delta\le g<1$, a contradiction. So $m=1$ and $\lambda=k-g$.
+
+\emph{Conclusion.} If $\lambda>k-g$, then we are in one of the first three cases, and $\mu>k+1+g\ge\lambda+1+g$. Let $\lambda=k-g$. Then $\lambda+1+g=k+1\le\mu$. If equality holds, we are in Case 4 with $m=1$. If $G$ had a vertex outside of $H_+\cup H_-$, one such vertex $w$ would be adjacent to a vertex $v$ in one of the two sets, say $H_+$. Let $v'v''$ be the edge between $H_+$ and $H_-$ with $v''\in H_-$, $f$ the star vector at $v$ and $f'$ the star vector at $v''$. Then
+\[Q_G(\alpha f+\beta f')-(k+1)(\alpha^2+\beta^2)\ge b\alpha^2+(f_{v'}\alpha-\sqrt b\,\beta)^2>0\]
+for $(\alpha,\beta)\ne0$, and $\mu>k+1$, a contradiction. So $G=B_k$. \qed
+
+\section{Checks and remarks}
+\texttt{check.py} computes $\lambda$ and $\mu$ for all $11\,989\,733$ connected graphs with $6$ to $10$ vertices. The bound holds for the $1\,633\,569$ of them with $\lambda>2$, with equality only for $B_3$ ($8$ vertices) and $B_4$ ($10$ vertices); the next smallest value of $\mu-\lambda-1-g_k$ is $0.2299$. A random search with $8$ to $18$ vertices also ended in $B_k$ whenever the number of vertices was $2k+2$, for $k=3,\dots,7$. These are tests and not part of the proof.
+
+\paragraph{Priority.} We found no earlier proof of the bound with the sharp constant (search of December 29, 2026). The example $B_k$ and its eigenvalues are in \cite{zw}.
+
+\paragraph{Open.} For $k-g_k<t\le k$ we only know $k+1+g_k\le F(t)\le k+2-g_k$. The upper bound comes from two disjoint graphs $K_{k+1}$ and one more vertex that is adjacent to one vertex in each of them: here $\lambda=k$ and $\mu=k+2-g_k$ (computed for $k=3,4,5$; in general delete the vertex and use interlacing). For $k=2$ the function is complicated there \cite{zw}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ca} T.~Cazenave, Lemmas and conjectures in spectral graph theory, arXiv:2611.03879v2, 2026.
+\bibitem{gu} N.~Gupta, A quantitative gap between second adjacency and Laplacian eigenvalues, alphaXiv preprint, December 20, 2026, \url{https://www.alphaxiv.org/abs/2612.adjacency-laplacian-eigenvalue-gap}.
+\bibitem{zw} Q.~Zhu, J.~Wang, The exact joint spectral envelope of the second-largest adjacency and Laplacian eigenvalues, Hexagon preprint 2611.01220v1, 2026, \url{https://hexagonmath.org/pdf/2611.01220v1}.
+\end{thebibliography}
+\end{document}
