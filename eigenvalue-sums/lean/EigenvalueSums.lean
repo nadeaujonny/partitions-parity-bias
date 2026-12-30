@@ -16,6 +16,7 @@ the sum of the `m` indices is at least `(m - 1) n + 1`, and `∑ i j < n` that i
 * `sum_eig_le_radius`: `∑ λ_{i j} ≤ λ_max(B)` for zero diagonal and `|M u v| ≤ B u v`.
 * `graph_sum_le`, `graph_pair`: for graphs `∑ λ_{i j} ≤ λ_1` and `|λ_k + λ_{n+1-k}| ≤ λ_1`.
 * `graph_ceil`, `lap_floor`: the forms with integers for graphs, `∑ ⌈λ_{i j}⌉ ≤ Δ`, and `∑ ⌊μ_{i j}⌋ ≥ (m - 1) δ` for the Laplacian.
+* `chain_pair_sum`: reversible Markov chains.
 
 The proof and the code were written with Claude (Anthropic).
 -/
@@ -532,6 +533,64 @@ theorem lap_floor (hL : (G.lapMatrix ℝ).IsHermitian) {δ : ℕ} (hδ : ∀ v, 
   have h5 : hL.eigenvalues₀ (i j) < c j := by simp only [c]; push_cast; linarith
   linarith
 
+/-! ### Reversible Markov chains -/
+
+/-- the reversible measure of the conductances `c` -/
+def ms (c : V → V → ℝ) (v : V) : ℝ := ∑ w, c v w
+/-- the symmetric matrix `√π_v P(v, w) / √π_w` of the chain `P(v, w) = c v w / π_v` -/
+def chainM (c : V → V → ℝ) : Matrix V V ℝ := fun u v => c u v / (√(ms c u) * √(ms c v))
+
+omit [DecidableEq V] in
+lemma chainM_herm {c : V → V → ℝ} (hc : ∀ u v, c u v = c v u) : (chainM c).IsHermitian := by
+  ext u v
+  simp only [chainM, conjTranspose_apply, star_trivial]
+  rw [hc, mul_comm]
+
+lemma chainM_row {c : V → V → ℝ} (hc0 : ∀ u v, 0 ≤ c u v) (hπ : ∀ v, 0 < ms c v) (v : V) :
+    ∑ w ∈ univ.erase v, |chainM c v w| * √(ms c w) = (1 - c v v / ms c v) * √(ms c v) := by
+  have hv := Real.sqrt_pos.2 (hπ v)
+  have h1 : ∀ w, |chainM c v w| * √(ms c w) = c v w / √(ms c v) := fun w => by
+    have hw := Real.sqrt_pos.2 (hπ w)
+    have h3 : |chainM c v w| = c v w / (√(ms c v) * √(ms c w)) :=
+      abs_of_nonneg (div_nonneg (hc0 v w) (mul_pos hv hw).le)
+    rw [h3]
+    field_simp
+  have h2 : ∑ w ∈ univ.erase v, c v w = ms c v - c v v := by
+    rw [ms, ← add_sum_erase _ _ (mem_univ v)]; ring
+  simp only [h1]
+  rw [← sum_div, h2, div_eq_iff hv.ne', mul_assoc, Real.mul_self_sqrt (hπ v).le]
+  have := (hπ v).ne'
+  field_simp
+
+/-- **Corollary 5.** Let `θ` be the eigenvalues of a reversible Markov chain, given by conductances `c`,
+whose holding probabilities `c v v / π_v` are between `h` and `H`. Then `θ_k + θ_{n+1-k}` is between
+`3 h - 1` and `1 + H`. -/
+theorem chain_pair_sum {c : V → V → ℝ} (hc : ∀ u v, c u v = c v u) (hc0 : ∀ u v, 0 ≤ c u v)
+    (hπ : ∀ v, 0 < ms c v) {h H : ℝ} (hh : ∀ v, h ≤ c v v / ms c v) (hH : ∀ v, c v v / ms c v ≤ H)
+    (k : Fin (Fintype.card V)) :
+    3 * h - 1 ≤ (chainM_herm hc).eigenvalues₀ k + (chainM_herm hc).eigenvalues₀ k.rev ∧
+      (chainM_herm hc).eigenvalues₀ k + (chainM_herm hc).eigenvalues₀ k.rev ≤ 1 + H := by
+  have hk := k.2
+  have hs : ∀ v, 0 < √(ms c v) := fun v => Real.sqrt_pos.2 (hπ v)
+  have hd : ∀ v, chainM c v v = c v v / ms c v := fun v => by
+    rw [chainM, Real.mul_self_sqrt (hπ v).le]
+  have e : ∑ j, (chainM_herm hc).eigenvalues₀ (![k, k.rev] j)
+      = (chainM_herm hc).eigenvalues₀ k + (chainM_herm hc).eigenvalues₀ k.rev := by
+    simp [Fin.sum_univ_two]
+  rw [← e]
+  constructor
+  · refine le_sum_eig (chainM_herm hc) hs two_pos (fun v => ?_) _ ?_
+    · rw [chainM_row hc0 hπ, hd]
+      have := mul_le_mul_of_nonneg_right (hh v) (hs v).le
+      push_cast; nlinarith
+    · simp only [Fin.sum_univ_two, cons_val_zero, cons_val_one, Fin.val_rev]; omega
+  · refine sum_eig_le (chainM_herm hc) hs (fun v => ?_) _ ?_
+    · rw [chainM_row hc0 hπ, hd]
+      have := mul_le_mul_of_nonneg_right (hH v) (hs v).le
+      push_cast; nlinarith
+    · rw [show Fintype.card V * (2 - 1) = Fintype.card V by simp]
+      simp only [Fin.sum_univ_two, cons_val_zero, cons_val_one, Fin.val_rev]; omega
+
 end EigenvaluePairs
 
 #print axioms EigenvaluePairs.sum_eig_le
@@ -541,3 +600,4 @@ end EigenvaluePairs
 #print axioms EigenvaluePairs.graph_pair
 #print axioms EigenvaluePairs.graph_ceil
 #print axioms EigenvaluePairs.lap_floor
+#print axioms EigenvaluePairs.chain_pair_sum

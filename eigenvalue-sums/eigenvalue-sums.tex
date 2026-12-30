@@ -97,7 +97,7 @@ Let $\pi$ be a positive reversible measure and $s_v=\sqrt{\pi_v}$. The symmetric
 
 \paragraph{Known before.} The partition lemma is from \cite{lo}. Mohar \cite{mo} combined such partitions into two parts with interlacing, to bound the median eigenvalues of graphs of maximum degree $3$. For median eigenvalues of graphs without weights there are much better bounds than $\frac{\lambda_1}2$: Mohar proved $\sqrt\Delta$, and Acharya, Jiang and Zhang \cite{ajz} the upper bound $\sqrt{\Delta-1}$ for $\Delta\ge3$. We found no earlier version of the theorems above (search of December 30, 2026). As the proof is so short, parts may be known to experts.
 
-\paragraph{Lean.} The file \texttt{lean/EigenvalueSums.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{main}, \ref{radius} and~\ref{integers} for real symmetric matrices and of the first part of Corollary~\ref{graph} for graphs without weights. Complex Hermitian matrices and Corollary~\ref{chain} are on paper only.
+\paragraph{Lean.} The file \texttt{lean/EigenvalueSums.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{main}, \ref{radius} and~\ref{integers} for real symmetric matrices, of the first part of Corollary~\ref{graph} for graphs without weights, and of Corollary~\ref{chain}. Complex Hermitian matrices are on paper only.
 
 \paragraph{Checks.} \texttt{check.py} tests the statements on random real and complex matrices, on random graphs and on reversible chains, with all $m\le4$ and all extreme choices of the indices, and confirms the examples.
 

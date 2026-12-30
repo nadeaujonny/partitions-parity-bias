@@ -12,6 +12,6 @@ Let λ₁ ≥ … ≥ λₙ be the eigenvalues of a Hermitian matrix with zero d
 
 The proof is short: Lovász's partition argument (1966) with weights, and Cauchy interlacing. Mohar (2014) used partitions with interlacing for median eigenvalues of graphs of maximum degree 3. We found no earlier version of the theorems (search of December 30, 2026); parts may be known to experts.
 
-**Lean.** `lean/EigenvalueSums.lean` (Lean 4.33.1, Mathlib v4.33.1, no `sorry`, standard axioms only): `sum_eig_le`, `le_sum_eig` (Theorem 1), `sum_eig_le_radius`, `radius_le_sum_eig` (Theorem 2), `graph_pair`, `graph_sum_le`, `graph_ceil`, `lap_floor` (Theorem 3). It imports `EigenvaluePairs.lean` from `../laplacian-eigenvalue-pairs/lean` (a copy is in `lean/`). Build with `lake build` in `lean/`.
+**Lean.** `lean/EigenvalueSums.lean` (Lean 4.33.1, Mathlib v4.33.1, no `sorry`, standard axioms only): `sum_eig_le`, `le_sum_eig` (Theorem 1), `sum_eig_le_radius`, `radius_le_sum_eig` (Theorem 2), `graph_pair`, `graph_sum_le`, `graph_ceil`, `lap_floor` (the forms with integers), `chain_pair_sum` (Markov chains). Complex matrices are on paper only. It imports `EigenvaluePairs.lean` from `../laplacian-eigenvalue-pairs/lean` (a copy is in `lean/`). Build with `lake build` in `lean/`.
 
 `python3 check.py` (numpy) tests everything on random matrices, graphs and chains, and the examples for sharpness.
