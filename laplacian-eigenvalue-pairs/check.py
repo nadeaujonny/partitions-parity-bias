@@ -36,6 +36,25 @@ for _ in range(3000):
         assert np.linalg.eigvalsh(Y.T@(L-(dl+1-e)*np.eye(n))@Y).min()>-1e-6*max(1,(Y**2).sum()); assert np.linalg.svd(Y)[1].min()>1e-7
         cases+=1
 print("Theorem 1: construction checked in",cases,"cases")
+cases=0
+for _ in range(6000):   # Theorem 3: cliques with a few edges changed
+    c=int(rng.integers(3,7)); m=int(rng.integers(2,5)); n=c*m; A=np.kron(np.eye(m),np.ones((c,c))-np.eye(c))
+    for _ in range(rng.integers(0,5)):
+        i,j=rng.integers(0,n,2)
+        if i!=j: A[i,j]=A[j,i]=rng.random()<.4
+    d=A.sum(0); D=d.max(); l,V=np.linalg.eigh(A); l=l[::-1]; V=V[:,::-1]; S1=[]; S2=[]
+    for v in rng.permutation(n):
+        if d[v]==D and not any(A[v,s] for s in S1): S1.append(v)
+    for v in rng.permutation(n):
+        if d[v]==D-1 and not any(A[v,s] for s in S1+S2): S2.append(v)
+    T=[v for v in range(n) if v not in S1+S2]; L=np.diag(d)-A
+    for k in range(1,n+1):
+        u=min(l[k-1],D)
+        if u<=D-1+1e-6: break
+        q=V[T,:k]; Y=np.zeros((n,k)); Y[S1]=A[np.ix_(S1,T)]@q/(u-D+1); Y[T]=-q
+        assert np.linalg.eigvalsh(Y.T@(L-(u+1)*np.eye(n))@Y).min()>-1e-7*max(1,(Y**2).sum()); assert np.linalg.svd(Y)[1].min()>1e-8
+        cases+=1
+print("Theorem 3: construction checked in",cases,"cases")
 for n in range(2,N+1):
     p=subprocess.Popen([GENG,"-cq",str(n)],stdout=subprocess.PIPE); iu=[(i,j) for j in range(1,n) for i in range(j)]; tot=0; bad=[]
     while True:
