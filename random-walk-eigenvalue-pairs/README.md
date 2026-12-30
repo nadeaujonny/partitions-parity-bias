@@ -1,6 +1,6 @@
 # Pairs of eigenvalues of the random walk on a graph
 
-`random-walk-eigenvalue-pairs.pdf` (4 pages, December 30, 2026; done with Claude; not refereed; Theorem 1, and Theorem 3 for δ ≥ 6, are checked in Lean 4).
+`random-walk-eigenvalue-pairs.pdf` (4 pages, December 30, 2026; done with Claude; not refereed; Theorems 1 and 3 are checked in Lean 4).
 
 Let 1 = θ₁ ≥ … ≥ θₙ ≥ −1 be the eigenvalues of the simple random walk on a graph with n vertices, minimum degree δ ≥ 1 and maximum degree Δ.
 

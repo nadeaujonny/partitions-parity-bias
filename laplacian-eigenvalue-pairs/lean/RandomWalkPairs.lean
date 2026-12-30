@@ -12,7 +12,7 @@ matrix `D^(-1) A` of the simple random walk. As in `EigenvaluePairs.lean`, `eige
 `i`-th largest eigenvalue (from `0`), and `i.rev` is the index of the `i`-th smallest one.
 
 * `walk_pair` (Theorem 1): if `θ i > 1 - 1 / Δ`, then `θ i + θ i.rev ≤ 1 - 1 / Δ`.
-* `walk_pair_all` (Theorem 3): the same for every `i`, if every degree is at least `6`.
+* `walk_pair_all` (Theorem 3): the same for every `i`, if every degree is at least `5`.
 
 The proof and the code were written with Claude (Anthropic).
 -/
@@ -245,57 +245,225 @@ theorem walk_pair {Δ : ℝ} (hd : ∀ v, 1 ≤ G.degree v) (hΔ : ∀ v, (G.deg
   linarith
 
 /-- the arithmetic at one vertex, third case of the proof -/
-lemma vertex_arith {d t s : ℝ} (hd : 6 ≤ d) (s0 : 0 ≤ s) (hs : s ≤ 1 / 10)
-    (ht : 1 - 1 / d - s ≤ t) :
-    1 / d ≤ 1.865 * t ^ 2 * (1 / (d + 1)) + 1.366 * (t * s) := by
+lemma vertex_arith {d t s : ℝ} (hd : 5 ≤ d) (s0 : 0 ≤ s) (hs : s ≤ 3 / 25)
+    (ht : 1 - 1 / d - s ≤ t) : 1 / d ≤ 2 * t ^ 2 * (1 / (d + 1)) + t * s := by
   have d0 : 0 < d := by linarith
   have e : 1 / d * d = 1 := by field_simp
-  -- `X = d t`, `x = d s`
   have hX : d - 1 - d * s ≤ d * t := by nlinarith [mul_le_mul_of_nonneg_left ht d0.le]
   set x := d * s with hx
   have x0 : 0 ≤ x := mul_nonneg d0.le s0
-  have x1 : x ≤ d / 10 := by rw [hx]; nlinarith
+  have x1 : x ≤ 3 / 25 * d := by rw [hx]; nlinarith
   have hpos : 0 < d - 1 - x := by linarith
   have h1 : (d - 1 - x) ^ 2 ≤ (d * t) ^ 2 := pow_le_pow_left₀ hpos.le hX 2
   have h2 : (d - 1 - x) * x ≤ d * t * x := mul_le_mul_of_nonneg_right hX x0
-  have main : d * (d + 1) ≤ 1.865 * (d - 1 - x) ^ 2 + 1.366 * (d + 1) * ((d - 1 - x) * x) := by
-    have hc : 0 ≤ (1.366 * (d + 1) - 1.865) * (x * (d / 10 - x)) :=
+  have main : d * (d + 1) ≤ 2 * (d - 1 - x) ^ 2 + (d + 1) * ((d - 1 - x) * x) := by
+    have hc : 0 ≤ (d + 1 - 2) * (x * (3 / 25 * d - x)) :=
       mul_nonneg (by linarith) (mul_nonneg x0 (by linarith))
-    have w0 : 0 ≤ x / (d / 10) := by positivity
-    have w1 : 0 ≤ 1 - x / (d / 10) := by
+    have w0 : 0 ≤ x / (3 / 25 * d) := by positivity
+    have w1 : 0 ≤ 1 - x / (3 / 25 * d) := by
       rw [sub_nonneg, div_le_one (by positivity)]; exact x1
-    have e1 : 1.865 * (d - 1 - x) ^ 2 + 1.366 * (d + 1) * ((d - 1 - x) * x)
-        = (1.366 * (d + 1) - 1.865) * (x * (d / 10 - x))
-          + (1 - x / (d / 10)) * (1.865 * (d - 1) ^ 2)
-          + x / (d / 10) * (1.865 * (0.9 * d - 1) ^ 2
-            + 0.1366 * d * (d + 1) * (0.9 * d - 1)) := by
+    have e1 : 2 * (d - 1 - x) ^ 2 + (d + 1) * ((d - 1 - x) * x)
+        = (d + 1 - 2) * (x * (3 / 25 * d - x))
+          + (1 - x / (3 / 25 * d)) * (2 * (d - 1) ^ 2)
+          + x / (3 / 25 * d) * (2 * (22 / 25 * d - 1) ^ 2
+            + 3 / 25 * d * (d + 1) * (22 / 25 * d - 1)) := by
       field_simp; ring
-    have a1 : d * (d + 1) ≤ 1.865 * (d - 1) ^ 2 := by nlinarith
-    have a2 : d * (d + 1) ≤ 1.865 * (0.9 * d - 1) ^ 2 + 0.1366 * d * (d + 1) * (0.9 * d - 1) := by
-      obtain ⟨y, rfl⟩ : ∃ y, d = 6 + y := ⟨d - 6, by ring⟩
+    have a1 : d * (d + 1) ≤ 2 * (d - 1) ^ 2 := by nlinarith
+    have a2 : d * (d + 1) ≤ 2 * (22 / 25 * d - 1) ^ 2 + 3 / 25 * d * (d + 1) * (22 / 25 * d - 1) := by
+      obtain ⟨y, rfl⟩ : ∃ y, d = 5 + y := ⟨d - 5, by ring⟩
       have y0 : 0 ≤ y := by linarith
       nlinarith [pow_nonneg y0 3, pow_nonneg y0 2]
     rw [e1]
     have m1 := mul_le_mul_of_nonneg_left a1 w1
     have m2 := mul_le_mul_of_nonneg_left a2 w0
     linarith
-  have fin : d * (d + 1) ≤ 1.865 * (d * t) ^ 2 + 1.366 * (d + 1) * (d * t * x) := by
-    have := mul_le_mul_of_nonneg_left h2 (by linarith : (0 : ℝ) ≤ 1.366 * (d + 1))
+  have fin : d * (d + 1) ≤ 2 * (d * t) ^ 2 + (d + 1) * (d * t * x) := by
+    have := mul_le_mul_of_nonneg_left h2 (by linarith : (0 : ℝ) ≤ d + 1)
     linarith
-  have e3 : 1.865 * t ^ 2 * (1 / (d + 1)) + 1.366 * (t * s) - 1 / d
-      = (1.865 * (d * t) ^ 2 + 1.366 * (d + 1) * (d * t * x) - d * (d + 1))
-        / (d ^ 2 * (d + 1)) := by
+  have e3 : 2 * t ^ 2 * (1 / (d + 1)) + t * s - 1 / d
+      = (2 * (d * t) ^ 2 + (d + 1) * (d * t * x) - d * (d + 1)) / (d ^ 2 * (d + 1)) := by
     rw [hx]; field_simp
-  have : 0 ≤ 1.865 * t ^ 2 * (1 / (d + 1)) + 1.366 * (t * s) - 1 / d := by
+  have : 0 ≤ 2 * t ^ 2 * (1 / (d + 1)) + t * s - 1 / d := by
     rw [e3]; exact div_nonneg (by linarith) (by positivity)
   linarith
 
-set_option maxHeartbeats 1600000 in
+/-! ### Third and fourth powers of the eigenvalues -/
+
+section Powers
+variable {M : Matrix V V ℝ} (hM : M.IsHermitian) (h0 : ∀ u v, 0 ≤ M u v)
+
+include h0 in
+lemma sum_cube_nonneg : 0 ≤ ∑ j, hM.eigenvalues j ^ 3 := by
+  have h1 : ∀ v, ∑ j, hM.eigenvalues j ^ 3 * ev hM j v ^ 2
+      = (M *ᵥ Pi.single v 1) ⬝ᵥ M *ᵥ (M *ᵥ Pi.single v 1) := by
+    intro v
+    rw [quad_eq hM]
+    exact sum_congr rfl fun j _ => by rw [co_mulVec, co_single]; ring
+  have h2 : ∑ j, hM.eigenvalues j ^ 3 = ∑ v, ∑ j, hM.eigenvalues j ^ 3 * ev hM j v ^ 2 := by
+    rw [sum_comm]
+    exact sum_congr rfl fun j _ => by rw [← mul_sum, ev_norm, mul_one]
+  rw [h2]
+  refine sum_nonneg fun v _ => ?_
+  rw [h1]
+  have h3 : ∀ u, 0 ≤ (M *ᵥ Pi.single v (1 : ℝ)) u := fun u => by simpa using h0 u v
+  exact sum_nonneg fun u _ => mul_nonneg (h3 u)
+    (sum_nonneg fun w _ => mul_nonneg (h0 u w) (h3 w))
+
+include h0 in
+lemma sum_fourth {c : ℝ} (hc : ∀ u v, M u v ^ 2 ≤ c) :
+    ∑ w, (2 * (∑ u, M u w ^ 2) ^ 2 - c * ∑ u, M u w ^ 2) ≤ ∑ j, hM.eigenvalues j ^ 4 := by
+  have symm : ∀ u v, M u v = M v u := fun u v => by simpa using hM.apply v u
+  set h : V → ℝ := fun w => ∑ u, M u w ^ 2 with hh
+  have e4 : ∑ j, hM.eigenvalues j ^ 4 = ∑ v, ∑ u, (∑ w, M u w * M w v) ^ 2 := by
+    have h1 : ∀ v, ∑ j, hM.eigenvalues j ^ 4 * ev hM j v ^ 2 = ∑ u, (∑ w, M u w * M w v) ^ 2 := by
+      intro v
+      have h2 := sum_co_mul hM (M *ᵥ (M *ᵥ Pi.single v 1)) (M *ᵥ (M *ᵥ Pi.single v 1))
+      simp only [co_mulVec, co_single] at h2
+      calc _ = (M *ᵥ (M *ᵥ Pi.single v 1)) ⬝ᵥ (M *ᵥ (M *ᵥ Pi.single v 1)) := by
+            rw [← h2]; exact sum_congr rfl fun j _ => by ring
+        _ = _ := by
+            refine sum_congr rfl fun u _ => ?_
+            have : (M *ᵥ (M *ᵥ Pi.single v (1 : ℝ))) u = ∑ w, M u w * M w v := by
+              rw [mulVec, dotProduct]; exact sum_congr rfl fun w _ => by simp
+            rw [this, pow_two]
+    simp only [← h1]
+    rw [sum_comm]
+    exact sum_congr rfl fun j _ => by rw [← mul_sum, ev_norm, mul_one]
+  have entry : ∀ v u, ∑ w, M u w ^ 2 * M w v ^ 2 + (if u = v then h v ^ 2 - c * h v else 0)
+      ≤ (∑ w, M u w * M w v) ^ 2 := by
+    intro v u
+    split_ifs with huv
+    · subst huv
+      have e1 : ∑ w, M u w * M w u = h u := sum_congr rfl fun w _ => by rw [symm u w]; ring
+      have e2 : ∑ w, M u w ^ 2 * M w u ^ 2 ≤ c * h u := by
+        rw [hh, mul_sum]
+        exact sum_le_sum fun w _ => mul_le_mul_of_nonneg_right (hc u w) (sq_nonneg _)
+      rw [e1]; linarith
+    · rw [add_zero, pow_two (∑ w, M u w * M w v), sum_mul]
+      refine sum_le_sum fun w _ => ?_
+      have h1 : 0 ≤ M u w * M w v := mul_nonneg (h0 u w) (h0 w v)
+      have h2 : M u w * M w v ≤ ∑ w, M u w * M w v :=
+        single_le_sum (f := fun w => M u w * M w v)
+          (fun w _ => mul_nonneg (h0 u w) (h0 w v)) (mem_univ w)
+      calc M u w ^ 2 * M w v ^ 2 = M u w * M w v * (M u w * M w v) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left h2 h1
+  rw [e4]
+  refine le_trans (le_of_eq ?_) (sum_le_sum fun v _ => sum_le_sum fun u _ => entry v u)
+  have e5 : ∑ v, ∑ u, ∑ w, M u w ^ 2 * M w v ^ 2 = ∑ w, h w ^ 2 := by
+    have : ∀ v, ∑ u, ∑ w, M u w ^ 2 * M w v ^ 2 = ∑ w, h w * M v w ^ 2 := by
+      intro v
+      rw [sum_comm]
+      exact sum_congr rfl fun w _ => by rw [← sum_mul, symm w v]
+    simp only [this]
+    rw [sum_comm]
+    exact sum_congr rfl fun w _ => by rw [← mul_sum, pow_two]
+  simp only [sum_add_distrib, sum_ite_eq', mem_univ, if_true]
+  rw [e5, sum_sub_distrib, sum_sub_distrib, ← mul_sum]; ring
+
+end Powers
+
+/-! ### The polynomial for minimum degree 5 -/
+
+/-- `40 (9 - t) ^ 2 (5 + t)` times the polynomial `f` of the note -/
+def gg (t x : ℝ) : ℝ :=
+  -25 * (5 * t ^ 3 - 129 * t ^ 2 + 688 * t - 648) + 2 * (t - 4) * (4 * t ^ 2 + 89 * t - 2105) * x
+    + (5 * t ^ 3 - 129 * t ^ 2 + 563 * t + 1177) * x ^ 2 - 2 * (16 - t) * (17 - 5 * t) * x ^ 3
+    - (73 - 5 * t) * x ^ 4
+
+lemma gg_low {t x : ℝ} (t0 : 2 ≤ t) (t1 : t ≤ 9 / 4) (x0 : -5 ≤ x) (x1 : x ≤ 5) :
+    -(40 * (9 - t) ^ 2 * (5 + t)) ≤ gg t x := by
+  have e : gg t x + 40 * (9 - t) ^ 2 * (5 + t)
+      = (x + 5) * (x + 4 - t) ^ 2 * (405 - 17 * t - (73 - 5 * t) * x) := by unfold gg; ring
+  have h : 0 ≤ 405 - 17 * t - (73 - 5 * t) * x := by nlinarith
+  have := mul_nonneg (mul_nonneg (by linarith : 0 ≤ x + 5) (sq_nonneg (x + 4 - t))) h
+  linarith
+
+lemma gg_high {t x : ℝ} (t0 : 2 ≤ t) (t1 : t ≤ 9 / 4) (x0 : t ≤ x) (x1 : x ≤ 5) :
+    40 * (9 - t) ^ 2 * (5 + t) ≤ gg t x := by
+  have e : gg t x - 40 * (9 - t) ^ 2 * (5 + t)
+      = (x - t) * (5 - x) * (3368 + 909 * x + 73 * x ^ 2 - 749 * t - 146 * t * x - 5 * t * x ^ 2
+        + 33 * t ^ 2 + 5 * t ^ 2 * x) := by unfold gg; ring
+  have x2 : 0 ≤ x := by linarith
+  have h1 : t * x ≤ 9 / 4 * x := mul_le_mul_of_nonneg_right t1 x2
+  have h2 : t * x ^ 2 ≤ 9 / 4 * x ^ 2 := mul_le_mul_of_nonneg_right t1 (sq_nonneg x)
+  have h3 : 0 ≤ t ^ 2 * x := by positivity
+  have h : 0 ≤ 3368 + 909 * x + 73 * x ^ 2 - 749 * t - 146 * t * x - 5 * t * x ^ 2
+        + 33 * t ^ 2 + 5 * t ^ 2 * x := by nlinarith [sq_nonneg t, sq_nonneg x]
+  have := mul_nonneg (mul_nonneg (by linarith : 0 ≤ x - t) (by linarith : 0 ≤ 5 - x)) h
+  linarith
+
+lemma gg_mid {t x : ℝ} (t0 : 2 ≤ t) (t1 : t ≤ 9 / 4) (x0 : 4 - t ≤ x) (x1 : x ≤ t) :
+    0 ≤ gg t x := by
+  have e : gg t x + 40 * (9 - t) ^ 2 * (5 + t)
+      = (x + 5) * (x + 4 - t) ^ 2 * (405 - 17 * t - (73 - 5 * t) * x) := by unfold gg; ring
+  have hC : 0 ≤ 405 - 17 * t - (73 - 5 * t) * x := by nlinarith
+  have hB : 4 * (4 - t) * x ≤ (x + 4 - t) ^ 2 := by nlinarith [sq_nonneg (x - (4 - t))]
+  have hx : 0 ≤ x := by linarith
+  -- `x (N - M x)` is concave
+  have h1 : 400 ≤ x * (405 - 17 * t - (73 - 5 * t) * x) := by
+    have a1 : 0 ≤ (73 - 5 * t) * ((x - (4 - t)) * (t - x)) :=
+      mul_nonneg (by linarith) (mul_nonneg (by linarith) (by linarith))
+    have a2 : x * (405 - 17 * t - (73 - 5 * t) * x)
+        = (73 - 5 * t) * ((x - (4 - t)) * (t - x)) + x * (113 + 3 * t)
+          + (73 - 5 * t) * ((4 - t) * t) := by ring
+    have a3 : (4 - t) * (113 + 3 * t) ≤ x * (113 + 3 * t) :=
+      mul_le_mul_of_nonneg_right x0 (by linarith)
+    have a4 : 63 / 16 ≤ (4 - t) * t := by nlinarith
+    have a5 : (73 - 5 * t) * (63 / 16) ≤ (73 - 5 * t) * ((4 - t) * t) :=
+      mul_le_mul_of_nonneg_left a4 (by linarith)
+    nlinarith
+  have h2 : 4 * (4 - t) * 400 ≤ (x + 4 - t) ^ 2 * (405 - 17 * t - (73 - 5 * t) * x) := by
+    calc 4 * (4 - t) * 400 ≤ 4 * (4 - t) * (x * (405 - 17 * t - (73 - 5 * t) * x)) :=
+          mul_le_mul_of_nonneg_left h1 (by linarith)
+      _ = 4 * (4 - t) * x * (405 - 17 * t - (73 - 5 * t) * x) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hB hC
+  have h3 : (9 - t) * (4 * (4 - t) * 400)
+      ≤ (x + 5) * ((x + 4 - t) ^ 2 * (405 - 17 * t - (73 - 5 * t) * x)) :=
+    mul_le_mul (by linarith) h2 (mul_nonneg (by linarith) (by norm_num)) (by linarith)
+  have h4 : 40 * (9 - t) ^ 2 * (5 + t) ≤ (9 - t) * (4 * (4 - t) * 400) := by
+    have : 40 * (9 - t) * (5 + t) ≤ 4 * (4 - t) * 400 := by nlinarith
+    calc 40 * (9 - t) ^ 2 * (5 + t) = (9 - t) * (40 * (9 - t) * (5 + t)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left this (by linarith)
+  nlinarith
+
+lemma gg_vertex {t h : ℝ} (t0 : 2 ≤ t) (t1 : t ≤ 9 / 4) (h1 : h ≤ 1 / 5) :
+    -25 * (5 * t ^ 3 - 129 * t ^ 2 + 688 * t - 648)
+      + 25 * (5 * t ^ 3 - 129 * t ^ 2 + 563 * t + 1177) * h
+      - 625 * (73 - 5 * t) * (2 * h ^ 2 - 1 / 25 * h) ≤ 0 := by
+  have e : -25 * (5 * t ^ 3 - 129 * t ^ 2 + 688 * t - 648)
+      + 25 * (5 * t ^ 3 - 129 * t ^ 2 + 563 * t + 1177) * h
+      - 625 * (73 - 5 * t) * (2 * h ^ 2 - 1 / 25 * h)
+      = -(20 * ((5 - t) * (t - 2) * (94 - 5 * t)))
+        - 5 * (5 * t ^ 3 - 129 * t ^ 2 + 658 * t - 210) * (1 - 5 * h)
+        - 50 * (73 - 5 * t) * (1 - 5 * h) ^ 2 := by ring
+  have a1 : 0 ≤ (5 - t) * (t - 2) * (94 - 5 * t) :=
+    mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
+  have a2 : 0 ≤ 5 * t ^ 3 - 129 * t ^ 2 + 658 * t - 210 := by
+    have : 0 ≤ t ^ 3 := by positivity
+    nlinarith
+  have a3 := mul_nonneg a2 (by linarith : (0 : ℝ) ≤ 1 - 5 * h)
+  have a4 : 0 ≤ (73 - 5 * t) * (1 - 5 * h) ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
+  rw [e]; linarith
+
+lemma sum_quartic {ι : Type*} [Fintype ι] (l : ι → ℝ) (c0 c1 c2 c3 c4 : ℝ) :
+    ∑ k, (c0 + c1 * l k + c2 * l k ^ 2 - c3 * l k ^ 3 - c4 * l k ^ 4)
+      = c0 * (Fintype.card ι : ℝ) + c1 * ∑ k, l k + c2 * ∑ k, l k ^ 2 - c3 * ∑ k, l k ^ 3
+        - c4 * ∑ k, l k ^ 4 := by
+  simp only [sum_add_distrib, sum_sub_distrib, ← mul_sum]
+  rw [sum_const, card_univ, nsmul_eq_mul]; ring
+
+lemma sum_vertex {ι : Type*} [Fintype ι] (h : ι → ℝ) (c0 c1 c2 : ℝ) :
+    ∑ w, (c0 + c1 * h w - c2 * (2 * h w ^ 2 - 1 / 25 * h w))
+      = c0 * (Fintype.card ι : ℝ) + c1 * ∑ w, h w - c2 * ∑ w, (2 * h w ^ 2 - 1 / 25 * h w) := by
+  rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, sum_const, card_univ, nsmul_eq_mul]
+  ring
+
+set_option maxHeartbeats 3200000 in
 -- one long proof with many local definitions
 variable (G) in
-/-- **Theorem 3.** If all degrees are at least `6` and at most `Δ`, then the sum of the `i`-th largest
+/-- **Theorem 3.** If all degrees are at least `5` and at most `Δ`, then the sum of the `i`-th largest
 and the `i`-th smallest eigenvalue of the random walk is at most `1 - 1 / Δ`, for every `i`. -/
-theorem walk_pair_all {Δ : ℝ} (hd6 : ∀ v, 6 ≤ G.degree v) (hΔ : ∀ v, (G.degree v : ℝ) ≤ Δ)
+theorem walk_pair_all {Δ : ℝ} (hd6 : ∀ v, 5 ≤ G.degree v) (hΔ : ∀ v, (G.degree v : ℝ) ≤ Δ)
     (i : Fin (Fintype.card V)) :
     (walk_herm G).eigenvalues₀ i + (walk_herm G).eigenvalues₀ i.rev ≤ 1 - 1 / Δ := by
   wlog hir : i ≤ i.rev generalizing i
@@ -315,19 +483,19 @@ theorem walk_pair_all {Δ : ℝ} (hd6 : ∀ v, 6 ≤ G.degree v) (hΔ : ∀ v, (
   set s := T - t with hs
   have s0 : 0 ≤ s := by linarith
   have hsl : s < l i.rev := by linarith
-  have d6 : ∀ v, (6 : ℝ) ≤ G.degree v := fun v => by exact_mod_cast hd6 v
-  have hΔ6 : 6 ≤ Δ := (d6 (idx i)).trans (hΔ _)
+  have d6 : ∀ v, (5 : ℝ) ≤ G.degree v := fun v => by exact_mod_cast hd6 v
+  have hΔ6 : 5 ≤ Δ := (d6 (idx i)).trans (hΔ _)
   -- a smallest degree
   obtain ⟨v₀, -, hv₀⟩ := (univ : Finset V).exists_min_image (fun v => G.degree v)
     ⟨idx i, mem_univ _⟩
   set δ : ℝ := (G.degree v₀ : ℝ) with hδ
-  have hδ6 : 6 ≤ δ := d6 v₀
+  have hδ6 : 5 ≤ δ := d6 v₀
   have hδd : ∀ v, δ ≤ G.degree v := fun v => by
     rw [hδ]; exact_mod_cast hv₀ v (mem_univ v)
   have hδT : 1 - 1 / δ ≤ T := by
     have : 1 / Δ ≤ 1 / δ := one_div_le_one_div_of_le (by linarith) (hΔ v₀)
     linarith
-  have hδ' : 1 / δ ≤ 1 / 6 := one_div_le_one_div_of_le (by norm_num) hδ6
+  have hδ' : 1 / δ ≤ 1 / 5 := one_div_le_one_div_of_le (by norm_num) hδ6
   have δ' : 0 < 1 / δ := by positivity
   have t0 : 0 < t := by linarith
   have htT : T / 2 < t := by linarith
@@ -461,11 +629,150 @@ theorem walk_pair_all {Δ : ℝ} (hd6 : ∀ v, 6 ≤ G.degree v) (hΔ : ∀ v, (
     have h5 : T ^ 2 ≤ 4 * t ^ 2 := by nlinarith
     have h6 : 0 ≤ (n - 2 * Rm) * (4 * t ^ 2 - T ^ 2) := mul_nonneg (by linarith) (by linarith)
     have h7 : 0 ≤ Rm * T ^ 2 := mul_nonneg R0 (sq_nonneg _)
-    have h8 : 4 * (1 / δ) < T ^ 2 := by
-      have : (1 - 1 / δ) ^ 2 ≤ T ^ 2 := pow_le_pow_left₀ (by linarith) hδT 2
+    rcases Nat.lt_or_ge (G.degree v₀) 6 with h6' | h6'
+    swap
+    · have hδ6' : 6 ≤ δ := by rw [hδ]; exact_mod_cast h6'
+      have hδ'' : 1 / δ ≤ 1 / 6 := one_div_le_one_div_of_le (by norm_num) hδ6'
+      have h8 : 4 * (1 / δ) < T ^ 2 := by
+        have : (1 - 1 / δ) ^ 2 ≤ T ^ 2 := pow_le_pow_left₀ (by linarith) hδT 2
+        nlinarith
+      have h9 := mul_lt_mul_of_pos_left h8 n0
       nlinarith
-    have h9 := mul_lt_mul_of_pos_left h8 n0
-    nlinarith
+    -- the smallest degree is 5
+    have h15 : 1 / δ = 1 / 5 := by
+      have : G.degree v₀ = 5 := by have := hd6 v₀; omega
+      rw [hδ, this]; norm_num
+    rw [h15] at Mn hδT
+    have T45 : 4 / 5 ≤ T := by linarith
+    have T2 : (4 / 5) ^ 2 ≤ T ^ 2 := pow_le_pow_left₀ (by norm_num) T45 2
+    set t' := 5 * t with ht'
+    have t2 : 2 ≤ t' := by linarith
+    have hsum : 4 ≤ t' + 5 * s := by rw [hs]; linarith
+    have t3 : t' ≤ 9 / 4 := by
+      by_contra hc
+      push Not at hc
+      have b1 : (9 / 20 : ℝ) ^ 2 ≤ t ^ 2 := pow_le_pow_left₀ (by norm_num) (by linarith) 2
+      have b2 : (n - 2 * Rm) * (81 / 400) ≤ (n - 2 * Rm) * t ^ 2 :=
+        mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+      have b3 : Rm * (16 / 25) ≤ Rm * T ^ 2 := mul_le_mul_of_nonneg_left (by linarith) R0
+      nlinarith
+    -- entries of the matrix
+    have en0 : ∀ u v, 0 ≤ walk G u v := fun u v => by
+      unfold walk; exact div_nonneg (a_nonneg G u v) (by positivity)
+    have ensq : ∀ u v, walk G u v ^ 2 = a G u v * (1 / (G.degree u : ℝ) * (1 / (G.degree v : ℝ))) := by
+      intro u v
+      have hv : (0 : ℝ) < G.degree v := by linarith [d6 v]
+      have hu : (0 : ℝ) < G.degree u := by linarith [d6 u]
+      rw [walk, div_pow, mul_pow, Real.sq_sqrt hu.le, Real.sq_sqrt hv.le, pow_two (a G u v), a_sq]
+      field_simp
+    have i5 : ∀ v, 1 / (G.degree v : ℝ) ≤ 1 / 5 := fun v =>
+      one_div_le_one_div_of_le (by norm_num) (d6 v)
+    have i0 : ∀ v, 0 ≤ 1 / (G.degree v : ℝ) := fun v => by positivity
+    have a1 : ∀ u v, a G u v ≤ 1 := fun u v => by unfold a; split_ifs <;> norm_num
+    have en1 : ∀ u v, walk G u v ^ 2 ≤ 1 / 25 := by
+      intro u v
+      rw [ensq]
+      calc _ ≤ 1 * (1 / 5 * (1 / 5) : ℝ) :=
+            mul_le_mul (a1 u v) (mul_le_mul (i5 u) (i5 v) (i0 v) (by norm_num))
+              (mul_nonneg (i0 u) (i0 v)) (by norm_num)
+        _ = _ := by norm_num
+    set h : V → ℝ := fun w => ∑ u, walk G u w ^ 2 with hh
+    have hw : ∀ w, h w ≤ 1 / 5 := by
+      intro w
+      have hv : (0 : ℝ) < G.degree w := by linarith [d6 w]
+      calc h w ≤ ∑ u, a G w u * (1 / 5 * (1 / (G.degree w : ℝ))) := by
+            refine sum_le_sum fun u _ => ?_
+            rw [ensq, a_symm G u w]
+            exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (i5 u) (i0 w))
+              (a_nonneg G w u)
+        _ = 1 / 5 := by rw [← sum_mul, sum_a]; field_simp
+    have p2 : ∑ k, l k ^ 2 = ∑ w, h w := by
+      have := sum_eig hN (fun x => x ^ 2)
+      rw [← this, sum_sq_eig]
+    have p3 : 0 ≤ ∑ k, l k ^ 3 := by
+      have := sum_eig hN (fun x => x ^ 3)
+      rw [← this]; exact sum_cube_nonneg hN en0
+    have p4 : ∑ w, (2 * h w ^ 2 - 1 / 25 * h w) ≤ ∑ k, l k ^ 4 := by
+      have := sum_eig hN (fun x => x ^ 4)
+      rw [← this]; exact sum_fourth hN en0 en1
+    -- the eigenvalues are in `[-1, 1]`
+    have up : ∀ k, l k ≤ 1 := by
+      intro k
+      refine eigenvalue_le hN k ⊤ 1
+        (by rw [finrank_top, Module.finrank_fintype_fun_eq_card]; omega) fun x _ => ?_
+      have h0 : 0 ≤ Q G (un G x) := by
+        unfold Q
+        exact div_nonneg (sum_nonneg fun v _ => sum_nonneg fun w _ =>
+          mul_nonneg (a_nonneg G v w) (sq_nonneg _)) (by norm_num)
+      rw [Q_eq] at h0
+      rw [walk_quad, un_norm hd]; linarith
+    have low : ∀ k, -1 ≤ l k := by
+      intro k
+      refine le_eigenvalue hN k ⊤ (-1)
+        (by rw [finrank_top, Module.finrank_fintype_fun_eq_card]; exact k.2) fun x _ => ?_
+      have h0 : 0 ≤ ∑ v, ∑ w, a G v w * (un G x v + un G x w) ^ 2 :=
+        sum_nonneg fun v _ => sum_nonneg fun w _ => mul_nonneg (a_nonneg G v w) (sq_nonneg _)
+      have h1' : ∑ v, ∑ w, a G v w * (un G x v + un G x w) ^ 2 = 2 * Q G (un G x)
+          + 4 * B G (un G x) (un G x) := by
+        have : 2 * Q G (un G x) = ∑ v, ∑ w, a G v w * (un G x v - un G x w) ^ 2 := by
+          unfold Q; ring
+        rw [this, B]
+        simp only [mul_sum, ← sum_add_distrib]
+        exact sum_congr rfl fun v _ => sum_congr rfl fun w _ => by ring
+      rw [h1', Q_eq] at h0
+      rw [walk_quad, un_norm hd]; linarith
+    set D := 40 * (9 - t') ^ 2 * (5 + t') with hD
+    have D0 : 0 < D := by
+      have : 0 < 9 - t' := by linarith
+      positivity
+    have lower : D * (P - W) ≤ ∑ k, gg t' (5 * l k) := by
+      have : D * (P - W) = ∑ k, D * (hi (l k) - lo (l k)) := by
+        rw [← mul_sum, sum_sub_distrib]
+      rw [this]
+      refine sum_le_sum fun k _ => ?_
+      have b1 := up k
+      have b2 := low k
+      set e := l k
+      simp only [lo, hi]
+      by_cases c1 : t ≤ e
+      · have c2 : ¬ e ≤ s := by linarith
+        rw [if_pos c1, if_neg c2, sub_zero, mul_one]
+        exact gg_high t2 t3 (by linarith) (by linarith)
+      · rw [if_neg c1]
+        push Not at c1
+        by_cases c2 : e ≤ s
+        · rw [if_pos c2]
+          have := gg_low (t := t') (x := 5 * e) t2 t3 (by linarith) (by linarith)
+          linarith
+        · rw [if_neg c2]
+          push Not at c2
+          have := gg_mid (t := t') (x := 5 * e) t2 t3 (by linarith) (by linarith)
+          linarith
+    have upper : ∑ k, gg t' (5 * l k) ≤ 0 := by
+      have e1 : ∑ k, gg t' (5 * l k)
+          = -25 * (5 * t' ^ 3 - 129 * t' ^ 2 + 688 * t' - 648) * n
+            + 10 * (t' - 4) * (4 * t' ^ 2 + 89 * t' - 2105) * ∑ k, l k
+            + 25 * (5 * t' ^ 3 - 129 * t' ^ 2 + 563 * t' + 1177) * ∑ k, l k ^ 2
+            - 250 * ((16 - t') * (17 - 5 * t')) * ∑ k, l k ^ 3
+            - 625 * (73 - 5 * t') * ∑ k, l k ^ 4 := by
+        have : ∀ k, gg t' (5 * l k) = -25 * (5 * t' ^ 3 - 129 * t' ^ 2 + 688 * t' - 648)
+            + 10 * (t' - 4) * (4 * t' ^ 2 + 89 * t' - 2105) * l k
+            + 25 * (5 * t' ^ 3 - 129 * t' ^ 2 + 563 * t' + 1177) * l k ^ 2
+            - 250 * ((16 - t') * (17 - 5 * t')) * l k ^ 3
+            - 625 * (73 - 5 * t') * l k ^ 4 := fun k => by unfold gg; ring
+        rw [sum_congr rfl fun k _ => this k, sum_quartic, Fintype.card_fin]
+      have e2 : ∑ w : V, (-25 * (5 * t' ^ 3 - 129 * t' ^ 2 + 688 * t' - 648)
+          + 25 * (5 * t' ^ 3 - 129 * t' ^ 2 + 563 * t' + 1177) * h w
+          - 625 * (73 - 5 * t') * (2 * h w ^ 2 - 1 / 25 * h w)) ≤ 0 :=
+        sum_nonpos fun w _ => gg_vertex t2 t3 (hw w)
+      rw [sum_vertex, ← hn] at e2
+      have e3 : 0 ≤ 250 * ((16 - t') * (17 - 5 * t')) * ∑ k, l k ^ 3 :=
+        mul_nonneg (mul_nonneg (by norm_num) (mul_nonneg (by linarith) (by linarith))) p3
+      have e4 := mul_le_mul_of_nonneg_left p4 (by linarith : 0 ≤ 625 * (73 - 5 * t'))
+      rw [e1, tr1, p2, mul_zero, add_zero]
+      linarith
+    have : 0 < D * (P - W) := mul_pos D0 (by linarith)
+    linarith
   rcases le_total (3 / 5 * (1 / δ)) s with h35 | h35
   · -- case 2
     have h2 := K (12 / 5) (by norm_num)
@@ -473,10 +780,25 @@ theorem walk_pair_all {Δ : ℝ} (hd6 : ∀ v, 6 ≤ G.degree v) (hΔ : ∀ v, (
       mul_nonneg (sq_nonneg t) (by linarith)
     have h4 : n / 2 * (s * (s + 2 * (12 / 5) * t)) ≤ Rm * (s * (s + 2 * (12 / 5) * t)) :=
       mul_le_mul_of_nonneg_right hr (by positivity)
-    have h5 : 3 / 5 * (1 / δ) * (1 - 8 / 5 * (1 / δ)) ≤ s * t := by nlinarith
-    have h6 : 1 / δ < 12 / 5 * (s * t) := by nlinarith
+    set g := 1 / δ with hg
+    have h5 : 3 / 5 * g * (3 / 5 * g + 24 / 5 * (1 - 8 / 5 * g)) ≤ s * (s + 24 / 5 * t) := by
+      have c1 : t = T - s := by rw [hs]; ring
+      have c2 : 1 - g - s ≤ t := by linarith
+      have c3 : s * (s + 24 / 5 * (1 - g - s)) ≤ s * (s + 24 / 5 * t) :=
+        mul_le_mul_of_nonneg_left (by linarith) s0
+      have c4 : s * (s + 24 / 5 * (1 - g - s)) - 3 / 5 * g * (3 / 5 * g + 24 / 5 * (1 - 8 / 5 * g))
+          = (s - 3 / 5 * g) * (24 / 5 * (1 - g) - 19 / 5 * (s + 3 / 5 * g)) := by ring
+      by_cases c5 : s ≤ (1 - g) / 2
+      · have : 0 ≤ (s - 3 / 5 * g) * (24 / 5 * (1 - g) - 19 / 5 * (s + 3 / 5 * g)) :=
+          mul_nonneg (by linarith) (by linarith)
+        linarith
+      · push Not at c5
+        have c6 : (1 - g) / 2 * (1 - g) ≤ s * (s + 24 / 5 * t) := by
+          refine mul_le_mul c5.le ?_ (by linarith) s0
+          linarith
+        nlinarith
+    have h6 : g < 1 / 2 * (s * (s + 24 / 5 * t)) := by nlinarith
     have h7 := mul_lt_mul_of_pos_left h6 n0
-    have h8 : 0 ≤ n * s ^ 2 := by positivity
     nlinarith
   · -- case 3
     obtain ⟨S, hS, hcw⟩ := caro_wei G
@@ -516,21 +838,21 @@ theorem walk_pair_all {Δ : ℝ} (hd6 : ∀ v, 6 ≤ G.degree v) (hΔ : ∀ v, (
             simp [lo, this]
         _ ≤ _ := sum_le_sum_of_subset_of_nonneg (subset_univ _) fun k _ _ => by
             simp only [lo]; split_ifs <;> norm_num
-    have h2 := K 1.366 (by norm_num)
-    have h3 : t ^ 2 * (1.865 * (W + 1)) ≤ t ^ 2 * ((1 + 2 * 1.366) * P - 1.366 ^ 2 * W) :=
-      mul_le_mul_of_nonneg_left (by nlinarith) (sq_nonneg t)
-    have h4 : n / 2 * (s * (s + 2 * 1.366 * t)) ≤ Rm * (s * (s + 2 * 1.366 * t)) :=
+    have h2 := K 1 one_pos
+    have h3 : t ^ 2 * (2 * (W + 1)) ≤ t ^ 2 * ((1 + 2 * 1) * P - 1 ^ 2 * W) :=
+      mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg t)
+    have h4 : n / 2 * (s * (s + 2 * 1 * t)) ≤ Rm * (s * (s + 2 * 1 * t)) :=
       mul_le_mul_of_nonneg_right hr (by positivity)
-    have h5 : Mm ≤ 1.865 * t ^ 2 * (∑ v, 1 / ((G.degree v : ℝ) + 1)) + 1.366 * (t * s) * n := by
-      have : ∑ v, (1.865 * t ^ 2 * (1 / ((G.degree v : ℝ) + 1)) + 1.366 * (t * s))
-          = 1.865 * t ^ 2 * (∑ v, 1 / ((G.degree v : ℝ) + 1)) + 1.366 * (t * s) * n := by
+    have h5 : Mm ≤ 2 * t ^ 2 * (∑ v, 1 / ((G.degree v : ℝ) + 1)) + t * s * n := by
+      have : ∑ v, (2 * t ^ 2 * (1 / ((G.degree v : ℝ) + 1)) + t * s)
+          = 2 * t ^ 2 * (∑ v, 1 / ((G.degree v : ℝ) + 1)) + t * s * n := by
         rw [sum_add_distrib, ← mul_sum, sum_const, card_univ, nsmul_eq_mul]; ring
       rw [← this]
       refine sum_le_sum fun v _ => vertex_arith (d6 v) s0 (by linarith) ?_
       have : 1 / Δ ≤ 1 / (G.degree v : ℝ) :=
         one_div_le_one_div_of_le (by linarith [d6 v]) (hΔ v)
       linarith
-    have h6 : 1.865 * t ^ 2 * (∑ v, 1 / ((G.degree v : ℝ) + 1)) ≤ 1.865 * t ^ 2 * W :=
+    have h6 : 2 * t ^ 2 * (∑ v, 1 / ((G.degree v : ℝ) + 1)) ≤ 2 * t ^ 2 * W :=
       mul_le_mul_of_nonneg_left (hcw.trans hSW) (by positivity)
     have h7 : 0 ≤ n * s ^ 2 := by positivity
     have h8 : 0 < t ^ 2 := by positivity
