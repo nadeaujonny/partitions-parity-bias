@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\mu_1\ge\dots\ge\mu_n=0$ be the Laplacian eigenvalues of a graph with minimum degree $\delta\ge1$. We prove that $\mu_k+\mu_{n+1-k}\ge\delta+1$ whenever $\mu_{n+1-k}<1$. For $d$-regular graphs with $d\ge5$ we prove $\mu_k+\mu_{n+1-k}\ge d+1$ for every $k$. In terms of the adjacency matrix this says $\lambda_k+\lambda_{n+1-k}\le d-1$. For every graph with maximum degree $\Delta$ we prove $\mu_k\ge\lambda_k+1$ whenever $\lambda_k>\Delta-1$. We conjecture that $\mu_k+\mu_{n+1-k}\ge\delta+1$ holds for every $k$ and every connected graph except the cycle $C_5$.
+Let $\mu_1\ge\dots\ge\mu_n=0$ be the Laplacian eigenvalues of a graph with minimum degree $\delta$. We prove $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k$ if $\delta\ge6$, and for every $\delta\ge1$ if $\mu_{n+1-k}<1$. We conjecture that the cycle $C_5$ is the only connected graph with $\delta\ge1$ for which this fails for some $k$. For $d$-regular graphs the inequality says $\lambda_k+\lambda_{n+1-k}\le d-1$ for the adjacency eigenvalues; here we prove it also for $d=5$. For every graph with maximum degree $\Delta$ we prove $\mu_k\ge\lambda_k+1$ whenever $\lambda_k>\Delta-1$.
 \end{abstract}
 
 \section{Results}
@@ -27,20 +27,21 @@ Let $G$ have minimum degree $\delta\ge1$. If $\mu_{n+1-k}<1$, then $\mu_k+\mu_{n
 \end{theorem}
 So if $G$ has $m$ Laplacian eigenvalues below $1$, it has at least $m$ eigenvalues above $\delta$. Two disjoint complete graphs $K_{\delta+1}$ have equality for $k=2$. For $\delta=1$ the inequality $\mu_k+\mu_{n+1-k}\ge2$ follows for every $k$, because it is trivial if both eigenvalues are at least $1$.
 
-\begin{theorem}\label{reg}
-Let $G$ be $d$-regular with $d\ge5$. Then for every $k=1,\dots,n$
-\[\mu_k+\mu_{n+1-k}\ge d+1,\qquad\text{equivalently}\qquad \lambda_k+\lambda_{n+1-k}\le d-1 .\]
-For $d=4$ this holds for all $k$ with $\max(\lambda_k,\lambda_{n+1-k})\ge2$, and for $d=3$ for all $k$ with $\max(\lambda_k,\lambda_{n+1-k})>2$.
+\begin{theorem}\label{all}
+Let $G$ have minimum degree $\delta\ge6$. Then $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k=1,\dots,n$.
 \end{theorem}
-For a regular graph, $\mu_{n+1-k}=d-\lambda_k$. So $\mu_k\ge\lambda_k+1$ for every $k$ if $d\ge5$. Cazenave \cite{ca} proved $\mu_2\ge\lambda_2+1$ for all connected graphs; in \cite{gap} we conjectured that $\mu_k\ge\lambda_k+1$ whenever $\lambda_k\ge1$. The next theorem is a part of this for all graphs.
+For a $d$-regular graph $\mu_{n+1-k}=d-\lambda_k$, so the inequality is equivalent to $\lambda_k+\lambda_{n+1-k}\le d-1$, and to $\mu_k\ge\lambda_k+1$. We can prove a little more for these graphs.
+\begin{theorem}\label{reg}
+Let $G$ be $5$-regular. Then $\mu_k+\mu_{n+1-k}\ge6$ for every $k$. For $4$-regular graphs $\mu_k+\mu_{n+1-k}\ge5$ holds for all $k$ with $\max(\lambda_k,\lambda_{n+1-k})\ge2$, and for cubic graphs $\mu_k+\mu_{n+1-k}\ge4$ for all $k$ with $\max(\lambda_k,\lambda_{n+1-k})>2$.
+\end{theorem}
+Cazenave \cite{ca} proved $\mu_2\ge\lambda_2+1$ for all connected graphs; in \cite{gap} we conjectured that $\mu_k\ge\lambda_k+1$ whenever $\lambda_k\ge1$. So this is true for regular graphs of degree at least $5$. The next theorem is a part of it for all graphs.
 \begin{theorem}\label{irr}
 Let $G$ have maximum degree $\Delta\ge1$. If $\lambda_k>\Delta-1$, then $\mu_k\ge\lambda_k+1$.
 \end{theorem}
-
 \begin{conjecture}
 For every connected graph with at least two vertices other than $C_5$, $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k$.
 \end{conjecture}
-For $C_5$ and $k=3$ the sum is $5-\sqrt5<3$. By Theorem~\ref{low} only pairs with both eigenvalues at least $1$ are open, and only for $\delta\ge2$. For cubic graphs and $k=n/2$ the statement follows from the theorem of Acharya, Jeter and Jiang \cite{ajj} that the median eigenvalues of a connected subcubic graph are in $[-1,1]$, except for the Heawood graph, where they are $\pm\sqrt2$.
+For $C_5$ and $k=3$ the sum is $5-\sqrt5<3$. By Theorems~\ref{low} and~\ref{all} only pairs with both eigenvalues at least $1$ are open, and only for $2\le\delta\le5$. For cubic graphs and $k=n/2$ the statement follows from the theorem of Acharya, Jeter and Jiang \cite{ajj} that the median eigenvalues of a connected subcubic graph are in $[-1,1]$, except for the Heawood graph, where they are $\pm\sqrt2$.
 
 \section{Proof of Theorem \ref{low}}
 Let $\varepsilon=\mu_{n+1-k}<1$. Let $U$ be the span of eigenvectors for $\mu_{n+1-k},\dots,\mu_n$. It has dimension $k$, and $Q(u):=\langle Lu,u\rangle=\sum_{vw\in E}(u_v-u_w)^2\le\varepsilon\norm u^2$ for $u\in U$. We construct a space of dimension $k$ on which $Q(y)\ge(\delta+1-\varepsilon)\norm y^2$. Then $\mu_k\ge\delta+1-\varepsilon$ by Courant--Fischer.
@@ -61,23 +62,53 @@ The map $u\mapsto y$ is injective on $U$: if $y=0$, then $q=0$ and $Q(u)=\sum_sd
 \medskip
 For a complete graph and $\varepsilon=0$ the vector $y$ is the usual eigenvector $(\delta,-1,\dots,-1)$.
 
+\section{Proof of Theorem \ref{all}}
+By symmetry let $k\le\frac{n+1}2$. Put $\varepsilon=\mu_{n+1-k}$ and $x=\delta+1-\varepsilon$. If $\varepsilon<1$, use Theorem~\ref{low}. If $\varepsilon\ge\frac{\delta+1}2$, the inequality is trivial, because $\mu_k\ge\mu_{n+1-k}$. So let $1\le\varepsilon<\frac{\delta+1}2$; then $\varepsilon<x\le\delta$. Let $N_-$ be the number of eigenvalues $\mu_i\le\varepsilon$, and $N_+$ the number of $\mu_i\ge x$. Then $N_-\ge k$, and it is enough to show $N_+\ge N_-$.
+
+Let $f_1,\dots,f_n$ be an orthonormal basis of eigenvectors for $\mu_1,\dots,\mu_n$. Fix a vertex $v$ of degree $d\ge\delta$. The weights $f_i(v)^2$ have the sum $1$. They define a random number $\mu$, with the value $\mu_i$ with probability $f_i(v)^2$. Its mean is $L_{vv}=d$, and the mean of $\mu^2$ is $(L^2)_{vv}=d^2+d$. Let $p_v$ be the probability of $\mu\le\varepsilon$, and $q_v$ the one of $\mu\ge x$. So $\sum_vp_v=N_-$ and $\sum_vq_v=N_+$.
+\begin{lemma}\label{local}
+Let $s=\varepsilon-1\in[0,\frac{\delta-1}2)$.
+\begin{enumerate}
+\item If $s\ge\frac35$, then $p_v\le q_v$.
+\item If $s\le\frac35$, then $2p_v\le q_v+\frac1{d+1}$.
+\end{enumerate}
+\end{lemma}
+The lemma implies the theorem. If $s\ge\frac35$, sum 1 over $v$. If $s\le\frac35$, then $2N_-\le N_++\sum_v\frac1{d_v+1}\le N_++\alpha(G)$ by the bound of Caro and Wei for the independence number $\alpha(G)$. For a vector $u$ on an independent set $\langle Lu,u\rangle=\sum d_vu_v^2\ge\delta\norm u^2$, so $L$ has at least $\alpha(G)$ eigenvalues that are $\ge\delta\ge x$. So $\alpha(G)\le N_+$, and $N_-\le N_+$.
+
+\begin{proof}[Proof of Lemma \ref{local}]
+We write $p,q$ for $p_v,q_v$, $r=1-p-q\ge0$, and $z=d-\mu$. Then $z$ has mean $0$ and variance $d$. Let $t=d-\varepsilon=d-1-s$. We have $z\ge t$ with probability $p$, and $z\le d-x$ with probability $q$. Since $d-x=d-\delta+s\ge s$, we have $z>s$ with the remaining probability $r$. Also $t>s$, as $s<\frac{d-1}2$. If $q=0$, then $z>s\ge0$ always, which contradicts the mean $0$. So $q>0$. The part of the mean of $z$ from $\mu\ge x$ is at most $-(pt+rs)\le0$. So by Cauchy--Schwarz
+\begin{equation}\label{H}d\ge H:=pt^2+rs^2+\frac{(pt+rs)^2}q .\end{equation}
+
+\emph{Part 1.} Suppose that $p>q$. Let $m=d-1=t+s$; note that $m^2>4d$ for $d\ge6$, and $t\ge\frac m2$. If $p\ge\frac12$, then $q\le1-p$ gives $H\ge pt^2+\frac{p^2t^2}{1-p}=\frac{pt^2}{1-p}\ge t^2>d$, a contradiction. Let $p<\frac12$. For fixed $p$ (and $r=1-p-q$) the derivative of $H$ in $q$ is $-\bigl(s+\frac{pt+rs}q\bigr)^2<0$. So $H$ is larger than its value at $q=p$, which is with $a=1-2p$
+\[2pt^2+a(s^2+2ts)+\frac{a^2s^2}p=m^2a+(1-2a)t^2+\frac{a^2s^2}p .\]
+If $a\le\frac12$, this is at least $m^2a+(1-2a)\frac{m^2}4\ge\frac{m^2}4>d$. If $a>\frac12$, then $2pt^2+\frac{a^2s^2}p\ge2\sqrt2\,ats$, and the value is at least $(2+2\sqrt2)ats\ge(1+\sqrt2)ts$. Here $ts=s(m-s)\ge\frac35(d-\frac85)$ because $\frac35\le s\le\frac m2$. So the value is more than $1.44\,(d-1.6)>d$ for $d\ge6$. In both cases we have a contradiction to \eqref{H}.
+
+\emph{Part 2.} Suppose that $2p>q+\frac1{d+1}$. Let $w=\frac{2p}q-1>0$. Then $p\cdot\frac{2w}{1+w}=2p-q>\frac1{d+1}$, so $p>\frac{1+w}{2w(d+1)}$. We leave out $rs^2$ and $\frac{r^2s^2}q$ in \eqref{H}, and use $\frac pq=\frac{1+w}2$ and $r=1-p\,\frac{3+w}{1+w}$:
+\[H\ge pt^2\,\frac{3+w}2+(1+w)rts=p\,\frac{3+w}2\,t(t-2s)+(1+w)ts .\]
+Here $t-2s=d-1-3s>0$. Let $E=t(t-2s)$ and $J=(d+1)ts$. With $\frac{(1+w)(3+w)}{4w}=1+\frac w4+\frac3{4w}$ we get
+\[(d+1)H\ge\Bigl(1+\frac w4+\frac3{4w}\Bigr)E+(1+w)J\ge E+J+\sqrt{\tfrac34E^2+3EJ},\]
+by the inequality between the means for the terms with $w$ and $\frac1w$. We have $\frac JE=\frac{(d+1)s}{d-1-3s}\le\frac{0.6\,(d+1)}{d-2.8}\le1.32$. So $\bigl(\frac{\sqrt3}2E+0.9J\bigr)^2\le\frac34E^2+EJ(1.56+0.81\cdot1.32)\le\frac34E^2+3EJ$, and
+\[(d+1)H\ge1.866\,E+1.9\,J=:P(s) .\]
+With $t=d-1-s$, $P$ is a polynomial of degree $2$ in $s$ with the leading coefficient $5.598-1.9(d+1)<0$. So on $[0,\frac35]$ it is at least the smaller one of
+\[P(0)=1.866(d-1)^2,\qquad P(\tfrac35)=1.866(d-1.6)(d-2.8)+1.14(d+1)(d-1.6).\]
+Both are larger than $d(d+1)$ for $d\ge6$. So $H>d$, a contradiction.
+\end{proof}
+
 \section{Proof of Theorem \ref{reg}}
 Suppose that $\lambda_k+\lambda_{n+1-k}>d-1$. The statement is symmetric in $k$ and $n+1-k$, so let $k\le\frac{n+1}2$, and put $t=\lambda_k\ge s=\lambda_{n+1-k}$ and $m=d-1$. So $t+s>m$.
 
-\emph{The case $t>d-1$.} Then $\mu_{n+1-k}=d-t<1$, and Theorem~\ref{low} gives $\mu_k\ge1+t$, that is, $s=d-\mu_k\le d-1-t$, a contradiction. This works for every $d\ge1$.
+\emph{The case $t>d-1$.} Then $\mu_{n+1-k}=d-t<1$, and Theorem~\ref{low} gives $\mu_k\ge1+t$, that is, $s=d-\mu_k\le d-1-t$, a contradiction. This works for every $d\ge1$, and proves the statement for $d=3$. Now let $d=5$; the case $d=4$ is at the end.
 
 \emph{The case $t\le d-1$.} Then $s>0$, so at most $k-1$ eigenvalues of $A$ are $\le0$. An independent set with $\alpha$ vertices gives an $\alpha$-dimensional space on which the form of $A$ is $0$, so at least $\alpha(G)\ge\frac n{d+1}$ eigenvalues are $\le0$. Hence $p:=\frac kn>\frac1{d+1}$.
 
 The $k$ largest eigenvalues are at least $t$, the next $n+1-2k$ are at least $s$, and all eigenvalues have the sum $\tr A=0$. So the last $k-1$ have the sum $-\sigma$ with $\sigma\ge kt+(n+1-2k)s$, and the sum of their squares is at least $\frac{\sigma^2}{k-1}$ (if $k=1$, then $\sigma>0$ is impossible). Since $\tr A^2=nd$,
 \begin{equation}\label{two}nd\ge kt^2+(n+1-2k)s^2+\frac{(kt+(n+1-2k)s)^2}{k-1}.\end{equation}
-If $k=\frac{n+1}2$, then $s=t$ and \eqref{two} gives $nd>2kt^2>nt^2$ with $t>\frac m2$. This is impossible for $d\ge6$, where $m^2\ge4d$, and gives $t<\sqrt d$ in general. Now let $k\le\frac n2$ and $a=1-2p\ge0$. We replace $n+1-2k$ by $n-2k$, $k-1$ by $k$ and $s$ by the smaller number $m-t\ge0$, and call this number $s$ from now on. With $s^2+2ts=m^2-t^2$ we get
+If $k=\frac{n+1}2$, then $s=t$ and \eqref{two} gives $nd>2kt^2>nt^2$ with $t>\frac m2$. So $t<\sqrt d$ in this case. Now let $k\le\frac n2$ and $a=1-2p\ge0$. We replace $n+1-2k$ by $n-2k$, $k-1$ by $k$ and $s$ by the smaller number $m-t\ge0$, and call this number $s$ from now on. With $s^2+2ts=m^2-t^2$ we get
 \begin{equation}\label{g}d> m^2a+(1-2a)t^2+\frac{2a^2s^2}{1-a},\qquad s=m-t .\end{equation}
 
-If $a>\frac12$, the right side is increasing in $s\in[0,m]$, because $-(2a-1)(m-s)^2$ is. For $s=0$ it is $m^2(1-a)=2pm^2>\frac{2(d-1)^2}{d+1}$. This is at least $d$ for $d\ge5$, a contradiction.
+If $a>\frac12$, the right side is increasing in $s\in[0,m]$, because $-(2a-1)(m-s)^2$ is. For $s=0$ it is $m^2(1-a)=2pm^2>\frac{2(d-1)^2}{d+1}$. This is $\frac{16}3>5$ for $d=5$, a contradiction.
 
-If $a\le\frac12$, then $t\ge\frac m2$ shows that the right side is at least $\frac{m^2}4+\frac{m^2a}2$. For $d\ge6$ it is at least $\frac{25}4>6$, and $\frac{(d-1)^2}4>d$ in general, a contradiction. This proves the theorem for $d\ge6$.
-
-\emph{The case $d=5$.} Here $m=4$, and the last bound is $4+8a$. So $a<\frac18$ (this includes $k=\frac{n+1}2$, if we allow $a<0$ there). By \eqref{two} $5n>2kt^2$; so $t^2<\frac{40}7$ and $2\le t<2.4$. Let
+If $a\le\frac12$, then $t\ge\frac m2$ shows that the right side is at least $\frac{m^2}4+\frac{m^2a}2=4+8a$, as $d=5$ and $m=4$. So $a<\frac18$ (this includes $k=\frac{n+1}2$, if we allow $a<0$ there). By \eqref{two} $5n>2kt^2$; so $t^2<\frac{40}7$ and $2\le t<2.4$. Let
 \[\gamma=\frac{73-5t}{40(9-t)^2(5+t)}>0,\qquad f(x)=h(x)+\gamma(x-t)(x+4-t)(25-x^2),\]
 where $h$ is the polynomial of degree at most $3$ with $h(5)=h(t)=1$ and $h(t-4)=h(-5)=-1$. One checks (\texttt{check.py} does it symbolically)
 \begin{align}
@@ -108,13 +139,15 @@ where we used \eqref{R1} and $\frac{t(m-\varepsilon)}{1-\varepsilon}-t=\frac{t(m
 If $y=0$, then $q=0$, so $\langle Au,u\rangle=0$ and $u=0$. So the vectors $y$ form a space of dimension $k$ on which $Q(y)\ge(t+1)\norm y^2$, and $\mu_k\ge t+1$. \qed
 
 \section{Checks and remarks}
-\paragraph{Small graphs.} \texttt{check.py} computes all sums $\mu_k+\mu_{n+1-k}$. For all $273\,192$ connected graphs with $2$ to $9$ vertices, for the $5\,203\,110$ connected graphs with $10$ vertices and $\delta\ge3$, for all connected cubic graphs with at most $16$ vertices and all connected $4$-regular graphs with at most $14$ vertices the only pair with a sum below $\delta+1$ is the one of $C_5$. A random search with up to $24$ vertices found no other example. The construction in the proof of Theorem~\ref{low} was also tested on $10\,253$ cases with regular graphs, and the one of Theorem~\ref{irr} on $47\,890$ cases, among them all graphs with at most $8$ vertices. These are tests and not parts of the proofs.
+\paragraph{Small graphs.} \texttt{check.py} computes all sums $\mu_k+\mu_{n+1-k}$. For all $273\,192$ connected graphs with $2$ to $9$ vertices, for the $5\,203\,110$ connected graphs with $10$ vertices and $\delta\ge3$, for all connected cubic graphs with at most $16$ vertices and all connected $4$-regular graphs with at most $14$ vertices the only pair with a sum below $\delta+1$ is the one of $C_5$. A random search with up to $24$ vertices found no other example. The construction in the proof of Theorem~\ref{low} was also tested on $10\,253$ cases with regular graphs, and the one of Theorem~\ref{irr} on $47\,890$ cases, among them all graphs with at most $8$ vertices. Lemma~\ref{local} was tested at all vertices of $2\,088$ random graphs with $\delta\ge6$. These are tests and not parts of the proofs.
 
 \paragraph{Fewer edges.} Every $\mu_k$ decreases, or stays the same, if an edge is deleted. So for the conjecture it is enough to look at graphs in which each edge has an end of degree $\delta$, except that such a graph can have components $C_5$ if $\delta=2$.
 
-\paragraph{The case $d=3,4$.} What is left is $1<\max(\lambda_k,\lambda_{n+1-k})\le2$ for $d=3$ and $\frac32<\max(\lambda_k,\lambda_{n+1-k})<2$ for $d=4$. Moments up to order $4$ are not enough near the lower ends.
+\paragraph{Small degrees.} For regular graphs what is left is $1<\max(\lambda_k,\lambda_{n+1-k})\le2$ for $d=3$ and $\frac32<\max(\lambda_k,\lambda_{n+1-k})<2$ for $d=4$. Moments up to order $4$ are not enough near the lower ends. The proof of Theorem~\ref{all} uses only two moments at each vertex, and these are not enough for $\delta=5$ and $\varepsilon$ near $3$.
 
-\paragraph{Known before.} Hedetniemi, Jacobs and Trevisan \cite{hjt} proved that the number of Laplacian eigenvalues below $1$ is at most the domination number, and Cardoso, Jacobs and Trevisan \cite{cjt} that the domination number is at most the number of eigenvalues that are at least $2$, for graphs without isolated vertices. Together this gives the weaker statement that $\mu_{n+1-k}<1$ implies $\mu_k\ge2$. We found no earlier version of Theorems~\ref{low}, \ref{reg} and~\ref{irr} (search of December 30, 2026).
+\paragraph{Known before.} Hedetniemi, Jacobs and Trevisan \cite{hjt} proved that the number of Laplacian eigenvalues below $1$ is at most the domination number, and Cardoso, Jacobs and Trevisan \cite{cjt} that the domination number is at most the number of eigenvalues that are at least $2$, for graphs without isolated vertices. Together this gives the weaker statement that $\mu_{n+1-k}<1$ implies $\mu_k\ge2$. We found no earlier version of Theorems~\ref{low}--\ref{irr} (search of December 30, 2026).
+
+The independence number bound $\alpha(G)\ge\sum_v\frac1{d_v+1}$ is due to Y.~Caro (1979) and V.~Wei (1981).
 
 \begin{thebibliography}{9}\small
 \bibitem{ajj} H.~Acharya, B.~Jeter, Z.~Jiang, Median eigenvalues of subcubic graphs, arXiv:2502.13139, 2025.

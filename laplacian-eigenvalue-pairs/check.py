@@ -37,7 +37,7 @@ for _ in range(3000):
         cases+=1
 print("Theorem 1: construction checked in",cases,"cases")
 cases=0
-for _ in range(6000):   # Theorem 3: cliques with a few edges changed
+for _ in range(6000):   # Theorem 4: cliques with a few edges changed
     c=int(rng.integers(3,7)); m=int(rng.integers(2,5)); n=c*m; A=np.kron(np.eye(m),np.ones((c,c))-np.eye(c))
     for _ in range(rng.integers(0,5)):
         i,j=rng.integers(0,n,2)
@@ -54,7 +54,16 @@ for _ in range(6000):   # Theorem 3: cliques with a few edges changed
         q=V[T,:k]; Y=np.zeros((n,k)); Y[S1]=A[np.ix_(S1,T)]@q/(u-D+1); Y[T]=-q
         assert np.linalg.eigvalsh(Y.T@(L-(u+1)*np.eye(n))@Y).min()>-1e-7*max(1,(Y**2).sum()); assert np.linalg.svd(Y)[1].min()>1e-8
         cases+=1
-print("Theorem 3: construction checked in",cases,"cases")
+print("Theorem 4: construction checked in",cases,"cases")
+cases=0
+for _ in range(1500):   # Lemma 6
+    n=int(rng.integers(8,26)); A=np.triu(rng.random((n,n))<rng.uniform(.3,.95),1).astype(float); A+=A.T; d=A.sum(0); dl=d.min()
+    if dl<6: continue
+    l,V=np.linalg.eigh(np.diag(d)-A)
+    for e in l[(l>=1)&(l<(dl+1)/2)]:
+        lo=(V[:,l<=e+1e-9]**2).sum(1); hi=(V[:,l>=dl+1-e-1e-9]**2).sum(1); cases+=n
+        assert (lo<=hi+1e-7).all() if e>=1.6 else (2*lo<=hi+1/(d+1)+1e-7).all()
+print("Lemma 6 checked in",cases,"cases")
 for n in range(2,N+1):
     p=subprocess.Popen([GENG,"-cq",str(n)],stdout=subprocess.PIPE); iu=[(i,j) for j in range(1,n) for i in range(j)]; tot=0; bad=[]
     while True:

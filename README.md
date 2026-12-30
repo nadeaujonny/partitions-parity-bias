@@ -103,7 +103,7 @@ Counterpart of the previous folder. Among all networks with n vertices in which 
 
 ## laplacian-eigenvalue-pairs/
 
-The k-th largest and the k-th smallest Laplacian eigenvalue of a d-regular graph with d ≥ 5 have a sum of at least d + 1, for every k. If an adjacency eigenvalue λ_k is larger than the maximum degree minus 1, then the k-th Laplacian eigenvalue is at least λ_k + 1. For all graphs with minimum degree δ the first bound holds with δ + 1 if the smaller one is below 1. Conjecture: the 5-cycle is the only connected exception.
+In a graph with minimum degree δ ≥ 6 the k-th largest and the k-th smallest Laplacian eigenvalue have a sum of at least δ + 1, for every k. For δ ≥ 1 the same holds if the smaller one is below 1. Also proved for 5-regular graphs; conjecture: the 5-cycle is the only connected exception. If an adjacency eigenvalue λ_k is larger than the maximum degree minus 1, then the k-th Laplacian eigenvalue is at least λ_k + 1. 7-page note, not refereed; `check.py` tests the statements and the main steps numerically.
 
 ## second-eigenvalue-gap/
 
