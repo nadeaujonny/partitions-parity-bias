@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## odd-girth-eigenvalue-sum/
+
+The largest and the smallest adjacency eigenvalue of a graph with n vertices whose odd cycles all have length at least k satisfy λ₁ + λₙ ≤ C n / k³, and this is the right order. It answers a question of Abiad, Taranchuk and van Veluw (2025); the best bounds before, by Yip and by Wang, had extra logarithms. 4-page note, not refereed; the complete theorem is checked in Lean 4 (`lean/`).
+
 ## near-symmetry/
 
 The smallest adjacency eigenvalue of a sparse graph is close to minus the largest: if the edges can be directed with at most k outgoing edges at every vertex, then λ₁ + λₙ ≤ C(k) λ₁ / (log λ₁)². For planar graphs C = 16.1, and the order is best possible even for planar graphs. One-page proof with phases on the Perron vector. 4-page note, not refereed; the upper bound is checked in Lean 4 (`lean/`), the examples by `check.py`.
