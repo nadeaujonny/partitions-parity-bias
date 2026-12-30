@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## eigenvalue-sums/
+
+Gershgorin's bound for sums of eigenvalues. For a Hermitian n × n matrix with zero diagonal, m eigenvalues whose numbers i₁, …, i_m (counted from the largest) add up to at least (m − 1)n + 1 have a sum of at most ρ, the largest eigenvalue of the matrix of absolute values. For every graph and every k this gives |λ_k + λ_{n+1−k}| ≤ λ₁, and for the Laplacian ⌊μ_k⌋ + ⌊μ_{n+1−k}⌋ ≥ δ. Short proof with a partition argument of Lovász and interlacing. 4-page note, not refereed; the theorems are checked in Lean 4 for real symmetric matrices (`lean/`); `check.py` tests them on random matrices.
+
 ## random-walk-eigenvalue-pairs/
 
 The random walk version of the next folder: if θ_k is the k-th largest eigenvalue of the simple random walk on a graph with maximum degree Δ, and θ_k > 1 − 1/Δ, then θ_k + θ_{n+1−k} ≤ 1 − 1/Δ. For minimum degree at least 5 this holds for every k. 4-page note, not refereed; the first one also holds for reversible Markov chains without holding; everything is checked in Lean 4; no exception except the 5-cycle among all connected graphs with at most 10 vertices.

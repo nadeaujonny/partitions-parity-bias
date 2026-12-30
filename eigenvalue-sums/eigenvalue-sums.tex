@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\diag}{diag}
+\title{Gershgorin's bound for sums of eigenvalues}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. The theorems are checked in Lean~4 for real symmetric matrices. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{eigenvalue-sums}.}}
+\date{December 30, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\lambda_1\ge\dots\ge\lambda_n$ be the eigenvalues of a Hermitian matrix with zero diagonal whose rows have absolute sums at most $R$. Gershgorin's theorem gives $|\lambda_k|\le R$. We show that also $|\lambda_k+\lambda_{n+1-k}|\le R$ for every $k$, and more generally $\lambda_{i_1}+\dots+\lambda_{i_m}\le R$ whenever $i_1+\dots+i_m\ge(m-1)n+1$. The constant and the condition on the indices are best possible. For the adjacency matrix of a graph $R$ can be replaced by $\lambda_1$, so $|\lambda_k+\lambda_{n+1-k}|\le\lambda_1$ for every graph and every $k$. The proof is short: a partition argument of Lov\'asz and Cauchy's interlacing theorem.
+\end{abstract}
+
+\section{Results}
+Let $M$ be a Hermitian $n\times n$ matrix with the eigenvalues $\lambda_1\ge\dots\ge\lambda_n$, and let $m\ge1$.
+\begin{theorem}\label{main}
+Let $s$ be a vector with positive entries and $C$ a real number.
+\begin{enumerate}
+\item If $m\,M_{vv}s_v+\sum_{w\ne v}|M_{vw}|s_w\le Cs_v$ for all $v$, then $\lambda_{i_1}+\dots+\lambda_{i_m}\le C$ for all indices with $i_1+\dots+i_m\ge(m-1)n+1$.
+\item If $m\,M_{vv}s_v-\sum_{w\ne v}|M_{vw}|s_w\ge Cs_v$ for all $v$, then $\lambda_{i_1}+\dots+\lambda_{i_m}\ge C$ for all indices with $i_1+\dots+i_m\le n+m-1$.
+\end{enumerate}
+\end{theorem}
+The indices need not be different. For $m=1$ and $s=(1,\dots,1)$ this is Gershgorin's bound for the largest and the smallest eigenvalue. For $m=2$ both conditions hold for $k$ and $n+1-k$. With $R_v=\sum_{w\ne v}|M_{vw}|$ we get
+\[\min_v(2M_{vv}-R_v)\ \le\ \lambda_k+\lambda_{n+1-k}\ \le\ \max_v(2M_{vv}+R_v),\]
+where adding two of Gershgorin's bounds only gives $2M_{vv}\pm2R_v$.
+
+The \emph{spectral radius} $\rho(B)$ of a symmetric matrix $B$ with entries $\ge0$ is its largest eigenvalue.
+\begin{theorem}\label{radius}
+Let $M$ have zero diagonal, and let $\rho$ be the spectral radius of the matrix $(|M_{uv}|)$. Then $\lambda_{i_1}+\dots+\lambda_{i_m}\le\rho$ if $i_1+\dots+i_m\ge(m-1)n+1$, and $\lambda_{i_1}+\dots+\lambda_{i_m}\ge-\rho$ if $i_1+\dots+i_m\le n+m-1$.
+\end{theorem}
+\begin{corollary}\label{graph}
+For the adjacency eigenvalues of every graph (also with positive weights on the edges) and every $k$,
+\[|\lambda_k+\lambda_{n+1-k}|\le\lambda_1 .\]
+At most $n-\lceil\frac nm\rceil$ eigenvalues are larger than $\frac{\lambda_1}m$.
+\end{corollary}
+For graphs without weights there are forms with integers. Let $\Delta$ and $\delta$ be the largest and the smallest degree, and $\mu_1\ge\dots\ge\mu_n=0$ the eigenvalues of the Laplacian $D-A$.
+\begin{theorem}\label{integers}
+For every graph, $\lceil\lambda_{i_1}\rceil+\dots+\lceil\lambda_{i_m}\rceil\le\Delta$ if $i_1+\dots+i_m\ge(m-1)n+1$, and $\lfloor\mu_{i_1}\rfloor+\dots+\lfloor\mu_{i_m}\rfloor\ge(m-1)\delta$ if $i_1+\dots+i_m\le n+m-1$. In particular
+\[\lceil\lambda_k\rceil+\lceil\lambda_{n+1-k}\rceil\le\Delta,\qquad\lfloor\mu_k\rfloor+\lfloor\mu_{n+1-k}\rfloor\ge\delta .\]
+\end{theorem}
+In \cite{pairs} we conjectured $\mu_k+\mu_{n+1-k}\ge\delta+1$ for all connected graphs except $K_1$ and $C_5$, and proved it for $\delta\ge6$. Theorem~\ref{integers} is weaker by at most $1$, holds for every graph, and has equality for $C_5$ and $k=3$, where $\mu_3=\frac{5-\sqrt5}2$.
+
+\begin{corollary}\label{chain}
+Let $\theta_1\ge\dots\ge\theta_n$ be the eigenvalues of a reversible Markov chain with $n$ states, and let $h$ and $H$ be the smallest and the largest holding probability $P(v,v)$. Then for every $k$
+\[3h-1\le\theta_k+\theta_{n+1-k}\le1+H .\]
+\end{corollary}
+So for a chain without holding and $0\le c<1$ the number of eigenvalues larger than $c$ is at most the number of eigenvalues that are at most $1-c$. In \cite{walk} the bound $1$ is improved to $1-p_0$ for $\theta_k>1-p_0$, where $p_0$ is the smallest positive transition probability.
+
+\paragraph{Sharpness.} The complete graph has $\lambda_1=R=n-1$ and $\lambda_1+\lambda_n=n-2$, so no constant below $1$ in front of $R$ or $\lambda_1$ is enough. The triangle has $2\lambda_2=-2=-\lambda_1$. The condition on the indices cannot be weakened: let $M$ consist of $t$ blocks of order $m\ge2$ with zero diagonal and all other entries $-\frac1{m-1}$. Then $n=tm$, $R=1$, and the $(m-1)t$ largest eigenvalues are $\frac1{m-1}$. For $i_1=\dots=i_m=(m-1)t$ the sum of the indices is $(m-1)n$, and the sum of the eigenvalues is $\frac m{m-1}>1$.
+
+A bound on the operator norm is not enough. The matrix with the eigenvalues $\frac23,\frac23,\frac23,-1,-1$ has trace $0$, so it is unitarily similar to a matrix with zero diagonal. It has norm $1$, but $2\lambda_3=\frac43$.
+
+\section{Proofs}
+\begin{lemma}\label{part}
+Let $b_{vw}=b_{wv}\ge0$ with $b_{vv}=0$ be weights on a finite set $V$, and $t_j(v)$ real numbers for $v\in V$ and $1\le j\le m$. For a partition $V=V_1\cup\dots\cup V_m$ let $w_j(v)=\sum_{w\in V_j}b_{vw}$. There is a partition (parts may be empty) with
+\[m\bigl(w_j(v)-t_j(v)\bigr)\le\sum_wb_{vw}-\sum_{i=1}^mt_i(v)\qquad\text{for all $j$ and all }v\in V_j .\]
+\end{lemma}
+\begin{proof}
+This is the argument of Lov\'asz \cite{lo}. Take a partition with the smallest value of $\sum_j\bigl(\frac12\sum_{v,w\in V_j}b_{vw}-\sum_{v\in V_j}t_j(v)\bigr)$. If $v\in V_j$ moves to $V_i$, the value changes by $(w_i(v)-t_i(v))-(w_j(v)-t_j(v))$, which is $\ge0$. The sum of $w_j(v)-t_j(v)\le w_i(v)-t_i(v)$ over $i=1,\dots,m$ is the claim.
+\end{proof}
+\begin{lemma}\label{count}
+Let $V=V_1\cup\dots\cup V_m$ be a partition of the index set of $M$. If the largest eigenvalue of every nonempty block $M[V_j]$ is at most $c_j$, then $\lambda_{i_j}\le c_j$ for some $j$, whenever $i_1+\dots+i_m\ge(m-1)n+1$.
+\end{lemma}
+\begin{proof}
+Suppose $\lambda_{i_j}>c_j$ for all $j$. The form of $M$ is larger than $c_j\|x\|^2$ for $x\ne0$ in a space of dimension $i_j$, and at most $c_j\|x\|^2$ on the space of vectors supported on $V_j$. These spaces meet only in $0$, so $i_j+|V_j|\le n$. The sum over $j$ is $i_1+\dots+i_m+n\le mn$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{main}]
+Part 2 is part 1 for $-M$, whose eigenvalue number $i$ is $-\lambda_{n+1-i}$. For part 1 suppose that $\lambda_{i_1}+\dots+\lambda_{i_m}>C$. Choose $c_j<\lambda_{i_j}$ with $c_1+\dots+c_m=C$. Use Lemma~\ref{part} with $b_{vw}=|M_{vw}|s_vs_w$ for $v\ne w$ and $t_j(v)=(c_j-M_{vv})s_v^2$. By assumption $\sum_wb_{vw}\le(C-mM_{vv})s_v^2=\sum_jt_j(v)$. So $w_j(v)\le t_j(v)$ for $v\in V_j$, that is,
+\[M_{vv}s_v+\sum_{w\in V_j,\,w\ne v}|M_{vw}|s_w\le c_js_v .\]
+By Gershgorin's theorem for $\diag(s)^{-1}M[V_j]\diag(s)$ the largest eigenvalue of $M[V_j]$ is at most $c_j$. This contradicts Lemma~\ref{count}.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{radius}]
+Let $\varepsilon>0$, and let $B$ be the matrix with the entries $|M_{uv}|+\varepsilon$. By Perron's theorem it has an eigenvector $s$ with positive entries for the eigenvalue $\rho(B)$. So Theorem~\ref{main} holds with $C=\pm\rho(B)$. Let $\varepsilon\to0$.
+\end{proof}
+\begin{proof}[Proof of Corollary \ref{graph}]
+The first part is the case $m=2$, $M=A$. Let $i_1=\dots=i_m=i$ be the number of eigenvalues larger than $\frac{\lambda_1}m$. Then $\lambda_{i_1}+\dots+\lambda_{i_m}>\lambda_1$, so $mi\le(m-1)n$ and $i\le n-\frac nm$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{integers}]
+For the first part suppose that the sum is at least $\Delta+1$, and use Lemma~\ref{part} with $b=A$ and $t_j(v)=c_j=\lceil\lambda_{i_j}\rceil-1<\lambda_{i_j}$. Then $m(w_j(v)-c_j)\le d_v-(\Delta+1-m)<m$, and $w_j(v)-c_j$ is an integer. So it is $\le0$, the graph induced on $V_j$ has maximum degree at most $c_j$ (if $V_j$ is not empty), and Lemma~\ref{count} gives a contradiction.
+
+For the second part suppose that the sum is at most $(m-1)\delta-1$, and let $c_j=\lfloor\mu_{i_j}\rfloor+1>\mu_{i_j}$ and $t_j(v)=d_v-c_j$. Then
+\[m\bigl(w_j(v)-t_j(v)\bigr)\le d_v-md_v+(m-1)\delta-1+m<m .\]
+So $w_j(v)\le d_v-c_j$, and by Gershgorin's theorem the smallest eigenvalue of the block of $D-A$ on $V_j$ is at least $c_j$. Lemma~\ref{count} for $-(D-A)$ gives $\mu_{i_j}\ge c_j$ for some $j$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of Corollary \ref{chain}]
+Let $\pi$ be a positive reversible measure and $s_v=\sqrt{\pi_v}$. The symmetric matrix $M_{vw}=s_vP(v,w)s_w^{-1}$ has the eigenvalues $\theta_i$, and $\sum_{w\ne v}M_{vw}s_w=(1-P(v,v))s_v$. So Theorem~\ref{main} with $m=2$ holds for $C=1+H$ and for $C=3h-1$.
+\end{proof}
+
+\section{Remarks}
+\paragraph{Partitions.} The proof also gives: the vertices of every graph can be divided into $m$ parts whose induced subgraphs have spectral radius at most $\frac{\lambda_1}m$. (Use Lemma~\ref{part} with $b_{vw}=A_{vw}s_vs_w$, $t_j(v)=\frac{\lambda_1}ms_v^2$ and a Perron vector $s$; for graphs that are not connected treat the components separately.)
+
+\paragraph{Known before.} The partition lemma is from \cite{lo}. Mohar \cite{mo} combined such partitions into two parts with interlacing, to bound the median eigenvalues of graphs of maximum degree $3$. For median eigenvalues of graphs without weights there are much better bounds than $\frac{\lambda_1}2$: Mohar proved $\sqrt\Delta$, and Acharya, Jiang and Zhang \cite{ajz} the upper bound $\sqrt{\Delta-1}$ for $\Delta\ge3$. We found no earlier version of the theorems above (search of December 30, 2026). As the proof is so short, parts may be known to experts.
+
+\paragraph{Lean.} The file \texttt{lean/EigenvalueSums.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{main}, \ref{radius} and~\ref{integers} for real symmetric matrices and of the first part of Corollary~\ref{graph} for graphs without weights. Complex Hermitian matrices and Corollary~\ref{chain} are on paper only.
+
+\paragraph{Checks.} \texttt{check.py} tests the statements on random real and complex matrices, on random graphs and on reversible chains, with all $m\le4$ and all extreme choices of the indices, and confirms the examples.
+
+\begin{thebibliography}{9}
+\bibitem{ajz} H.~Acharya, Z.~Jiang, S.~Zhang, Bounds on median eigenvalues of graphs of bounded degree, arXiv:2603.27434, 2026.
+\bibitem{lo} L.~Lov\'asz, On decomposition of graphs, Studia Sci. Math. Hungar. 1 (1966), 237--238.
+\bibitem{mo} B.~Mohar, Median eigenvalues and the HOMO-LUMO index of graphs, arXiv:1401.1865, 2014.
+\bibitem{pairs} J.~Nadeau, Large and small Laplacian eigenvalues come in pairs, 2026, folder \texttt{laplacian-eigenvalue-pairs} of the repository.
+\bibitem{walk} J.~Nadeau, Pairs of eigenvalues of the random walk on a graph, 2026, folder \texttt{random-walk-eigenvalue-pairs} of the repository.
+\end{thebibliography}
+\end{document}

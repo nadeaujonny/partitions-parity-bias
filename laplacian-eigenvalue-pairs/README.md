@@ -22,4 +22,6 @@ These prove parts of the conjecture of the folder `second-eigenvalue-gap` (μ_k 
 
 **Checks.** No other exception among all 273,192 connected graphs with 2 to 9 vertices, all connected graphs with 10 or 11 vertices and δ ≥ 2 (902,884,343 with 11 vertices), connected cubic graphs up to 22 vertices and connected 4-regular graphs up to 16 vertices. `pairs.c` is the output routine for nauty's `geng` (compile geng with `-DOUTPROC=hookout -DSUMMARY=hooksum`). `python3 check.py 9 geng` (numpy, sympy, `geng` from nauty) repeats the first of these, checks the identities of the case d = 5 symbolically, and tests the constructions in the proofs of Theorems 1 and 4, and Lemma 7 (the main step of Theorem 2) at the vertices of random graphs.
 
+**All δ, slightly weaker.** ⌊μ_k⌋ + ⌊μ_{n+1−k}⌋ ≥ δ holds for every graph and every k, see `../eigenvalue-sums`.
+
 **Known before.** Hedetniemi–Jacobs–Trevisan (2016) and Cardoso–Jacobs–Trevisan (2016) relate the number of Laplacian eigenvalues below 1 and from 2 on to the domination number; together they give μ_k ≥ 2 in Theorem 1. Median eigenvalues of subcubic graphs: Acharya–Jeter–Jiang (2025). We found no earlier version of these theorems (search of December 30, 2026).
