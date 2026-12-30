@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\lambda_1\ge\dots\ge\lambda_n$ be the eigenvalues of a Hermitian matrix with zero diagonal whose rows have absolute sums at most $R$. Gershgorin's theorem gives $|\lambda_k|\le R$. We show that also $|\lambda_k+\lambda_{n+1-k}|\le R$ for every $k$, and more generally $\lambda_{i_1}+\dots+\lambda_{i_m}\le R$ whenever $i_1+\dots+i_m\ge(m-1)n+1$. The constant and the condition on the indices are best possible. For the adjacency matrix of a graph $R$ can be replaced by $\lambda_1$, so $|\lambda_k+\lambda_{n+1-k}|\le\lambda_1$ for every graph and every $k$. The proof is short: a partition argument of Lov\'asz and Cauchy's interlacing theorem.
+Let $\lambda_1\ge\dots\ge\lambda_n$ be the eigenvalues of a Hermitian matrix with zero diagonal whose rows have absolute sums at most $R$. Gershgorin's theorem gives $|\lambda_k|\le R$. We show that also $|\lambda_k+\lambda_{n+1-k}|\le R$ for every $k$, and more generally $\lambda_{i_1}+\dots+\lambda_{i_m}\le R$ whenever $i_1+\dots+i_m\ge(m-1)n+1$. The constant and the condition on the indices are best possible. For the adjacency matrix of a graph $R$ can be replaced by $\lambda_1$, so $|\lambda_k+\lambda_{n+1-k}|\le\lambda_1$ for every graph and every $k$. The proof is short: a partition argument of Lov\'asz and Cauchy's interlacing theorem. In the same way a theorem of Favaron on dominating sets gives $\mu_k\ge\lceil\lambda_k\rceil$ for every graph and every $k$, where $\mu_k$ is the $k$-th largest eigenvalue of the Laplacian.
 \end{abstract}
 
 \section{Results}
@@ -51,6 +51,13 @@ Let $\theta_1\ge\dots\ge\theta_n$ be the eigenvalues of a reversible Markov chai
 \[3h-1\le\theta_k+\theta_{n+1-k}\le1+H .\]
 \end{corollary}
 So for a chain without holding and $0\le c<1$ the number of eigenvalues larger than $c$ is at most the number of eigenvalues that are at most $1-c$. In \cite{walk} the bound $1$ is improved to $1-p_0$ for $\theta_k>1-p_0$, where $p_0$ is the smallest positive transition probability.
+
+The last theorem compares two matrices. For graphs the second matrix is the Laplacian.
+\begin{theorem}\label{compare}
+Let $M$ have zero diagonal, and let $L=D-M$, where $D$ is the diagonal matrix of the absolute row sums of $M$. Then $\lambda_k(L)\ge\lambda_k(M)$ for every $k$. For every graph (without weights) and every $k$,
+\[\mu_k\ge\lceil\lambda_k\rceil .\]
+\end{theorem}
+So a graph has at least as many Laplacian eigenvalues in $[p,\infty)$ as adjacency eigenvalues in $(p-1,\infty)$, for every integer $p\ge1$. In \cite{gap} we conjectured $\mu_k\ge\lambda_k+1$ if $\lambda_k\ge1$; the theorem is weaker by at most $1$. That $\lambda_k(D+M)\ge2\lambda_k(M)$ is well known and easier, because $D-M$ is positive semidefinite.
 
 \paragraph{Sharpness.} The complete graph has $\lambda_1=R=n-1$ and $\lambda_1+\lambda_n=n-2$, so no constant below $1$ in front of $R$ or $\lambda_1$ is enough. The triangle has $2\lambda_2=-2=-\lambda_1$. The condition on the indices cannot be weakened: let $M$ consist of $t$ blocks of order $m\ge2$ with zero diagonal and all other entries $-\frac1{m-1}$. Then $n=tm$, $R=1$, and the $(m-1)t$ largest eigenvalues are $\frac1{m-1}$. For $i_1=\dots=i_m=(m-1)t$ the sum of the indices is $(m-1)n$, and the sum of the eigenvalues is $\frac m{m-1}>1$.
 
@@ -92,19 +99,35 @@ So $w_j(v)\le d_v-c_j$, and by Gershgorin's theorem the smallest eigenvalue of t
 Let $\pi$ be a positive reversible measure and $s_v=\sqrt{\pi_v}$. The symmetric matrix $M_{vw}=s_vP(v,w)s_w^{-1}$ has the eigenvalues $\theta_i$, and $\sum_{w\ne v}M_{vw}s_w=(1-P(v,v))s_v$. So Theorem~\ref{main} with $m=2$ holds for $C=1+H$ and for $C=3h-1$.
 \end{proof}
 
+\begin{lemma}\label{fav}
+Let $b$ be weights as in Lemma~\ref{part} and $c$ a real number. There is a set $W\subseteq V$ with $\sum_{w\in W}b_{vw}\le c$ for $v\in W$ and $\sum_{w\in W}b_{vw}\ge c$ for $v\notin W$.
+\end{lemma}
+\begin{proof}
+This is Favaron's argument \cite{fa}. Let $W$ have the smallest value of $\frac12\sum_{v,w\in W}b_{vw}-c|W|$. If $v$ is removed from $W$ or added to $W$, the value changes by $c-\sum_{w\in W}b_{vw}$ or $\sum_{w\in W}b_{vw}-c$, which is $\ge0$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{compare}]
+Suppose that $W$ is a set for which the largest eigenvalue of $M[W]$ is at most $c$ and the smallest eigenvalue of $L[V\setminus W]$ is at least $c'$. If $\lambda_k(M)>c$, then $k\le n-|W|$ by interlacing, and $\lambda_k(L)\ge c'$, again by interlacing.
+
+Let $c<\lambda_k(M)$, and take the set of Lemma~\ref{fav} for $b_{vw}=|M_{vw}|$. By Gershgorin's theorem the eigenvalues of $M[W]$ are at most $c$. For $v\notin W$ the row of $L[V\setminus W]$ has the diagonal entry $D_{vv}$ and other entries with the absolute sum $D_{vv}-\sum_{w\in W}b_{vw}\le D_{vv}-c$. So the eigenvalues of $L[V\setminus W]$ are at least $c$, and $\lambda_k(L)\ge c$.
+
+For graphs let $z=\lceil\lambda_k\rceil$, and take the set of Lemma~\ref{fav} for $b=A$ and $c=z-\frac12$. The sums are integers. So every vertex of $W$ has at most $z-1$ neighbours in $W$, and every other vertex has at least $z$. As before, the eigenvalues of $A[W]$ are at most $z-1<\lambda_k$, and those of $L[V\setminus W]$ are at least $z$.
+\end{proof}
+
 \section{Remarks}
 \paragraph{Partitions.} The proof also gives: the vertices of every graph can be divided into $m$ parts whose induced subgraphs have spectral radius at most $\frac{\lambda_1}m$. (Use Lemma~\ref{part} with $b_{vw}=A_{vw}s_vs_w$, $t_j(v)=\frac{\lambda_1}ms_v^2$ and a Perron vector $s$; for graphs that are not connected treat the components separately.)
 
-\paragraph{Known before.} The partition lemma is from \cite{lo}. Mohar \cite{mo} combined such partitions into two parts with interlacing, to bound the median eigenvalues of graphs of maximum degree $3$. For median eigenvalues of graphs without weights there are much better bounds than $\frac{\lambda_1}2$: Mohar proved $\sqrt\Delta$, and Acharya, Jiang and Zhang \cite{ajz} the upper bound $\sqrt{\Delta-1}$ for $\Delta\ge3$. We found no earlier version of the theorems above (search of December 30, 2026). As the proof is so short, parts may be known to experts.
+\paragraph{Known before.} The partition lemma is from \cite{lo}, and Lemma~\ref{fav} is a version with weights of the theorem of Favaron \cite{fa} that every graph has for every $p\ge1$ a set $W$ whose induced subgraph has maximum degree at most $p-1$, such that every other vertex has at least $p$ neighbours in $W$. Mohar \cite{mo} combined such partitions into two parts with interlacing, to bound the median eigenvalues of graphs of maximum degree $3$. For median eigenvalues of graphs without weights there are much better bounds than $\frac{\lambda_1}2$: Mohar proved $\sqrt\Delta$, and Acharya, Jiang and Zhang \cite{ajz} the upper bound $\sqrt{\Delta-1}$ for $\Delta\ge3$. We found no earlier version of the theorems above (search of December 30, 2026). As the proof is so short, parts may be known to experts.
 
-\paragraph{Lean.} The file \texttt{lean/EigenvalueSums.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{main}, \ref{radius} and~\ref{integers} for real symmetric matrices, of the first part of Corollary~\ref{graph} for graphs without weights, and of Corollary~\ref{chain}. Complex Hermitian matrices are on paper only.
+\paragraph{Lean.} The file \texttt{lean/EigenvalueSums.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{main}, \ref{radius}, \ref{integers} and~\ref{compare} for real symmetric matrices, of the first part of Corollary~\ref{graph} for graphs without weights, and of Corollary~\ref{chain}. Complex Hermitian matrices are on paper only.
 
-\paragraph{Checks.} \texttt{check.py} tests the statements on random real and complex matrices, on random graphs and on reversible chains, with all $m\le4$ and all extreme choices of the indices, and confirms the examples.
+\paragraph{Checks.} \texttt{check.py} tests the statements on random real and complex matrices, on random graphs, on reversible chains, and Theorem~\ref{compare} on all graphs with at most $7$ vertices, with all $m\le4$ and all extreme choices of the indices, and confirms the examples.
 
 \begin{thebibliography}{9}
 \bibitem{ajz} H.~Acharya, Z.~Jiang, S.~Zhang, Bounds on median eigenvalues of graphs of bounded degree, arXiv:2603.27434, 2026.
+\bibitem{fa} O.~Favaron, On a conjecture of Fink and Jacobson concerning $k$-domination and $k$-dependence, J. Combin. Theory Ser. B 39 (1985), 101--102.
 \bibitem{lo} L.~Lov\'asz, On decomposition of graphs, Studia Sci. Math. Hungar. 1 (1966), 237--238.
 \bibitem{mo} B.~Mohar, Median eigenvalues and the HOMO-LUMO index of graphs, arXiv:1401.1865, 2014.
+\bibitem{gap} J.~Nadeau, The sharp gap between the second largest adjacency and Laplacian eigenvalues of a connected graph, 2026, folder \texttt{second-eigenvalue-gap} of the repository.
 \bibitem{pairs} J.~Nadeau, Large and small Laplacian eigenvalues come in pairs, 2026, folder \texttt{laplacian-eigenvalue-pairs} of the repository.
 \bibitem{walk} J.~Nadeau, Pairs of eigenvalues of the random walk on a graph, 2026, folder \texttt{random-walk-eigenvalue-pairs} of the repository.
 \end{thebibliography}

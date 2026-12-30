@@ -103,7 +103,7 @@ Counterpart of the previous folder. Among all networks with n vertices in which 
 
 ## eigenvalue-sums/
 
-Gershgorin's bound for sums of eigenvalues. For a Hermitian n × n matrix with zero diagonal, m eigenvalues whose numbers i₁, …, i_m (counted from the largest) add up to at least (m − 1)n + 1 have a sum of at most ρ, the largest eigenvalue of the matrix of absolute values. For every graph and every k this gives |λ_k + λ_{n+1−k}| ≤ λ₁, and for the Laplacian ⌊μ_k⌋ + ⌊μ_{n+1−k}⌋ ≥ δ. Short proof with a partition argument of Lovász and interlacing. 4-page note, not refereed; the theorems are checked in Lean 4 for real symmetric matrices (`lean/`); `check.py` tests them on random matrices.
+Gershgorin's bound for sums of eigenvalues. For a Hermitian n × n matrix with zero diagonal, m eigenvalues whose numbers i₁, …, i_m (counted from the largest) add up to at least (m − 1)n + 1 have a sum of at most ρ, the largest eigenvalue of the matrix of absolute values. For every graph and every k this gives |λ_k + λ_{n+1−k}| ≤ λ₁, and for the Laplacian ⌊μ_k⌋ + ⌊μ_{n+1−k}⌋ ≥ δ. Also μ_k ≥ ⌈λ_k⌉ for every graph and every k. Short proofs with a partition argument of Lovász, a theorem of Favaron and interlacing. 5-page note, not refereed; the theorems are checked in Lean 4 for real symmetric matrices (`lean/`); `check.py` tests them on random matrices.
 
 ## random-walk-eigenvalue-pairs/
 

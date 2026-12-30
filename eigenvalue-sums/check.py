@@ -50,6 +50,11 @@ for _ in range(1500):                                            # partition int
         S = part == j
         if S.any(): assert eig(A[np.ix_(S, S)])[0] <= w[-1] / m + EPS
     cnt["partition"] += 1
+import networkx as nx                                            # Theorem 6
+for G in nx.graph_atlas_g()[1:]:                                 # all graphs with at most 7 vertices
+    A = nx.to_numpy_array(G); assert (eig(np.diag(A.sum(1)) - A) >= np.ceil(eig(A) - EPS) - EPS).all()
+for _ in range(6000):
+    M = rand(int(rng.integers(2, 10))); assert (eig(np.diag(np.abs(M).sum(1)) - M) >= eig(M) - EPS).all()
 # examples
 K = lambda n: np.ones((n, n)) - np.eye(n)
 assert abs(eig(K(3))[1] * 2 + eig(K(3))[0]) < EPS

@@ -15,7 +15,9 @@ the sum of the `m` indices is at least `(m - 1) n + 1`, and `∑ i j < n` that i
 * `sum_eig_le`, `le_sum_eig`: the general bounds, with a positive weight vector `s`.
 * `sum_eig_le_radius`: `∑ λ_{i j} ≤ λ_max(B)` for zero diagonal and `|M u v| ≤ B u v`.
 * `graph_sum_le`, `graph_pair`: for graphs `∑ λ_{i j} ≤ λ_1` and `|λ_k + λ_{n+1-k}| ≤ λ_1`.
-* `graph_ceil`, `lap_floor`: the forms with integers for graphs, `∑ ⌈λ_{i j}⌉ ≤ Δ`, and `∑ ⌊μ_{i j}⌋ ≥ (m - 1) δ` for the Laplacian.
+* `graph_ceil`, `lap_floor`: the forms with integers for graphs, `∑ ⌈λ_{i j}⌉ ≤ Δ`, and
+  `∑ ⌊μ_{i j}⌋ ≥ (m - 1) δ` for the Laplacian.
+* `lap_ge`, `lap_ge_ceil`: `λ_k(L) ≥ λ_k(M)`, and `μ_k ≥ ⌈λ_k⌉` for every graph.
 * `chain_pair_sum`: reversible Markov chains.
 
 The proof and the code were written with Claude (Anthropic).
@@ -452,7 +454,7 @@ lemma sum_wt_graph {M : Matrix V V ℝ} (hM : ∀ u v, u ≠ v → |M u v| = a G
   · subst h; simp [wt, a]
   · simp [wt, h, hM v w h]
 
-/-- **Theorem 3**, adjacency matrix: the values rounded up of `m` eigenvalues with large indices have a
+/-- **Theorem 4**, adjacency matrix: the values rounded up of `m` eigenvalues with large indices have a
 sum of at most the maximum degree. -/
 theorem graph_ceil (hA : (G.adjMatrix ℝ).IsHermitian) {Δ : ℕ} (hΔ : ∀ v, G.degree v ≤ Δ)
     (i : Fin m → Fin (Fintype.card V)) (hi : Fintype.card V * (m - 1) < ∑ j, ((i j : ℕ) + 1)) :
@@ -489,7 +491,7 @@ theorem graph_ceil (hA : (G.adjMatrix ℝ).IsHermitian) {Δ : ℕ} (hΔ : ∀ v,
   have h5 : c j < hA.eigenvalues₀ (i j) := by simp only [c]; push_cast; linarith
   linarith
 
-/-- **Theorem 3**, Laplacian: the values rounded down of `m` eigenvalues with small indices have a sum
+/-- **Theorem 4**, Laplacian: the values rounded down of `m` eigenvalues with small indices have a sum
 of at least `(m - 1) δ`. -/
 theorem lap_floor (hL : (G.lapMatrix ℝ).IsHermitian) {δ : ℕ} (hδ : ∀ v, δ ≤ G.degree v) (hm : 0 < m)
     (i : Fin m → Fin (Fintype.card V)) (hi : ∑ j, (i j : ℕ) < Fintype.card V) :
@@ -532,6 +534,129 @@ theorem lap_floor (hL : (G.lapMatrix ℝ).IsHermitian) {δ : ℕ} (hδ : ∀ v, 
   have := Int.lt_floor_add_one (hL.eigenvalues₀ (i j))
   have h5 : hL.eigenvalues₀ (i j) < c j := by simp only [c]; push_cast; linarith
   linarith
+
+/-! ### Laplacian and adjacency matrix -/
+
+/-- Favaron's set for weights: `c`-dependent and `c`-dominating -/
+lemma exists_dep_dom {b : V → V → ℝ} (hb : ∀ u v, b u v = b v u) (h0 : ∀ v, b v v = 0) (c : ℝ) :
+    ∃ W : Finset V, (∀ v ∈ W, ∑ w ∈ W, b v w ≤ c) ∧ ∀ v ∉ W, c ≤ ∑ w ∈ W, b v w := by
+  let F : Finset V → ℝ := fun W => ∑ v ∈ W, ∑ w ∈ W, b v w - 2 * c * #W
+  have ins : ∀ (W : Finset V) (v : V), v ∉ W →
+      F (insert v W) = F W + 2 * (∑ w ∈ W, b v w - c) := by
+    intro W v hv
+    have h1 : ∑ x ∈ W, ∑ w ∈ insert v W, b x w = ∑ w ∈ W, b v w + ∑ x ∈ W, ∑ w ∈ W, b x w := by
+      rw [← sum_add_distrib]
+      exact sum_congr rfl fun x _ => by rw [sum_insert hv, hb x v]
+    simp only [F]
+    rw [sum_insert hv, h1, sum_insert hv, h0, card_insert_of_notMem hv]
+    push_cast; ring
+  obtain ⟨W, hW⟩ := Finite.exists_min F
+  refine ⟨W, fun v hv => ?_, fun v hv => ?_⟩
+  · have h1 := ins (W.erase v) v (notMem_erase v W)
+    rw [insert_erase hv] at h1
+    have h2 := hW (W.erase v)
+    rw [← add_sum_erase _ _ hv, h0]
+    linarith
+  · have h1 := ins W v hv
+    have h2 := hW (insert v W)
+    linarith
+
+/-- the comparison for a given set `W` -/
+lemma compare {M L : Matrix V V ℝ} (hM : M.IsHermitian) (hL : L.IsHermitian) (W : Finset V)
+    {c c' : ℝ} (hd : ∀ v, M v v = 0) (h1 : ∀ v ∈ W, ∑ w ∈ W, wt M (fun _ => 1) v w ≤ c)
+    (h2 : ∀ v ∉ W, ∑ w ∈ Wᶜ, wt L (fun _ => 1) v w ≤ L v v - c') (k : Fin (Fintype.card V))
+    (hk : c < hM.eigenvalues₀ k) : c' ≤ hL.eigenvalues₀ k := by
+  let p : V → Fin 2 := fun v => if v ∈ W then 0 else 1
+  have p0 : ∀ v, p v = 0 ↔ v ∈ W := fun v => by simp [p]
+  have p1 : ∀ v, p v = 1 ↔ v ∉ W := fun v => by simp [p]
+  have e0 : ∀ (b : V → V → ℝ) v, pw b p 0 v = ∑ w ∈ W, b v w := fun b v => by
+    simp only [pw, p0]; rw [sum_ite_mem, univ_inter]
+  have e1 : ∀ (b : V → V → ℝ) v, pw b p 1 v = ∑ w ∈ Wᶜ, b v w := fun b v => by
+    simp only [pw, p1, ← mem_compl]; rw [sum_ite_mem, univ_inter]
+  have f0 := finrank_Wj p 0
+  have f1 := finrank_Wj p 1
+  have c0 : #{v | p v = 0} = #W := by congr 1; ext v; simp [p0]
+  have c1 : #{v | p v = 1} = Fintype.card V - #W := by
+    rw [← card_compl]; congr 1; ext v; simp [p1]
+  rw [c0] at f0; rw [c1] at f1
+  have hWk : #W + k < Fintype.card V := by
+    by_contra h
+    refine absurd (eigenvalue_le hM k (Wj p 0) c (by omega) fun x hx => ?_) (not_le.2 hk)
+    refine block_quad hM (s := fun _ => 1) (fun _ => one_pos) (fun v hv => ?_) hx
+    rw [e0, hd]; have := h1 v ((p0 v).1 hv); linarith
+  refine le_eigenvalue hL k (Wj p 1) c' (by omega) fun x hx => ?_
+  have hN : (-L).IsHermitian := hL.neg
+  have hw : wt (-L) (fun _ => 1) = wt L fun _ => 1 := by funext u v; simp [wt]
+  have := block_quad (c := -c') hN (s := fun _ => 1) (fun _ => one_pos) (fun v hv => by
+    rw [hw, e1, neg_apply]; have := h2 v ((p1 v).1 hv); linarith) hx
+  rw [neg_mulVec, dotProduct_neg] at this
+  linarith
+
+/-- **Theorem 6**, weights: if `M` has zero diagonal and `L v v` is the absolute row sum of `M`, with
+`|L u v| = |M u v|` for `u ≠ v`, then `λ_k(L) ≥ λ_k(M)`. -/
+theorem lap_ge {M L : Matrix V V ℝ} (hM : M.IsHermitian) (hL : L.IsHermitian) (hd : ∀ v, M v v = 0)
+    (ho : ∀ u v, u ≠ v → |L u v| = |M u v|) (hdL : ∀ v, L v v = ∑ w, |M v w|)
+    (k : Fin (Fintype.card V)) : hM.eigenvalues₀ k ≤ hL.eigenvalues₀ k := by
+  refine le_of_forall_lt fun c hc => ?_
+  obtain ⟨c', h1, h2⟩ := exists_between hc
+  refine h1.trans_le ?_
+  obtain ⟨W, hW, hW'⟩ := exists_dep_dom (wt_symm hM fun _ => 1) (wt_self M _) c'
+  have hw : wt L (fun _ => 1) = wt M fun _ => 1 := by
+    funext u v; unfold wt; split_ifs with h
+    · rfl
+    · rw [ho u v h]
+  refine compare hM hL W hd hW (fun v hv => ?_) k h2
+  have h3 : ∑ w, |M v w| = ∑ w, wt M (fun _ => 1) v w := sum_congr rfl fun w _ => by
+    unfold wt; split_ifs with h
+    · subst h; simp [hd]
+    · simp
+  have h4 := sum_add_sum_compl W (fun w => wt M (fun _ => 1) v w)
+  have := hW' v hv
+  rw [hw, hdL, h3]; linarith
+
+/-- **Theorem 6**, graphs: `μ_k ≥ ⌈λ_k⌉` for every graph and every `k`. -/
+theorem lap_ge_ceil (hA : (G.adjMatrix ℝ).IsHermitian) (hL : (G.lapMatrix ℝ).IsHermitian)
+    (k : Fin (Fintype.card V)) : (⌈hA.eigenvalues₀ k⌉ : ℝ) ≤ hL.eigenvalues₀ k := by
+  have hwA : ∀ u v, wt (G.adjMatrix ℝ) (fun _ => 1) u v = a G u v := fun u v => by
+    unfold wt a; rw [SimpleGraph.adjMatrix_apply]
+    by_cases h : u = v
+    · subst h; simp
+    · by_cases h' : G.Adj u v <;> simp [h, h']
+  have hwL : ∀ u v, wt (G.lapMatrix ℝ) (fun _ => 1) u v = a G u v := fun u v => by
+    unfold wt a
+    by_cases h : u = v
+    · subst h; simp
+    · by_cases h' : G.Adj u v <;>
+        simp [h, h', SimpleGraph.lapMatrix, SimpleGraph.degMatrix, SimpleGraph.adjMatrix_apply]
+  have hdiag : ∀ v, G.lapMatrix ℝ v v = G.degree v := fun v => by
+    simp [SimpleGraph.lapMatrix, SimpleGraph.degMatrix]
+  set z := ⌈hA.eigenvalues₀ k⌉ with hz
+  obtain ⟨W, hW, hW'⟩ := exists_dep_dom (a_symm G) (fun v => by simp [a]) ((z : ℝ) - 1 / 2)
+  have int : ∀ v, ∃ y : ℤ, ∑ w ∈ W, a G v w = y := fun v =>
+    ⟨∑ w ∈ W, if G.Adj v w then 1 else 0, by push_cast; rfl⟩
+  refine compare hA hL W (c := (z : ℝ) - 1) (fun v => by simp) (fun v hv => ?_) (fun v hv => ?_) k ?_
+  · simp only [hwA]
+    obtain ⟨y, hy⟩ := int v
+    have h1 := hW v hv
+    rw [hy] at h1 ⊢
+    have : y < z := by
+      have : (y : ℝ) < z := by linarith
+      exact_mod_cast this
+    have : (y : ℝ) + 1 ≤ z := by exact_mod_cast this
+    linarith
+  · simp only [hwL, hdiag]
+    obtain ⟨y, hy⟩ := int v
+    have h1 := hW' v hv
+    have h4 := sum_add_sum_compl W (fun w => a G v w)
+    rw [sum_a, hy] at h4
+    rw [hy] at h1
+    have : z < y + 1 := by
+      have : (z : ℝ) < y + 1 := by linarith
+      exact_mod_cast this
+    have : (z : ℝ) ≤ y := by exact_mod_cast (by omega : z ≤ y)
+    linarith
+  · have := Int.ceil_lt_add_one (hA.eigenvalues₀ k)
+    rw [← hz] at this; linarith
 
 /-! ### Reversible Markov chains -/
 
@@ -601,3 +726,5 @@ end EigenvaluePairs
 #print axioms EigenvaluePairs.graph_ceil
 #print axioms EigenvaluePairs.lap_floor
 #print axioms EigenvaluePairs.chain_pair_sum
+#print axioms EigenvaluePairs.lap_ge
+#print axioms EigenvaluePairs.lap_ge_ceil
