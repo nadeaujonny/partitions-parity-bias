@@ -1,4 +1,4 @@
-"""Checks for random-walk-eigenvalue-pairs.pdf.  usage: python3 check.py [N] [geng]   (numpy; geng from nauty)
+"""Checks for random-walk-eigenvalue-pairs.pdf.  usage: python3 check.py [N] [geng]   (numpy, sympy; geng from nauty)
 1. the construction in the proof of Theorem 1 on random graphs with few links between dense parts
 2. theta_k + theta_{n+1-k} <= 1 - 1/Delta for all connected graphs with 2..N vertices (exception: C5)"""
 import numpy as np, subprocess, sys
@@ -20,6 +20,20 @@ for _ in range(10000):
         c+=1
 assert c>1000
 print("Theorem 1: construction checked in",c,"cases")
+from sympy import symbols, expand, simplify, solve, Poly
+x,t,a,b,g,y=symbols("x t a b g y"); D=40*(9-t)**2*(5+t)   # Theorem 3, delta = 5: the polynomial f of laplacian-eigenvalue-pairs
+A=expand((x-5)*(x-t)*(a*x+b)+1); B=expand((x+5)*(x+4-t)*(a*x+g)-1)
+f=A.subs(solve(Poly(A-B,x).coeffs(),[a,b,g],dict=True)[0])+(73-5*t)/D*(x-t)*(x+4-t)*(25-x**2)
+co=Poly(expand(simplify(f*D)),x).all_coeffs()[::-1]
+assert expand(co[0]+25*(5*t**3-129*t**2+688*t-648))==0 and expand(co[2]-(5*t**3-129*t**2+563*t+1177))==0
+assert expand(co[3]+2*(16-t)*(17-5*t))==0 and expand(co[4]+73-5*t)==0
+F=co[0]+5*co[2]*y-(73-5*t)*(50*y**2-5*y)
+assert expand(F.subs(y,1)+20*(5-t)*(t-2)*(94-5*t))==0 and expand(F.diff(y).subs(y,1)-5*(5*t**3-129*t**2+658*t-210))==0
+for d5 in range(3000):
+    n=int(rng.integers(6,22)); A=np.triu(rng.random((n,n))<rng.uniform(.25,.9),1).astype(float); A+=A.T; d=A.sum(0)
+    if d.min()<5: continue
+    M=A/np.sqrt(np.outer(d,d)); h=(M@M).diagonal(); assert ((M@M)**2).sum()>=(2*h**2-h/25).sum()-1e-9 and h.max()<=.2+1e-9
+print("Theorem 3: identities hold")
 c=0
 for _ in range(10000):   # Theorem 2: random reversible chains without holding
     m=int(rng.integers(1,5)); z=rng.integers(2,6,m); lab=np.repeat(np.arange(m),z); n=len(lab)

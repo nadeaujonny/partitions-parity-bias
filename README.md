@@ -103,7 +103,7 @@ Counterpart of the previous folder. Among all networks with n vertices in which 
 
 ## random-walk-eigenvalue-pairs/
 
-The random walk version of the next folder: if θ_k is the k-th largest eigenvalue of the simple random walk on a graph with maximum degree Δ, and θ_k > 1 − 1/Δ, then θ_k + θ_{n+1−k} ≤ 1 − 1/Δ. For minimum degree at least 6 this holds for every k. 3-page note, not refereed; both statements are checked in Lean 4; the first one also holds for reversible Markov chains without holding (not in Lean); `check.py` checks all connected graphs with at most 9 vertices.
+The random walk version of the next folder: if θ_k is the k-th largest eigenvalue of the simple random walk on a graph with maximum degree Δ, and θ_k > 1 − 1/Δ, then θ_k + θ_{n+1−k} ≤ 1 − 1/Δ. For minimum degree at least 5 this holds for every k. 4-page note, not refereed; the first statement, and the second one for minimum degree at least 6, are checked in Lean 4; the first one also holds for reversible Markov chains without holding (not in Lean); `check.py` checks all connected graphs with at most 9 vertices.
 
 ## laplacian-eigenvalue-pairs/
 

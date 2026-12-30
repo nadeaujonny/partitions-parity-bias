@@ -7,13 +7,13 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \DeclareMathOperator{\tr}{tr}
 \title{Pairs of eigenvalues of the random walk on a graph}
-\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorems~\ref{slow} and~\ref{all} are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{random-walk-eigenvalue-pairs}.}}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorem~\ref{slow}, and Theorem~\ref{all} for $\delta\ge6$, are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{random-walk-eigenvalue-pairs}.}}
 \date{December 30, 2026}
 \emergencystretch=3em
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $1=\theta_1\ge\dots\ge\theta_n\ge-1$ be the eigenvalues of the simple random walk on a graph with maximum degree $\Delta$ and without isolated vertices. We prove $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ if $\theta_k>1-\frac1\Delta$, and for every $k$ if the minimum degree is at least $6$. So a walk with many slow modes has at least as many negative eigenvalues. The first statement holds for every reversible Markov chain without holding, if $\frac1\Delta$ is replaced by the smallest positive transition probability. We conjecture that the cycle $C_5$ is the only connected exception for all $k$.
+Let $1=\theta_1\ge\dots\ge\theta_n\ge-1$ be the eigenvalues of the simple random walk on a graph with maximum degree $\Delta$ and without isolated vertices. We prove $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ if $\theta_k>1-\frac1\Delta$, and for every $k$ if the minimum degree is at least $5$. So a walk with many slow modes has at least as many negative eigenvalues. The first statement holds for every reversible Markov chain without holding, if $\frac1\Delta$ is replaced by the smallest positive transition probability. We conjecture that the cycle $C_5$ is the only connected exception for all $k$.
 \end{abstract}
 
 \section{Results}
@@ -27,7 +27,7 @@ Let $P$ be the transition matrix of a reversible Markov chain on $n$ states with
 \end{theorem}
 Theorem~\ref{slow} is the case of the simple random walk, where $p_0=\frac1\Delta$.
 \begin{theorem}\label{all}
-If $\delta\ge6$, then $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ for every $k=1,\dots,n$.
+If $\delta\ge5$, then $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ for every $k=1,\dots,n$.
 \end{theorem}
 \begin{conjecture}
 $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ for every $k$ and every connected graph with at least two vertices except $C_5$.
@@ -60,24 +60,38 @@ We have $\tr N=0$ and
 Let $\kappa>0$. We sum $\theta_i^2+2\kappa t\theta_i$ over $i$. A term is at least $t^2+2\kappa t^2$ if $\theta_i\ge t$, at least $s^2+2\kappa ts$ if $\theta_i>s$, and at least $-\kappa^2t^2$ always. So
 \begin{equation}\label{K}M\ge t^2\bigl((1+2\kappa)P-\kappa^2Q\bigr)+Rs(s+2\kappa t)\qquad\text{for every }\kappa>0 .\end{equation}
 
-\emph{1. Let $R\le\frac n2$.} Take $\kappa=1$. As $3P-Q\ge P+Q=n-R$ and $s(s+2t)=T^2-t^2$, we get $M\ge(n-2R)t^2+RT^2\ge\frac{nT^2}4\ge\frac{n(\delta-1)^2}{4\delta^2}$. For $\delta\ge6$ this is larger than $\frac n\delta$, a contradiction.
+\emph{1. Let $R\le\frac n2$.} Take $\kappa=1$. As $3P-Q\ge P+Q=n-R$ and $s(s+2t)=T^2-t^2$, we get
+\begin{equation}\label{one}M\ge(n-2R)t^2+RT^2 .\end{equation}
+Since $t>\frac T2$ and $T\ge1-\frac1\delta$, this is at least $\frac{nT^2}4\ge\frac{n(\delta-1)^2}{4\delta^2}$. For $\delta\ge6$ this is larger than $\frac n\delta$, a contradiction. The case $\delta=5$ is treated in 4.
 
-\emph{2. Let $R\ge\frac n2$ and $s\ge\frac3{5\delta}$.} Take $\kappa=\frac{12}5$. As $\frac{29}5P\ge\frac{144}{25}Q$, we get $M\ge\frac{12}5nts$. Here $ts=s(T-s)$ with $\frac3{5\delta}\le s<\frac T2$ and $T\ge1-\frac1\delta$, so $ts\ge\frac3{5\delta}\bigl(1-\frac8{5\delta}\bigr)$. So $M\ge\frac{36}{25}\bigl(1-\frac8{5\delta}\bigr)\frac n\delta$, which is larger than $\frac n\delta$ for $\delta\ge6$, a contradiction.
+\emph{2. Let $R\ge\frac n2$ and $s\ge\frac3{5\delta}$.} Take $\kappa=\frac{12}5$. As $\frac{29}5P\ge\frac{144}{25}Q$, we get $M\ge\frac n2s\bigl(s+\frac{24}5t\bigr)$. With $t=T-s$ this increases with $T$, and with $s$ for $s\le\frac T2$. So we may put $s=\frac3{5\delta}$ and $T=1-\frac1\delta$, and get $M\ge\frac n{\delta^2}\cdot\frac3{10}\bigl(\frac35+\frac{24}5(\delta-\frac85)\bigr)=\frac n{\delta^2}(1.44\,\delta-2.124)$. This is larger than $\frac n\delta$ for $\delta\ge5$, a contradiction.
 
-\emph{3. Let $R\ge\frac n2$ and $s\le\frac3{5\delta}$.} The form of $N$ is $0$ on the vectors that vanish outside of an independent set. So at least $\alpha(G)$ of the $\theta_i$ are $\le0\le s$, and by the bound of Caro and Wei $Q\ge\alpha(G)\ge\sum_v\frac1{d_v+1}$. Take $\kappa=1.366$. Then $1+2\kappa\ge2\kappa^2$ and $\kappa^2>1.865$, so $(1+2\kappa)P-\kappa^2Q\ge\kappa^2(2P-Q)>1.865\,Q$, and
-\[\sum_v\frac1{d_v}=M>\sum_v\Bigl(\frac{1.865\,t^2}{d_v+1}+1.366\,ts\Bigr).\]
-We show that for each $v$ the term on the right is at least $\frac1{d_v}$, which is a contradiction. Let $d=d_v$ and $x=ds$. Since $T\ge1-\frac1d$, we have $dt\ge d-1-x$, and $0\le x\le\frac{3d}{5\delta}\le\frac d{10}$. So it is enough that
-\[g(x)=\frac{1.865\,(d-1-x)^2}{d+1}+1.366\,x(d-1-x)\ge d\qquad\Bigl(0\le x\le\frac d{10}\Bigr).\]
-The function $g$ is concave, because $\frac{1.865}{d+1}<1.366$. For $d\ge6$ we have $g(0)=\frac{1.865(d-1)^2}{d+1}>d$, and
-\[(d+1)\Bigl(g\bigl(\tfrac d{10}\bigr)-d\Bigr)=1.865\,(0.9d-1)^2+0.1366\,d(d+1)(0.9d-1)-d(d+1)>0 .\]
-\qed
+\emph{3. Let $R\ge\frac n2$ and $s\le\frac3{5\delta}$.} The form of $N$ is $0$ on the vectors that vanish outside of an independent set. So at least $\alpha(G)$ of the $\theta_i$ are $\le0\le s$, and by the bound of Caro and Wei $Q\ge\alpha(G)\ge\sum_v\frac1{d_v+1}$. Take $\kappa=1$. As $3P-Q>2Q$ and $Rs(s+2t)\ge nts$,
+\[\sum_v\frac1{d_v}=M>\sum_v\Bigl(\frac{2t^2}{d_v+1}+ts\Bigr).\]
+We show that for each $v$ the term on the right is at least $\frac1{d_v}$, which is a contradiction. Let $d=d_v$ and $x=ds$. Since $T\ge1-\frac1d$, we have $dt\ge d-1-x$, and $0\le x\le\frac{3d}{5\delta}\le\frac{3d}{25}$. So it is enough that
+\[g(x)=\frac{2(d-1-x)^2}{d+1}+x(d-1-x)\ge d\qquad\Bigl(0\le x\le\frac{3d}{25}\Bigr).\]
+The function $g$ is concave, because $\frac2{d+1}<1$. For $d\ge5$ we have $(d+1)(g(0)-d)=d^2-5d+2>0$, and $(d+1)\bigl(g(\frac{3d}{25})-d\bigr)$ is a polynomial in $d-5$ with positive coefficients.
+
+\emph{4. Let $\delta=5$ and $R\le\frac n2$.} Let $t'=5t$ and $s'=5s$, so $t'+s'=5T\ge4$ and $t'\ge2$. As $M\le\frac n5$, \eqref{one} gives with $\rho=\frac Rn$
+\[5\ge(1-2\rho)t'^2+16\rho .\]
+So $t'^2\le\frac{5-16\rho}{1-2\rho}\le5$ and $2\le t'<2.4$. In \cite[Section 4]{pairs} there is a polynomial of degree $4$ for each $t'\in[2,2.4)$,
+\[f(x)=\frac{f_0+f_1x+f_2x^2+f_3x^3-(73-5t')x^4}{40(9-t')^2(5+t')},\]
+with $f\ge1$ on $[t',5]$, $f\ge0$ on $[4-t',t']$ and $f\ge-1$ on $[-5,5]$. Here
+\begin{gather*}f_0=-25(5t'^3-129t'^2+688t'-648),\qquad f_2=5t'^3-129t'^2+563t'+1177,\\ f_3=-2(16-t')(17-5t')<0 .\end{gather*}
+The numbers $x_i=5\theta_i$ are in $[-5,5]$. At least $P$ of them are $\ge t'$, and at most $Q$ are $<4-t'\le s'$. So $\sum_if(x_i)\ge P-Q>0$. We show that this sum is not positive.
+
+Let $h_w=(N^2)_{ww}=\frac1{d_w}\sum_{u\sim w}\frac1{d_u}\le\frac15$. The entries of $N$ are not negative and at most $\frac15$, so
+\[\tr N^4=\sum_{u,v}(N^2)_{uv}^2\ge\sum_uh_u^2+\sum_{u\ne v}\sum_wN_{uw}^2N_{wv}^2=\sum_w\Bigl(2h_w^2-\sum_uN_{uw}^4\Bigr)\ge\sum_w\Bigl(2h_w^2-\frac{h_w}{25}\Bigr).\]
+We also have $\tr N=0$, $\tr N^2=\sum_wh_w$ and $\tr N^3\ge0$. With $y_w=5h_w\in[0,1]$ this gives
+\[40(9-t')^2(5+t')\sum_if(x_i)\le\sum_wF(y_w),\qquad F(y)=f_0+5f_2y-(73-5t')(50y^2-5y).\]
+The function $F$ is concave, $F'(1)=5(5t'^3-129t'^2+658t'-210)>0$ and $F(1)=-20(5-t')(t'-2)(94-5t')\le0$ for $2\le t'<2.4$. So $F\le0$ on $[0,1]$. \qed
 
 \section{Checks and remarks}
-\paragraph{Small graphs.} For all $273\,192$ connected graphs with $2$ to $9$ vertices the only pair with a sum above $1-\frac1\Delta$ is the one of $C_5$ (\texttt{check.py}). Besides complete graphs there are other cases of equality, for example a graph with $9$ vertices of degree $2$ and $3$ for $k=5$, where $\theta_5=\frac13$. A random search with up to $21$ vertices found no counterexample. The construction in the proof of Theorem~\ref{slow} was tested in $90\,014$ cases, and the inequality of Theorem~\ref{chain} in $89\,681$ cases with random chains. These are tests and not parts of the proofs.
+\paragraph{Small graphs.} For all $273\,192$ connected graphs with $2$ to $9$ vertices the only pair with a sum above $1-\frac1\Delta$ is the one of $C_5$ (\texttt{check.py}). Besides complete graphs there are other cases of equality, for example a graph with $9$ vertices of degrees $2$ and $3$ for $k=5$, where $\theta_5=\frac13$. A random search with up to $21$ vertices found no counterexample. The construction in the proof of Theorem~\ref{slow} was tested in $90\,014$ cases, and the inequality of Theorem~\ref{chain} in $89\,681$ cases with random chains. These are tests and not parts of the proofs.
 
-\paragraph{Lean.} The file \texttt{RandomWalkPairs.lean} in the folder \texttt{laplacian-eigenvalue-pairs/lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{slow} and~\ref{all}. The general form, Theorem~\ref{chain}, is not in this file.
+\paragraph{Lean.} The file \texttt{RandomWalkPairs.lean} in the folder \texttt{laplacian-eigenvalue-pairs/lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorem~\ref{slow}, and of Theorem~\ref{all} for $\delta\ge6$. The general form, Theorem~\ref{chain}, is not in this file.
 
-\paragraph{Open cases.} By the theorems the conjecture is open only for $2\le\Delta$, $\delta\le5$ and $\theta_k\le1-\frac1\Delta$.
+\paragraph{Open cases.} By the theorems the conjecture is open only for $2\le\Delta$, $\delta\le4$ and $\theta_k\le1-\frac1\Delta$.
 
 \paragraph{Priority.} We found no earlier version of these theorems (search of December 30, 2026).
 
