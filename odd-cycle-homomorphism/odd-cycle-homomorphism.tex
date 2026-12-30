@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Spectral bipartiteness of graphs\\ that map to an odd cycle}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorem~\ref{main} is checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{odd-cycle-homomorphism}.}}
+\date{December 30, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $k$ be odd and let $G$ be a graph with $n$ vertices that has a homomorphism to the cycle $C_k$. We show that the sum of the largest and the smallest adjacency eigenvalue of $G$, and also the smallest eigenvalue of its signless Laplacian, are at most $\frac{4n}k\sin^2\frac\pi{2k}$. Equality holds for the balanced blow-ups of $C_k$. The proof takes one page. We also treat a related problem for the algebraic connectivity on a circle, where the optimal test functions are Kepler orbits.
+\end{abstract}
+
+\section{Results}
+Graphs are finite and simple. Let $\lambda_1$ and $\lambda_n$ be the largest and the smallest eigenvalue of the adjacency matrix $A$ of a graph with $n$ vertices, and let $q_n$ be the smallest eigenvalue of the signless Laplacian $D+A$. Both $\lambda_1+\lambda_n$ and $q_n$ measure how far a graph is from being bipartite. Abiad, Taranchuk and van Veluw \cite{atv} studied how large $\frac{\lambda_1+\lambda_n}n$ can be for graphs of odd girth at least $k$. In \cite{og} we showed that the order is $k^{-3}$; the best constant is not known. Here we find the exact maximum in a smaller class.
+\begin{theorem}\label{main}
+Let $k\ge3$ be odd, and let $G$ be a graph with $n$ vertices that has a homomorphism to $C_k$. Then
+\[\lambda_1+\lambda_n\le\frac{4n}k\sin^2\frac\pi{2k}\qquad\text{and}\qquad q_n\le\frac{4n}k\sin^2\frac\pi{2k}.\]
+\end{theorem}
+The right-hand side is less than $\pi^2n/k^3$. If every vertex of $C_k$ is replaced by $t$ independent vertices, we get a $2t$-regular graph with $n=kt$ and $\lambda_n=-2t\cos\frac\pi k$, so $q_n=\lambda_1+\lambda_n=4t\sin^2\frac\pi{2k}$. So both bounds are attained.
+
+Messuti and Schacht \cite{ms} proved that a graph with odd girth at least $2l+1$ and minimum degree larger than $\frac{3n}{4l}$ has a homomorphism to $C_{2l+1}$.
+\begin{corollary}
+Let $l\ge2$ and $k=2l+1$. The bounds of Theorem~\ref{main} hold for every graph with $n$ vertices, odd girth at least $k$ and minimum degree larger than $\frac{3n}{4l}$.
+\end{corollary}
+Without a condition of this kind they are false for small $k$. The Higman--Sims graph has odd girth $5$, $n=100$ and $\lambda_1+\lambda_n=14$, while the bound for $k=5$ is $7.64$. Its minimum degree is $22$. For $k=7$ the folded $7$-cube is a similar example \cite{atv}.
+
+\section{Weighted odd cycles}
+\begin{lemma}\label{circle}
+Let $a_0,\dots,a_{k-1}>0$ with $\sum a_i=1$, $e_0,\dots,e_{k-1}>0$ and $\kappa\ge0$. Suppose that
+\begin{equation}\label{hyp}\kappa\sum_{i=0}^{k-1}a_if_i^2\le\sum_{i=0}^{k-1}e_i(f_{i+1}-f_i)^2\qquad\text{for all real }f_0,\dots,f_k\text{ with }f_k=-f_0 .\end{equation}
+Then $\kappa\sum_i\frac1{e_i}\le4k^2\sin^2\frac\pi{2k}$.
+\end{lemma}
+\begin{proof}
+Let $w_0,\dots,w_k$ be real numbers with $w_k=-w_0$. There are $f_i$ with $f_{i+1}-f_i=\frac{w_{i+1}}{e_i}$ and $f_k=-f_0$. Let $E=\sum\frac{w_{i+1}^2}{e_i}$ and $N=\sum\frac{(w_{i+1}-w_i)^2}{a_i}$, with $0\le i<k$ in both sums. Since $w_kf_k=w_0f_0$, summation by parts gives
+\[E=\sum w_{i+1}(f_{i+1}-f_i)=-\sum(w_{i+1}-w_i)f_i .\]
+By Cauchy--Schwarz and \eqref{hyp}, $\kappa E^2\le N\cdot\kappa\sum a_if_i^2\le N\sum e_i(f_{i+1}-f_i)^2=NE$, so $\kappa E\le N$.
+
+Let $\theta_i=\pi(a_0+\dots+a_{i-1})$. We use this for $w_i=\cos\theta_i$ and for $w_i=\sin\theta_i$, and add the results. Because $\theta_0=0$ and $\theta_k=\pi$, we have $w_k=-w_0$ in both cases, and
+\[\kappa\sum\frac1{e_i}\le\sum_i\frac{|e^{i\theta_{i+1}}-e^{i\theta_i}|^2}{a_i}=\sum_i\frac{2(1-\cos\pi a_i)}{a_i}.\]
+The function $\frac{1-\cos y}y$ is concave on $(0,\pi]$: its second derivative is $y^{-3}(y^2\cos y-2y\sin y+2-2\cos y)$, and the expression in parentheses is $0$ at $y=0$ and has the derivative $-y^2\sin y\le0$. By Jensen's inequality the sum is largest if all $a_i$ are $\frac1k$, and then it is $2k^2(1-\cos\frac\pi k)=4k^2\sin^2\frac\pi{2k}$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+Let $V_0,\dots,V_{k-1}$ be the classes of the homomorphism, so all edges are between $V_i$ and $V_{i+1}$, where $V_k=V_0$. We treat both cases together. Let $\kappa=\lambda_1+\lambda_n$, and let $p\ge0$ be a unit eigenvector for $\lambda_1$; or let $\kappa=q_n$, and let $p_v=n^{-1/2}$ for all $v$. In both cases
+\begin{equation}\label{form}\kappa\sum_vp_v^2g_v^2\le\sum_{uv\in E(G)}p_up_v(g_u+g_v)^2\qquad\text{for all }g:V(G)\to\mathbb R .\end{equation}
+For $q_n$ this is its definition. For $\lambda_1+\lambda_n$ let $y_v=p_vg_v$. Then $\lambda_n|y|^2\le\langle Ay,y\rangle=2\sum_{uv\in E}p_up_vg_ug_v$, and $\lambda_1|y|^2=\sum_ug_u^2p_u\sum_{v\sim u}p_v=\sum_{uv\in E}p_up_v(g_u^2+g_v^2)$.
+
+We can assume $\kappa>0$. Let $a_i=\sum_{v\in V_i}p_v^2$, $P_i=\sum_{v\in V_i}p_v$ and $e_i=P_iP_{i+1}$, where $P_k=P_0$. So $\sum a_i=1$. Given $f_0,\dots,f_k$ with $f_k=-f_0$, let $g=(-1)^if_i$ on $V_i$ for $0\le i<k$. If $u\in V_i$ and $v\in V_{i+1}$ are adjacent, then $(g_u+g_v)^2=(f_{i+1}-f_i)^2$; for $i=k-1$ this is true because $k$ is odd. So \eqref{form} gives \eqref{hyp}.
+
+If $P_j=0$ for some $j$, take $f_i=1$ for $i\le j$ and $f_i=-1$ for $i>j$. Then the right-hand side of \eqref{hyp} is $4e_j=0$, but the left-hand side is $\kappa>0$. So all $P_i$, and with them all $a_i$ and $e_i$, are positive, and Lemma~\ref{circle} applies. By Cauchy--Schwarz
+\[\Bigl(\sum_i\sqrt{e_i}\Bigr)^2\le\sum_iP_i\sum_iP_{i+1}=\Bigl(\sum_vp_v\Bigr)^2\le n ,\]
+and by H\"older's inequality $k^3\le\sum\frac1{e_i}\bigl(\sum\sqrt{e_i}\bigr)^2\le n\sum\frac1{e_i}$. So $\kappa\frac{k^3}n\le4k^2\sin^2\frac\pi{2k}$.\qed
+
+\section{Algebraic connectivity on a circle and Kepler orbits}
+In \cite{dia} we found the largest algebraic connectivity of long chains by the test function $U=1-\cos\theta$, a cycloid. For blow-ups of long cycles with class sizes $s_i$ the limit problem is the following. Let $\sigma$ be a positive continuous function on the circle $\mathbb R/\mathbb Z$ with $\int\sigma=1$, and let $\mu$ be the smallest positive eigenvalue of
+\[(\sigma^2f')'=-\mu\sigma f\qquad\text{on }\mathbb R/\mathbb Z .\]
+\begin{proposition}
+$\mu\le4\pi^2$, with equality for $\sigma(x)=1-\varepsilon\cos2\pi x$, for every $0\le\varepsilon<1$.
+\end{proposition}
+So the constant is the same as for chains, which are the limit $\varepsilon\to1$.
+\begin{proof}
+Use the mass $m$ with $dm=\sigma\,dx$ as the variable, and let $\rho=\sigma^{-3}$. The function $u=\sigma^2f'$ satisfies $\frac{d^2u}{dm^2}=-\mu\rho u$, and $\int\rho u\,dm=\int f'dx=0$. So
+\begin{equation}\label{per}\mu\int\rho|w|^2dm\le\int|w'|^2dm\end{equation}
+for every periodic $w:\mathbb R/\mathbb Z\to\mathbb C$ with $\int\rho w\,dm=0$. Consider the Kepler orbits with semi-major axis $1$ and period $1$: for $0\le\varepsilon\le1$ let
+\[K_\varepsilon(m)=\cos E-\varepsilon+i\sqrt{1-\varepsilon^2}\sin E,\qquad E-\varepsilon\sin E=2\pi m .\]
+Then $|K_\varepsilon|=1-\varepsilon\cos E$ and $K_\varepsilon''=-4\pi^2K_\varepsilon|K_\varepsilon|^{-3}$. Since $dm=\frac1{2\pi}(1-\varepsilon\cos E)\,dE$,
+\[\int\frac{dm}{|K_\varepsilon|}=1\qquad\text{and}\qquad\int|K_\varepsilon'|^2dm=4\pi^2 .\]
+For $\varepsilon<1$ the second follows from the first by partial integration; for $\varepsilon=1$ the orbit is the cycloid $-U$ on a line, and it holds by continuity.
+
+For $z=\varepsilon e^{i\alpha}$ in the closed unit disc let $w_z(m)=e^{i\alpha}K_\varepsilon(m-\frac\alpha{2\pi})$. For $\varepsilon=0$ this is $e^{2\pi im}$ for every $\alpha$, so $w_z$ depends continuously on $z$. Let $F(z)=\int\rho w_z\,dm$. For $|z|=1$ we have $w_z(m)=-z\,U(m-\frac\alpha{2\pi})$ with $U\ge0$, so $F(z)$ is a negative multiple of $z$. If $F$ had no zero, then $-\frac F{|F|}$ would be a continuous map from the disc to its boundary that fixes the boundary, which does not exist. So there is a $z$ with $F(z)=0$. For this $w=w_z$, by H\"older's inequality,
+\[1=\int dx=\int\rho^{1/3}dm\le\Bigl(\int\rho|w|^2dm\Bigr)^{1/3}\Bigl(\int\frac{dm}{|w|}\Bigr)^{2/3}=\Bigl(\int\rho|w|^2dm\Bigr)^{1/3},\]
+and \eqref{per} gives $\mu\le4\pi^2$.
+
+Let $\sigma=1-\varepsilon\cos2\pi x$. Then $E=2\pi x$ and $\sigma=|K_\varepsilon|$, so the two components of $K_\varepsilon$ satisfy $u''=-4\pi^2\rho u$. Each has two zeros, so they belong to the first positive eigenvalue.
+\end{proof}
+For actual graphs the discrete problem is different for small $k$ (Chen, Li and Wang \cite{clw} have the sharp bound $\frac n3$ for blow-ups of $C_5$, more than the value $0.277n$ of the balanced ones), and we did not work out the error terms.
+
+\section{Remarks}
+\paragraph{Known before.} We searched on December 30, 2026 and found neither Theorem~\ref{main} nor the proposition. The proposition belongs to a well studied type of problem, extremal eigenvalues of Sturm--Liouville equations with an integral condition on the coefficient, and we may have missed it there.
+
+\paragraph{Lean.} The file \texttt{lean/OddCycle.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains the complete proof of both inequalities of Theorem~\ref{main}. The homomorphism is given there as a map from the vertices to $\{0,\dots,k-1\}$. The equality case, the corollary and the proposition are not in Lean.
+
+\paragraph{Checks.} \texttt{check.py} tests Theorem~\ref{main} on $20000$ random graphs, the equality case, and the proposition numerically.
+
+\begin{thebibliography}{9}
+\bibitem{atv} A.~Abiad, V.~Taranchuk, T.~van Veluw, On the sum of the largest and smallest eigenvalues of odd-cycle free graphs, Electron.\ J.\ Combin.\ 33(2) (2026), P2.31; arXiv:2507.17492.
+\bibitem{clw} Z.~Chen, C.~Li, Z.~Wang, On the structure of graphs with given odd girth and large algebraic connectivity, arXiv:2608.30799, 2026.
+\bibitem{ms} S.~Messuti, M.~Schacht, On the structure of graphs with given odd girth and large minimum degree, J.~Graph Theory 80 (2015), 69--81.
+\bibitem{dia} J.~Nadeau, The largest algebraic connectivity of a graph with given diameter, 2026, folder \texttt{diameter-algebraic-connectivity} of the repository above.
+\bibitem{og} J.~Nadeau, The largest and the smallest eigenvalue of a graph with large odd girth, 2026, folder \texttt{odd-girth-eigenvalue-sum} of the repository above.
+\end{thebibliography}
+\end{document}
