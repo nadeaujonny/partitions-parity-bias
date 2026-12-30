@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Packing odd cycles in graphs\\ without triangles and pentagons}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{odd-cycle-packing}.}}
+\date{December 30, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s conjectured that every triangle-free graph with $n$ vertices can be made bipartite by deleting at most $n^2/25$ edges. The analogous bound for graphs without triangles and pentagons is $n^2/49$. We prove the fractional version of the second statement: edge weights of total size at most $n^2/49$ suffice to give every odd cycle weight at least $1$. With Guenin's theorem on weakly bipartite graphs we get the bound $n^2/49$ itself for every graph that has a homomorphism to a planar graph of odd girth at least $7$, or more generally to a graph of odd girth at least $7$ without an odd-$K_5$ minor.
+\end{abstract}
+
+\section{Results}
+Graphs are finite and simple. The odd girth of a graph is the length of its shortest odd cycle. Let $D_2(G)$ be the smallest number of edges whose deletion makes $G$ bipartite. A \emph{fractional odd cycle cover} is a function $\rho\ge0$ on the edges with $\sum_{e\in C}\rho_e\ge1$ for every odd cycle $C$. Let $\tau^*(G)$ be the smallest value of $\sum_e\rho_e$. By linear programming duality this is the largest value of $\sum_Cw_C$ over all \emph{fractional packings}, that is, all functions $w\ge0$ on the odd cycles with $\sum_{C\ni e}w_C\le1$ for every edge $e$. Clearly $\tau^*(G)\le D_2(G)$.
+
+If every vertex of the cycle $C_K$, $K$ odd, is replaced by $t$ independent vertices, then $n=Kt$ and $D_2=\tau^*=t^2=n^2/K^2$. For $K=5$ Erd\H{o}s conjectured that $D_2(G)\le n^2/25$ for every graph of odd girth at least $5$. This is open; see \cite{bcl} for the best results.
+
+\begin{theorem}\label{frac}
+Let $K\in\{5,7\}$. Every graph with $n$ vertices and odd girth at least $K$ satisfies $\tau^*(G)\le\frac{n^2}{K^2}$.
+\end{theorem}
+\begin{theorem}\label{hom}
+Let $K\in\{5,7\}$, and let $H$ be a graph of odd girth at least $K$ without an odd-$K_5$ minor, for example a planar graph. Every graph $G$ with $n$ vertices that has a homomorphism to $H$ satisfies $D_2(G)\le\frac{n^2}{K^2}$.
+\end{theorem}
+For $K=5$ both statements also follow from known results: the function $\rho=\frac15$ is a fractional cover, which is good enough for graphs with at most $\frac{n^2}5$ edges, and for graphs with at least $\frac{n^2}5$ edges Erd\H{o}s, Faudree, Pach and Spencer \cite{efps} proved the conjecture. The proof below does not distinguish between sparse and dense graphs. For $K=7$ we have not found the statements in the literature.
+
+\section{Proof of Theorem \ref{frac}}
+\begin{lemma}\label{arcs}
+Let $G$ have odd girth at least $K\ge5$, let $C$ be an odd cycle in $G$ of length $c$, and let $x$ be a vertex of $G$. Then $x$ has at most $\frac{c-K+4}2$ neighbours on $C$.
+\end{lemma}
+\begin{proof}
+Let $x$ have $j$ neighbours on $C$. For $j\le1$ the claim is true because $c\ge K$. Let $j\ge2$. The neighbours divide $C$ into $j$ arcs. Each arc forms together with $x$ a closed walk whose length is the length of the arc plus $2$. A closed walk of odd length contains an odd cycle, so an arc of odd length has length at least $K-2$. Arcs of even length have length at least $2$. Since $c$ is odd, there is an arc of odd length. So $c\ge K-2+2(j-1)$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{frac}]
+Let $w$ be a fractional packing, $\nu=\sum_Cw_C>0$, and let $L=\frac1\nu\sum_Cw_C|C|\ge K$ be the average length of its cycles. For a vertex $v$ let $m_v=\sum_{C\ni v}w_C$. Every cycle through $v$ uses two edges at $v$, so $2m_v\le d(v)$, where $d(v)$ is the degree. We compute $\Sigma=\sum_Cw_C\sum_{v\in C}d(v)$ in two ways. First, by Cauchy--Schwarz,
+\[\Sigma=\sum_vm_vd(v)\ge2\sum_vm_v^2\ge\frac2n\Bigl(\sum_vm_v\Bigr)^2=\frac{2\nu^2L^2}n .\]
+Second, $\sum_{v\in C}d(v)$ is the sum over all vertices $x$ of the number of neighbours of $x$ on $C$. By Lemma~\ref{arcs}
+\[\Sigma\le\sum_Cw_C\,n\,\frac{|C|-K+4}2=\frac{n\nu(L-K+4)}2 .\]
+Together
+\begin{equation}\label{nu}\nu\le n^2\,\frac{L-K+4}{4L^2} .\end{equation}
+The derivative of the right-hand side in $L$ has the sign of $2K-8-L$. If $K\le7$ and $L\ge K$, this is negative, so the right-hand side is largest for $L=K$, where it is $\frac{n^2}{K^2}$.
+\end{proof}
+For $K\ge9$ the maximum of \eqref{nu} is at $L=2K-8$, and we only get $\tau^*(G)\le\frac{n^2}{16(K-4)}$. For $K=9$ this is $\frac{n^2}{80}$, close to $\frac{n^2}{81}$. For large $K$ it is much weaker than the bound $D_2(G)=O(n^2/K^2)$ of Gy\H{o}ri, Kostochka and {\L}uczak \cite{gkl}.
+
+\section{Proof of Theorem \ref{hom}}
+Let $V_i$, $i\in V(H)$, be the classes of the homomorphism and $n_i=|V_i|$. We can delete the vertices $i$ of $H$ with $n_i=0$. Let $\hat G$ be the graph on $V(G)$ in which $V_i$ and $V_j$ are completely joined for every edge $ij$ of $H$. It contains $G$, and its odd girth is at least $K$, because an odd cycle in $\hat G$ gives a closed walk of the same length in $H$. By Theorem~\ref{frac} there is a fractional odd cycle cover $\rho$ of $\hat G$ with $\sum\rho_e\le\frac{n^2}{K^2}$. For an edge $ij$ of $H$ let $\bar\rho_{ij}$ be the average of $\rho$ over the $n_in_j$ edges between $V_i$ and $V_j$. Choose a random vertex from every class, independently and uniformly. An odd cycle $C$ of $H$ then gives a random odd cycle of $\hat G$, and the expected value of its weight is $\sum_{ij\in C}\bar\rho_{ij}$. So $\bar\rho$ is a fractional odd cycle cover of $H$, and
+\[\sum_{ij\in E(H)}n_in_j\bar\rho_{ij}=\sum_e\rho_e\le\frac{n^2}{K^2}.\]
+Guenin \cite{guenin} (see also \cite{schrijver}) proved that for graphs without an odd-$K_5$ minor the polyhedron of all fractional odd cycle covers has only integral vertices. Hence the smallest value of $\sum n_in_j\bar\rho_{ij}$ is attained by the indicator function of a set $B$ of edges of $H$ that meets every odd cycle. If we delete all edges of $G$ between $V_i$ and $V_j$ for $ij\in B$, the rest has a homomorphism to the bipartite graph $H-B$. The number of deleted edges is at most $\sum_{ij\in B}n_in_j\le\frac{n^2}{K^2}$.\qed
+
+\section{Remarks}
+\paragraph{Known before.} We searched on December 30, 2026. The use of Guenin's theorem for odd cycle covers of planar graphs with a given odd girth is in \cite{hlw}, where the cover $\rho=\frac1K$ is used for another purpose. That cover gives the bound $\frac{n^2}{K^2}$ in Theorem~\ref{hom} only for graphs whose complete blow-up $\hat G$ has at most $\frac{n^2}K$ edges.
+
+\paragraph{Lean.} Nothing in this note is checked in Lean.
+
+\paragraph{Checks.} \texttt{check.py} solves the linear program for blow-ups of some known graphs (Petersen, Gr\"otzsch, Wagner, dodecahedron, circular cliques, folded $7$-cube) and of random graphs, with random class sizes, and compares it with the exact value of $D_2$ for random planar graphs.
+
+\begin{thebibliography}{9}
+\bibitem{bcl} J.~Balogh, F.~C.~Clemen, B.~Lidick\'y, Max cuts in triangle-free graphs, arXiv:2103.14179, 2021.
+\bibitem{efps} P.~Erd\H{o}s, R.~Faudree, J.~Pach, J.~Spencer, How to make a graph bipartite, J.~Combin.\ Theory Ser.~B 45 (1988), 86--98.
+\bibitem{guenin} B.~Guenin, A characterization of weakly bipartite graphs, J.~Combin.\ Theory Ser.~B 83 (2001), 112--168.
+\bibitem{gkl} E.~Gy\H{o}ri, A.~V.~Kostochka, T.~{\L}uczak, Graphs without short odd cycles are nearly bipartite, Discrete Math.\ 163 (1997), 279--284.
+\bibitem{hlw} X.~Hu, J.~Li, Z.~Wang, Weighted odd-cycle transversals and fractional colorings of planar graphs, arXiv:2610.30719, 2026.
+\bibitem{schrijver} A.~Schrijver, A short proof of Guenin's characterization of weakly bipartite graphs, J.~Combin.\ Theory Ser.~B 85 (2002), 255--260.
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,8 @@ By a theorem of Messuti and Schacht (2015) this covers all graphs with odd girth
 
 **Proposition (continuous).** On a circle with density σ, ∫σ = 1, the first positive eigenvalue of (σ²f′)′ = −μσf is at most 4π², with equality for σ = 1 − ε cos 2πx. The test functions are Kepler orbits.
 
+**Question.** Does the bound hold for all graphs with circular chromatic number less than 2 + 1/(l − 1), k = 2l + 1? `circular_cliques.py` found no counterexample for small circular cliques.
+
 **Lean.** `lean/OddCycle.lean` (Lean 4.33.1, Mathlib v4.33.1, no `sorry`, standard axioms only; `lake build` in `lean/`): `odd_cycle_adjacency` and `odd_cycle_signless`, both inequalities of the theorem, complete. On paper only: equality, the corollary, the proposition.
 
 `python3 check.py` (numpy) tests everything on random examples. We found no earlier version (search of December 30, 2026).

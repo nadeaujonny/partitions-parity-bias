@@ -83,6 +83,8 @@ Let $\sigma=1-\varepsilon\cos2\pi x$. Then $E=2\pi x$ and $\sigma=|K_\varepsilon
 For actual graphs the discrete problem is different for small $k$ (Chen, Li and Wang \cite{clw} have the sharp bound $\frac n3$ for blow-ups of $C_5$, more than the value $0.277n$ of the balanced ones), and we did not work out the error terms.
 
 \section{Remarks}
+\paragraph{A question.} Let $k=2l+1$ with $l\ge2$. Do the bounds of Theorem~\ref{main} hold for every graph whose circular chromatic number is less than $2+\frac1{l-1}$, the one of $C_{2l-1}$? The theorem is the case of circular chromatic number at most $2+\frac1l$. Numerical optimization of the class sizes for blow-ups of the circular cliques $K_{4l/(2l-1)}$ with $l\le5$ and, for the adjacency eigenvalues, of the Andr\'asfai graphs with $8$, $11$ and $14$ vertices found no larger values than for $C_k$ (\texttt{circular\_cliques.py}).
+
 \paragraph{Known before.} We searched on December 30, 2026 and found neither Theorem~\ref{main} nor the proposition. The proposition belongs to a well studied type of problem, extremal eigenvalues of Sturm--Liouville equations with an integral condition on the coefficient, and we may have missed it there.
 
 \paragraph{Lean.} The file \texttt{lean/OddCycle.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains the complete proof of both inequalities of Theorem~\ref{main}. The homomorphism is given there as a map from the vertices to $\{0,\dots,k-1\}$. The equality case, the corollary and the proposition are not in Lean.

@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## odd-cycle-packing/
+
+A fractional version of an analogue of Erdős's n²/25 conjecture: in a graph with n vertices and no triangles and pentagons, edge weights of total size at most n²/49 suffice to give every odd cycle weight at least 1. With Guenin's theorem: every graph that maps to a planar graph of odd girth at least 7 can be made bipartite by deleting at most n²/49 edges. The conjectures themselves stay open. 3-page note, not refereed, not checked in Lean; linear programs in `check.py`.
+
 ## odd-cycle-homomorphism/
 
 If a graph with n vertices has a homomorphism to the odd cycle C_k, then λ₁ + λₙ ≤ (4n/k) sin²(π/(2k)), and the smallest signless Laplacian eigenvalue has the same bound. Equality for balanced blow-ups of C_k. One-page proof; both inequalities are checked completely in Lean 4 (`lean/`). Also a related extremal problem on a circle whose optimal test functions are Kepler orbits. 4-page note, not refereed.
