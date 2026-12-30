@@ -103,7 +103,7 @@ Counterpart of the previous folder. Among all networks with n vertices in which 
 
 ## second-eigenvalue-gap/
 
-For a connected graph whose second largest adjacency eigenvalue λ is larger than 2, the second largest Laplacian eigenvalue is at least λ + 1 + (k + 2 − √(k² + 4k))/2 with k = ⌈λ⌉, with equality only for two complete graphs K_{k+1} joined by one edge. This is the sharp form of bounds of Cazenave (λ + 1) and Gupta (λ + 1 + 1/(2k)), both from late 2026. 4-page note, not refereed, not checked in Lean; `check.py` checks all connected graphs with at most 10 vertices.
+For a connected graph whose second largest adjacency eigenvalue λ is larger than 2, the second largest Laplacian eigenvalue is at least λ + 1 + (k + 2 − √(k² + 4k))/2 with k = ⌈λ⌉, with equality only for two complete graphs K_{k+1} joined by one edge. This is the sharp form of bounds of Cazenave (λ + 1) and Gupta (λ + 1 + 1/(2k)), both from late 2026. 4-page note, not refereed; the inequality is checked in Lean 4 (`lean/`), the case of equality is not; `check.py` checks all connected graphs with at most 10 vertices.
 
 ## eigenvector-sweeps/
 

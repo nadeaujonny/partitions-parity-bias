@@ -1,10 +1,12 @@
 # The sharp gap between the second largest adjacency and Laplacian eigenvalues
 
-`second-eigenvalue-gap.pdf` (4 pages, December 29, 2026; done with Claude; not refereed; not checked in Lean).
+`second-eigenvalue-gap.pdf` (4 pages, December 29, 2026; done with Claude; not refereed; the inequality is checked in Lean 4, the case of equality is not).
 
 Let λ and μ be the second largest eigenvalues of the adjacency matrix and of the Laplacian of a connected graph, and k = ⌈λ⌉.
 
 **Theorem.** If λ > 2, then **μ ≥ λ + 1 + (k + 2 − √(k² + 4k))/2**, with equality only for two complete graphs K_{k+1} joined by one edge.
+
+**Lean.** `lean/SecondGap.lean` (Lean 4.33.1, Mathlib v4.33.1, no `sorry`, standard axioms only; build with `lake build` in `lean/`): theorem `second_eigenvalue_gap`, the inequality for all connected simple graphs with λ > 2.
 
 **Consequence.** For every k ≥ 3 the smallest possible μ, given that λ ≥ t, is exactly k + 1 for k − 1 < t ≤ k − g, where g is the last term of the bound, and it jumps by at least g after that.
 

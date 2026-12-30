@@ -9,7 +9,7 @@
 \newcommand{\abs}[1]{\lvert#1\rvert}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \title{The sharp gap between the second largest adjacency\\ and Laplacian eigenvalues of a connected graph}
-\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{second-eigenvalue-gap}.}}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. The inequality of Theorem~\ref{main} is checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{second-eigenvalue-gap}.}}
 \date{December 29, 2026}
 \emergencystretch=3em
 \begin{document}
@@ -84,6 +84,8 @@ for $(\alpha,\beta)\ne0$, and $\mu>k+1$, a contradiction. So $G=B_k$. \qed
 
 \section{Checks and remarks}
 \texttt{check.py} computes $\lambda$ and $\mu$ for all $11\,989\,733$ connected graphs with $6$ to $10$ vertices. The bound holds for the $1\,633\,569$ of them with $\lambda>2$, with equality only for $B_3$ ($8$ vertices) and $B_4$ ($10$ vertices); the next smallest value of $\mu-\lambda-1-g_k$ is $0.2299$. A random search with $8$ to $18$ vertices also ended in $B_k$ whenever the number of vertices was $2k+2$, for $k=3,\dots,7$. These are tests and not part of the proof.
+
+\paragraph{Lean.} The file \texttt{lean/SecondGap.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains a proof of $\mu\ge\lambda+1+g_k$ for all connected simple graphs with $\lambda>2$. The case of equality and the corollary are not checked in Lean.
 
 \paragraph{Priority.} We found no earlier proof of the bound with the sharp constant (search of December 29, 2026). The example $B_k$ and its eigenvalues are in \cite{zw}.
 
