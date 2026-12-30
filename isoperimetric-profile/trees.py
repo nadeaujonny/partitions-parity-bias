@@ -37,3 +37,6 @@ for n in range(5, min(N, 9) + 1):                                  # generalized
                 if w != p[-2]: H.remove_edge(y, w); H.add_edge(x, w)
             for kind in range(3): F = profile(n, kind); assert (partial(*gram(H), n, F) <= partial(*gram(T), n, F) * (1 + 1e-9)).all(); count += 1
 print(count, "tree shifts: no partial sum increases")
+
+T = nx.path_graph(6); T.add_edges_from([(0, 6), (0, 7), (5, 8), (5, 9)]); H = T.copy(); H.remove_edges_from([(5, 8), (5, 9)]); H.add_edges_from([(0, 8), (0, 9)])   # a shift that increases a partial sum
+F = np.array([1, 1, 1, 1, 1, 100.]); print("sum of the 8 largest eigenvalues: tree %.5f, shifted tree %.5f, path %.5f" % tuple(partial(*gram(X), 10, F)[7] for X in (T, H, nx.path_graph(10))))

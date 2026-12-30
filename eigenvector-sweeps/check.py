@@ -43,17 +43,18 @@ def random_graph():
         u, v = map(int, rg.integers(0, len(H), 2))
         if u != v: H.add_edge(u, v)
     return H
-conc = block = 0
+conc = block = lone = 0
 for _ in range(1500):
     A, d, w, f = eig(random_graph()); n = len(d); M = d.sum(); lam = w[rg.integers(1, min(n, 8))] * (1 + 1e-7); I = [i for i in range(1, n) if w[i] <= lam]
     F = f[:, I]; rho = (F ** 2).sum(1); size = np.sqrt(rho); e = np.array([(A[v][:, None] * (F - F[v]) ** 2).sum() for v in range(n)])
     for t in size: assert e[size > t].sum() <= 2 * lam * (d * rho)[size > t].sum() + 1e-9            # inequality (3)
     conc = max(conc, max((t * d[size >= t].sum() / n for t in size if t > lam), default=0))            # Lemma 5
     for i in I[:3]:
-        g = f[:, i]; a, b = np.sort(rg.choice(g, 2)); r = np.clip(g, a, b)
+        g = f[:, i]; lone = max(lone, (d * abs(g)).sum() ** 2 * sweep(A, d, g) ** 3 / (n * w[i]) ** 2)   # Lemma 7
+        a, b = np.sort(rg.choice(g, 2)); r = np.clip(g, a, b)
         assert (A * (r[:, None] - r[None]) ** 2).sum() / 2 <= w[i] * (d * g * r).sum() + 1e-9          # step 3
         o = np.argsort(g, kind="stable"); m = d * rg.choice([0, .3, 1, 2], n); up = np.cumsum(m[o])[:-1]; W = np.minimum(up, m.sum() - up); step = np.diff(g[o]); h = sweep(A, d, g)
         for x in rg.uniform(.01, .5, 4) * m.sum():
             G = np.where((W >= x) & (W < 2 * x), step, 0); r = np.empty(n); r[o] = np.r_[0, np.cumsum(G)]
             if G.sum() > 1e-6: block = max(block, G.sum() ** 2 * (h * x) ** 1.5 / (n * (A * (r[:, None] - r[None]) ** 2).sum() / 2))   # Lemma 6
-print(f"1500 random graphs: no violation; largest t vol(|F| > t) / n = {conc:.3f}; largest constant in the block lemma {block:.3f}")
+print(f"1500 random graphs: no violation; largest t vol(|F| > t) / n = {conc:.3f}; largest constant in the block lemma {block:.3f}; largest N^2 h^3 / (n lambda)^2 = {lone:.3f}")
