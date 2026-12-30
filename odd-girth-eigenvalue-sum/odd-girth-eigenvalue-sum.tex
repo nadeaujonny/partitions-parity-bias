@@ -7,16 +7,16 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \title{The largest and the smallest eigenvalue\\ of a graph with large odd girth}
-\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorem~\ref{main} is checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{odd-girth-eigenvalue-sum}.}}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorems~\ref{main} and~\ref{signless} are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{odd-girth-eigenvalue-sum}.}}
 \date{December 30, 2026}
 \emergencystretch=3em
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\gamma_k$ be the supremum of $\frac{\lambda_1+\lambda_n}n$ over all graphs without odd cycles shorter than $k$, where $n$ is the number of vertices and $\lambda_1$ and $\lambda_n$ are the largest and the smallest adjacency eigenvalue. Abiad, Taranchuk and van Veluw asked for the order of $\gamma_k$. The odd cycles give $\gamma_k\ge ck^{-3}$, and the best upper bound was of order $(\log k)^2k^{-3}$. We show $\gamma_k=\Theta(k^{-3})$. The proof uses the Perron vector with signs inside balls, which are bipartite, and a covering of most of the mass of the Perron vector by separated clusters.
+Let $\gamma_k$ be the supremum of $\frac{\lambda_1+\lambda_n}n$ over all graphs without odd cycles shorter than $k$, where $n$ is the number of vertices and $\lambda_1$ and $\lambda_n$ are the largest and the smallest adjacency eigenvalue. Abiad, Taranchuk and van Veluw asked for the order of $\gamma_k$. The odd cycles give $\gamma_k\ge ck^{-3}$, and the best upper bound was of order $(\log k)^2k^{-3}$. We show $\gamma_k=\Theta(k^{-3})$. The proof uses the Perron vector with signs inside balls, which are bipartite, and a covering of most of the mass of the Perron vector by separated clusters. In a simpler way we get the same order for the smallest eigenvalue of the signless Laplacian, about which Abiad, Kumar and Pragada asked.
 \end{abstract}
 
-\section{Result}
+\section{Results}
 Graphs are finite and simple. Let $\lambda_1\ge\dots\ge\lambda_n$ be the eigenvalues of the adjacency matrix $A$ of a graph $G$ with $n$ vertices. We have $\lambda_1+\lambda_n\ge0$, with equality for bipartite graphs. For odd $k\ge3$ let $\gamma_k$ be the supremum of $\frac{\lambda_1+\lambda_n}n$ over all graphs in which every odd cycle has length at least $k$.
 
 Abiad, Taranchuk and van Veluw \cite{atv} proved $\gamma_k=O(k^{-1})$ and asked for the order of $\gamma_k$. The cycle $C_k$ gives $\gamma_k\ge\frac2k(1-\cos\frac\pi k)\sim\pi^2k^{-3}$. Yip \cite{yip} proved $\gamma_k=O(k^{-3}(\log k)^3)$. Wang \cite{wang} proved $\gamma_k\le(\frac{10}7+o(1))(\log k)^2k^{-3}$ and, for regular graphs, the bound $\frac{12}{(k-1)(k-2)(k-3)}$. He also showed that the logarithms cannot be removed by an argument that uses only the odd moments and the second moment of the spectrum, and he states the order of $\gamma_k$ for general graphs as an open question. The answer is $k^{-3}$.
@@ -29,6 +29,13 @@ Let $r\ge1$ and let $G$ have no odd cycle of length at most $2r+1$. Then
 $\gamma_k=\Theta(k^{-3})$.
 \end{corollary}
 For $k\ge5$ take $r=\frac{k-3}2$. We made no attempt to find a good constant.
+
+Let $q_n\ge0$ be the smallest eigenvalue of the signless Laplacian $D+A$, where $D$ is the diagonal matrix of the degrees. For regular graphs $q_n=\lambda_1+\lambda_n$, but in general neither of the two bounds the other. Abiad, Kumar and Pragada \cite{akp} suggested to study $q_n$ for graphs with large odd girth. Zhou \cite{zhou} proved $q_n<0.0569\,n$ for odd girth at least $7$.
+\begin{theorem}\label{signless}
+Let $r\ge1$ and let $G$ have no odd cycle of length at most $2r+1$. Then
+\[q_n\le10^6\,\frac n{r^3}.\]
+\end{theorem}
+The cycle $C_k$ and its blow-ups show again that $k^{-3}$ is the right order. The inequality $q_n\le\frac4n\epsilon$ of Desai and Rao (see \cite{akp}), where $\epsilon$ is the number of edges that have to be removed to make $G$ bipartite, cannot give more than $k^{-2}$ here: if every vertex of $C_k$ is replaced by $t$ independent vertices, then $n=kt$ and $\epsilon=t^2$.
 
 \section{One cluster}
 Let $\lambda=\lambda_1$, let $p\ge0$ be a unit eigenvector for $\lambda$, and write $m(S)=\sum_{v\in S}p_v^2$ for a set $S$ of vertices. So $m(V)=1$. Let $B(v,\rho)$ be the set of vertices at distance at most $\rho$ from $v$, and $N_h(K)$ the set of vertices at distance at most $h$ from a set $K$.
@@ -79,20 +86,38 @@ So $m(K)\le\frac1{81}(\frac45)^\ell\bigl(\frac{|U|}n+m(U)\bigr)$. By \eqref{disj
 \[\sum_im(K_i)\le\sum_{\ell\ge0}\frac2{81}\Bigl(\frac45\Bigr)^\ell=\frac{10}{81}<\frac18 ,\]
 which contradicts \eqref{mass}. This proves Theorem~\ref{main}.\qed
 
+\section{The signless Laplacian}
+\begin{lemma}\label{two}
+Let $K\subseteq B(v,\rho)$, $h\ge1$, $\rho+h\le r$ and $U=N_h(K)$. Then $q_n\,|K|\,h^3\le125\,|U|^2$.
+\end{lemma}
+\begin{proof}
+Repeat the proof of Lemma~\ref{one} with $p_u=1$ for all $u$, so that $m(S)=|S|$. The eigenvalue equation is not needed: with $y_u=(-1)^{d(u,v)}g(u)$ we have
+\[q_n|y|^2\le\langle(D+A)y,y\rangle=\sum_{u\sim w}(y_u+y_w)^2=\sum_{u\sim w}\bigl(g(u)-g(w)\bigr)^2 .\qedhere\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{signless}]
+We have $q_n\le\delta\le n$, where $\delta$ is the smallest degree. This settles $r\le100$. Let $r\ge100$, let $N$ be the smallest integer with $r^3\le4^N$, and let $h_\ell=\lceil\frac r5(\frac34)^\ell\rceil$. Then $5(N+2)\le r$, so $1+\sum_{\ell=0}^Nh_\ell\le1+\frac{4r}5+N+1\le r$.
+
+Take any vertex $v$. If $|B(v,1)|<4^{-N}n$, then $q_n\le\deg v<4^{-N}n\le\frac n{r^3}$. Otherwise we find a radius $\rho$ and a class $\ell$ as in the last section, for $\mu(\rho)=\frac1n|B(v,\rho)|$ and with steps $h_\ell$ in place of $2h_\ell$: the ball $K=B(v,\rho)$ satisfies $|K|\le4^{1-\ell}n$ and $|B(v,\rho+h_\ell)|\le4|K|$, and $\rho+h_\ell\le r$. Lemma~\ref{two} with $h=h_\ell$ gives
+\[q_n\le\frac{125\cdot16\,|K|}{h_\ell^3}\le2000\cdot4^{1-\ell}n\cdot\frac{125}{r^3}\Bigl(\frac43\Bigr)^{3\ell}=10^6\Bigl(\frac{16}{27}\Bigr)^\ell\frac n{r^3}\le10^6\frac n{r^3}.\qedhere\]
+\end{proof}
+Here one cluster is enough, because the test vector need not carry a given part of the mass of an eigenvector.
+
 \section{Remarks}
 \paragraph{Where the logarithms go.} One cluster that carries a constant part of the mass gives the order $r^{-3}$ at once. In general the mass can be spread over many clusters. Those with small mass may use only a small part of the radius $r$, but in Lemma~\ref{one} a small mass $m(K)$ is an advantage, and it wins: the loss is $(\frac43)^{3\ell/2}$ and the gain is $2^\ell$.
 
 \paragraph{The constant.} The product $k^3\gamma_k$ is between $\pi^2-o(1)$ and an absolute constant. We do not know if it converges. For regular graphs Wang's bound gives at most $12+o(1)$. If the classes of a blown-up cycle $C_k$ may have different sizes, equal sizes seem to be best (numerical optimization for $k\le31$). For $k=5$ the cycle is not extremal among all graphs: the Higman--Sims graph has $\lambda_1+\lambda_n=22-8=\frac{14}{100}n$.
 
-\paragraph{Known before.} We searched on December 30, 2026 and found no earlier proof that $\gamma_k=O(k^{-3})$. The proofs in \cite{yip,wang} work with polynomials and moments of the spectrum. Lemma~\ref{one} uses the graph itself.
+\paragraph{Known before.} We searched on December 30, 2026 and found no earlier proof that $\gamma_k=O(k^{-3})$, and no earlier bound for $q_n$ that tends to $0$ faster than $k^{-2}$. The proofs in \cite{yip,wang} work with polynomials and moments of the spectrum. Lemma~\ref{one} uses the graph itself.
 
-\paragraph{Lean.} The file \texttt{lean/OddGirth.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains the complete proof of Theorem~\ref{main}, with the same constant. The hypothesis there is that $G$ has no closed walk of odd length at most $2r+1$, which is the same as having no such cycle.
+\paragraph{Lean.} The file \texttt{lean/OddGirth.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains the complete proofs of Theorems~\ref{main} and~\ref{signless}, with the same constants. The hypothesis there is that $G$ has no closed walk of odd length at most $2r+1$, which is the same as having no such cycle.
 
-\paragraph{Checks.} \texttt{check.py} tests Lemma~\ref{one} on $1500$ random graphs of odd girth between $7$ and $27$.
+\paragraph{Checks.} \texttt{check.py} tests Lemmas~\ref{one} and~\ref{two} on $1500$ random graphs of odd girth between $7$ and $27$.
 
 \begin{thebibliography}{9}
+\bibitem{akp} A.~Abiad, H.~Kumar, S.~Pragada, Localization of the Caro--Wei bound and its applications to bipartiteness, arXiv:2609.00210, 2026.
 \bibitem{atv} A.~Abiad, V.~Taranchuk, T.~van Veluw, On the sum of the largest and smallest eigenvalues of odd-cycle free graphs, Electron.\ J.\ Combin.\ 33(2) (2026), P2.31; arXiv:2507.17492.
 \bibitem{wang} C.~Wang, Asymptotic spectral bounds under odd-girth constraints, arXiv:2610.05172, 2026.
-\bibitem{yip} F.~Yip, On the sum of the largest and smallest eigenvalues of graphs with high odd girth, Linear Algebra Appl.\ 736 (2026); arXiv:2509.06611.
+\bibitem{yip} F.~Yip, On the sum of the largest and smallest eigenvalues of graphs with high odd girth, Linear Algebra Appl.\ 736 (2026), 1--12; arXiv:2509.06611.
+\bibitem{zhou} Q.~Zhou, The least signless Laplacian eigenvalue of $\{C_3,C_5\}$-free graphs, arXiv:2610.00875, 2026.
 \end{thebibliography}
 \end{document}

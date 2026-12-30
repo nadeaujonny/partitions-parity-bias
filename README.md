@@ -103,7 +103,7 @@ Counterpart of the previous folder. Among all networks with n vertices in which 
 
 ## odd-girth-eigenvalue-sum/
 
-The largest and the smallest adjacency eigenvalue of a graph with n vertices whose odd cycles all have length at least k satisfy λ₁ + λₙ ≤ C n / k³, and this is the right order. It answers a question of Abiad, Taranchuk and van Veluw (2025); the best bounds before, by Yip and by Wang, had extra logarithms. 4-page note, not refereed; the complete theorem is checked in Lean 4 (`lean/`).
+The largest and the smallest adjacency eigenvalue of a graph with n vertices whose odd cycles all have length at least k satisfy λ₁ + λₙ ≤ C n / k³, and this is the right order. It answers a question of Abiad, Taranchuk and van Veluw (2025); the best bounds before, by Yip and by Wang, had extra logarithms. The same order is proved for the smallest signless Laplacian eigenvalue. 5-page note, not refereed; both theorems are checked completely in Lean 4 (`lean/`).
 
 ## near-symmetry/
 
