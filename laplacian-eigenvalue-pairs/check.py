@@ -56,7 +56,7 @@ for _ in range(6000):   # Theorem 4: cliques with a few edges changed
         cases+=1
 print("Theorem 4: construction checked in",cases,"cases")
 cases=low=0
-for _ in range(4000):   # Lemma 6: dense clusters with random links between them, so that small eigenvalues >= 1 occur
+for _ in range(4000):   # Lemma 7: dense clusters with random links between them, so that small eigenvalues >= 1 occur
     m=int(rng.integers(2,7)); z=rng.integers(5,12,m); lab=np.repeat(np.arange(m),z); n=len(lab)
     P=np.where(lab[:,None]==lab[None],rng.uniform(.7,1),rng.uniform(0,.35)*7/n*rng.uniform(.5,3)); A=np.triu(rng.random((n,n))<P,1).astype(float); A+=A.T
     d=A.sum(0); dl=d.min()
@@ -66,7 +66,12 @@ for _ in range(4000):   # Lemma 6: dense clusters with random links between them
         lo=(V[:,l<=e+1e-9]**2).sum(1); hi=(V[:,l>=dl+1-e-1e-9]**2).sum(1); cases+=1; low+=e<1.6
         assert (lo<=hi+1e-7).all() if e>=1.6 else (2*lo<=hi+1/(d+1)+1e-7).all()
 assert low>100 and cases-low>100
-print("Lemma 6 checked at all vertices in",cases,"cases,",low,"of them in part 2")
+for _ in range(3000):   # Theorem 5
+    n=int(rng.integers(4,40)); lab=rng.integers(0,rng.integers(1,5),n); p=rng.uniform(.1,.9)
+    A=np.triu(rng.random((n,n))<np.where(lab[:,None]==lab,p,p*rng.random()),1).astype(float); A+=A.T; d=A.sum(0)
+    l=np.linalg.eigvalsh(A)[::-1]; m=np.linalg.eigvalsh(np.diag(d)-A)[::-1]; g=l>1e-9
+    assert (m[g]>=d.min()*(1-1/l[g])-1e-7).all()
+print("Lemma 7 checked at all vertices in",cases,"cases,",low,"of them in part 2")
 for n in range(2,N+1):
     p=subprocess.Popen([GENG,"-cq",str(n)],stdout=subprocess.PIPE); iu=[(i,j) for j in range(1,n) for i in range(j)]; tot=0; bad=[]
     while True:

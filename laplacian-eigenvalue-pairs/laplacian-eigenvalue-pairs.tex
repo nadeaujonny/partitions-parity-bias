@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\mu_1\ge\dots\ge\mu_n=0$ be the Laplacian eigenvalues of a graph with minimum degree $\delta$. We prove $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k$ if $\delta\ge6$, and for every $\delta\ge1$ if $\mu_{n+1-k}<1$. We conjecture that the cycle $C_5$ is the only connected graph with $\delta\ge1$ for which this fails for some $k$. For $d$-regular graphs the inequality says $\lambda_k+\lambda_{n+1-k}\le d-1$ for the adjacency eigenvalues; here we prove it also for $d=5$. For every graph with maximum degree $\Delta$ we prove $\mu_k\ge\lambda_k+1$ whenever $\lambda_k>\Delta-1$.
+Let $\mu_1\ge\dots\ge\mu_n=0$ be the Laplacian eigenvalues of a graph with minimum degree $\delta$. We prove $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k$ if $\delta\ge6$, and for every $\delta\ge1$ if $\mu_{n+1-k}<1$. We conjecture that the cycle $C_5$ is the only connected graph with $\delta\ge1$ for which this fails for some $k$. For $d$-regular graphs the inequality says $\lambda_k+\lambda_{n+1-k}\le d-1$ for the adjacency eigenvalues; here we prove it also for $d=5$. For every graph with maximum degree $\Delta$ we prove $\mu_k\ge\lambda_k+1$ whenever $\lambda_k>\Delta-1$, and also whenever $\delta\ge6$ and $2\le\lambda_k\le\delta-3$.
 \end{abstract}
 
 \section{Results}
@@ -34,9 +34,12 @@ For a $d$-regular graph $\mu_{n+1-k}=d-\lambda_k$, so the inequality is equivale
 \begin{theorem}\label{reg}
 Let $G$ be $5$-regular. Then $\mu_k+\mu_{n+1-k}\ge6$ for every $k$. For $4$-regular graphs $\mu_k+\mu_{n+1-k}\ge5$ holds for all $k$ with $\max(\lambda_k,\lambda_{n+1-k})\ge2$, and for cubic graphs $\mu_k+\mu_{n+1-k}\ge4$ for all $k$ with $\max(\lambda_k,\lambda_{n+1-k})>2$.
 \end{theorem}
-Cazenave \cite{ca} proved $\mu_2\ge\lambda_2+1$ for all connected graphs; in \cite{gap} we conjectured that $\mu_k\ge\lambda_k+1$ whenever $\lambda_k\ge1$. So this is true for regular graphs of degree at least $5$. The next theorem is a part of it for all graphs.
+Cazenave \cite{ca} proved $\mu_2\ge\lambda_2+1$ for all connected graphs; in \cite{gap} we conjectured that $\mu_k\ge\lambda_k+1$ whenever $\lambda_k\ge1$. So this is true for regular graphs of degree at least $5$. The next two theorems prove a part of it for all graphs.
 \begin{theorem}\label{irr}
 Let $G$ have maximum degree $\Delta\ge1$. If $\lambda_k>\Delta-1$, then $\mu_k\ge\lambda_k+1$.
+\end{theorem}
+\begin{theorem}\label{mid}
+Let $G$ have minimum degree $\delta$. If $\lambda_k>0$, then $\mu_k\ge\delta\bigl(1-\frac1{\lambda_k}\bigr)$. So $\mu_k\ge\lambda_k+1$ if $\delta\ge6$ and $2\le\lambda_k\le\delta-3$.
 \end{theorem}
 \begin{conjecture}
 For every connected graph with at least two vertices other than $C_5$, $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k$.
@@ -130,14 +133,21 @@ where we used \eqref{R1} and $\frac{t(m-\varepsilon)}{1-\varepsilon}-t=\frac{t(m
 
 If $y=0$, then $q=0$, so $\langle Au,u\rangle=0$ and $u=0$. So the vectors $y$ form a space of dimension $k$ on which $Q(y)\ge(t+1)\norm y^2$, and $\mu_k\ge t+1$. \qed
 
+\section{Proof of Theorem \ref{mid}}
+Let $t=\lambda_k>0$ and $y=\delta(1-\frac1t)$. If $y\le0$, there is nothing to prove, so let $\delta\ge1$. Let $v$ be a vertex of degree $d$. As in the proof of Theorem~\ref{all} the squares of the entries at $v$ of an orthonormal eigenbasis of $A$ define a random number $\lambda$ with mean $A_{vv}=0$ and mean square $(A^2)_{vv}=d$. By Cantelli's inequality the probability of $\lambda\ge t$ is at most $\frac d{d+t^2}$. For $L$ we have a random number $\mu$ with mean $d$ and variance $d$. If $\mu<y$, then $d-\mu>d-d(1-\frac1t)=\frac dt$, which has a probability of at most $\frac d{d+d^2/t^2}=\frac{t^2}{d+t^2}$. The sum of the two bounds is $1$. We sum over $v$: the number of $\lambda_i\ge t$ plus the number of $\mu_i<y$ is at most $n$. The first number is at least $k$, so at most $n-k$ of the $\mu_i$ are smaller than $y$, and $\mu_k\ge y$.
+
+We have $\delta(1-\frac1t)\ge t+1$ if and only if $t^2-(\delta-1)t+\delta\le0$. This is a convex condition on $t$. For $t=2$ it says $\delta\ge6$, and for $t=\delta-3$ also. \qed
+
 \section{Checks and remarks}
 \paragraph{Small graphs.} \texttt{check.py} computes all sums $\mu_k+\mu_{n+1-k}$. For all $273\,192$ connected graphs with $2$ to $9$ vertices, for the $5\,203\,110$ connected graphs with $10$ vertices and $\delta\ge3$, for all connected cubic graphs with at most $16$ vertices and all connected $4$-regular graphs with at most $14$ vertices the only pair with a sum below $\delta+1$ is the one of $C_5$. A random search with up to $24$ vertices found no other example. The construction in the proof of Theorem~\ref{low} was also tested on $10\,253$ cases with regular graphs, and the one of Theorem~\ref{irr} on $47\,890$ cases, among them all graphs with at most $8$ vertices. Lemma~\ref{local} was tested at all vertices in $879$ cases (a random graph with $\delta\ge6$ and an eigenvalue $\varepsilon\in[1,\frac{\delta+1}2)$). These are tests and not parts of the proofs.
 
 \paragraph{Fewer edges.} Every $\mu_k$ decreases, or stays the same, if an edge is deleted. So for the conjecture it is enough to look at graphs in which each edge has an end of degree $\delta$, except that such a graph can have components $C_5$ if $\delta=2$.
 
+\paragraph{The conjecture $\mu_k\ge\lambda_k+1$ for $\lambda_k\ge1$.} For $\delta\ge6$ it is open only if $\lambda_k<2$ or $\delta-3<\lambda_k\le\Delta-1$, and only for graphs that are not regular.
+
 \paragraph{Small degrees.} For regular graphs what is left is $1<\max(\lambda_k,\lambda_{n+1-k})\le2$ for $d=3$ and $\frac32<\max(\lambda_k,\lambda_{n+1-k})<2$ for $d=4$. Moments up to order $4$ are not enough near the lower ends. The proof of Theorem~\ref{all} uses only two moments at each vertex, and these are not enough for $\delta=5$ and $\varepsilon$ near $3$.
 
-\paragraph{Known before.} Hedetniemi, Jacobs and Trevisan \cite{hjt} proved that the number of Laplacian eigenvalues below $1$ is at most the domination number, and Cardoso, Jacobs and Trevisan \cite{cjt} that the domination number is at most the number of eigenvalues that are at least $2$, for graphs without isolated vertices. Together this gives the weaker statement that $\mu_{n+1-k}<1$ implies $\mu_k\ge2$. We found no earlier version of Theorems~\ref{low}--\ref{irr} (search of December 30, 2026).
+\paragraph{Known before.} Hedetniemi, Jacobs and Trevisan \cite{hjt} proved that the number of Laplacian eigenvalues below $1$ is at most the domination number, and Cardoso, Jacobs and Trevisan \cite{cjt} that the domination number is at most the number of eigenvalues that are at least $2$, for graphs without isolated vertices. Together this gives the weaker statement that $\mu_{n+1-k}<1$ implies $\mu_k\ge2$. We found no earlier version of Theorems~\ref{low}--\ref{mid} (search of December 30, 2026).
 
 The independence number bound $\alpha(G)\ge\sum_v\frac1{d_v+1}$ is due to Y.~Caro (1979) and V.~Wei (1981).
 
