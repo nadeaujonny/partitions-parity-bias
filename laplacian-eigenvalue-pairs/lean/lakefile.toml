@@ -1,5 +1,5 @@
 name = "pairs"
-defaultTargets = ["EigenvaluePairs", "RandomWalkPairs"]
+defaultTargets = ["EigenvaluePairs", "RandomWalkPairs", "ChainPairs"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "EigenvaluePairs"
 
 [[lean_lib]]
 name = "RandomWalkPairs"
+
+[[lean_lib]]
+name = "ChainPairs"

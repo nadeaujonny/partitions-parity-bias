@@ -7,7 +7,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \DeclareMathOperator{\tr}{tr}
 \title{Pairs of eigenvalues of the random walk on a graph}
-\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorems~\ref{slow} and~\ref{all} are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{random-walk-eigenvalue-pairs}.}}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. All theorems are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{random-walk-eigenvalue-pairs}.}}
 \date{December 30, 2026}
 \emergencystretch=3em
 \begin{document}
@@ -87,9 +87,9 @@ We also have $\tr N=0$, $\tr N^2=\sum_wh_w$ and $\tr N^3\ge0$. With $y_w=5h_w\in
 The function $F$ is concave, $F'(1)=5(5t'^3-129t'^2+658t'-210)>0$ and $F(1)=-20(5-t')(t'-2)(94-5t')\le0$ for $2\le t'<2.4$. So $F\le0$ on $[0,1]$. \qed
 
 \section{Checks and remarks}
-\paragraph{Small graphs.} For all $273\,192$ connected graphs with $2$ to $9$ vertices the only pair with a sum above $1-\frac1\Delta$ is the one of $C_5$ (\texttt{check.py}). Besides complete graphs there are other cases of equality, for example a graph with $9$ vertices of degrees $2$ and $3$ for $k=5$, where $\theta_5=\frac13$. A random search with up to $21$ vertices found no counterexample. The construction in the proof of Theorem~\ref{slow} was tested in $90\,014$ cases, and the inequality of Theorem~\ref{chain} in $89\,681$ cases with random chains. These are tests and not parts of the proofs.
+\paragraph{Small graphs.} For all $273\,192$ connected graphs with $2$ to $9$ vertices (\texttt{check.py}) and all $11\,716\,571$ with $10$ vertices (\texttt{walk\_pairs.c}, floating point, tolerance $10^{-7}$) the only pair with a sum above $1-\frac1\Delta$ is the one of $C_5$. Besides complete graphs there are other cases of equality, for example a graph with $9$ vertices of degrees $2$ and $3$ for $k=5$, where $\theta_5=\frac13$. A random search with up to $21$ vertices found no counterexample. The construction in the proof of Theorem~\ref{slow} was tested in $90\,014$ cases, and the inequality of Theorem~\ref{chain} in $89\,681$ cases with random chains. These are tests and not parts of the proofs.
 
-\paragraph{Lean.} The file \texttt{RandomWalkPairs.lean} in the folder \texttt{laplacian-eigenvalue-pairs/lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{slow} and~\ref{all}. The general form, Theorem~\ref{chain}, is not in this file.
+\paragraph{Lean.} The folder \texttt{laplacian-eigenvalue-pairs/lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{slow} and~\ref{all} (\texttt{RandomWalkPairs.lean}) and of Theorem~\ref{chain} (\texttt{ChainPairs.lean}).
 
 \paragraph{Open cases.} By the theorems the conjecture is open only for $2\le\Delta$, $\delta\le4$ and $\theta_k\le1-\frac1\Delta$.
 
