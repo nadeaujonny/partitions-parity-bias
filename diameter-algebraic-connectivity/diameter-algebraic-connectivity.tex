@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The largest algebraic connectivity\\ of a graph with given diameter}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{diameter-algebraic-connectivity}.}}
+\date{December 30, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\mu_2$ be the second smallest Laplacian eigenvalue of a connected graph with $n$ vertices and diameter $D$. Chen, Li and Wang proved $\mu_2\le3456\,n/D^3$. We show that the best constant for large $D$ is $4\pi^2$: we have $\mu_2\le(4\pi^2+o(1))\,n/D^3$, and chains of cliques with sizes proportional to $\sin^2\frac{i\pi}{D+2}$ show that this is sharp. As a corollary, the smallest eigenvalue of the signless Laplacian of a graph without odd cycles shorter than $k$ is at most $(8\pi^2+o(1))\,n/k^3$.
+\end{abstract}
+
+\section{Results}
+Graphs are finite and simple. Let $G$ be a connected graph with $n$ vertices and diameter $D$, and let $\mu_2$ be the second smallest eigenvalue of its Laplacian matrix, the algebraic connectivity. Wang, Kooij and Van Mieghem \cite{wkv} showed that for given $n$ and $D$ the largest $\mu_2$ is attained by a chain of cliques, in which neighbouring cliques are completely joined. They solved the cases $D\le4$ and computed others numerically. Chen, Li and Wang \cite{clw} proved $\mu_2\le3456\,n/D^3$. Let
+\[a(D)=\sup\frac{\mu_2(G)}n\]
+over all connected graphs of diameter $D$, with $n$ arbitrary.
+\begin{theorem}\label{main}
+For every $D\ge1$
+\[a(D)\ \ge\ \frac4{D+2}\,\sin^2\frac\pi{D+2},\qquad\text{and}\qquad\lim_{D\to\infty}D^3a(D)=4\pi^2 .\]
+\end{theorem}
+Paths blown up with equal classes give only the constant $\pi^2$.
+\begin{corollary}\label{signless}
+Let $G$ be a graph with $n$ vertices and without odd cycles of length at most $2r+1$. Then the smallest eigenvalue of its signless Laplacian is at most $2n\,a(2r)=(\pi^2+o(1))\frac n{r^3}$, where $o(1)$ depends only on $r$.
+\end{corollary}
+For odd girth at least $k$ this is $(8\pi^2+o(1))\frac n{k^3}$. The blow-ups of the cycle $C_k$ have the value $(\pi^2+o(1))\frac n{k^3}$. In \cite{og} we had the constant $10^6$ in place of $\pi^2$ in the corollary.
+
+\section{Weighted paths}
+Let $s=(s_0,\dots,s_D)$ be positive numbers with sum $1$, and $c_i=s_is_{i+1}$ for $0\le i<D$. Let $\mu(s)$ be the smallest value of
+\begin{equation}\label{ray}\frac{\sum_{i<D}c_i(f_{i+1}-f_i)^2}{\sum_is_if_i^2-(\sum_is_if_i)^2}\end{equation}
+over all nonconstant $f$. This is the second smallest eigenvalue of a weighted path.
+\begin{lemma}\label{reduce}
+$a(D)=\sup_s\mu(s)$.
+\end{lemma}
+\begin{proof}
+Let $v$ be a vertex with a vertex at distance $D$, and let $n_i\ge1$ be the number of vertices at distance $i$ from $v$. There are at most $n_in_{i+1}$ edges between the layers $i$ and $i+1$. Test vectors that are constant on the layers give $\mu_2(G)\le n\,\mu(s)$ for $s_i=\frac{n_i}n$.
+
+For the other direction take $s$ with rational entries and a chain of cliques with sizes $n_i=ns_i$, where all $n_i$ are integers $\ge2$. Its Laplacian has the eigenvalues of the weighted path, multiplied by $n$, and $n(s_{i-1}+s_i+s_{i+1})$ with $s_{-1}=s_{D+1}=0$, for the vectors supported on one clique with sum zero. The last ones are not smaller than $n\mu(s)$: we have $\mu(s)\le s_{i-1}+s_i+s_{i+1}$, because if $f$ is $1$ at $i$ and $0$ elsewhere, then \eqref{ray} is $\frac{s_i(s_{i-1}+s_{i+1})}{s_i(1-s_i)}\le s_{i-1}+s_i+s_{i+1}$. (Here $\frac{x}{1-s_i}\le x+s_i$ for $x=s_{i-1}+s_{i+1}\le1-s_i$.) So $\mu_2=n\mu(s)$. Finally $\mu(s)$ is continuous in $s$.
+\end{proof}
+
+\paragraph{The lower bound.} Let $\varphi=\frac\pi{D+2}$, $x_i=(i+1)\varphi$ and $s_i=\sin^2x_i$ for $-1\le i\le D+1$. So $s_{-1}=s_{D+1}=0$. Let $f_i=\cot x_i$ for $0\le i\le D$. Since $\cot x-\cot y=\frac{\sin(y-x)}{\sin x\sin y}$,
+\[s_{i+1}(f_i-f_{i+1})+s_{i-1}(f_i-f_{i-1})=\frac{\sin\varphi\,(\sin x_{i+1}-\sin x_{i-1})}{\sin x_i}=2\sin^2\varphi\;f_i ,\]
+where the terms with $s_{-1}$ and $s_{D+1}$ are absent. So $f$ is an eigenvector of the weighted path with the eigenvalue $2\sin^2\varphi$. It is decreasing and changes its sign once, so it belongs to the second smallest eigenvalue. The sum of the $s_i$ is $\frac{D+2}2$. After division by the sum we get $\mu=\frac{4\sin^2\varphi}{D+2}$.
+
+\section{The upper bound}
+\begin{lemma}\label{dual}
+Let $u_0,\dots,u_{D-1}$ be real numbers and $u_{-1}=u_D=0$. Then
+\[\mu(s)\sum_{i<D}\frac{u_i^2}{c_i}\le\sum_{i=0}^D\frac{(u_i-u_{i-1})^2}{s_i}.\]
+\end{lemma}
+\begin{proof}
+Let $X$ be the $D\times(D+1)$ matrix with $(Xg)_i=\sqrt{c_i}\bigl(\frac{g_{i+1}}{\sqrt{s_{i+1}}}-\frac{g_i}{\sqrt{s_i}}\bigr)$. Its rank is $D$. The matrix $X^TX$ has the eigenvalue $0$ once, and its smallest nonzero eigenvalue is $\mu(s)$. So $\mu(s)$ is the smallest eigenvalue of $XX^T$. The inequality says this for the vector $\frac{u_i}{\sqrt{c_i}}$.
+\end{proof}
+
+\paragraph{The function $U$.} Define $U:[0,1]\to[0,2]$ by
+\[m=\frac{\theta-\sin\theta}{2\pi},\qquad U(m)=1-\cos\theta\qquad(0\le\theta\le2\pi).\]
+Its graph is an arc of a cycloid. We have $\frac{dm}{d\theta}=\frac{U}{2\pi}$ and $U'(m)=\frac{2\pi\sin\theta}{1-\cos\theta}$, so
+\begin{equation}\label{two}\int_0^1\frac{dm}U=1,\qquad\int_0^1U'(m)^2\,dm=\int_0^{2\pi}\frac{4\pi^2\sin^2\theta}{(1-\cos\theta)^2}\cdot\frac{1-\cos\theta}{2\pi}\,d\theta=2\pi\int_0^{2\pi}(1+\cos\theta)\,d\theta=4\pi^2 .\end{equation}
+
+\paragraph{The idea.} Let $M_i=s_0+\dots+s_i$ and $u_i=U(M_i)$. By Cauchy--Schwarz the right-hand side in Lemma~\ref{dual} is at most $\int U'^2=4\pi^2$. By H\"older's inequality, for every set $J$ of indices $i<D$,
+\begin{equation}\label{hol}|J|^3\le\Bigl(\sum_{i\in J}\frac{u_i^2}{c_i}\Bigr)\Bigl(\sum_{i\in J}\frac{\sqrt{c_i}}{u_i}\Bigr)^2 .\end{equation}
+The last sum is close to a Riemann sum of $\int\frac{dm}U=1$, because $\sqrt{c_i}\le\frac{s_i+s_{i+1}}2$. If this is made precise with $|J|\ge(1-o(1))D$, we get $\mu(s)\le(4\pi^2+o(1))D^{-3}$.
+
+\paragraph{Layers near the ends.} We need a rough bound.
+\begin{lemma}\label{rough}
+If $j\ge1$ and $T=s_0+\dots+s_j\le\frac12$, then $\mu(s)\le\frac{432\,T}{j^3}$.
+\end{lemma}
+\begin{proof}
+By Lemma 5.1 of \cite{clw} there is an index $l<j$ with $TKR\ge\frac{j^3}{216}$, where $K=\sum_{i\le l}s_i$ and $R=\sum_{l\le i<j}\frac1{c_i}$. Let $f_i=1$ for $i\le l$, $f_i=0$ for $i\ge j$, and $f_i-f_{i+1}=\frac1{Rc_i}$ in between. The numerator of \eqref{ray} is $\frac1R$. The denominator is $\sum_{i<i'}s_is_{i'}(f_i-f_{i'})^2\ge K(1-T)\ge\frac K2$. So $\mu(s)\le\frac2{RK}\le\frac{432T}{j^3}$.
+\end{proof}
+
+\paragraph{The proof.} Let $0<\varepsilon<\frac18$ and $\tau=\frac{\varepsilon^3}{432}$. If more than $\varepsilon D+1$ indices $i$ have $M_i<\tau$, then Lemma~\ref{rough} with some $j\ge\varepsilon D$ and $T<\tau$ gives $\mu(s)\le D^{-3}$, and we are done. The same holds for the other end, that is, for the indices with $M_i>1-\tau$. So we can assume that at most $2\varepsilon D+2$ indices $i<D$ have $M_i\notin[\tau,1-\tau]$. Let $L$ be a Lipschitz constant of $\frac1U$ on $[\frac\tau2,1-\frac\tau2]$, let $0<\delta<\frac\tau2$, and let $J$ be the set of all $i<D$ with
+\[M_i\in[\tau,1-\tau]\qquad\text{and}\qquad s_i+s_{i+1}<\delta .\]
+At most $\frac2\delta$ indices violate the second condition. So $|J|\ge(1-2\varepsilon)D-2-\frac2\delta$. For $i\in J$ the interval $[M_{i-1},M_{i+1}]$ has length $s_i+s_{i+1}<\delta$ and is contained in $[\frac\tau2,1-\frac\tau2]$, so
+\[\frac{\sqrt{c_i}}{u_i}\le\frac{s_i+s_{i+1}}{2\,U(M_i)}\le\frac12\int_{M_{i-1}}^{M_{i+1}}\frac{dm}U+\frac{L\delta}2(s_i+s_{i+1}).\]
+Every layer is counted at most twice in the sum over $i\in J$, so the sum is at most $1+L\delta$. By Lemma~\ref{dual} and \eqref{hol}
+\[\mu(s)\le\frac{4\pi^2(1+L\delta)^2}{\bigl((1-2\varepsilon)D-2-\frac2\delta\bigr)^3}\]
+if the number in the last parentheses is positive. The numbers $\varepsilon,\tau,L,\delta$ do not depend on $s$ and $D$. So $\limsup D^3a(D)\le4\pi^2\frac{(1+L\delta)^2}{(1-2\varepsilon)^3}$. Let first $\delta\to0$ and then $\varepsilon\to0$.\qed
+
+\section{Proof of Corollary \ref{signless}}
+Let $v$ be a vertex and $n_i$ the number of vertices at distance $i$ from $v$. If $n_i=0$ for some $i\le r$, then the component of $v$ is bipartite, because two adjacent vertices at the same distance $\le r-1$ from $v$ would give an odd cycle of length at most $2r-1$. Then the smallest eigenvalue $q$ is $0$. Otherwise consider the sequence
+\[n_0,n_1,\dots,n_{r-1},n_r,n_{r-1},\dots,n_1,n_0\]
+with $2r+1$ terms and a sum $S\le2n$. The eigenvector $f$ for the second smallest eigenvalue $S\mu(s)$, with $s=\frac1S(n_0,\dots,n_0)$, changes its sign once, and the sequence is symmetric, so $f$ is antisymmetric. In particular $f_r=0$, and
+\[\sum_{i<r}n_in_{i+1}(f_{i+1}-f_i)^2=S\mu(s)\sum_{i<r}n_if_i^2 .\]
+Let $y$ have the value $(-1)^if_i$ on the vertices at distance $i<r$ from $v$, and $0$ elsewhere. There are no edges between vertices at the same distance $i\le r-1$. So
+\[q\sum_{i<r}n_if_i^2\le\sum_{x\sim z}(y_x+y_z)^2\le\sum_{i<r}n_in_{i+1}(f_{i+1}-f_i)^2 ,\]
+which gives $q\le S\mu(s)\le2n\,a(2r)$. By Theorem~\ref{main} this is $2n\frac{4\pi^2+o(1)}{8r^3}$.\qed
+
+\section{Remarks}
+\paragraph{Where $U$ comes from.} In the limit the problem is to maximize the first positive eigenvalue $\mu$ of $(\sigma^2f')'=-\mu\sigma f$ on $[0,1]$ with free ends over all densities $\sigma\ge0$ with $\int\sigma=1$. In the variable $m=\int\sigma$ the flux $u=\sigma^2f'$ satisfies $u''=-\mu\sigma^{-3}u$, $u(0)=u(1)=0$. This is like the problem of the strongest column. At the optimum $\sigma$ is proportional to $u$, which gives $u''=-\text{const}\cdot u^{-2}$, the equation of a body in free fall towards a point mass. Its solution is the cycloid, and $\sigma(x)=1-\cos2\pi x$.
+
+\paragraph{Small diameters.} Numerical maximization over $s$ gives $a(D)=1,\frac12,\frac13,\frac15$ for $D=2,3,4,5$, and
+
+\medskip
+\begin{tabular}{l|cccccccc}
+$D$&6&8&10&15&20&30&50&80\\\hline
+$D^3a(D)$&27.59&30.74&32.59&34.99&36.16&37.30&38.18&38.68
+\end{tabular}
+
+\medskip\noindent
+while $4\pi^2=39.478\dots$ This suggests that $a(D)<4\pi^2D^{-3}$ for every $D$. We have no proof. In the optimum the two outer layers have weight $0$, so for finite $n$ they are single vertices, as in \cite{wkv}.
+
+\paragraph{Odd girth and $\mu_2$.} A connected graph that is not bipartite and has odd girth at least $2k+1$ has diameter at least $k$. So the constant $3456$ in Theorem 1.5 of \cite{clw} can be replaced by $4\pi^2+o(1)$ for $k\to\infty$. We do not know the best constant there.
+
+\paragraph{Known before.} We searched on December 30, 2026 and found no earlier result with a sharp constant. The reduction to layers and Lemma 5.1 of \cite{clw}, which we use for the ends, are due to the authors named above. Nothing in this note is checked in Lean.
+
+\paragraph{Checks.} \texttt{check.py} computes the table, checks the lower bound for $D\le200$ and for real graphs, and tests the inequalities of Lemmas~\ref{dual} and \ref{rough} and of the corollary on random examples.
+
+\begin{thebibliography}{9}
+\bibitem{clw} Z.~Chen, C.~Li, Z.~Wang, On the structure of graphs with given odd girth and large algebraic connectivity, arXiv:2608.30799, 2026.
+\bibitem{og} J.~Nadeau, The largest and the smallest eigenvalue of a graph with large odd girth, 2026, folder \texttt{odd-girth-eigenvalue-sum} of the repository above.
+\bibitem{wkv} H.~Wang, R.~E.~Kooij, P.~Van Mieghem, Graphs with given diameter maximizing the algebraic connectivity, Linear Algebra Appl., 2010.
+\end{thebibliography}
+\end{document}

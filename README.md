@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## diameter-algebraic-connectivity/
+
+The second smallest Laplacian eigenvalue of a connected graph with n vertices and diameter D is at most (4π² + o(1)) n/D³, and this constant is best possible (before: 3456, by Chen, Li and Wang, 2026). The extremal graphs are chains of cliques with sizes proportional to sin²(iπ/(D+2)). Corollary: the smallest signless Laplacian eigenvalue is at most (8π² + o(1)) n/k³ if there are no odd cycles shorter than k. 5-page note, not refereed, not checked in Lean; numerical checks in `check.py`.
+
 ## odd-girth-eigenvalue-sum/
 
 The largest and the smallest adjacency eigenvalue of a graph with n vertices whose odd cycles all have length at least k satisfy λ₁ + λₙ ≤ C n / k³, and this is the right order. It answers a question of Abiad, Taranchuk and van Veluw (2025); the best bounds before, by Yip and by Wang, had extra logarithms. The same order is proved for the smallest signless Laplacian eigenvalue. 5-page note, not refereed; both theorems are checked completely in Lean 4 (`lean/`).

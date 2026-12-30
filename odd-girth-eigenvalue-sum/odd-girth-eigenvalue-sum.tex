@@ -107,6 +107,8 @@ Here one cluster is enough, because the test vector need not carry a given part 
 
 \paragraph{The constant.} The product $k^3\gamma_k$ is between $\pi^2-o(1)$ and an absolute constant. We do not know if it converges. For regular graphs Wang's bound gives at most $12+o(1)$. If the classes of a blown-up cycle $C_k$ may have different sizes, equal sizes seem to be best (numerical optimization for $k\le31$). For $k=5$ the cycle is not extremal among all graphs: the Higman--Sims graph has $\lambda_1+\lambda_n=22-8=\frac{14}{100}n$.
 
+\paragraph{Added later.} Chen, Li and Wang \cite{clw} proved the analogous order $n/D^3$ for the algebraic connectivity of graphs with diameter $D$, also with test vectors that depend only on the distance. The note in the folder \texttt{diameter-algebraic-connectivity} finds the best constant there, and with it improves Theorem~\ref{signless} to $q_n\le(\pi^2+o(1))\frac n{r^3}$.
+
 \paragraph{Known before.} We searched on December 30, 2026 and found no earlier proof that $\gamma_k=O(k^{-3})$, and no earlier bound for $q_n$ that tends to $0$ faster than $k^{-2}$. The proofs in \cite{yip,wang} work with polynomials and moments of the spectrum. Lemma~\ref{one} uses the graph itself.
 
 \paragraph{Lean.} The file \texttt{lean/OddGirth.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains the complete proofs of Theorems~\ref{main} and~\ref{signless}, with the same constants. The hypothesis there is that $G$ has no closed walk of odd length at most $2r+1$, which is the same as having no such cycle.
@@ -116,6 +118,7 @@ Here one cluster is enough, because the test vector need not carry a given part 
 \begin{thebibliography}{9}
 \bibitem{akp} A.~Abiad, H.~Kumar, S.~Pragada, Localization of the Caro--Wei bound and its applications to bipartiteness, arXiv:2609.00210, 2026.
 \bibitem{atv} A.~Abiad, V.~Taranchuk, T.~van Veluw, On the sum of the largest and smallest eigenvalues of odd-cycle free graphs, Electron.\ J.\ Combin.\ 33(2) (2026), P2.31; arXiv:2507.17492.
+\bibitem{clw} Z.~Chen, C.~Li, Z.~Wang, On the structure of graphs with given odd girth and large algebraic connectivity, arXiv:2608.30799, 2026.
 \bibitem{wang} C.~Wang, Asymptotic spectral bounds under odd-girth constraints, arXiv:2610.05172, 2026.
 \bibitem{yip} F.~Yip, On the sum of the largest and smallest eigenvalues of graphs with high odd girth, Linear Algebra Appl.\ 736 (2026), 1--12; arXiv:2509.06611.
 \bibitem{zhou} Q.~Zhou, The least signless Laplacian eigenvalue of $\{C_3,C_5\}$-free graphs, arXiv:2610.00875, 2026.
