@@ -1,6 +1,6 @@
 # Pairs of Laplacian eigenvalues
 
-`laplacian-eigenvalue-pairs.pdf` (7 pages, December 30, 2026; done with Claude; not refereed).
+`laplacian-eigenvalue-pairs.pdf` (7 pages, December 30, 2026; done with Claude; not refereed; Theorems 1, 2, 4 and 5 are checked in Lean 4).
 
 Let μ₁ ≥ … ≥ μₙ = 0 be the Laplacian eigenvalues of a graph with minimum degree δ.
 
@@ -17,6 +17,8 @@ Let μ₁ ≥ … ≥ μₙ = 0 be the Laplacian eigenvalues of a graph with min
 These prove parts of the conjecture of the folder `second-eigenvalue-gap` (μ_k ≥ λ_k + 1 if λ_k ≥ 1): all of it for regular graphs of degree at least 5, and a top and a middle range for all graphs.
 
 **Conjecture.** μ_k + μ_{n+1−k} ≥ δ + 1 for every k and every connected graph except the 5-cycle. Open for 2 ≤ δ ≤ 5.
+
+**Lean.** `lean/EigenvaluePairs.lean` (Lean 4.33.1, Mathlib v4.33.1, no `sorry`, standard axioms only; build with `lake build` in `lean/`): `laplacian_pair` (Theorem 1), `laplacian_pair_all` (Theorem 2), `laplacian_ge_adjacency` (Theorem 4), `laplacian_ge_mid` (the bound of Theorem 5). Theorem 3 is on paper only.
 
 **Checks.** No other exception among all 273,192 connected graphs with 2 to 9 vertices, all connected graphs with 10 or 11 vertices and δ ≥ 2 (902,884,343 with 11 vertices), connected cubic graphs up to 20 vertices and connected 4-regular graphs up to 16 vertices. `pairs.c` is the output routine for nauty's `geng` (compile geng with `-DOUTPROC=hookout -DSUMMARY=hooksum`). `python3 check.py 9 geng` (numpy, sympy, `geng` from nauty) repeats the first of these, checks the identities of the case d = 5 symbolically, and tests the constructions in the proofs of Theorems 1 and 4, and Lemma 7 (the main step of Theorem 2) at the vertices of random graphs.
 

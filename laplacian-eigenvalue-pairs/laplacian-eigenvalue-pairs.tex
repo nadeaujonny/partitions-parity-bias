@@ -10,7 +10,7 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \DeclareMathOperator{\tr}{tr}
 \title{Pairs of Laplacian eigenvalues}
-\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{laplacian-eigenvalue-pairs}.}}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorems~\ref{low}, \ref{all}, \ref{irr} and~\ref{mid} are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{laplacian-eigenvalue-pairs}.}}
 \date{December 30, 2026}
 \emergencystretch=3em
 \begin{document}
@@ -140,6 +140,8 @@ We have $\delta(1-\frac1t)\ge t+1$ if and only if $t^2-(\delta-1)t+\delta\le0$. 
 
 \section{Checks and remarks}
 \paragraph{Small graphs.} \texttt{check.py} computes all sums $\mu_k+\mu_{n+1-k}$. For all $273\,192$ connected graphs with $2$ to $9$ vertices, all connected graphs with $10$ or $11$ vertices and $\delta\ge2$ ($902\,884\,343$ of them have $11$ vertices), all connected cubic graphs with at most $20$ vertices and all connected $4$-regular graphs with at most $16$ vertices the only pair with a sum below $\delta+1$ is the one of $C_5$. The larger ones were done with a program in C (\texttt{pairs.c}, floating point, tolerance $10^{-7}$). A random search with up to $24$ vertices found no other example. The construction in the proof of Theorem~\ref{low} was also tested on $10\,253$ cases with regular graphs, and the one of Theorem~\ref{irr} on $47\,890$ cases, among them all graphs with at most $8$ vertices. Lemma~\ref{local} was tested at all vertices in $879$ cases (a random graph with $\delta\ge6$ and an eigenvalue $\varepsilon\in[1,\frac{\delta+1}2)$). These are tests and not parts of the proofs.
+
+\paragraph{Lean.} The file \texttt{lean/EigenvaluePairs.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{low}, \ref{all} and~\ref{irr} and of the bound $\mu_k\ge\delta(1-\frac1{\lambda_k})$, including the bound of Caro and Wei. Theorem~\ref{reg} is not checked in Lean; for its case $d=5$ \texttt{check.py} verifies the identities.
 
 \paragraph{Fewer edges.} Every $\mu_k$ decreases, or stays the same, if an edge is deleted. So for the conjecture it is enough to look at graphs in which each edge has an end of degree $\delta$, except that such a graph can have components $C_5$ if $\delta=2$.
 
