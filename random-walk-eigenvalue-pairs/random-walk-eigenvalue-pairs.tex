@@ -7,13 +7,13 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \DeclareMathOperator{\tr}{tr}
 \title{Pairs of eigenvalues of the random walk on a graph}
-\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Both theorems are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{random-walk-eigenvalue-pairs}.}}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorems~\ref{slow} and~\ref{all} are checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{random-walk-eigenvalue-pairs}.}}
 \date{December 30, 2026}
 \emergencystretch=3em
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $1=\theta_1\ge\dots\ge\theta_n\ge-1$ be the eigenvalues of the simple random walk on a graph with maximum degree $\Delta$ and without isolated vertices. We prove $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ if $\theta_k>1-\frac1\Delta$, and for every $k$ if the minimum degree is at least $6$. So a walk with many slow modes has at least as many negative eigenvalues. We conjecture that the cycle $C_5$ is the only connected exception for all $k$.
+Let $1=\theta_1\ge\dots\ge\theta_n\ge-1$ be the eigenvalues of the simple random walk on a graph with maximum degree $\Delta$ and without isolated vertices. We prove $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ if $\theta_k>1-\frac1\Delta$, and for every $k$ if the minimum degree is at least $6$. So a walk with many slow modes has at least as many negative eigenvalues. The first statement holds for every reversible Markov chain without holding, if $\frac1\Delta$ is replaced by the smallest positive transition probability. We conjecture that the cycle $C_5$ is the only connected exception for all $k$.
 \end{abstract}
 
 \section{Results}
@@ -22,29 +22,35 @@ Let $G$ be a finite simple graph with $n$ vertices, all of positive degree. Let 
 If $\theta_k>1-\frac1\Delta$, then $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$.
 \end{theorem}
 So if the walk has $m$ eigenvalues larger than $1-\frac1\Delta$, it has at least $m$ negative eigenvalues. Complete graphs have equality for $k=1$, and disjoint unions of complete graphs show that the bound is sharp for every $k$.
+\begin{theorem}\label{chain}
+Let $P$ be the transition matrix of a reversible Markov chain on $n$ states with $P(v,v)=0$ for all $v$, let $p_0$ be its smallest positive entry and $\theta_1\ge\dots\ge\theta_n$ its eigenvalues. If $\theta_k>1-p_0$, then $\theta_k+\theta_{n+1-k}\le1-p_0$.
+\end{theorem}
+Theorem~\ref{slow} is the case of the simple random walk, where $p_0=\frac1\Delta$.
 \begin{theorem}\label{all}
 If $\delta\ge6$, then $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ for every $k=1,\dots,n$.
 \end{theorem}
 \begin{conjecture}
 $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ for every $k$ and every connected graph with at least two vertices except $C_5$.
 \end{conjecture}
-For $C_5$ and $k=3$ the sum is $\frac{\sqrt5-1}2>\frac12$. With the average degree in place of $\Delta$ the statement is false: there are exceptions with $9$ vertices, for example two $5$-cycles that share one vertex ($k=5$). For regular graphs the two theorems are cases of the ones in \cite{pairs}, where the same method is used for the Laplacian $D-A$. Neither note contains the other for graphs that are not regular.
+For $C_5$ and $k=3$ the sum is $\frac{\sqrt5-1}2>\frac12$. With the average degree in place of $\Delta$ the statement is false: there are exceptions with $9$ vertices, for example two $5$-cycles that share one vertex ($k=5$). For regular graphs Theorems~\ref{slow} and~\ref{all} are cases of the ones in \cite{pairs}, where the same method is used for the Laplacian $D-A$. Neither note contains the other for graphs that are not regular.
 
-\section{Proof of Theorem \ref{slow}}
-Let $\varepsilon=1-\theta_k<\frac1\Delta$, and $\eta=\frac1\Delta-\varepsilon>0$. For $u\in\mathbb R^V$ let $Q(u)=\sum_{vw\in E}(u_v-u_w)^2$ and $\pi(u)=\sum_vd_vu_v^2$. With $x=D^{1/2}u$ we have $\langle x,x\rangle=\pi(u)$ and $\langle Nx,x\rangle=\pi(u)-Q(u)$. So there is a space $U$ of dimension $k$ with $Q(u)\le\varepsilon\,\pi(u)$ on $U$, and it is enough to find a space of dimension $k$ on which $Q(y)\ge(1+\eta)\pi(y)$; then $\theta_{n+1-k}\le-\eta=1-\frac1\Delta-\theta_k$.
+\section{Proof of Theorems \ref{slow} and \ref{chain}}
+We prove Theorem~\ref{chain}. Let $\pi$ be a positive reversible measure and $c(v,w)=\pi(v)P(v,w)=c(w,v)$. So $\pi(v)=\sum_wc(v,w)$. We write $v\sim w$ if $c(v,w)>0$. Then
+\begin{equation}\label{p0}c(v,w)\ge p_0\,\pi(v)\qquad\text{if }v\sim w .\end{equation}
+Let $\varepsilon=1-\theta_k<p_0$, and $\eta=p_0-\varepsilon>0$. For a function $u$ let $Q(u)=\sum_{\{v,w\}}c(v,w)(u_v-u_w)^2$ and $\pi(u^2)=\sum_v\pi(v)u_v^2$. Since $\sum_v\pi(v)u_v(Pu)_v=\pi(u^2)-Q(u)$, there is a space $U$ of dimension $k$ with $Q(u)\le\varepsilon\,\pi(u^2)$ on $U$, and it is enough to find a space of dimension $k$ on which $Q(y)\ge(1+\eta)\pi(y^2)$; then $\theta_{n+1-k}\le-\eta=1-p_0-\theta_k$.
 
-Let $S$ be a maximal independent set and $T$ its complement, so each $w\in T$ has $a_w\ge1$ neighbours in $S$. For $u\in U$ let $p=u|_S$, $q=u|_T$, $r_s=\sum_{w\sim s}q_w$ for $s\in S$, and let $Y\ge0$ be the sum of $(q_v-q_w)^2$ over the edges in $T$. Then
-\[Q(u)=\sum_{s\in S}(d_sp_s^2-2p_sr_s)+\sum_{w\in T}a_wq_w^2+Y .\]
-We have $d_s(1-\varepsilon)p_s^2-2p_sr_s\ge-\frac{r_s^2}{d_s(1-\varepsilon)}$. So $Q(u)\le\varepsilon\pi(u)$ gives for $R=\sum_s\frac{r_s^2}{d_s}$
-\begin{equation}\label{R}R\ge(1-\varepsilon)\Bigl(\sum_{w\in T}(a_w-\varepsilon d_w)q_w^2+Y\Bigr).\end{equation}
-Let $y_s=\frac{r_s}{\eta d_s}$ on $S$ and $y_w=-q_w$ on $T$. Then
+Let $S$ be a maximal set of states with $c(v,w)=0$ for all $v,w\in S$, and $T$ its complement. For $w\in T$ let $a_w=\sum_{s\in S}c(w,s)$. As $S$ is maximal and $c(w,w)=0$, $w$ has a neighbour in $S$, and $a_w\ge p_0\pi(w)$ by \eqref{p0}. For $u\in U$ let $p=u|_S$, $q=u|_T$, $r_s=\sum_wc(s,w)q_w$ for $s\in S$, and let $Y\ge0$ be the part of $Q(u)$ from the pairs in $T$. Then
+\[Q(u)=\sum_{s\in S}(\pi(s)p_s^2-2p_sr_s)+\sum_{w\in T}a_wq_w^2+Y .\]
+We have $(1-\varepsilon)\pi(s)p_s^2-2p_sr_s\ge-\frac{r_s^2}{(1-\varepsilon)\pi(s)}$. So $Q(u)\le\varepsilon\,\pi(u^2)$ gives for $R=\sum_s\frac{r_s^2}{\pi(s)}$
+\begin{equation}\label{R}R\ge(1-\varepsilon)\Bigl(\sum_{w\in T}(a_w-\varepsilon\pi(w))q_w^2+Y\Bigr).\end{equation}
+Let $y_s=\frac{r_s}{\eta\,\pi(s)}$ on $S$ and $y_w=-q_w$ on $T$. Then
 \begin{align*}
-Q(y)-(1+\eta)\pi(y)&=\sum_{s\in S}\Bigl(-\eta d_sy_s^2+2y_sr_s\Bigr)+\sum_{w\in T}\bigl(a_w-(1+\eta)d_w\bigr)q_w^2+Y\\
-&=\frac R\eta+\sum_{w\in T}\bigl(a_w-(1+\eta)d_w\bigr)q_w^2+Y .
+Q(y)-(1+\eta)\pi(y^2)&=\sum_{s\in S}\Bigl(-\eta\,\pi(s)y_s^2+2y_sr_s\Bigr)+\sum_{w\in T}\bigl(a_w-(1+\eta)\pi(w)\bigr)q_w^2+Y\\
+&=\frac R\eta+\sum_{w\in T}\bigl(a_w-(1+\eta)\pi(w)\bigr)q_w^2+Y .
 \end{align*}
-By \eqref{R} this is at least $\sum_{w\in T}c_wq_w^2$ with $c_w=\frac{1-\varepsilon}\eta(a_w-\varepsilon d_w)+a_w-(1+\eta)d_w$. This number increases with $a_w$ and decreases with $d_w$, so it is at least its value for $a_w=1$ and $d_w=\Delta$. As $1-\varepsilon\Delta=\eta\Delta$ and $1-\varepsilon=1-\frac1\Delta+\eta$, that value is
-\[\Bigl(1-\frac1\Delta+\eta\Bigr)\Delta+1-(1+\eta)\Delta=0 .\]
-So $Q(y)\ge(1+\eta)\pi(y)$. If $y=0$, then $q=0$ and $Q(u)=\sum_sd_sp_s^2=\pi(u)$, so $u=0$ because $\varepsilon<1$. So the vectors $y$ form a space of dimension $k$. \qed
+By \eqref{R} this is at least $\sum_{w\in T}b_wq_w^2$ with $b_w=\frac{1-\varepsilon}\eta(a_w-\varepsilon\pi(w))+a_w-(1+\eta)\pi(w)$. This increases with $a_w$, so with $p_0-\varepsilon=\eta$
+\[b_w\ge\pi(w)\Bigl(\frac{1-\varepsilon}\eta(p_0-\varepsilon)+p_0-1-\eta\Bigr)=\pi(w)(p_0-\varepsilon-\eta)=0 .\]
+So $Q(y)\ge(1+\eta)\pi(y^2)$. If $y=0$, then $q=0$ and $Q(u)=\sum_s\pi(s)p_s^2=\pi(u^2)$, so $u=0$ because $\varepsilon<1$. So the functions $y$ form a space of dimension $k$. \qed
 
 \section{Proof of Theorem \ref{all}}
 By symmetry let $k\le\frac{n+1}2$. Put $t=\theta_k$, $T=1-\frac1\Delta$ and $s=T-t$, and suppose that $\theta_{n+1-k}>s$. By Theorem~\ref{slow} we have $t\le T$, so $s\ge0$. Since $t\ge\theta_{n+1-k}>s$, we have $t>\frac T2$. Let $P$ be the number of $\theta_i\ge t$, $Q$ the number of $\theta_i\le s$, and $R=n-P-Q$ the number of the others, which are in $(s,t)$. Then $P\ge k$ and $Q\le k-1$, so $P>Q$.
@@ -67,13 +73,13 @@ The function $g$ is concave, because $\frac{1.865}{d+1}<1.366$. For $d\ge6$ we h
 \qed
 
 \section{Checks and remarks}
-\paragraph{Small graphs.} For all $273\,192$ connected graphs with $2$ to $9$ vertices the only pair with a sum above $1-\frac1\Delta$ is the one of $C_5$ (\texttt{check.py}). Besides complete graphs there are other cases of equality, for example a graph with $9$ vertices of degree $2$ and $3$ for $k=5$, where $\theta_5=\frac13$. A random search with up to $21$ vertices found no counterexample. The construction in the proof of Theorem~\ref{slow} was tested in $90\,014$ cases. These are tests and not parts of the proofs.
+\paragraph{Small graphs.} For all $273\,192$ connected graphs with $2$ to $9$ vertices the only pair with a sum above $1-\frac1\Delta$ is the one of $C_5$ (\texttt{check.py}). Besides complete graphs there are other cases of equality, for example a graph with $9$ vertices of degree $2$ and $3$ for $k=5$, where $\theta_5=\frac13$. A random search with up to $21$ vertices found no counterexample. The construction in the proof of Theorem~\ref{slow} was tested in $90\,014$ cases, and the inequality of Theorem~\ref{chain} in $89\,681$ cases with random chains. These are tests and not parts of the proofs.
 
-\paragraph{Lean.} The file \texttt{RandomWalkPairs.lean} in the folder \texttt{laplacian-eigenvalue-pairs/lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of both theorems.
+\paragraph{Lean.} The file \texttt{RandomWalkPairs.lean} in the folder \texttt{laplacian-eigenvalue-pairs/lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Theorems~\ref{slow} and~\ref{all}. The general form, Theorem~\ref{chain}, is not in this file.
 
 \paragraph{Open cases.} By the theorems the conjecture is open only for $2\le\Delta$, $\delta\le5$ and $\theta_k\le1-\frac1\Delta$.
 
-\paragraph{Priority.} We found no earlier version of the two theorems (search of December 30, 2026).
+\paragraph{Priority.} We found no earlier version of these theorems (search of December 30, 2026).
 
 \begin{thebibliography}{9}\small
 \bibitem{pairs} J.~Nadeau, Pairs of Laplacian eigenvalues, December 30, 2026, same repository, folder \texttt{laplacian-eigenvalue-pairs}.

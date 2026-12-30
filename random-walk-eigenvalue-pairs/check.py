@@ -20,6 +20,15 @@ for _ in range(10000):
         c+=1
 assert c>1000
 print("Theorem 1: construction checked in",c,"cases")
+c=0
+for _ in range(10000):   # Theorem 2: random reversible chains without holding
+    m=int(rng.integers(1,5)); z=rng.integers(2,6,m); lab=np.repeat(np.arange(m),z); n=len(lab)
+    sup=np.triu(rng.random((n,n))<np.where(lab[:,None]==lab[None],rng.uniform(.6,1),rng.uniform(0,.08)),1)
+    C=np.where(sup,np.exp(rng.normal(0,.4,(n,n))),0); C=C+C.T; pi=C.sum(0)
+    if pi.min()<=0: continue
+    P=C/pi[:,None]; p0=P[P>0].min(); th=np.linalg.eigvalsh(C/np.sqrt(np.outer(pi,pi)))[::-1]
+    g=th>1-p0+1e-9; c+=g.sum(); assert (th+th[::-1])[g].max(initial=-9)<=1-p0+1e-8
+print("Theorem 2 checked in",c,"cases")
 for n in range(2,N+1):
     p=subprocess.Popen([GENG,"-cq",str(n)],stdout=subprocess.PIPE); iu=[(i,j) for j in range(1,n) for i in range(j)]; tot=0; bad=[]
     while True:

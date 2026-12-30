@@ -12,7 +12,7 @@ matrix `D^(-1) A` of the simple random walk. As in `EigenvaluePairs.lean`, `eige
 `i`-th largest eigenvalue (from `0`), and `i.rev` is the index of the `i`-th smallest one.
 
 * `walk_pair` (Theorem 1): if `θ i > 1 - 1 / Δ`, then `θ i + θ i.rev ≤ 1 - 1 / Δ`.
-* `walk_pair_all` (Theorem 2): the same for every `i`, if every degree is at least `6`.
+* `walk_pair_all` (Theorem 3): the same for every `i`, if every degree is at least `6`.
 
 The proof and the code were written with Claude (Anthropic).
 -/
@@ -293,7 +293,7 @@ lemma vertex_arith {d t s : ℝ} (hd : 6 ≤ d) (s0 : 0 ≤ s) (hs : s ≤ 1 / 1
 set_option maxHeartbeats 1600000 in
 -- one long proof with many local definitions
 variable (G) in
-/-- **Theorem 2.** If all degrees are at least `6` and at most `Δ`, then the sum of the `i`-th largest
+/-- **Theorem 3.** If all degrees are at least `6` and at most `Δ`, then the sum of the `i`-th largest
 and the `i`-th smallest eigenvalue of the random walk is at most `1 - 1 / Δ`, for every `i`. -/
 theorem walk_pair_all {Δ : ℝ} (hd6 : ∀ v, 6 ≤ G.degree v) (hΔ : ∀ v, (G.degree v : ℝ) ≤ Δ)
     (i : Fin (Fintype.card V)) :
