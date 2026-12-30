@@ -107,7 +107,7 @@ Gershgorin's bound for sums of eigenvalues. For a Hermitian n × n matrix with z
 
 ## random-walk-eigenvalue-pairs/
 
-The random walk version of the next folder: if θ_k is the k-th largest eigenvalue of the simple random walk on a graph with maximum degree Δ, and θ_k > 1 − 1/Δ, then θ_k + θ_{n+1−k} ≤ 1 − 1/Δ. For minimum degree at least 5 this holds for every k. 4-page note, not refereed; the first one also holds for reversible Markov chains without holding; everything is checked in Lean 4; no exception except the 5-cycle among all connected graphs with at most 10 vertices.
+The random walk version of the next folder: if θ_k is the k-th largest eigenvalue of the simple random walk on a graph with maximum degree Δ, and θ_k > 1 − 1/Δ, then θ_k + θ_{n+1−k} ≤ 1 − 1/Δ. For minimum degree at least 5 this holds for every k. 4-page note, not refereed; the first one also holds for reversible Markov chains without holding; everything is checked in Lean 4; no exception except the 5-cycle among all connected graphs with at most 11 vertices.
 
 ## laplacian-eigenvalue-pairs/
 
