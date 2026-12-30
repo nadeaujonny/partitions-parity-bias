@@ -11,14 +11,14 @@
 \newcommand{\abs}[1]{\lvert#1\rvert}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\ip}[2]{\langle#1,#2\rangle}
-\title{Sweeping all eigenvectors gives a sublinear approximation of the conductance of simple graphs}
+\title{Eigenvector sweeps on simple graphs:\\ a sublinear guarantee and a better lower bound}
 \author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{eigenvector-sweeps}.}}
 \date{December 29, 2026}
 \emergencystretch=3em
 \begin{document}
 \maketitle
 \begin{abstract}
-Take an orthonormal eigenbasis of the normalized Laplacian of a graph with $n$ vertices, sweep every nontrivial eigenvector, and return the best threshold cut. Gunluk and Oliveira showed that on weighted graphs the conductance of this cut can be $\Omega(n)$ times the optimum, which is the worst possible order, and that on simple unweighted graphs it can be $\Omega(n^{1/6})$ times the optimum. They asked for the worst case on simple unweighted graphs, and in particular whether there is a sublinear guarantee. We show that there is: the factor is $O(n^{16/17}(\log n)^{2/17})$ for every eigenbasis. If the optimal cut has volume of order $n^2$ on both sides, it is $O((n\log n)^{2/3})$. The sweep of the second eigenvector alone does not have a sublinear guarantee: we give simple graphs for which its factor is $(\frac1{16}-o(1))n$.
+Take an orthonormal eigenbasis of the normalized Laplacian of a graph with $n$ vertices, sweep every nontrivial eigenvector, and return the best threshold cut. Gunluk and Oliveira showed that on weighted graphs the conductance of this cut can be $\Omega(n)$ times the optimum, which is the worst possible order, and that on simple unweighted graphs it can be $\Omega(n^{1/6})$ times the optimum. They asked for the worst case on simple unweighted graphs, and in particular whether there is a sublinear guarantee. We show that there is: the factor is $O(n^{10/11}(\log n)^{2/11})$ for every eigenbasis, and $O((n\log n)^{2/3})$ if the optimal cut has volume of order $n^2$ on both sides. On the other hand we construct simple graphs for which the factor is $\Omega(n^{2/3})$ for every eigenbasis. The sweep of the second eigenvector alone does not have a sublinear guarantee: its factor can be $(\frac1{16}-o(1))n$.
 \end{abstract}
 
 \section{Results}
@@ -29,10 +29,13 @@ If $x$ is an eigenvector of the normalized Laplacian with the eigenvalue $\lambd
 The threshold cuts of $x$ are the sets $\{f\le t\}$, if neither empty nor all of $V$. An orthonormal eigenbasis corresponds to $f_1,\dots,f_n$ with $\ip{f_i}{f_j}=[i=j]$ and $0=\lambda_1<\lambda_2\le\dots\le\lambda_n$. Let $h$ be the smallest conductance of all threshold cuts of $f_2,\dots,f_n$.
 
 \begin{theorem}\label{main}
-There is an absolute constant $C$ such that $h\le C\,n^{16/17}(\log n)^{2/17}\,\phi(G)$ for every connected simple graph $G$ with $n\ge3$ vertices and every orthonormal eigenbasis. If $s$ is the volume of the smaller side of a cut with conductance $\phi(G)$, then also
-\begin{equation}\label{fine}h\le C\,n^{2/3}\Bigl(\frac{n^2}s\Bigr)^{7/3}(\log n)^{2/3}\,\phi(G).\end{equation}
+There is an absolute constant $C$ such that $h\le C\,n^{10/11}(\log n)^{2/11}\,\phi(G)$ for every connected simple graph $G$ with $n\ge3$ vertices and every orthonormal eigenbasis. If $s$ is the volume of the smaller side of a cut with conductance $\phi(G)$, then also
+\begin{equation}\label{fine}h\le C\,n^{2/3}\Bigl(\frac{n^2}s\Bigr)^{4/3}(\log n)^{2/3}\,\phi(G).\end{equation}
 \end{theorem}
-The lower bound is $\Omega(n^{1/6})$ \cite{go}, so the right exponent is between $\frac16$ and $\frac{16}{17}$. We did not try to optimize ours. For weighted graphs the factor $\Omega(n)$ is possible \cite{go}, and $O(n)$ holds already for the second eigenvector by a theorem of Kwok, Lau, Lee, Oveis Gharan and Trevisan \cite{kll}. For simple graphs the second eigenvector is not enough.
+\begin{theorem}\label{lower}
+There are a constant $c>0$ and infinitely many $n$ for which there is a connected simple graph $G$ with $n$ vertices such that $h\ge c\,n^{2/3}\,\phi(G)$ for every orthonormal eigenbasis.
+\end{theorem}
+The lower bound in \cite{go} is $\Omega(n^{1/6})$. So the right exponent is between $\frac23$ and $\frac{10}{11}$. We do not know it, but we see no way to get more than $\frac23$ with constructions like the one below. For weighted graphs the factor $\Omega(n)$ is possible \cite{go}, and $O(n)$ holds already for the second eigenvector by a theorem of Kwok, Lau, Lee, Oveis Gharan and Trevisan \cite{kll}. For simple graphs the second eigenvector is not enough.
 \begin{proposition}\label{fiedler}
 For $q\ge3$ let $G_q$ consist of a path with $2q$ vertices and two disjoint cliques with $q$ vertices, and one edge from the first vertex of the path to one vertex of each clique; $n=4q$. For large $q$ every threshold cut of every eigenvector for $\lambda_2$ has conductance at least $\bigl(\frac1{16}-o(1)\bigr)n\,\phi(G_q)$.
 \end{proposition}
@@ -40,7 +43,9 @@ For $q\ge3$ let $G_q$ consist of a path with $2q$ vertices and two disjoint cliq
 For simple $d$-regular graphs the sweep of any eigenvector for $\lambda_2$ has the factor $O(\min(\frac nd,\sqrt{dn}))=O(n^{2/3})$.
 \end{proposition}
 
-\paragraph{Idea of the proof.} Consider one eigenfunction $f$, and suppose that all its threshold cuts have conductance at least $h$. Order the vertices by $f$. A threshold at which both sides have volume at least $X$ is crossed by at least $hX$ edges, and as $G$ is simple, most of these edges cover at least about $\sqrt{hX}$ consecutive thresholds. So only about $n/\sqrt{hX}$ thresholds count, not $n$, and the middle part of $f$ has a large energy (Lemma~\ref{block}). The danger is that $f$ is concentrated on a set of small volume, as in Proposition~\ref{fiedler}. This can happen for each single eigenfunction. But for all eigenfunctions with small eigenvalues together the places with a high concentration have a small total volume (Lemma~\ref{conc}). Since the indicator function of an optimal cut is almost in the span of these eigenfunctions and its mass is spread evenly, they cannot all be of this kind.
+\paragraph{Idea of the upper bound.} Consider one eigenfunction $f$, and suppose that all its threshold cuts have conductance at least $h$. Order the vertices by $f$. A threshold at which both sides have volume at least $X$ is crossed by at least $hX$ edges, and as $G$ is simple, most of these edges cover at least about $\sqrt{hX}$ consecutive thresholds. So only about $n/\sqrt{hX}$ thresholds count, not $n$, and the middle part of $f$ has a large energy (Lemma~\ref{block}). The problem is that $f$ is concentrated on a set of small volume, as in Proposition~\ref{fiedler}. This can happen for each single eigenfunction. But for all eigenfunctions with small eigenvalues together the places with a high concentration have a small total volume (Lemma~\ref{conc}). Since the indicator function of an optimal cut is almost in the span of these eigenfunctions and its mass is spread evenly, they cannot all be of this kind.
+
+\paragraph{Idea of the lower bound.} Theorem~\ref{lower} uses a long chain of small complete bipartite graphs and a clique that is attached to the chain by a bridge at a quarter of its length. In the limit this is a vibrating string with a point mass at one quarter, and the point mass is never at an extreme position in any mode, so that no threshold separates it from the string.
 
 \section{Two lemmas}
 Constants $C,c>0$ are absolute and may change from line to line.
@@ -63,49 +68,95 @@ We may assume $t_0<1$, so that $\lambda\le c_1$. Hence $A^*\le18+300c_1A^*$, and
 \end{proof}
 
 \begin{lemma}\label{block}
-Let $f$ be a function on $V$ whose threshold cuts all have conductance at least $h$. Let $B\subseteq V$, $X>0$, and let $\alpha\le\mu\le\beta$ be values of $f$ such that $\vol(B\cap\{f\le\alpha\})\ge X$, $\vol(B\cap\{f\ge\beta\})\ge X$, and $\vol(B\cap\{f<\mu\})$, $\vol(B\cap\{f>\mu\})\le\frac12\vol(B)$. Let $r=\min(\max(f,\alpha),\beta)-\mu$. Then
-\[\sum_{v\in B}d_vr(v)^2\le\frac{Cn}{h^{3/2}X^{1/2}}\,\cE(r).\]
+Let $f$ be a function on $V$ whose threshold cuts all have conductance at least $h$. Let $m$ be a measure on $V$ with $m(v)\le2d_v$ for all $v$, let $X>0$, and let $\alpha\le\mu\le\beta$ be values of $f$ such that $m\{f\le\alpha\}\ge X$, $m\{f\ge\beta\}\ge X$, and $m\{f<\mu\}$, $m\{f>\mu\}\le\frac12m(V)$. Let $r=\min(\max(f,\alpha),\beta)-\mu$. Then
+\[\sum_vm(v)r(v)^2\le\frac{Cn}{h^{3/2}X^{1/2}}\,\cE(r).\]
 \end{lemma}
 \begin{proof}
-Number the vertices such that $f(1)\le\dots\le f(n)$ and let $g_l=r(l+1)-r(l)\ge0$, $S_l=\{1,\dots,l\}$. If $g_l>0$, then $S_l$ is a threshold cut, and $w_l=\min(\vol(B\cap S_l),\vol(B\setminus S_l))\ge X$, because $S_l\supseteq\{f\le\alpha\}$ and its complement contains $\{f\ge\beta\}$. So at least $hw_l$ edges cross $l$, that is, join $S_l$ to its complement. We consider only $l$ with $w_l\ge X$; the sequence $w_l$ is first non-decreasing and then non-increasing. If $f(l)\ge\mu$ and $g_l>0$, then $w_l=\vol(B\setminus S_l)$, since $B\setminus S_l\subseteq\{f>\mu\}$; similarly $w_l=\vol(B\cap S_l)$ if $f(l+1)\le\mu$, and one of the two cases holds since $\mu$ is a value of $f$. Minkowski's inequality, applied to the vertices with $f>\mu$ and to those with $f<\mu$, gives
-\[\Bigl(\sum_{v\in B}d_vr(v)^2\Bigr)^{1/2}\le\sum_lw_l^{1/2}g_l .\]
-For $j\ge0$ let $x_j=2^jX$. The $l$ with $x_j\le w_l<2x_j$ form at most two intervals of integers. We cut each of them into blocks of $b_j=\max\bigl(1,\lfloor\sqrt{hx_j/2}\rfloor\bigr)$ consecutive numbers, the last block may be shorter, and omit blocks with $G_Q=\sum_{l\in Q}g_l=0$. Let $Q$ be a block that belongs to $j$. Choose $l^*\in Q$ with $g_{l^*}>0$ such that the sum of $g_l$ over the $l\le l^*$ in $Q$, and the sum over the $l\ge l^*$ in $Q$, are both at least $\frac12G_Q$. At least $hx_j$ edges cross $l^*$, and at least one. Consider an edge from $p\le l^*$ to $p'>l^*$. If $p\le l^*-b_j+1$, it crosses all $l\le l^*$ in $Q$; if $p'\ge l^*+b_j$, it crosses all $l\ge l^*$ in $Q$. In both cases it crosses elements of $Q$ with sum at least $\frac12G_Q$. There are at most $(b_j-1)^2$ other edges, as $G$ is simple, and this is $0$ if $b_j=1$ and at most $\frac{hx_j}2$ otherwise. So there are at least $\frac{hx_j}2$ edges for which the part of $r(p')-r(p)=\sum_{l=p}^{p'-1}g_l$ that comes from $Q$ is at least $\frac12G_Q$. As the square of a sum of non-negative numbers is at least the sum of their squares,
-\[\cE(r)\ge\sum_Q\frac{hx_{j(Q)}}8\,G_Q^2 .\]
-The number $K$ of blocks is at most $\sum_j\bigl(\frac{n_j}{b_j}+2\bigr)$, where $n_j\le n$ is the number of $l$ that belong to $j$, and only $j$ with at least one block count. For these $hx_j\le\abs E\le\frac{n^2}2$, so $1\le\frac n{\sqrt{hx_j}}$. Since $b_j\ge\frac12\sqrt{hx_j/2}$, we get $K\le C\sum_{j\ge0}\frac n{\sqrt{h2^jX}}\le\frac{Cn}{\sqrt{hX}}$. Finally
-\[\Bigl(\sum_lw_l^{1/2}g_l\Bigr)^2\le\Bigl(\sum_Q(2x_{j(Q)})^{1/2}G_Q\Bigr)^2\le K\sum_Q2x_{j(Q)}G_Q^2\le\frac{16K}h\,\cE(r).\qedhere\]
+Number the vertices such that $f(1)\le\dots\le f(n)$ and let $g_l=r(l+1)-r(l)\ge0$, $S_l=\{1,\dots,l\}$. If $g_l>0$, then $S_l$ is a threshold cut, and $w_l=\min(m(S_l),m(V\setminus S_l))\ge X$, because $S_l\supseteq\{f\le\alpha\}$ and its complement contains $\{f\ge\beta\}$. The volume of each side is at least $\frac12w_l$. So at least $\frac12hw_l$ edges cross $l$, that is, join $S_l$ to its complement. We consider only $l$ with $w_l\ge X$; the sequence $w_l$ is first non-decreasing and then non-increasing. If $f(l)\ge\mu$ and $g_l>0$, then $w_l=m(V\setminus S_l)$, since $V\setminus S_l\subseteq\{f>\mu\}$; similarly $w_l=m(S_l)$ if $f(l+1)\le\mu$, and one of the two cases holds since $\mu$ is a value of $f$. Minkowski's inequality, applied to the vertices with $f>\mu$ and to those with $f<\mu$, gives
+\[\Bigl(\sum_vm(v)r(v)^2\Bigr)^{1/2}\le\sum_lw_l^{1/2}g_l .\]
+For $j\ge0$ let $x_j=2^jX$. The $l$ with $x_j\le w_l<2x_j$ form at most two intervals of integers. We cut each of them into blocks of $b_j=\max\bigl(1,\lfloor\frac12\sqrt{hx_j}\rfloor\bigr)$ consecutive numbers, the last block may be shorter, and omit blocks with $G_Q=\sum_{l\in Q}g_l=0$. Let $Q$ be a block that belongs to $j$. Choose $l^*\in Q$ with $g_{l^*}>0$ such that the sum of $g_l$ over the $l\le l^*$ in $Q$, and the sum over the $l\ge l^*$ in $Q$, are both at least $\frac12G_Q$. At least $\frac12hx_j$ edges cross $l^*$. Consider an edge from $p\le l^*$ to $p'>l^*$. If $p\le l^*-b_j+1$, it crosses all $l\le l^*$ in $Q$; if $p'\ge l^*+b_j$, it crosses all $l\ge l^*$ in $Q$. In both cases it crosses elements of $Q$ with sum at least $\frac12G_Q$. There are at most $(b_j-1)^2$ other edges, as $G$ is simple, and this is $0$ if $b_j=1$ and at most $\frac{hx_j}4$ otherwise. So there are at least $\frac{hx_j}4$ edges for which the part of $r(p')-r(p)=\sum_{l=p}^{p'-1}g_l$ that comes from $Q$ is at least $\frac12G_Q$. As the square of a sum of non-negative numbers is at least the sum of their squares,
+\[\cE(r)\ge\sum_Q\frac{hx_{j(Q)}}{16}\,G_Q^2 .\]
+The number $K$ of blocks is at most $\sum_j\bigl(\frac{n_j}{b_j}+2\bigr)$, where $n_j\le n$ is the number of $l$ that belong to $j$, and only $j$ with at least one block count. For these $\frac12hx_j\le\abs E\le\frac{n^2}2$, so $1\le\frac n{\sqrt{hx_j}}$. Since $b_j\ge\frac14\sqrt{hx_j}$, we get $K\le C\sum_{j\ge0}\frac n{\sqrt{h2^jX}}\le\frac{Cn}{\sqrt{hX}}$. Finally
+\[\Bigl(\sum_lw_l^{1/2}g_l\Bigr)^2\le\Bigl(\sum_Q(2x_{j(Q)})^{1/2}G_Q\Bigr)^2\le K\sum_Q2x_{j(Q)}G_Q^2\le\frac{32K}h\,\cE(r).\qedhere\]
 \end{proof}
 
 \section{Proof of Theorem~\ref{main}}
 Let $S$ be a cut with $\phi(S)=\phi$, $\vol(S)=s\le\frac M2$, and $R=h/\phi$. Cheeger's inequality for $f_2$ gives $h\le\sqrt{2\lambda_2}\le2\sqrt\phi$, hence
 \begin{equation}\label{cheeger}R\le2\phi^{-1/2}\le2\sqrt s,\end{equation}
 as $\phi=\abs{\partial S}/s\ge\frac1s$. We may assume that $R\ge C_0\sqrt n$ for a large constant $C_0$, since otherwise both claims are true. Put
-\[\lambda=16\phi,\qquad I=\{i\ge2:\lambda_i\le\lambda\},\qquad t_0=\frac{100An}s,\qquad\rho_0=t_0^2,\]
-and $\rho(v)=\sum_{i\in I}f_i(v)^2$. By \eqref{cheeger} $\lambda\le\frac{64}{R^2}\le\frac{64}{C_0^2n}$, and $t_0\ge\frac{200A}n$ since $s\le\frac{n^2}2$; so $\lambda\le c_1t_0$ if $C_0$ is large. Let $W=\{\sqrt\rho>t_0\}$ and $B=V\setminus W$. By Lemma~\ref{conc}
-\begin{equation}\label{W}\vol(W)\le\frac s{100},\qquad\sum_{v\in W}d_v\sqrt{\rho(v)}\le t_0\vol(W)+\int_{t_0}^1\frac{An}t\,dt\le Cn\log n .\end{equation}
-On $B$ we have $\rho\le\rho_0$, and so $\sum_{i\in I}\sum_{v\in B}d_vf_i(v)^2\le M\rho_0$. Note that $M\rho_0\ge1$.
+\[\lambda=16\phi,\qquad I=\{i\ge2:\lambda_i\le\lambda\},\qquad t_0=\frac{100An}s,\]
+and $\rho(v)=\sum_{i\in I}f_i(v)^2$. By \eqref{cheeger} $\lambda\le\frac{64}{R^2}\le\frac{64}{C_0^2n}$, and $t_0\ge\frac{200A}n$ since $s\le\frac{n^2}2$. So, if $C_0$ is large, Lemma~\ref{conc} holds for all $t\ge\frac1n$, and in particular for $t\ge t_0$. Since $\rho\le1$, we get for $W=\{\sqrt\rho>t_0\}$
+\begin{equation}\label{W}\vol(W)\le\frac s{100},\qquad\sum_{v\in V}d_v\sqrt{\rho(v)}=\int_0^1\vol\{\sqrt\rho>t\}\,dt\le\frac Mn+\int_{1/n}^1\frac{An}t\,dt\le Cn\log n .\end{equation}
 
-\paragraph{Step 1: a test function.} Let $u=1_S-\frac sM$. Then $\norm u^2=\frac{s(M-s)}M\ge\frac s2$ and $\cE(u)=\abs{\partial S}=\phi s$. Let $a_i=\ip u{f_i}$; $a_1=0$. From $\sum\lambda_ia_i^2=\phi s$ we get $\sum_{\lambda_i>16\phi}a_i^2\le\frac s{16}$, and so $\sum_{i\in I}a_i^2\ge\frac{7s}{16}$. Let $\kappa=\frac{\vol(B\cap S)}{\vol(B)}$ and $w=(1_S-\kappa)1_B$, so that $\ip w1=0$, $\abs w\le1$ and $\norm w^2\le s$. The functions $u$ and $w$ differ by at most $1$ on $W$ and by $\abs{\kappa-\frac sM}\le\frac{2\vol(W)}M$ on $B$, so $\norm{u-w}\le\sqrt{\frac s{100}}+\frac{2s}{100\sqrt M}\le0.12\sqrt s$. By Bessel's inequality
-\begin{equation}\label{test}\Bigl(\sum_{i\in I}\ip w{f_i}^2\Bigr)^{1/2}\ge\Bigl(\sqrt{\tfrac7{16}}-0.12\Bigr)\sqrt s\ge\frac{\sqrt s}2 .\end{equation}
+\paragraph{Step 1: a balanced measure.} Let $S'=S\setminus W$, $T=V\setminus(S\cup W)$, $\theta=\frac{\vol(S')}{\vol(T)}$, and let $m$ be the measure with $m(v)=d_v$ on $S'$, $m(v)=\theta d_v$ on $T$ and $m(v)=0$ on $W$. As $\vol(T)\ge M-s-\frac s{100}\ge\frac{99}{100}s$, we have $m(v)\le2d_v$. Moreover $m(S')=m(T)=\vol(S')$, so $\frac{99}{50}s\le m(V)\le2s$. Let $w=1$ on $S'$, $w=-1$ on $T$. Then $\sum_vm(v)w(v)=0$. We claim that
+\begin{equation}\label{test}\sum_{i\in I}\Bigl(\sum_vm(v)w(v)f_i(v)\Bigr)^2\ge\frac s4 .\end{equation}
+Let $u=1$ on $S$ and $u=-\frac s{M-s}$ on $V\setminus S$. Then $\ip u1=0$, $\norm u^2=\frac{sM}{M-s}\ge s$ and $\cE(u)=\bigl(\frac M{M-s}\bigr)^2\phi s\le2\phi\norm u^2$. The part of $\norm u^2$ that belongs to the eigenvalues larger than $16\phi$ is at most $\frac1{16\phi}\cE(u)\le\frac18\norm u^2$, so $\sum_{i\in I}\ip u{f_i}^2\ge\frac78s$. The sum in \eqref{test} is $\sum_{i\in I}\ip{\tilde u}{f_i}^2$ with $\tilde u=1$ on $S'$, $\tilde u=-\theta$ on $T$ and $\tilde u=0$ on $W$. Here $\abs{u-\tilde u}\le1$ on $W$ and $\abs{u-\tilde u}=\bigl|\theta-\frac s{M-s}\bigr|\le\frac{2\vol(W)}{M-s}\le\frac s{50(M-s)}$ on $T$, and so $\norm{u-\tilde u}\le\frac{\sqrt s}{10}+\frac{\sqrt s}{50}$. By Bessel's inequality the square root of the sum in \eqref{test} is at least $\bigl(\sqrt{7/8}-0.12\bigr)\sqrt s\ge\frac{\sqrt s}2$.
 
-\paragraph{Step 2: truncation.} Let $X=\frac{c_2s}{M\rho_0}$ with a small constant $c_2$; then $X<\frac14\vol(B)$. For $i\in I$ let $\mu_i$ be a value of $f_i$ that is a median of $f_i$ on $B$ for the measure $d$, $\alpha_i$ the smallest value of $f_i$ with $\vol(B\cap\{f_i\le\alpha_i\})\ge X$, and $\beta_i$ the largest one with $\vol(B\cap\{f_i\ge\beta_i\})\ge X$. Then $\alpha_i\le\mu_i\le\beta_i$. Write $f_i=\mu_i+r_i+t_i$, where $r_i=\min(\max(f_i,\alpha_i),\beta_i)-\mu_i$. So $\abs{r_i},\abs{t_i}\le\abs{f_i-\mu_i}$, and $t_i=0$ except on $\{f_i<\alpha_i\}\cup\{f_i>\beta_i\}$, which has volume at most $2X$ in $B$.
+\paragraph{Step 2: truncation.} On the support of $m$ we have $\rho\le t_0^2$, and so $\sum_{i\in I}\sum_vm(v)f_i(v)^2\le2st_0^2=\frac{Cn^2}s$. Let $X=\frac{c_2s^2}{n^2}$ with a small constant $c_2$; then $X<\frac14m(V)$. For $i\in I$ let $\mu_i$ be a value of $f_i$ that is a median for $m$, $\alpha_i$ the smallest value of $f_i$ with $m\{f_i\le\alpha_i\}\ge X$, and $\beta_i$ the largest one with $m\{f_i\ge\beta_i\}\ge X$. Then $\alpha_i\le\mu_i\le\beta_i$. Write $f_i=\mu_i+r_i+z_i$, where $r_i=\min(\max(f_i,\alpha_i),\beta_i)-\mu_i$. So $\abs{r_i},\abs{z_i}\le\abs{f_i-\mu_i}$, and $z_i=0$ except on $\{f_i<\alpha_i\}\cup\{f_i>\beta_i\}$, where $m$ is at most $2X$.
 
-On at least half of the volume of $B$ we have $\abs{f_i}\ge\abs{\mu_i}$, so $\mu_i^2\vol(B)\le2\sum_{v\in B}d_vf_i(v)^2$. With $b_i=\sum_{v\in B}d_v(f_i(v)-\mu_i)^2$ this gives $\sum_{i\in I}b_i\le CM\rho_0$. Now $\ip w{\mu_i}=0$, and
-\[\sum_{i\in I}\ip w{t_i}^2\le\sum_{i\in I}2X\,b_i\le2CXM\rho_0\le\frac s{100},\]
-if $c_2$ is small. By \eqref{test} $\sum_{i\in I}\ip w{r_i}^2\ge\frac s{10}$. Since $\ip w{r_i}^2\le s\sum_{v\in B}d_vr_i(v)^2$,
-\begin{equation}\label{big}\sum_{i\in I}\sum_{v\in B}d_vr_i(v)^2\ge\frac1{10} .\end{equation}
+We have $\abs{f_i}\ge\abs{\mu_i}$ on a set with at least half of the measure, so $\mu_i^2m(V)\le2\sum_vm(v)f_i(v)^2$. With $b_i=\sum_vm(v)(f_i(v)-\mu_i)^2$ this gives
+\begin{equation}\label{b}\sum_{i\in I}b_i\le\frac{Cn^2}s .\end{equation}
+Now $\sum_vm(v)w(v)\mu_i=0$, and
+\[\sum_{i\in I}\Bigl(\sum_vm(v)w(v)z_i(v)\Bigr)^2\le\sum_{i\in I}2X\,b_i\le Cc_2s\le\frac s{100},\]
+if $c_2$ is small. By \eqref{test} $\sum_{i\in I}\bigl(\sum_vm(v)w(v)r_i(v)\bigr)^2\ge\bigl(\frac12-\frac1{10}\bigr)^2s$, and by the inequality of Cauchy and Schwarz
+\begin{equation}\label{big}\sum_{i\in I}\sum_vm(v)r_i(v)^2\ge\frac{0.16\,s}{m(V)}\ge\frac2{25} .\end{equation}
 
 \paragraph{Step 3: energy.} For all $u,v$ we have $(f_i(u)-f_i(v))(r_i(u)-r_i(v))\ge(r_i(u)-r_i(v))^2$. So by \eqref{ev}
-\[\cE(r_i)\le\cE(f_i,r_i)=\lambda_i\ip{f_i}{r_i}\le16\phi\sum_vd_v\abs{f_i(v)}\abs{r_i(v)} .\]
-The sum over $v\in B$ and $i\in I$ of $d_v\abs{f_i}\abs{r_i}$ is at most $CM\rho_0$. For $v\in W$ we use $\abs{r_i(v)}\le m_i=\max(\mu_i-\alpha_i,\beta_i-\mu_i)$. As $\abs{f_i-\mu_i}\ge m_i$ on a subset of $B$ of volume at least $X$, we have $Xm_i^2\le b_i$, and so $\sum_im_i^2\le\frac{CM\rho_0}X$. By the inequality of Cauchy and Schwarz for the sum over $i$ and by \eqref{W}
-\[\sum_{i\in I}\sum_{v\in W}d_v\abs{f_i(v)}m_i\le\Bigl(\sum_im_i^2\Bigr)^{1/2}\sum_{v\in W}d_v\sqrt{\rho(v)}\le C\Bigl(\frac{M\rho_0}X\Bigr)^{1/2}n\log n=CM\rho_0\,\frac{n\log n}{\sqrt s} .\]
-Because $s\le n^2$, this is at least a constant times $M\rho_0$, and we obtain
-\begin{equation}\label{energy}\sum_{i\in I}\cE(r_i)\le C\phi\,M\rho_0\,\frac{n\log n}{\sqrt s} .\end{equation}
+\[\cE(r_i)\le\cE(f_i,r_i)=\lambda_i\ip{f_i}{r_i}\le16\phi\,m_i\sum_vd_v\abs{f_i(v)},\qquad m_i=\max(\mu_i-\alpha_i,\beta_i-\mu_i)\ge\max_v\abs{r_i(v)} .\]
+As $\abs{f_i-\mu_i}\ge m_i$ on a set with measure $m$ at least $X$, we have $Xm_i^2\le b_i$, and so $\sum_im_i^2\le\frac{Cn^2}{sX}=\frac{Cn^4}{s^3}$ by \eqref{b}. By the inequality of Cauchy and Schwarz for the sum over $i$ and by \eqref{W}
+\begin{equation}\label{energy}\sum_{i\in I}\cE(r_i)\le16\phi\Bigl(\sum_{i\in I}m_i^2\Bigr)^{1/2}\sum_vd_v\sqrt{\rho(v)}\le C\phi\,\frac{n^3\log n}{s^{3/2}} .\end{equation}
 
-\paragraph{Step 4: conclusion.} All threshold cuts of all $f_i$ with $i\in I$ have conductance at least $h$. Lemma~\ref{block} for $f_i$, $B$, $X$, $\alpha_i,\mu_i,\beta_i$, together with \eqref{big} and \eqref{energy}, gives
-\[\frac1{10}\le\frac{Cn}{h^{3/2}X^{1/2}}\,\phi\,M\rho_0\,\frac{n\log n}{\sqrt s},\qquad\text{so}\qquad h^{3/2}\le C\phi\,(M\rho_0)^{3/2}\,\frac{n^2\log n}s .\]
-Let $\gamma=\frac{n^2}s\ge2$. As $M\le n^2$, $M\rho_0\le\frac{Cn^4}{s^2}=C\gamma^2$, and so $h^{3/2}\le C\phi\gamma^4\log n$. We divide by $\phi^{3/2}$ and use $\phi^{-1/2}\le\sqrt s=n\gamma^{-1/2}$:
-\[R^{3/2}\le Cn\gamma^{7/2}\log n,\qquad R\le Cn^{2/3}\gamma^{7/3}(\log n)^{2/3} .\]
-This is \eqref{fine}. By \eqref{cheeger} also $R\le2n\gamma^{-1/2}$. We take the first bound to the power $\frac3{17}$ and the second one to the power $\frac{14}{17}$; then $\gamma$ cancels, and $R\le Cn^{\frac2{17}+\frac{14}{17}}(\log n)^{2/17}$. \qed
+\paragraph{Step 4: conclusion.} All threshold cuts of all $f_i$ with $i\in I$ have conductance at least $h$. Lemma~\ref{block} for $f_i$, $m$, $X$, $\alpha_i,\mu_i,\beta_i$, together with \eqref{big} and \eqref{energy}, gives
+\[\frac2{25}\le\frac{Cn}{h^{3/2}X^{1/2}}\,\phi\,\frac{n^3\log n}{s^{3/2}},\qquad\text{so}\qquad h^{3/2}\le C\phi\,\frac{n^5\log n}{s^{5/2}}=C\phi\,\gamma^{5/2}\log n,\qquad\gamma=\frac{n^2}s .\]
+We divide by $\phi^{3/2}$ and use $\phi^{-1/2}\le\sqrt s=n\gamma^{-1/2}$:
+\[R^{3/2}\le Cn\gamma^2\log n,\qquad R\le Cn^{2/3}\gamma^{4/3}(\log n)^{2/3} .\]
+This is \eqref{fine}. By \eqref{cheeger} also $R\le2n\gamma^{-1/2}$. We take the first bound to the power $\frac3{11}$ and the second one to the power $\frac8{11}$; then $\gamma$ cancels, and $R\le Cn^{\frac2{11}+\frac8{11}}(\log n)^{2/11}$. \qed
+
+\section{Proof of Theorem~\ref{lower}}\label{low}
+\paragraph{The graph.} Let $C\ge1$ and $q\ge3$ be integers, $\ell=4Cq^2$, $p=Cq^2+1$ and $Q=\lceil\sqrt{2\ell}\,q\rceil$. Take disjoint independent sets $X_1,\dots,X_\ell$ with $q$ vertices each, join every vertex of $X_i$ to every vertex of $X_{i+1}$ for $1\le i<\ell$, and take a disjoint clique $K$ with $Q$ vertices. Finally add one edge $xc$ with $x\in X_p$ and $c\in K$. Let $G=G_{C,q}$ be this graph, $A=\bigcup X_i$ and $A'=A\setminus\{x\}$. We have $n=4Cq^3+Q$, $\vol(A)=2(\ell-1)q^2+1$ and $\vol(K)=Q(Q-1)+1$, and both volumes are $(8C+o(1))q^4$ for $q\to\infty$. The edge $xc$ is a bridge, so $\phi(G)\le\frac{1+o(1)}{8Cq^4}$.
+
+We show that for a suitable constant $C$ and all large $q$ every threshold cut of every eigenfunction with $\lambda\ne0$ has conductance at least $\frac{c}{Cq^2}$ with an absolute constant $c>0$. This proves the theorem, because then $h\ge c'q^2\phi(G)$ and $n=O(Cq^3)$.
+
+\paragraph{Reduction.} Let $f$ be an eigenfunction for $\lambda>0$, and consider a threshold cut. If it splits $K$, it has at least $Q-1$ edges, which is enough. Otherwise let $T\subseteq A$ be its side without $K$.
+
+\emph{The case $\lambda=1$.} Then the sum of $f$ over the neighbours of any vertex is $0$. Let $\sigma_i=\sum_{v\in X_i}f(v)$ and $\sigma_0=\sigma_{\ell+1}=0$. The vertices of $X_i$, for $i=p$ those different from $x$, give $\sigma_{i-1}+\sigma_{i+1}=0$. As $\ell$ is even, all $\sigma_i$ are $0$. The vertex $x$ gives $f(c)=0$, the vertices $v\in K\setminus\{c\}$ give $f(v)=\sum_Kf$, and so $\sum_Kf=(Q-1)\sum_Kf$ and $f=0$ on $K$. Since $T$ is $\{f\le t\}$ or $\{f>t\}$ and does not contain $K$, $f$ has the same strict sign on all of $T$. As $\sigma_i=0$, $T$ contains no $X_i$ completely. So every vertex of $T$ has a neighbour in $A\setminus T$, the cut has at least $\abs T$ edges, and its conductance is at least $\frac{\abs T}{\vol(T)}\ge\frac1{2q+1}$.
+
+\emph{The case $\lambda\ne1$.} Two vertices that are not adjacent and have the same neighbours have the same value of $f$. So $f$ is constant on each $X_i$ with $i\ne p$ and on $X_p\setminus\{x\}$; let $f_i$ and $f_p$ be the values. If $T$ contains one of these $\ell$ sets, but not all of them, then it contains one of two consecutive sets and not the other one, and the cut has at least $q(q-1)$ edges. If it contains none, then $T=\{x\}$ and the conductance is $1$. So it remains to show that $T$ does not contain $A'$. We call $f$ \emph{bad} if one of the intervals $[\min_Kf,\max_Kf]$ and $[\min_{A'}f,\max_{A'}f]$ lies strictly to the left of the other one. If $f$ is not bad, then no threshold separates $K$ from $A'$, and we are done.
+
+\begin{lemma}\label{notbad}
+There is a constant $C$ such that for all large $q$ no eigenfunction of $G_{C,q}$ with $\lambda\ne0,1$ is bad.
+\end{lemma}
+\begin{proof}
+The graph is not bipartite, so $\lambda<2$, and we write $\lambda=1-\cos\theta$ with $0<\theta<\pi$. Let $\bar F=\frac1q\sum_{X_p}f$. The equations \eqref{ev} for $X_1,\dots,X_{p-1}$ and for $X_\ell,\dots,X_{p+1}$ give
+\begin{equation}\label{arms}f_i=a\cos\theta(i-1)\ (i<p),\quad f_i=b\cos\theta(\ell-i)\ (i>p),\quad\bar F=a\cos\theta(p-1)=b\cos\theta(\ell-p)\end{equation}
+with numbers $a,b$, and $f_p=\frac{f_{p-1}+f_{p+1}}{2\cos\theta}$. Let $D=\max(\abs a,\abs b)$.
+
+\emph{Large $\lambda$.} Let $\lambda\ge\frac1{Q-1}$. If $f$ is constant on $K\setminus\{c\}$ with the value $g$, then \eqref{ev} gives
+\begin{equation}\label{fc}f(c)=(1-\lambda(Q-1))g,\end{equation}
+so $f(c)g\le0$. If not, then two adjacent vertices with the same other neighbours have different values, which implies $\lambda=\frac Q{Q-1}$ and then $\sum_Kf=0$. In both cases $0\in[\min_Kf,\max_Kf]$. We have $\theta^2\ge2\lambda\ge\frac2Q$, so $\theta(p-2)\ge\frac\pi2$ for large $q$, and by \eqref{arms} the sequence $f_1,\dots,f_{p-1}$ is $0$ or takes values $\ge0$ and $\le0$. So $0$ is in both intervals, and $f$ is not bad.
+
+\emph{Small $\lambda$.} Let $\lambda<\frac1{Q-1}$. Then $\theta\to0$ for $q\to\infty$, uniformly. Now $f=g$ on $K\setminus\{c\}$, \eqref{fc} holds, and $f(c)$ lies between $0$ and $g$. If $D=0$, then $f=0$ on $A$, and the equation for $x$ and \eqref{fc} give $f=0$. So $D>0$. The sums of the equations \eqref{ev} over $K$ and over $X_p$ give, with \eqref{arms},
+\begin{equation}\label{flux}f(c)-f(x)=\lambda\bigl((Q-1)^2g+Qf(c)\bigr)=-q^2\sin\theta\,\bigl(a\sin\theta(p-1)+b\sin\theta(\ell-p)\bigr)-\lambda f(x),\end{equation}
+and the equation for $x$ is
+\begin{equation}\label{x}(2q+1)(1-\lambda)f(x)=q(f_{p-1}+f_{p+1})+f(c).\end{equation}
+Let $\kappa=\theta(\ell-1)$.
+
+First let $\kappa\ge20$. Then $\theta(p-2)\ge\pi$ and $\theta$ is small, so by \eqref{arms} $[\min_{A'}f,\max_{A'}f]\supseteq[-0.9D,0.9D]$. For large $q$ we have $\lambda(Q-1)^2\ge0.9\,\theta^2\ell q^2\ge0.9\,\kappa\theta q^2$, and $\abs{f(x)}\le2D+\abs g$ by \eqref{x}. As $g$ and $f(c)$ do not have opposite signs, \eqref{flux} gives $0.9\,\kappa\theta q^2\abs g\le2D\theta q^2+\frac{\theta^2}2(2D+\abs g)$, so $18\abs g\le3D+\abs g$ and $\abs{f(c)}\le\abs g\le\frac{3D}{17}$. So $f$ is not bad.
+
+Now let $\kappa<20$, and suppose that the lemma is false. Then there are $q_C\to\infty$ and bad eigenfunctions $f=f^{(C)}$ of $G_{C,q_C}$ for $C=1,2,\dots$ with $\kappa=\kappa^{(C)}<20$. We scale them such that $D=1$ and pass to a subsequence such that $\kappa$, $a$, $b$ converge to $\kappa^*$, $a^*$, $b^*$. We have
+\[\lambda Q^2=(1+o(1))\,\theta^2\ell q^2=(1+o(1))\frac{\kappa^2}{4C}\to0,\qquad\lambda Q\to0 .\]
+By \eqref{fc} $f(c)=(1+o(1))g$, by \eqref{flux} $f(x)=(1+o(1))g$, and by \eqref{x} $f(x)=\bar F+o(1)$. So $f(c)$, $g$, $f(x)$ and $\bar F$ have the same limit $F$. We divide \eqref{flux} by $q^2\theta$; since $\frac{\lambda Q^2}{q^2\theta}=(1+o(1))\kappa$ and $\frac{p-1}{\ell-1}\to\frac14$, we obtain with $y=\frac{\kappa^*}4$
+\begin{equation}\label{limit}F=a^*\cos y=b^*\cos3y,\qquad a^*\sin y+b^*\sin3y=-4yF .\end{equation}
+The values of $f$ on $A'$ are, up to $o(1)$, the values of $a^*\cos$ on $[0,y]$ and of $b^*\cos$ on $[0,3y]$. We show that $F$ is strictly between two of these values. Then $f(c)$ is between two values of $f$ on $A'$ for large $C$, a contradiction.
+
+If $y=0$, then $a^*=b^*=F=\pm1$, and $f$ is $F+o(1)$ on all of $V$, which contradicts $\ip f1=0$. So $y>0$. Suppose that $F=0$. If $a^*=0$ or $b^*=0$, then \eqref{limit} and $\max(\abs{a^*},\abs{b^*})=1$ give a point where sine and cosine are both $0$. So $a^*,b^*\ne0$ and $\cos y=0$, hence $3y\ge\frac{3\pi}2$, and $b^*\cos$ takes both signs on $[0,3y]$. Now let $F>0$; the case $F<0$ is the same for $-f$. Then $\cos y,\cos3y\ne0$ and
+\begin{equation}\label{tan}\tan y+\tan3y=-4y<0 .\end{equation}
+This implies that $3y$ is not a multiple of $\pi$, since otherwise $\tan y\in\{0,\sqrt3,-\sqrt3\}$ and $4y\ge\frac{4\pi}3>\sqrt3$. Suppose first that no value is less than $F$. Then $a^*,b^*>0$, so that $\cos y,\cos3y>0$, and $\cos$ is positive on $[0,3y]$. So $3y<\frac\pi2$, which contradicts \eqref{tan}. Suppose now that no value is greater than $F$. Then $a^*=\frac F{\cos y}\le F$, and as $\cos y\ne1$, $\cos y<0$. So $3y>\frac{3\pi}2$, and $b^*\cos$ takes the value $\abs{b^*}=\frac F{\abs{\cos3y}}>F$ on $[0,3y]$, a contradiction.
+\end{proof}
+
+With this $C$ and large $q$ every threshold cut has at least $q(q-1)$ or $Q-1\ge q^2$ edges, or its conductance is at least $\frac1{2q+1}$. As $\frac12\vol(V)=(8C+o(1))q^4$, the conductance is at least $\frac{1-o(1)}{8Cq^2}$ in all cases, and $h\ge(1-o(1))q^2\phi(G)$. This proves Theorem~\ref{lower}. \qed
+
+\paragraph{How large must $C$ be?} In the computations $C=8$ is too small: the second eigenvector finds the bridge. For $C=10$ and $C=12$ the best threshold cut of all eigenvectors was worse than the bridge by a factor of about $1.2\,q^2$ ($q\le4$).
 
 \section{The second eigenvector}
 \begin{proof}[Proof of Proposition~\ref{fiedler}]
@@ -122,7 +173,7 @@ By \cite{kll} a threshold cut of an eigenvector for $\lambda_2$ has conductance 
 \section{Remarks}
 \paragraph{Where simplicity is used.} In Lemma~\ref{block} simplicity bounds the number of short edges that cross a threshold, and in Lemma~\ref{conc} it bounds the degree by the number of different neighbours. For weighted graphs and multigraphs both statements are false.
 
-\paragraph{Priority and checks.} The question is from Section~7 of \cite{go}, posted on December 22, 2026. We found no answer to it (search of December 29, 2026). \texttt{check.py} tests on random graphs the inequality \eqref{loc}, the quantity $\frac{t}n\vol\{\sqrt\rho>t\}$ of Lemma~\ref{conc} (largest value found: $0.62$), the truncation inequality of Step 3 and the constant of Lemma~\ref{block} (largest value found: $0.71$), and it computes the example of Proposition~\ref{fiedler}. These are tests, not proofs.
+\paragraph{Priority and checks.} The question is from Section~7 of \cite{go}, posted on December 22, 2026. We found no answer to it, and no other lower bound than the one in \cite{go} (search of December 29, 2026). \texttt{check.py} tests on random graphs the inequality \eqref{loc}, the quantity $\frac{t}n\vol\{\sqrt\rho>t\}$ of Lemma~\ref{conc} (largest value found: $0.62$), the inequality $\cE(r)\le\lambda\ip fr$ of Step 3 and the constant of Lemma~\ref{block} (largest value found: $0.71$), and it computes the graphs of Proposition~\ref{fiedler} and of Section~\ref{low} with all their eigenvectors. These are tests, not proofs.
 
 \begin{thebibliography}{9}\small
 \bibitem{go} K.~Gunluk, T.~Oliveira, Polynomial lower bounds on eigenvector sweeps for sparsest cut, arXiv:2612.36995, 2026.

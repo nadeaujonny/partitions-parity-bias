@@ -11,10 +11,27 @@ def sweep(A, d, f):
         cut += d[a] - 2 * A[a, inside].sum(); inside[a] = True; vol += d[a]
         if f[b] - f[a] > 1e-9: best = min(best, cut / min(vol, M - vol))
     return best
-for q in (10, 20, 40, 80):                                                     # Proposition 2
+for q in (10, 20, 40, 80):                                                     # Proposition 3
     G = nx.disjoint_union(nx.complete_graph(q), nx.complete_graph(q)); nx.add_path(G, range(2 * q, 4 * q)); G.add_edges_from([(0, 2 * q), (q, 2 * q)])
     A, d, w, f = eig(G); n = 4 * q; opt = 1 / (q * q - q + 1)
     print(f"n = {n}: second eigenvector {sweep(A, d, f[:, 1]) / opt:.2f} x optimum (n/16 = {n / 16}), all eigenvectors {min(sweep(A, d, f[:, i]) for i in range(1, n)) / opt:.3f} x")
+for q, C in ((3, 8), (3, 10), (3, 12)):                                       # Theorem 2
+    l, x = 4 * C * q * q, C * q * q * q; Q = int(np.ceil(np.sqrt(2 * l) * q)); G = nx.disjoint_union(nx.empty_graph(l * q), nx.complete_graph(Q))
+    G.add_edges_from((i * q + a, i * q + q + b) for i in range(l - 1) for a in range(q) for b in range(q)); G.add_edge(x, l * q)
+    A, d, w, f = eig(G); n = len(d); opt = 1 / min(d[:l * q].sum(), d[l * q:].sum()); R = [sweep(A, d, f[:, i]) / opt for i in range(1, n)]
+    print(f"bridge graph q = {q}, C = {C}, n = {n}: best threshold cut of all eigenvectors {min(R):.2f} x the bridge cut (q^2 = {q * q})")
+def reduced(q, C):
+    """the graph of Theorem 2 with equal vertices put together: smallest relative depth of f(K) in the range of f on A', over all eigenfunctions that are constant on the classes"""
+    from scipy.linalg import eigh
+    l, p = 4 * C * q * q, C * q * q; Q = int(np.ceil(np.sqrt(2 * l) * q)); k = np.r_[np.full(l, q), 1, Q - 1, 1].astype(float); k[p] -= 1; W = np.zeros((l + 3, l + 3)); x, K, c = l, l + 1, l + 2
+    for i in range(l - 1): W[i, i + 1] = k[i] * k[i + 1]
+    W[x, p - 1] = W[x, p + 1] = q; W[x, c] = 1; W[K, c] = Q - 1; W = W + W.T; W[K, K] = (Q - 1) * (Q - 2); d = W.sum(1)
+    w, U = np.linalg.eigh(np.eye(l + 3) - W / np.sqrt(np.outer(d, d))); f = U / np.sqrt(d)[:, None]; out = []
+    for i in range(1, l + 3):
+        if abs(w[i] - 1) < 1e-9: continue
+        a, b = f[:l, i].min(), f[:l, i].max(); u, v = sorted((f[K, i], f[c, i])); out.append(min(v - a, b - u) / (b - a))
+    return min(out)
+for q, C in ((4, 8), (4, 10), (6, 12), (8, 12)): print(f"bridge graph q = {q}, C = {C}: margin {reduced(q, C):+.4f} (positive: no eigenfunction separates the clique)")
 def random_graph():
     H = nx.Graph()
     for _ in range(rg.integers(2, 6)):
@@ -31,11 +48,11 @@ for _ in range(1500):
     A, d, w, f = eig(random_graph()); n = len(d); M = d.sum(); lam = w[rg.integers(1, min(n, 8))] * (1 + 1e-7); I = [i for i in range(1, n) if w[i] <= lam]
     F = f[:, I]; rho = (F ** 2).sum(1); size = np.sqrt(rho); e = np.array([(A[v][:, None] * (F - F[v]) ** 2).sum() for v in range(n)])
     for t in size: assert e[size > t].sum() <= 2 * lam * (d * rho)[size > t].sum() + 1e-9            # inequality (3)
-    conc = max(conc, max((t * d[size >= t].sum() / n for t in size if t > lam), default=0))            # Lemma 4
+    conc = max(conc, max((t * d[size >= t].sum() / n for t in size if t > lam), default=0))            # Lemma 5
     for i in I[:3]:
         g = f[:, i]; a, b = np.sort(rg.choice(g, 2)); r = np.clip(g, a, b)
         assert (A * (r[:, None] - r[None]) ** 2).sum() / 2 <= w[i] * (d * g * r).sum() + 1e-9          # step 3
         o = np.argsort(g, kind="stable"); up = np.cumsum(d[o]); down = np.cumsum(d[o[::-1]]); X = rg.uniform(0, .45) * M
         a, mu, b = g[o[np.searchsorted(up, X)]], g[o[np.searchsorted(up, M / 2)]], g[o[::-1][np.searchsorted(down, X)]]
-        if b > a: r = np.clip(g, a, b) - mu; block = max(block, (d * r * r).sum() * sweep(A, d, g) ** 1.5 * X ** .5 / (n * (A * (r[:, None] - r[None]) ** 2).sum() / 2))   # Lemma 5
+        if b > a: r = np.clip(g, a, b) - mu; block = max(block, (d * r * r).sum() * sweep(A, d, g) ** 1.5 * X ** .5 / (n * (A * (r[:, None] - r[None]) ** 2).sum() / 2))   # Lemma 6
 print(f"1500 random graphs: no violation; largest t vol(|F| > t) / n = {conc:.3f}; largest constant in the block lemma {block:.3f}")
