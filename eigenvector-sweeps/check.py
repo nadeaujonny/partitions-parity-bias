@@ -52,7 +52,8 @@ for _ in range(1500):
     for i in I[:3]:
         g = f[:, i]; a, b = np.sort(rg.choice(g, 2)); r = np.clip(g, a, b)
         assert (A * (r[:, None] - r[None]) ** 2).sum() / 2 <= w[i] * (d * g * r).sum() + 1e-9          # step 3
-        o = np.argsort(g, kind="stable"); up = np.cumsum(d[o]); down = np.cumsum(d[o[::-1]]); X = rg.uniform(0, .45) * M
-        a, mu, b = g[o[np.searchsorted(up, X)]], g[o[np.searchsorted(up, M / 2)]], g[o[::-1][np.searchsorted(down, X)]]
-        if b > a: r = np.clip(g, a, b) - mu; block = max(block, (d * r * r).sum() * sweep(A, d, g) ** 1.5 * X ** .5 / (n * (A * (r[:, None] - r[None]) ** 2).sum() / 2))   # Lemma 6
+        o = np.argsort(g, kind="stable"); m = d * rg.choice([0, .3, 1, 2], n); up = np.cumsum(m[o])[:-1]; W = np.minimum(up, m.sum() - up); step = np.diff(g[o]); h = sweep(A, d, g)
+        for x in rg.uniform(.01, .5, 4) * m.sum():
+            G = np.where((W >= x) & (W < 2 * x), step, 0); r = np.empty(n); r[o] = np.r_[0, np.cumsum(G)]
+            if G.sum() > 1e-6: block = max(block, G.sum() ** 2 * (h * x) ** 1.5 / (n * (A * (r[:, None] - r[None]) ** 2).sum() / 2))   # Lemma 6
 print(f"1500 random graphs: no violation; largest t vol(|F| > t) / n = {conc:.3f}; largest constant in the block lemma {block:.3f}")

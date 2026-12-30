@@ -103,7 +103,7 @@ Counterpart of the previous folder. Among all networks with n vertices in which 
 
 ## eigenvector-sweeps/
 
-Sweep every nontrivial eigenvector of the normalized Laplacian and keep the best threshold cut. Gunluk and Oliveira (arXiv 2612.36995) asked whether the conductance of this cut is within a sublinear factor of the optimum on simple unweighted graphs with n vertices. It is: the factor is O(n^(10/11) (log n)^(2/11)), and O((n log n)^(2/3)) if the optimal cut has volume of order n² on both sides. There are simple graphs with the factor c·n^(2/3) (the lower bound in that paper is n^(1/6)). The second eigenvector alone can be off by a factor of about n/16. 9-page note, not refereed; `check.py` tests the lemmas numerically.
+Sweep every nontrivial eigenvector of the normalized Laplacian and keep the best threshold cut. Gunluk and Oliveira (arXiv 2612.36995) asked whether the conductance of this cut is within a sublinear factor of the optimum on simple unweighted graphs with n vertices. It is: the factor is O(n^(6/7) (log n)^(2/7)), and O((n log n)^(2/3)) if the optimal cut has volume of order n² on both sides. There are simple graphs with the factor c·n^(2/3) (the lower bound in that paper is n^(1/6)). The second eigenvector alone can be off by a factor of about n/16. 8-page note, not refereed; `check.py` tests the lemmas numerically.
 
 ## isoperimetric-profile/
 
