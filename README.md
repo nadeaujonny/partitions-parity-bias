@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## laplacian-eigenvalue-pairs/
+
+The k-th largest and the k-th smallest Laplacian eigenvalue of a d-regular graph with d ≥ 5 have a sum of at least d + 1, for every k. For all graphs with minimum degree δ the same holds with δ + 1 if the smaller one is below 1. Conjecture: the 5-cycle is the only connected exception.
+
 ## second-eigenvalue-gap/
 
 For a connected graph whose second largest adjacency eigenvalue λ is larger than 2, the second largest Laplacian eigenvalue is at least λ + 1 + (k + 2 − √(k² + 4k))/2 with k = ⌈λ⌉, with equality only for two complete graphs K_{k+1} joined by one edge. This is the sharp form of bounds of Cazenave (λ + 1) and Gupta (λ + 1 + 1/(2k)), both from late 2026. 4-page note, not refereed; the inequality is checked in Lean 4 (`lean/`), the case of equality is not; `check.py` checks all connected graphs with at most 10 vertices.
