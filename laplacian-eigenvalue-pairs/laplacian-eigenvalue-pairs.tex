@@ -76,22 +76,14 @@ Let $s=\varepsilon-1\in[0,\frac{\delta-1}2)$.
 The lemma implies the theorem. If $s\ge\frac35$, sum 1 over $v$. If $s\le\frac35$, then $2N_-\le N_++\sum_v\frac1{d_v+1}\le N_++\alpha(G)$ by the bound of Caro and Wei for the independence number $\alpha(G)$. For a vector $u$ on an independent set $\langle Lu,u\rangle=\sum d_vu_v^2\ge\delta\norm u^2$, so $L$ has at least $\alpha(G)$ eigenvalues that are $\ge\delta\ge x$. So $\alpha(G)\le N_+$, and $N_-\le N_+$.
 
 \begin{proof}[Proof of Lemma \ref{local}]
-We write $p,q$ for $p_v,q_v$, $r=1-p-q\ge0$, and $z=d-\mu$. Then $z$ has mean $0$ and variance $d$. Let $t=d-\varepsilon=d-1-s$. We have $z\ge t$ with probability $p$, and $z\le d-x$ with probability $q$. Since $d-x=d-\delta+s\ge s$, we have $z>s$ with the remaining probability $r$. Also $t>s$, as $s<\frac{d-1}2$. If $q=0$, then $z>s\ge0$ always, which contradicts the mean $0$. So $q>0$. The part of the mean of $z$ from $\mu\ge x$ is at most $-(pt+rs)\le0$. So by Cauchy--Schwarz
-\begin{equation}\label{H}d\ge H:=pt^2+rs^2+\frac{(pt+rs)^2}q .\end{equation}
+We write $p,q$ for $p_v,q_v$, $r=1-p-q\ge0$, and $z=d-\mu$. Then $z$ has mean $0$ and variance $d$. Let $t=d-\varepsilon=d-1-s$. If $\mu\le\varepsilon$, then $z\ge t$. If $\varepsilon<\mu<x$, then $z>d-x=d-\delta+s\ge s$. Also $t>s\ge0$, since $s<\frac{d-1}2$. Let $\kappa>0$ and $c=\kappa t$. The mean of $z^2+2cz$ is $d$. We have $z^2+2cz\ge t^2+2ct$ in the first case, $\ge s^2+2cs$ in the second, and $\ge-c^2$ always. So
+\begin{equation}\label{H}d\ \ge\ t^2\bigl((1+2\kappa)p-\kappa^2q\bigr)+rs(s+2\kappa t)\qquad\text{for every }\kappa>0 .\end{equation}
 
-\emph{Part 1.} Suppose that $p>q$. Let $m=d-1=t+s$; note that $m^2>4d$ for $d\ge6$, and $t\ge\frac m2$. If $p\ge\frac12$, then $q\le1-p$ gives $H\ge pt^2+\frac{p^2t^2}{1-p}=\frac{pt^2}{1-p}\ge t^2>d$, a contradiction. Let $p<\frac12$. For fixed $p$ (and $r=1-p-q$) the derivative of $H$ in $q$ is $-\bigl(s+\frac{pt+rs}q\bigr)^2<0$. So $H$ is larger than its value at $q=p$, which is with $a=1-2p$
-\[2pt^2+a(s^2+2ts)+\frac{a^2s^2}p=m^2a+(1-2a)t^2+\frac{a^2s^2}p .\]
-If $a\le\frac12$, this is at least $m^2a+(1-2a)\frac{m^2}4\ge\frac{m^2}4>d$. If $a>\frac12$, then $2pt^2+\frac{a^2s^2}p\ge2\sqrt2\,ats$, and the value is at least $(2+2\sqrt2)ats\ge(1+\sqrt2)ts$. Here $ts=s(m-s)\ge\frac35(d-\frac85)$ because $\frac35\le s\le\frac m2$. So the value is more than $1.44\,(d-1.6)>d$ for $d\ge6$. In both cases we have a contradiction to \eqref{H}.
+\emph{Part 1.} Suppose that $p>q$. Let $m=d-1=s+t$, so $t\ge\frac m2$, and $m^2>4d$ because $d\ge6$. If $r\le\frac12$, take $\kappa=1$. Then $3p-q\ge p+q=1-r$, and $s(s+2t)=m^2-t^2$. So $d\ge(1-2r)t^2+rm^2\ge\frac{m^2}4>d$, a contradiction. If $r\ge\frac12$, take $\kappa=\frac{12}5$. Then $\frac{29}5p-\frac{144}{25}q\ge0$, so $d\ge\frac12s\cdot\frac{24}5t=\frac{12}5ts$. Here $ts=s(m-s)\ge\frac35(d-\frac85)$, because $\frac35\le s\le\frac m2$. So $d\ge\frac{36}{25}(d-\frac85)$, which is false for $d\ge6$.
 
-\emph{Part 2.} Suppose that $2p>q+\frac1{d+1}$. Let $w=\frac{2p}q-1>0$. Then $p\cdot\frac{2w}{1+w}=2p-q>\frac1{d+1}$, so $p>\frac{1+w}{2w(d+1)}$. We leave out $rs^2$ and $\frac{r^2s^2}q$ in \eqref{H}, and use $\frac pq=\frac{1+w}2$ and $r=1-p\,\frac{3+w}{1+w}$:
-\[H\ge pt^2\,\frac{3+w}2+(1+w)rts=p\,\frac{3+w}2\,t(t-2s)+(1+w)ts .\]
-Here $t-2s=d-1-3s>0$. Let $E=t(t-2s)$ and $J=(d+1)ts$. With $\frac{(1+w)(3+w)}{4w}=1+\frac w4+\frac3{4w}$ we get
-\[(d+1)H\ge\Bigl(1+\frac w4+\frac3{4w}\Bigr)E+(1+w)J\ge E+J+\sqrt{\tfrac34E^2+3EJ},\]
-by the inequality between the means for the terms with $w$ and $\frac1w$. We have $\frac JE=\frac{(d+1)s}{d-1-3s}\le\frac{0.6\,(d+1)}{d-2.8}\le1.32$. So $\bigl(\frac{\sqrt3}2E+0.9J\bigr)^2\le\frac34E^2+EJ(1.56+0.81\cdot1.32)\le\frac34E^2+3EJ$, and
-\[(d+1)H\ge1.866\,E+1.9\,J=:P(s) .\]
-With $t=d-1-s$, $P$ is a polynomial of degree $2$ in $s$ with the leading coefficient $5.598-1.9(d+1)<0$. So on $[0,\frac35]$ it is at least the smaller one of
-\[P(0)=1.866(d-1)^2,\qquad P(\tfrac35)=1.866(d-1.6)(d-2.8)+1.14(d+1)(d-1.6).\]
-Both are larger than $d(d+1)$ for $d\ge6$. So $H>d$, a contradiction.
+\emph{Part 2.} Suppose that $2p>q+u$ with $u=\frac1{d+1}$. Now $t\ge d-\frac85$. If $r\le\frac12$, take $\kappa=1$. Then $3p-q>p+u$ and $3p>p+q+u\ge\frac12+u$. So $d>(d-\frac85)^2\bigl(\frac16+\frac{4u}3\bigr)$, that is, $6d(d+1)>(d-\frac85)^2(d+9)$, which is false for $d\ge6$. If $r\ge\frac12$, take $\kappa=1.366$. Then $1+2\kappa\ge2\kappa^2$ and $\kappa^2>1.865$, so $(1+2\kappa)p-\kappa^2q\ge\kappa^2(2p-q)>1.865\,u$, and
+\[d(d+1)>1.865\,t^2+1.366\,(d+1)ts .\]
+With $t=d-1-s$ the right side is a concave function of $s$. Its value is $1.865(d-1)^2$ for $s=0$ and more than $(d-\frac85)\bigl(1.865(d-\frac85)+0.8(d+1)\bigr)$ for $s=\frac35$. Both are larger than $d(d+1)$ for $d\ge6$, a contradiction.
 \end{proof}
 
 \section{Proof of Theorem \ref{reg}}
@@ -139,7 +131,7 @@ where we used \eqref{R1} and $\frac{t(m-\varepsilon)}{1-\varepsilon}-t=\frac{t(m
 If $y=0$, then $q=0$, so $\langle Au,u\rangle=0$ and $u=0$. So the vectors $y$ form a space of dimension $k$ on which $Q(y)\ge(t+1)\norm y^2$, and $\mu_k\ge t+1$. \qed
 
 \section{Checks and remarks}
-\paragraph{Small graphs.} \texttt{check.py} computes all sums $\mu_k+\mu_{n+1-k}$. For all $273\,192$ connected graphs with $2$ to $9$ vertices, for the $5\,203\,110$ connected graphs with $10$ vertices and $\delta\ge3$, for all connected cubic graphs with at most $16$ vertices and all connected $4$-regular graphs with at most $14$ vertices the only pair with a sum below $\delta+1$ is the one of $C_5$. A random search with up to $24$ vertices found no other example. The construction in the proof of Theorem~\ref{low} was also tested on $10\,253$ cases with regular graphs, and the one of Theorem~\ref{irr} on $47\,890$ cases, among them all graphs with at most $8$ vertices. Lemma~\ref{local} was tested at all vertices of $2\,088$ random graphs with $\delta\ge6$. These are tests and not parts of the proofs.
+\paragraph{Small graphs.} \texttt{check.py} computes all sums $\mu_k+\mu_{n+1-k}$. For all $273\,192$ connected graphs with $2$ to $9$ vertices, for the $5\,203\,110$ connected graphs with $10$ vertices and $\delta\ge3$, for all connected cubic graphs with at most $16$ vertices and all connected $4$-regular graphs with at most $14$ vertices the only pair with a sum below $\delta+1$ is the one of $C_5$. A random search with up to $24$ vertices found no other example. The construction in the proof of Theorem~\ref{low} was also tested on $10\,253$ cases with regular graphs, and the one of Theorem~\ref{irr} on $47\,890$ cases, among them all graphs with at most $8$ vertices. Lemma~\ref{local} was tested at all vertices in $879$ cases (a random graph with $\delta\ge6$ and an eigenvalue $\varepsilon\in[1,\frac{\delta+1}2)$). These are tests and not parts of the proofs.
 
 \paragraph{Fewer edges.} Every $\mu_k$ decreases, or stays the same, if an edge is deleted. So for the conjecture it is enough to look at graphs in which each edge has an end of degree $\delta$, except that such a graph can have components $C_5$ if $\delta=2$.
 

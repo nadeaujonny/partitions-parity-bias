@@ -55,15 +55,18 @@ for _ in range(6000):   # Theorem 4: cliques with a few edges changed
         assert np.linalg.eigvalsh(Y.T@(L-(u+1)*np.eye(n))@Y).min()>-1e-7*max(1,(Y**2).sum()); assert np.linalg.svd(Y)[1].min()>1e-8
         cases+=1
 print("Theorem 4: construction checked in",cases,"cases")
-cases=0
-for _ in range(1500):   # Lemma 6
-    n=int(rng.integers(8,26)); A=np.triu(rng.random((n,n))<rng.uniform(.3,.95),1).astype(float); A+=A.T; d=A.sum(0); dl=d.min()
+cases=low=0
+for _ in range(4000):   # Lemma 6: dense clusters with random links between them, so that small eigenvalues >= 1 occur
+    m=int(rng.integers(2,7)); z=rng.integers(5,12,m); lab=np.repeat(np.arange(m),z); n=len(lab)
+    P=np.where(lab[:,None]==lab[None],rng.uniform(.7,1),rng.uniform(0,.35)*7/n*rng.uniform(.5,3)); A=np.triu(rng.random((n,n))<P,1).astype(float); A+=A.T
+    d=A.sum(0); dl=d.min()
     if dl<6: continue
     l,V=np.linalg.eigh(np.diag(d)-A)
     for e in l[(l>=1)&(l<(dl+1)/2)]:
-        lo=(V[:,l<=e+1e-9]**2).sum(1); hi=(V[:,l>=dl+1-e-1e-9]**2).sum(1); cases+=n
+        lo=(V[:,l<=e+1e-9]**2).sum(1); hi=(V[:,l>=dl+1-e-1e-9]**2).sum(1); cases+=1; low+=e<1.6
         assert (lo<=hi+1e-7).all() if e>=1.6 else (2*lo<=hi+1/(d+1)+1e-7).all()
-print("Lemma 6 checked in",cases,"cases")
+assert low>100 and cases-low>100
+print("Lemma 6 checked at all vertices in",cases,"cases,",low,"of them in part 2")
 for n in range(2,N+1):
     p=subprocess.Popen([GENG,"-cq",str(n)],stdout=subprocess.PIPE); iu=[(i,j) for j in range(1,n) for i in range(j)]; tot=0; bad=[]
     while True:

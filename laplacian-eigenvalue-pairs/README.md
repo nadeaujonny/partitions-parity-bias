@@ -1,6 +1,6 @@
 # Pairs of Laplacian eigenvalues
 
-`laplacian-eigenvalue-pairs.pdf` (7 pages, December 30, 2026; done with Claude; not refereed).
+`laplacian-eigenvalue-pairs.pdf` (6 pages, December 30, 2026; done with Claude; not refereed).
 
 Let μ₁ ≥ … ≥ μₙ = 0 be the Laplacian eigenvalues of a graph with minimum degree δ.
 
