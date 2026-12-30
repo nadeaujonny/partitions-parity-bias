@@ -91,6 +91,12 @@ for $(\alpha,\beta)\ne0$, and $\mu>k+1$, a contradiction. So $G=B_k$. \qed
 
 \paragraph{Open.} For $k-g_k<t\le k$ we only know $k+1+g_k\le F(t)\le k+2-g_k$. The upper bound comes from two disjoint graphs $K_{k+1}$ and one more vertex that is adjacent to one vertex in each of them: here $\lambda=k$ and $\mu=k+2-g_k$ (computed for $k=3,4,5$; in general delete the vertex and use interlacing). For $k=2$ the function is complicated there \cite{zw}.
 
+\paragraph{All eigenvalues.} Let $\lambda_k$ and $\mu_k$ be the $k$-th largest eigenvalues of $A$ and of $L$. Cazenave's inequality is the case $k=2$ of the following statement; the case $k=1$ is $\mu_1\ge\Delta+1\ge\lambda_1+1$.
+
+\emph{Conjecture.} For every connected graph and every $k$ with $\lambda_k\ge1$ we have $\mu_k\ge\lambda_k+1$.
+
+The condition $\lambda_k\ge1$ is needed: the path with five vertices has $\lambda_3=\frac{\sqrt5-1}2$ and $\mu_3=\frac{5-\sqrt5}2$. Equality holds for example for the Petersen graph and $k=6$ ($\lambda_6=1$, $\mu_6=2$). \texttt{allk.py} checks the conjecture for all connected graphs with at most $10$ vertices and all $k$; a random search with up to $20$ vertices found no counterexample either. For bipartite graphs it is true, even with the minimum degree $\delta$ instead of $1$ and without the condition on $\lambda_k$: there $L$ has the same spectrum as $D+A$, and on the span of the eigenvectors for $\lambda_1,\dots,\lambda_k$ the form of $D+A$ is at least $(\delta+\lambda_k)\norm x^2$. For a $d$-regular graph the conjecture says $\lambda_k+\lambda_{n+1-k}\le d-1$ whenever $\lambda_k\ge1$. The proof above does not extend directly: it uses two disjoint subgraphs $H_\pm$ with $\lambda_1(H_\pm)\ge\lambda_2$, but the Petersen graph does not contain $6$ disjoint subgraphs with an edge.
+
 \begin{thebibliography}{9}\small
 \bibitem{ca} T.~Cazenave, Lemmas and conjectures in spectral graph theory, arXiv:2611.03879v2, 2026.
 \bibitem{gu} N.~Gupta, A quantitative gap between second adjacency and Laplacian eigenvalues, alphaXiv preprint, December 20, 2026, \url{https://www.alphaxiv.org/abs/2612.adjacency-laplacian-eigenvalue-gap}.
