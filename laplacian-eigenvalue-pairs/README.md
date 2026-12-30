@@ -16,7 +16,7 @@ Let μ₁ ≥ … ≥ μₙ = 0 be the Laplacian eigenvalues of a graph with min
 
 These prove parts of the conjecture of the folder `second-eigenvalue-gap` (μ_k ≥ λ_k + 1 if λ_k ≥ 1): all of it for regular graphs of degree at least 5, and a top and a middle range for all graphs.
 
-**Conjecture.** μ_k + μ_{n+1−k} ≥ δ + 1 for every k and every connected graph except the 5-cycle. Open for 2 ≤ δ ≤ 5.
+**Conjecture.** μ_k + μ_{n+1−k} ≥ δ + 1 for every k and every connected graph except the 5-cycle. **Now proved for every odd δ (and all δ ≥ 6), see `../cut-sign-change`; open only for δ = 2 and δ = 4.**
 
 **Lean.** `lean/EigenvaluePairs.lean` (Lean 4.33.1, Mathlib v4.33.1, no `sorry`, standard axioms only; build with `lake build` in `lean/`): `laplacian_pair` (Theorem 1), `laplacian_pair_all` (Theorem 2), `laplacian_ge_adjacency` (Theorem 4), `laplacian_ge_mid` (the bound of Theorem 5). Theorem 3 is on paper only.
 

@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## cut-sign-change/
+
+Pairs of graph eigenvalues, by changing signs across a maximum cut. If the minimum degree δ is odd, the k-th largest and the k-th smallest Laplacian eigenvalue have a sum of at least δ + 1, for every k. If the maximum degree Δ is odd, |λ_k + λ_{n+1−k}| ≤ Δ − 1 for the adjacency eigenvalues. If all degrees are odd, μ_k ≥ λ_k + 1 for every k. Also a version for most even cases and sharp bounds for sums of m eigenvalues. Proofs of a few lines. 4-page note, not refereed; the main theorems are checked in Lean 4 (`lean/`); `check.py` tests everything.
+
 ## eigenvalue-sums/
 
 Gershgorin's bound for sums of eigenvalues. For a Hermitian n × n matrix with zero diagonal, m eigenvalues whose numbers i₁, …, i_m (counted from the largest) add up to at least (m − 1)n + 1 have a sum of at most ρ, the largest eigenvalue of the matrix of absolute values. For every graph and every k this gives |λ_k + λ_{n+1−k}| ≤ λ₁, and for the Laplacian ⌊μ_k⌋ + ⌊μ_{n+1−k}⌋ ≥ δ. Also μ_k ≥ ⌈λ_k⌉ for every graph and every k. Short proofs with a partition argument of Lovász, a theorem of Favaron and interlacing. 5-page note, not refereed; the theorems are checked in Lean 4 for real symmetric matrices (`lean/`); `check.py` tests them on random matrices.

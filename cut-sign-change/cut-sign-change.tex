@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\norm}[1]{\|#1\|}
+\title{Changing signs across a maximum cut:\\ pairs of graph eigenvalues}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Checked in Lean~4 except where Section~\ref{rem} says otherwise. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{cut-sign-change}.}}
+\date{December 30, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\mu_1\ge\dots\ge\mu_n$ be the Laplacian and $\lambda_1\ge\dots\ge\lambda_n$ the adjacency eigenvalues of a graph with minimum degree $\delta$ and maximum degree $\Delta$. We prove $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k$ if $\delta$ is odd, $|\lambda_k+\lambda_{n+1-k}|\le\Delta-1$ for every $k$ if $\Delta$ is odd, and $\mu_k\ge\lambda_k+1$ for every $k$ if all degrees are odd. The proofs take a few lines: change the signs of a vector on one side of a maximum cut and use Weyl's inequality. With an earlier note, the conjecture that $\mu_k+\mu_{n+1-k}\ge\delta+1$ holds for all connected graphs except $K_1$ and $C_5$ is now open only for $\delta=2$ and $\delta=4$. There are similar sharp bounds for sums of $m$ eigenvalues.
+\end{abstract}
+
+\section{Results}
+Graphs are finite and simple, with $n$ vertices, adjacency matrix $A$ and Laplacian $L=D-A$. Eigenvalues are counted with multiplicity.
+\begin{theorem}\label{lap}
+Let $G$ have minimum degree $\delta\ge1$.
+\begin{enumerate}
+\item If $\delta$ is odd, then $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k$.
+\item If $\delta$ is even, then $\mu_k+\mu_{n+1-k}\ge\delta+1$ for every $k$ with $\mu_{n+1-k}<\frac\delta2$.
+\end{enumerate}
+\end{theorem}
+Disjoint unions of complete graphs $K_{\delta+1}$ show that the bound is sharp. In \cite{pairs} we proved the inequality for every $k$ if $\delta\ge6$, and conjectured it for all connected graphs except $K_1$ and $C_5$. If $\mu_{n+1-k}\ge\frac{\delta+1}2$ and $\mu_k\ge\mu_{n+1-k}$, it is trivial. So the conjecture is open only for
+\[\delta=2,\ 1\le\mu_{n+1-k}<\tfrac32\qquad\text{and}\qquad\delta=4,\ 2\le\mu_{n+1-k}<\tfrac52\qquad(k\le\tfrac{n+1}2).\]
+The exception $C_5$ is in the first case: $\mu_3=\frac{5-\sqrt5}2\approx1.38$.
+\begin{theorem}\label{adj}
+Let $G$ have maximum degree $\Delta$. If $\Delta$ is odd, then $|\lambda_k+\lambda_{n+1-k}|\le\Delta-1$ for every $k$. If $\Delta$ is even, then $\lambda_k+\lambda_{n+1-k}\le\Delta-1$ for every $k$ with $\lambda_k>\frac\Delta2$.
+\end{theorem}
+\begin{theorem}\label{succ}
+If all degrees of $G$ are odd, then $\mu_k\ge\lambda_k+1$ for every $k$.
+\end{theorem}
+In \cite{gap} we conjectured $\mu_k\ge\lambda_k+1$ for all graphs and all $k$ with $\lambda_k\ge1$. For $d$-regular graphs it is equivalent to the inequality of Theorem~\ref{lap}, because $\mu_{n+1-k}=d-\lambda_k$. So for regular graphs it is now open only for $d=4$ and $\frac32<\max(\lambda_k,\lambda_{n+1-k})<2$. (For $d=2$ and $\lambda_k=1$ look at the eigenvalues of the cycles; for $d=4$ and a maximum of at least $2$ see \cite{pairs}.)
+\begin{theorem}\label{walk}
+Let all degrees of $G$ be odd, and let $\theta_1\ge\dots\ge\theta_n$ be the eigenvalues of the simple random walk on $G$. Then $\theta_k+\theta_{n+1-k}\le1-\frac1\Delta$ for every $k$.
+\end{theorem}
+This was conjectured in \cite{walk} for all connected graphs except $K_1$ and $C_5$, and proved for $\delta\ge5$.
+
+For sums of $m$ eigenvalues parity becomes divisibility by $m$.
+\begin{theorem}\label{sums}
+Let $m\ge2$. If $i_1+\dots+i_m\ge(m-1)n+1$, then
+\[\lambda_{i_1}+\dots+\lambda_{i_m}\le m\Bigl\lfloor\frac\Delta m\Bigr\rfloor .\]
+If $i_1+\dots+i_m\le n+m-1$, then
+\[\mu_{i_1}+\dots+\mu_{i_m}\ge m\Bigl\lceil\frac{(m-1)\delta}m\Bigr\rceil .\]
+\end{theorem}
+If $m$ divides $\Delta+1$, the first bound is $\Delta+1-m$, and if $m$ divides $\delta+1$, the second one is $(m-1)(\delta+1)$. For complete graphs both are equalities, with the indices $1,n,\dots,n$ and $n,1,\dots,1$. For $m=\Delta+1$ the first bound is $0$.
+
+\section{The case of equal parts}
+We use Weyl's inequality in this form: if $X_1,\dots,X_m$ are Hermitian $n\times n$ matrices with the sum $X$ and $i_1+\dots+i_m\le n+m-1$, then
+\begin{equation}\label{weyl}\lambda_{i_1}(X_1)+\dots+\lambda_{i_m}(X_m)\ge\lambda_n(X).\end{equation}
+Indeed, the form of $X_j$ is at most $\lambda_{i_j}(X_j)\norm u^2$ on a space of codimension $i_j-1$. The sum of these codimensions is at most $n-1$, so there is a common vector $u\ne0$. For $-X_j$ this gives $\sum_j\lambda_{i_j}(X_j)\le\lambda_1(X)$ if $i_1+\dots+i_m\ge(m-1)n+1$.
+\begin{proof}[Proof of Theorem \ref{sums}]
+Divide the vertices into $V_1,\dots,V_m$ such that the number of edges inside the parts is as small as possible. Then a vertex $v\in V_j$ has at least as many neighbours in every other part as in $V_j$. So it has at most $\lfloor\frac{d_v}m\rfloor$ neighbours in $V_j$. This is the simplest case of a theorem of Lov\'asz \cite{lo}.
+
+Let $\omega=e^{2\pi i/m}$, and let $U$ be the diagonal matrix with the entry $\omega^j$ at the vertices of $V_j$. The matrices $U^lAU^{-l}$ for $l=0,\dots,m-1$ have the same eigenvalues as $A$. Their sum is $mA'$, where $A'$ is the adjacency matrix of the graph without the edges between different parts. This graph has maximum degree at most $\lfloor\frac\Delta m\rfloor$, so $\lambda_1(mA')\le m\lfloor\frac\Delta m\rfloor$, and \eqref{weyl} gives the first bound. The sum of the matrices $U^lLU^{-l}$ is $m(D-A')$. The row of $D-A'$ at $v$ has the diagonal entry $d_v$ and at most $\lfloor\frac{d_v}m\rfloor$ entries $-1$. So the eigenvalues of $D-A'$ are at least $\min_v\bigl(d_v-\lfloor\frac{d_v}m\rfloor\bigr)=\min_v\lceil\frac{(m-1)d_v}m\rceil\ge\lceil\frac{(m-1)\delta}m\rceil$, and \eqref{weyl} gives the second bound.
+\end{proof}
+For $m=2$ the matrix $U$ is $J=\pm1$ on the two sides of a maximum cut, and $L+JLJ=2(D-A')$. This proves part 1 of Theorem~\ref{lap}, because $2\lceil\frac\delta2\rceil=\delta+1$ if $\delta$ is odd. It also proves the first part of Theorem~\ref{adj}; for the lower bound use $-A$, whose blocks are also bounded by $\lfloor\frac\Delta2\rfloor$.
+\begin{proof}[Proof of Theorem \ref{walk}]
+Let $N=D^{-1/2}AD^{-1/2}$, which has the eigenvalues $\theta_i$. With the same $J$ we have $N+JNJ=2D^{-1/2}A'D^{-1/2}$. The largest eigenvalue of $D^{-1/2}A'D^{-1/2}$ is at most the largest row sum of $D^{-1}A'$, which is at most $\max_v\frac1{d_v}\cdot\frac{d_v-1}2=\frac12\bigl(1-\frac1\Delta\bigr)$. Now use \eqref{weyl}.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{succ}]
+With the same $J$ we have $L-JAJ=D-A-JAJ=D-2A'$. At each vertex the row has the diagonal entry $d_v$ and at most $\frac{d_v-1}2$ entries $-2$, so all eigenvalues of $L-JAJ$ are at least $1$. So $L\ge JAJ+I$, and $\mu_k\ge\lambda_k(JAJ)+1=\lambda_k+1$.
+\end{proof}
+
+\section{Different parts}
+\begin{lemma}\label{block}
+Let $M=\begin{pmatrix}P&B\\B^*&Q\end{pmatrix}$ be a Hermitian $n\times n$ matrix such that all eigenvalues of $P$ are at least $\ell$ and all eigenvalues of $Q$ are at least $\ell'$. If $\varepsilon:=\lambda_{n+1-k}(M)<\min(\ell,\ell')$, then $\lambda_k(M)+\lambda_{n+1-k}(M)\ge\ell+\ell'$.
+\end{lemma}
+\begin{proof}
+There is a space $U$ of dimension $k$ with $\langle Mu,u\rangle\le\varepsilon\norm u^2$ on $U$. For $u=(a,b)\in U$ let $y=(xa,-x'b)$ with $x=\ell-\varepsilon>0$ and $x'=\ell'-\varepsilon>0$. These vectors form a space of dimension $k$. From $2\operatorname{Re}\langle Bb,a\rangle=\langle Mu,u\rangle-\langle Pa,a\rangle-\langle Qb,b\rangle$ we get
+\begin{align*}
+\langle My,y\rangle&=x(x+x')\langle Pa,a\rangle+x'(x+x')\langle Qb,b\rangle-xx'\langle Mu,u\rangle\\
+&\ge x\bigl((x+x')\ell-x'\varepsilon\bigr)\norm a^2+x'\bigl((x+x')\ell'-x\varepsilon\bigr)\norm b^2 .
+\end{align*}
+Here $(x+x')\ell-x'\varepsilon=x\ell+x'x=x(\ell+\ell'-\varepsilon)$, and in the same way $(x+x')\ell'-x\varepsilon=x'(\ell+\ell'-\varepsilon)$. So $\langle My,y\rangle\ge(\ell+\ell'-\varepsilon)\norm y^2$, and $\lambda_k(M)\ge\ell+\ell'-\varepsilon$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{lap}, part 2, and of Theorem \ref{adj} for even $\Delta$]
+Let $\ell,\ell'$ be integers with $\ell+\ell'=\delta+1$. By Lov\'asz's theorem \cite{lo}, in the form with a bound for each vertex, there is a partition $V=W\cup T$ in which each $v\in W$ has at least $\ell$ neighbours in $T$ and each $v\in T$ at least $\ell'$ neighbours in $W$: take one with the smallest value of $e(W)+e(T)-\sum_{v\in W}(d_v-\ell)-\sum_{v\in T}(d_v-\ell')$. If $v\in W$ has $i$ neighbours in $W$ and moving it to $T$ does not decrease this value, then $2i\le d_v+(d_v-\ell)-(d_v-\ell')=2(d_v-\ell)+(\delta+1-d_v)$, so $i\le d_v-\ell$ because $i$ is an integer; the same holds for $T$. By Gershgorin's theorem the blocks of $L$ on $W$ and $T$ have eigenvalues at least $\ell$ and $\ell'$. For even $\delta$ take $\ell=\frac\delta2$ and $\ell'=\frac\delta2+1$, and use Lemma~\ref{block}.
+
+For Theorem~\ref{adj} let $M=-A$, and take a partition such that the degrees inside the parts are at most $\frac\Delta2$ and $\frac\Delta2-1$ \cite{lo}. So $\ell=-\frac\Delta2$, $\ell'=1-\frac\Delta2$, and $\varepsilon=-\lambda_k<\ell$.
+\end{proof}
+Lemma~\ref{block} with a maximal independent set $W$, $\ell=\delta$ and $\ell'=1$ is the case $\mu_{n+1-k}<1$, which was proved in \cite{pairs} in a longer way.
+
+\section{Remarks}\label{rem}
+\paragraph{Signs.} The proofs use only the absolute values of the entries outside of the diagonal. So Theorems \ref{lap}, \ref{adj}, \ref{succ}, \ref{walk} and~\ref{sums} hold for signed graphs, with the Laplacian $D-A$ where $D$ has the degrees of the underlying graph, and for edges with complex weights of absolute value $1$.
+
+\paragraph{Even degrees.} The proof of Theorem~\ref{succ} works for every graph that has a cut in which each vertex has more neighbours on the other side than on its own side. In general it gives $\mu_k\ge\lambda_k$; a slightly better bound, $\mu_k\ge\lceil\lambda_k\rceil$, is in \cite{sums}.
+
+\paragraph{Known before.} The tools are classical: Lov\'asz's partition theorem, Weyl's inequality, and the average of a matrix over diagonal unitary matrices (pinching), which has been used for bounds on the chromatic number by eigenvalues. We found no earlier version of the theorems (search of December 30, 2026). As the proofs are so short, parts may be known to experts.
+
+\paragraph{Lean.} The file \texttt{lean/SignFlip.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains proofs of Lemma~\ref{block} (for real matrices whose blocks satisfy Gershgorin's condition), Theorem~\ref{lap}, the case of odd $\Delta$ in Theorem~\ref{adj}, and Theorems~\ref{succ} and~\ref{walk}. Theorem~\ref{sums} for $m\ge3$, the case of even $\Delta$ and the remark on signs are on paper only.
+
+\paragraph{Checks.} \texttt{check.py} tests all statements, among others on all graphs with at most $7$ vertices, and Theorem~\ref{sums} for $m\le5$ also on random signed graphs. With other programs we tested Theorems~\ref{lap}, \ref{succ} and~\ref{walk} and the bounds for $m=2$ on all graphs with at most $9$ vertices. These are tests and not parts of the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{lo} L.~Lov\'asz, On decomposition of graphs, Studia Sci. Math. Hungar. 1 (1966), 237--238.
+\bibitem{gap} J.~Nadeau, The sharp gap between the second largest adjacency and Laplacian eigenvalues of a connected graph, 2026, folder \texttt{second-eigenvalue-gap} of the repository.
+\bibitem{pairs} J.~Nadeau, Pairs of Laplacian eigenvalues, 2026, folder \texttt{laplacian-eigenvalue-pairs}.
+\bibitem{walk} J.~Nadeau, Pairs of eigenvalues of the random walk on a graph, 2026, folder \texttt{random-walk-eigenvalue-pairs}.
+\bibitem{sums} J.~Nadeau, Gershgorin's bound for sums of eigenvalues, 2026, folder \texttt{eigenvalue-sums}.
+\end{thebibliography}
+\end{document}

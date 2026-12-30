@@ -8,6 +8,8 @@ Let λ₁ ≥ … ≥ λₙ be the eigenvalues of a Hermitian matrix with zero d
 
 **Graphs.** For every graph and every k: **|λ_k + λ_{n+1−k}| ≤ λ₁** (adjacency matrix), ⌈λ_k⌉ + ⌈λ_{n+1−k}⌉ ≤ Δ, and ⌊μ_k⌋ + ⌊μ_{n+1−k}⌋ ≥ δ (Laplacian).
 
+The bounds with Δ and δ are improved in `../cut-sign-change` (|λ_k + λ_{n+1−k}| ≤ Δ − 1 for odd Δ, μ_k + μ_{n+1−k} ≥ δ + 1 for odd δ).
+
 **Laplacian and adjacency matrix.** **μ_k ≥ ⌈λ_k⌉** for every graph and every k; with weights, λ_k(D − M) ≥ λ_k(M) for every M with zero diagonal and absolute row sums D.
 
 **Markov chains.** For a reversible chain without holding, θ_k + θ_{n+1−k} ≤ 1 for every k.
