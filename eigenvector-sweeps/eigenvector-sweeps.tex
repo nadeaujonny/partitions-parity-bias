@@ -12,7 +12,7 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\ip}[2]{\langle#1,#2\rangle}
 \title{Eigenvector sweeps on simple graphs:\\ a sublinear guarantee and a better lower bound}
-\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{eigenvector-sweeps}.}}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Inequality \eqref{rank} is checked in Lean~4. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{eigenvector-sweeps}.}}
 \date{December 29, 2026}
 \emergencystretch=3em
 \begin{document}
@@ -36,7 +36,7 @@ h&\le C\,n^{21/26}\,\phi,\label{gen}\\
 h&\le C\,\Bigl(\frac{n^3\log n}s\Bigr)^{2/3}\,\phi.\label{fine}
 \end{align}
 \end{theorem}
-Here $r\ge1$, since $\lambda_2\le2\phi$. The proof of \eqref{rank} is short (Section~\ref{short}). Lyons and Oveis Gharan \cite{lo} proved $\lambda_k>\frac{(k-1)^3}{(20n)^3}$ for $2\le k\le n$ and all connected unweighted graphs, and this gives
+Here $r\ge1$, since $\lambda_2\le2\phi$. The proof of \eqref{rank} is short (Section~\ref{short}), and it is checked in Lean~4, with $C=2621$; see Section~\ref{rem}. Lyons and Oveis Gharan \cite{lo} proved $\lambda_k>\frac{(k-1)^3}{(20n)^3}$ for $2\le k\le n$ and all connected unweighted graphs, and this gives
 \begin{equation}\label{count}r\le20n(16\phi)^{1/3}.\end{equation}
 With $h\le2\sqrt{\phi}$ (Cheeger's inequality, see \eqref{cheeger}) the bounds \eqref{rank} and \eqref{count} already give the factor $O(n^{9/11})$. The proof of \eqref{gen} uses in addition that the eigenfunctions with small eigenvalues together are concentrated only on sets of small volume.
 \begin{theorem}\label{lower}
@@ -207,6 +207,8 @@ By \cite{kll} a threshold cut of an eigenvector for $\lambda_2$ has conductance 
 \paragraph{Where simplicity is used.} In Lemma~\ref{block} simplicity bounds the number of short edges that cross a threshold, and in Lemma~\ref{conc} it bounds the degree by the number of different neighbours. For weighted graphs and multigraphs both statements are false.
 
 \paragraph{Priority and checks.} The question is from Section~7 of \cite{go}, posted on December 22, 2026. The first version of this note (afternoon of December 29, 2026) had the factor $O(n^{6/7}(\log n)^{2/7})$ instead of \eqref{gen}, and it did not have \eqref{rank}. We found no answer to it, and no other lower bound than the one in \cite{go} (search of December 29, 2026). \texttt{check.py} tests on random graphs the inequality \eqref{loc}, the quantity $\frac{t}n\vol\{\sqrt\rho>t\}$ of Lemma~\ref{conc} (largest value found: $0.66$), the inequality $\cE(r)\le\lambda\ip fr$ for truncations $r$ of $f$ the constant of Lemma~\ref{block} (largest value found: $0.56$) and the quantity $N^2h^3/(n\lambda)^2$ of Lemma~\ref{lone} (largest value found: $0.15$), and it computes the graphs of Proposition~\ref{fiedler} and of Section~\ref{low} with all their eigenvectors. These are tests, not proofs.
+
+\paragraph{Lean.} The file \texttt{lean/SweepRank.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains a proof of $h^3\le1.8\cdot10^{10}\,n^2r\,\phi(S)^3$ for all connected simple graphs, all orthonormal eigenbases and all sets $S$ with $0<\vol(S)\le\frac M2$, where $r$ is the number of eigenvalues in $(0,16\phi(S)]$. This is \eqref{rank}. The other results of this note are not checked in Lean.
 
 \paragraph{What is missing for $\frac23$.} The proof of \eqref{rank} loses the factor $r^{1/3}$ because it allows all $r$ eigenfunctions to use the same $n$ vertices for their descent. If each of them needed vertices of its own, the bound would be $O(n^{2/3})$. This is what happens in all constructions that we considered, but we have no proof.
 
