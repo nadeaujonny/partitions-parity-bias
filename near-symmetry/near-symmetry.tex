@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\|#1\|}
+\title{The smallest eigenvalue of a sparse graph\\ is close to minus the largest}
+\author{Jonny Nadeau\thanks{The proofs, computations and drafting were done with Claude (Anthropic). This note has not been refereed. Theorem~\ref{upper} is checked in Lean~4 for the constant $c_k=4k/e^2$. Code: \url{https://github.com/nadeaujonny/partitions-parity-bias}, folder \texttt{near-symmetry}.}}
+\date{December 30, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\lambda_1\ge\dots\ge\lambda_n$ be the adjacency eigenvalues of a graph. For bipartite graphs $\lambda_n=-\lambda_1$. We show that planar graphs, and all graphs in classes of bounded arboricity, are close to this if $\lambda_1$ is large: $0\le\lambda_1+\lambda_n\le C\lambda_1/(\log\lambda_1)^2$, where $C$ depends only on the class. For planar graphs $C=16.1$ is enough. The order is best possible: there are planar graphs with arbitrarily large $\lambda_1$ and $\lambda_1+\lambda_n\ge\lambda_1/(21(\log\lambda_1)^2)$. The proof takes one page. It multiplies the entries $p_v$ of the Perron vector by the phases $\exp(i\pi\log p_v/\log\lambda_1)$.
+\end{abstract}
+
+\section{Results}
+Graphs are finite and simple, and $\log$ is the natural logarithm. A graph has an orientation in which every vertex has at most $k$ outgoing edges if and only if every subgraph $H$ has at most $k|V(H)|$ edges (Hakimi). This holds with $k=3$ for planar graphs, with $k=2$ for outerplanar graphs, with $k=d$ for $d$-degenerate graphs, and with some $k$ for every class of graphs without a fixed minor. Let
+\[c_k=\frac{4k}{e^2}\ \text{ for }k\le7,\qquad c_k=(\log k)^2\ \text{ for }k\ge8 .\]
+\begin{theorem}\label{upper}
+Let $G$ have an orientation in which every vertex has at most $k$ outgoing edges, and let $\lambda_1>1$. Then
+\[0\le\lambda_1+\lambda_n\le\pi^2c_k\,\frac{\lambda_1}{(\log\lambda_1)^2}.\]
+\end{theorem}
+For planar graphs $\pi^2c_3<16.1$. So $\lambda_n/\lambda_1\to-1$ for planar graphs with $\lambda_1\to\infty$, or, what is the same, with maximum degree $\to\infty$, because $\sqrt\Delta\le\lambda_1\le\Delta$. The bounds that follow from colorings by Hoffman's inequality $|\lambda_n|\ge\frac{\lambda_1}{\chi-1}$ stay away from this: the four color theorem gives $|\lambda_n|\ge\frac{\lambda_1}3$.
+\begin{theorem}\label{lower}
+For every $m\ge1$ there is a planar graph with an orientation with at most $2$ outgoing edges at every vertex, with $\lambda_1=(1+\sqrt2)\,2^{m/2}$ and
+\[\lambda_1+\lambda_n\ \ge\ \frac{(\sqrt2-1)\lambda_1}{(m+2)^2}\ >\ \frac{\lambda_1}{21\,(\log\lambda_1)^2}.\]
+\end{theorem}
+
+\section{Proof of Theorem \ref{upper}}
+Write $\lambda=\lambda_1$ and $\ell=\log\lambda>0$. Let $p$ be a unit eigenvector for $\lambda$ with entries $\ge0$. On a component on which $p$ is not $0$ all its entries are positive; we work on such a component, whose smallest eigenvalue is at least $\lambda_n$. If $u\sim v$, then $\lambda p_u=\sum_{w\sim u}p_w\ge p_v$. So the numbers $\varphi_v=\frac{\log p_v}\ell$ satisfy
+\begin{equation}\label{one}\delta_{uv}:=|\varphi_u-\varphi_v|\le1\qquad\text{for }u\sim v .\end{equation}
+Let $y_v=p_ve^{i\pi\varphi_v}$. This is a unit vector, so
+\[\lambda_n\le\langle Ay,y\rangle=2\sum_{uv\in E}p_up_v\cos(\pi\delta_{uv}),\qquad\lambda=\langle Ap,p\rangle=2\sum_{uv\in E}p_up_v .\]
+Since $1+\cos(\pi\delta)=1-\cos(\pi(1-\delta))\le\frac{\pi^2}2(1-\delta)^2$, the sum of the two is
+\begin{equation}\label{two}\lambda_1+\lambda_n\le\pi^2\sum_{uv\in E}p_up_v(1-\delta_{uv})^2 .\end{equation}
+Let $t$ be a vertex, let $j$ run through the heads of its at most $k$ outgoing edges, and let $x_j=\frac{p_j}{\lambda p_t}$. By \eqref{one} $x_j\le1$, and $\sum_jx_j\le1$ because $\sum_{w\sim t}p_w=\lambda p_t$. We have $0\le1-\delta_{tj}\le1-(\varphi_j-\varphi_t)=\frac1\ell\log\frac1{x_j}$. So the edges from $t$ contribute to the sum in \eqref{two} at most
+\[\lambda p_t^2\sum_jx_j(1-\delta_{tj})^2\le\frac{\lambda p_t^2}{\ell^2}\sum_jf(x_j),\qquad f(x)=x\Bigl(\log\frac1x\Bigr)^2 .\]
+We show $\sum_jf(x_j)\le c_k$. With $\sum_tp_t^2=1$ this proves the theorem. On $(0,1]$ the largest value of $f$ is $f(e^{-2})=4e^{-2}$. This gives $\sum_jf(x_j)\le\frac{4k}{e^2}$ for every $k$. On $(0,e^{-2}]$ the function $f$ is increasing and concave, because $f'(x)=L^2-2L$ and $f''(x)=\frac{2-2L}x$ with $L=\log\frac1x\ge2$. So the function $F(x)=\max_{y\le x}f(y)$ is increasing and concave on $(0,1]$. If $k\ge8$, then $\frac1k<e^{-2}$, and $\sum_jf(x_j)\le kF(\frac1k)=kf(\frac1k)=(\log k)^2$. \qed
+
+\section{Proof of Theorem \ref{lower}}
+Let $x=2^{m/2}$ and $z=2^{(m+1)/2}$. The vertex set consists of classes $V_0,\dots,V_{2m}$ and $W$ with
+\[|V_0|=1,\qquad|V_{2j+1}|=2^{m-j}\ (0\le j<m),\qquad|V_{2j}|=2^{2m+1-j}\ (1\le j\le m),\qquad|W|=2^{2m}.\]
+We order each $V_i$ and join $V_i$ and $V_{i+1}$ (with $V_{2m+1}=V_0$) by disjoint stars with centers in the smaller class, all of the same size, whose leaves are intervals of the larger class in the same order as the centers. So the centers have $2^m=x^2$ neighbours in the larger class between $V_0$ and $V_1$ and between $V_{2j+1}$ and $V_{2j+2}$, and $2^{m+1}=z^2$ between $V_{2j}$ and $V_{2j+1}$ for $1\le j<m$ and between $V_{2m}$ and $V_0$. In addition each vertex of $V_1$ gets $2^m$ neighbours of degree $1$ in $W$.
+
+\emph{Planarity.} Put $V_0,V_1,\dots,V_{2m}$ and a second copy of $V_0$ on parallel lines. The edges between neighbouring lines do not cross. The two copies of the vertex of $V_0$ are on the outer face and can be identified. The vertices of $W$ can be added at the end. If all edges are directed from the larger to the smaller class, every vertex has at most $2$ outgoing edges.
+
+\emph{The quotient.} Each vertex has the same number of neighbours in a given class as every other vertex of its class. So the functions $\sum_ig_i|V_i|^{-1/2}1_{V_i}$ (with $W$ as one of the classes) form a space that is invariant under $A$, on which $A$ acts as the symmetric matrix $Q$ of a weighted graph on the classes: a cycle through $V_0,V_1,\dots,V_{2m}$ with the weights $x,x,z,x,z,\dots,x,z$ and an edge from $V_1$ to $W$ of weight $x$. Let $\sigma=x+z=(1+\sqrt2)x$, $s_i=1$ for the classes $V_i$, and $s_W=\frac x\sigma=\sqrt2-1$. Then $Qs=\sigma s$: for $V_i$ with $i\ne1$ the two weights have the sum $x+z$, for $V_1$ we have $2x+\frac{x^2}\sigma=2x+(\sqrt2-1)x=\sigma$, and for $W$ we have $x=\sigma s_W$. As $s$ is positive, $\sigma$ is the largest eigenvalue of $Q$, and also of $A$, because it belongs to a positive eigenvector of $A$.
+
+\emph{The smallest eigenvalue of $A$ is the one of $Q$.} An eigenvector of $A$ that is orthogonal to the space above has the sum $0$ on every class. So it is $0$ at the vertex $a$ of $V_0$, and its restriction is an eigenvector of $G-a$. In the same way as above, $G-a$ has the quotient $Q'$ that arises from $Q$ by deleting the class $V_0$. A positive eigenvector of $Q'$ for its largest eigenvalue $\rho'$ gives a positive eigenvector of $G-a$. So all eigenvalues of $G-a$ are at least $-\rho'$. The weighted graph of $Q'$ is a tree, so $-\rho'$ is an eigenvalue of $Q'$, and it is at least the smallest eigenvalue of $Q$ by interlacing.
+
+\emph{The gap of $Q$.} Let $y$ be a unit vector with $\langle Qy,y\rangle=\lambda_n$, and $y_i=s_ig_i$. Since $Qs=\sigma s$,
+\[E:=\sigma+\lambda_n=\sum_{ij}w_{ij}s_is_j(g_i+g_j)^2,\]
+where the sum is over the edges of the weighted graph. Let $M$ be the largest $|g_i|$ on the cycle. The cycle has odd length $N=2m+1$, so $2g_i$ is an alternating sum of the numbers $g_j+g_{j+1}$ along the cycle, and by Cauchy--Schwarz $4M^2\le N\sum(g_j+g_{j+1})^2\le\frac{NE}x$. For the edge to $W$ we have $x(\sqrt2-1)(g_W+g_1)^2\le E$. With $s_W^2=(\sqrt2-1)^2$ and $g_W^2\le2M^2+2(g_W+g_1)^2$ we get
+\[1=\sum_is_i^2g_i^2\le\bigl(N+2(\sqrt2-1)^2\bigr)M^2+2(\sqrt2-1)\frac Ex\le\frac Ex\Bigl(\frac{N(N+0.35)}4+0.83\Bigr)\le\frac Ex(m+2)^2 .\]
+So $E\ge\frac x{(m+2)^2}=\frac{(\sqrt2-1)\sigma}{(m+2)^2}$. Finally $\log\sigma=\log(1+\sqrt2)+\frac m2\log2$ gives $m+2<2.886\log\sigma$, and $\frac{2.886^2}{\sqrt2-1}<21$. \qed
+
+\section{Remarks}
+\paragraph{Numbers.} For the graphs of Theorem~\ref{lower} the product $\frac{\lambda_1+\lambda_n}{\lambda_1}(\log\lambda_1)^2$ is $0.62$, $0.26$, $0.20$, $0.16$, $0.146$ for $m=1,5,10,30,300$. Theorem~\ref{upper} for planar graphs says something only if $(\log\lambda_1)^2>16.1$, that is, for $\lambda_1>55$. We did not try to find the best constants. For small $\lambda_1$ the inequality \eqref{two} is more useful; it holds for every graph with $\lambda_1>1$.
+
+\paragraph{Known before.} We found no earlier version of the two theorems (search of December 30, 2026). The sum $\lambda_1+\lambda_n$ as a measure for the distance from bipartite graphs has been studied in terms of $n$ and the odd girth; see \cite{yip} and the references there. One of the bounds there, for graphs of odd girth at least $k$, also has the square of a logarithm, of $\frac{2n}{\lambda_1}$; its proof uses polynomials and is different from ours.
+
+\paragraph{Lean.} The file \texttt{lean/NearSymmetry.lean} (Lean 4.33.1 with Mathlib, only the standard axioms) contains a proof of the upper bound in Theorem~\ref{upper} with $c_k=4k/e^2$ for every $k$. The better constant for $k\ge8$ and Theorem~\ref{lower} are on paper only.
+
+\paragraph{Checks.} \texttt{check.py} tests \eqref{two} and Theorem~\ref{upper} on random graphs, and builds the graphs of Theorem~\ref{lower} for $m\le5$ (up to $3071$ vertices), checks that they are planar, and compares both eigenvalues with those of $Q$.
+
+\begin{thebibliography}{9}
+\bibitem{yip} F.~Yip, On the sum of the largest and smallest eigenvalues of graphs with high odd girth, arXiv:2509.06611, 2025.
+\end{thebibliography}
+\end{document}

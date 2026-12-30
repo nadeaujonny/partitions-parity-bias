@@ -1,0 +1,13 @@
+name = "near"
+defaultTargets = ["EigenvaluePairs", "NearSymmetry"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "EigenvaluePairs"
+
+[[lean_lib]]
+name = "NearSymmetry"

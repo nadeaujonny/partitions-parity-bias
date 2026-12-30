@@ -101,6 +101,10 @@ Among all networks with n vertices in which every cut has weight at least λ, th
 
 Counterpart of the previous folder. Among all networks with n vertices in which every cut has weight at least λ, the cycle with weights λ/2 has the smallest weighted number of rooted spanning forests with k trees, for every k, and also the smallest quotients of consecutive numbers. So the sum of μ^(−s) over the positive Laplacian eigenvalues is largest for the cycle for 0 < s < 1 (a conjecture of the previous folder; for s ≥ 1 it is the path), and the sum of μ^s is smallest for the cycle for 0 < s ≤ 1. 6-page note, not refereed, not checked in Lean; exact checks in `check.py`.
 
+## near-symmetry/
+
+The smallest adjacency eigenvalue of a sparse graph is close to minus the largest: if the edges can be directed with at most k outgoing edges at every vertex, then λ₁ + λₙ ≤ C(k) λ₁ / (log λ₁)². For planar graphs C = 16.1, and the order is best possible even for planar graphs. One-page proof with phases on the Perron vector. 4-page note, not refereed; the upper bound is checked in Lean 4 (`lean/`), the examples by `check.py`.
+
 ## cut-sign-change/
 
 Pairs of graph eigenvalues, by changing signs across a maximum cut. If the minimum degree δ is odd, the k-th largest and the k-th smallest Laplacian eigenvalue have a sum of at least δ + 1, for every k. If the maximum degree Δ is odd, |λ_k + λ_{n+1−k}| ≤ Δ − 1 for the adjacency eigenvalues. If all degrees are odd, μ_k ≥ λ_k + 1 for every k. Also a version for most even cases and sharp bounds for sums of m eigenvalues. Proofs of a few lines. 4-page note, not refereed; the main theorems are checked in Lean 4 (`lean/`); `check.py` tests everything.
